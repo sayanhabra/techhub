@@ -3,9 +3,10 @@
 import logging
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Request, status
+from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.logging import request_id_ctx
 
@@ -22,12 +23,14 @@ class AppError(Exception):
         status_code: int = status.HTTP_400_BAD_REQUEST,
         code: str = "BAD_REQUEST",
         details: Any = None,
+        headers: dict[str, str] | None = None,
     ) -> None:
         super().__init__(message)
         self.message = message
         self.status_code = status_code
         self.code = code
         self.details = details
+        self.headers = headers
 
 
 class BadRequestError(AppError):
@@ -90,6 +93,21 @@ class QuotaExceededError(AppError):
         )
 
 
+class RateLimitExceededError(AppError):
+    def __init__(
+        self,
+        message: str = "Too many requests. Please slow down.",
+        *,
+        headers: dict[str, str] | None = None,
+    ) -> None:
+        super().__init__(
+            message,
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            code="RATE_LIMIT_EXCEEDED",
+            headers=headers,
+        )
+
+
 class ExternalServiceError(AppError):
     def __init__(self, message: str = "Upstream service unavailable", details: Any = None) -> None:
         super().__init__(
@@ -105,15 +123,21 @@ def _error_response(
     code: str,
     message: str,
     details: Any = None,
+    headers: dict[str, str] | None = None,
 ) -> JSONResponse:
+    req_id = request_id_ctx.get("-")
+    merged_headers = {"X-Request-ID": req_id}
+    if headers:
+        merged_headers.update(headers)
     return JSONResponse(
         status_code=status_code,
+        headers=merged_headers,
         content={
             "error": {
                 "code": code,
                 "message": message,
                 "details": details,
-                "request_id": request_id_ctx.get("-"),
+                "request_id": req_id,
             }
         },
     )
@@ -124,10 +148,10 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(AppError)
     async def handle_app_error(_: Request, exc: AppError) -> JSONResponse:
-        return _error_response(exc.status_code, exc.code, exc.message, exc.details)
+        return _error_response(exc.status_code, exc.code, exc.message, exc.details, exc.headers)
 
-    @app.exception_handler(HTTPException)
-    async def handle_http_exception(_: Request, exc: HTTPException) -> JSONResponse:
+    @app.exception_handler(StarletteHTTPException)
+    async def handle_http_exception(_: Request, exc: StarletteHTTPException) -> JSONResponse:
         return _error_response(
             exc.status_code,
             f"HTTP_{exc.status_code}",
@@ -137,7 +161,7 @@ def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
         return _error_response(
-            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
             "VALIDATION_ERROR",
             "Request validation failed",
             details=exc.errors(),

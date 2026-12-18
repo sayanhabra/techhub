@@ -12,7 +12,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import Settings, get_settings
+from app.core.config import Settings, get_request_settings, get_settings
 from app.core.database import get_db
 from app.core.exceptions import ForbiddenError, UnauthorizedError
 from app.modules.auth.models import User
@@ -47,6 +47,8 @@ def create_access_token(
         "sub": str(user_id),
         "role": role,
         "type": "access",
+        "iss": cfg.jwt_issuer,
+        "aud": cfg.jwt_audience,
         "iat": now,
         "exp": now + expires_delta,
         "jti": uuid.uuid4().hex,
@@ -56,10 +58,17 @@ def create_access_token(
 
 
 def decode_access_token(token: str, settings: Settings | None = None) -> dict:
-    """Decode and validate an access JWT."""
+    """Decode and validate an access JWT including issuer and audience."""
     cfg = settings or get_settings()
     try:
-        payload = jwt.decode(token, cfg.jwt_secret_key, algorithms=[cfg.jwt_algorithm])
+        payload = jwt.decode(
+            token,
+            cfg.jwt_secret_key,
+            algorithms=[cfg.jwt_algorithm],
+            issuer=cfg.jwt_issuer,
+            audience=cfg.jwt_audience,
+            options={"require": ["exp", "iat", "sub", "iss", "aud", "jti"]},
+        )
     except jwt.ExpiredSignatureError as exc:
         raise UnauthorizedError("Access token has expired") from exc
     except jwt.InvalidTokenError as exc:
@@ -83,12 +92,13 @@ def hash_refresh_token(raw_token: str) -> str:
 async def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     db: AsyncSession = Depends(get_db),
+    settings: Settings = Depends(get_request_settings),
 ) -> User:
     """Authenticate and return the current active user from Bearer JWT."""
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise UnauthorizedError("Missing Bearer authentication token")
 
-    payload = decode_access_token(credentials.credentials)
+    payload = decode_access_token(credentials.credentials, settings=settings)
     try:
         user_id = uuid.UUID(payload["sub"])
     except ValueError as exc:
@@ -104,11 +114,12 @@ async def get_current_user(
 async def get_optional_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     db: AsyncSession = Depends(get_db),
+    settings: Settings = Depends(get_request_settings),
 ) -> User | None:
     """Return authenticated user if Bearer token is given, else None."""
     if credentials is None:
         return None
-    return await get_current_user(credentials=credentials, db=db)
+    return await get_current_user(credentials=credentials, db=db, settings=settings)
 
 
 async def require_admin(current_user: User = Depends(get_current_user)) -> User:

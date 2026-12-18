@@ -3,7 +3,7 @@
 import uuid
 from datetime import UTC, datetime
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import NotFoundError
@@ -62,12 +62,19 @@ async def record_offer_click(db: AsyncSession, offer_id: uuid.UUID) -> OfferClic
         if exp <= datetime.now(UTC):
             raise NotFoundError("Offer has expired")
 
-    offer.click_count += 1
+    new_count = (
+        await db.execute(
+            update(Offer)
+            .where(Offer.id == offer_id)
+            .values(click_count=Offer.click_count + 1)
+            .returning(Offer.click_count)
+        )
+    ).scalar_one()
     await db.commit()
     return OfferClickResponse(
         offer_id=offer.id,
         redirect_url=offer.affiliate_url,
-        click_count=offer.click_count,
+        click_count=int(new_count),
     )
 
 

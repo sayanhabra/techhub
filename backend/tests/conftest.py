@@ -2,6 +2,7 @@
 
 import os
 from collections.abc import AsyncGenerator
+from pathlib import Path
 
 os.environ["ENVIRONMENT"] = "test"
 os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///:memory:"
@@ -9,12 +10,13 @@ os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///:memory:"
 import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
+from sqlalchemy import event
 from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
     AsyncSession,
     async_sessionmaker,
     create_async_engine,
 )
-from sqlalchemy.pool import StaticPool
 
 from app.core.config import Settings
 from app.core.database import get_db
@@ -26,6 +28,7 @@ from app.shared import model_registry  # noqa: F401
 from app.shared.models import Base
 
 TEST_SETTINGS = Settings(
+    _env_file=None,
     environment="test",
     jwt_secret_key="test-suite-secret-key-at-least-32-bytes-long",
     database_url="sqlite+aiosqlite:///:memory:",
@@ -35,23 +38,24 @@ TEST_SETTINGS = Settings(
 
 
 @pytest_asyncio.fixture()
-async def db_session() -> AsyncGenerator[AsyncSession, None]:
+async def db_engine(tmp_path: Path) -> AsyncGenerator[AsyncEngine, None]:
+    db_file = tmp_path / "test_suite.db"
     engine = create_async_engine(
-        "sqlite+aiosqlite:///:memory:",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool,
+        f"sqlite+aiosqlite:///{db_file.as_posix()}",
+        connect_args={"check_same_thread": False, "timeout": 15},
     )
+
+    @event.listens_for(engine.sync_engine, "connect")
+    def _set_sqlite_pragma(dbapi_conn, _conn_record) -> None:
+        cursor = dbapi_conn.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.execute("PRAGMA busy_timeout=5000")
+        cursor.close()
+
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
-    session_maker = async_sessionmaker(
-        bind=engine,
-        class_=AsyncSession,
-        expire_on_commit=False,
-        autoflush=False,
-    )
-    async with session_maker() as session:
-        yield session
+    yield engine
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
@@ -59,11 +63,34 @@ async def db_session() -> AsyncGenerator[AsyncSession, None]:
 
 
 @pytest_asyncio.fixture()
-async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient, None]:
+async def db_session(db_engine: AsyncEngine) -> AsyncGenerator[AsyncSession, None]:
+    session_maker = async_sessionmaker(
+        bind=db_engine,
+        class_=AsyncSession,
+        expire_on_commit=False,
+        autoflush=False,
+    )
+    async with session_maker() as session:
+        yield session
+
+
+@pytest_asyncio.fixture()
+async def client(db_engine: AsyncEngine) -> AsyncGenerator[AsyncClient, None]:
     app = create_app(TEST_SETTINGS)
+    session_maker = async_sessionmaker(
+        bind=db_engine,
+        class_=AsyncSession,
+        expire_on_commit=False,
+        autoflush=False,
+    )
 
     async def override_get_db() -> AsyncGenerator[AsyncSession, None]:
-        yield db_session
+        async with session_maker() as session:
+            try:
+                yield session
+            except Exception:
+                await session.rollback()
+                raise
 
     app.dependency_overrides[get_db] = override_get_db
     transport = ASGITransport(app=app)
@@ -106,11 +133,11 @@ async def admin_user(db_session: AsyncSession) -> User:
 
 @pytest.fixture()
 def user_headers(regular_user: User) -> dict[str, str]:
-    token, _ = create_access_token(regular_user.id, regular_user.role)
+    token, _ = create_access_token(regular_user.id, regular_user.role, settings=TEST_SETTINGS)
     return {"Authorization": f"Bearer {token}"}
 
 
 @pytest.fixture()
 def admin_headers(admin_user: User) -> dict[str, str]:
-    token, _ = create_access_token(admin_user.id, admin_user.role)
+    token, _ = create_access_token(admin_user.id, admin_user.role, settings=TEST_SETTINGS)
     return {"Authorization": f"Bearer {token}"}

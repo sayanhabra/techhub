@@ -1,0 +1,25 @@
+/// Centralized route path and route name constants for TechHub+.
+abstract final class AppRoutes {
+  static const String root = '/';
+  static const String home = '/home';
+  static const String explore = '/explore';
+  static const String favorites = '/favorites';
+  static const String profile = '/profile';
+
+  // Nested / secondary routes
+  static const String settingsSegment = 'settings';
+  static const String privacySegment = 'privacy';
+  static const String termsSegment = 'terms';
+  static const String aboutSegment = 'about';
+
+  static const String appSettings = '/profile/settings';
+  static const String privacyPolicy = '/profile/privacy';
+  static const String termsAndConditions = '/profile/terms';
+  static const String aboutTechHub = '/profile/about';
+
+  // Deep-link utility & preview routes
+  static const String toolDetailPattern = '/tools/:slug';
+  static const String designSystem = '/design-system';
+
+  static String toolDetailPath(String slug) => '/tools/$slug';
+}

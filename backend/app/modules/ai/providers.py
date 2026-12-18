@@ -76,6 +76,10 @@ class OpenAICompatibleProvider:
             raise ExternalServiceError("Malformed response from AI provider")
 
         text = str(choices[0]["message"].get("content", "")).strip()
+        if not text:
+            raise ExternalServiceError("AI provider returned empty output")
+        if len(text) > self._settings.ai_max_input_chars:
+            text = text[: self._settings.ai_max_input_chars]
         usage = data.get("usage") or {}
         total_tokens = int(usage.get("total_tokens") or 0)
         estimated_cost = round(total_tokens * 0.0000006, 6)

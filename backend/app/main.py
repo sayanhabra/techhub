@@ -12,6 +12,7 @@ from app.core.database import engine
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
+from app.core.rate_limit import InMemorySlidingWindowLimiter
 from app.modules.admin.router import router as admin_router
 from app.modules.ai.router import router as ai_router
 from app.modules.auth.router import router as auth_router
@@ -52,14 +53,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "offline-first utilities, dynamic catalog, privacy-safe user sync, guides, "
             "media, offers, notifications, and cost-controlled AI utilities."
         ),
-        docs_url="/docs" if cfg.environment != "production" else None,
-        redoc_url="/redoc" if cfg.environment != "production" else None,
+        openapi_url=None if cfg.environment == "production" else "/openapi.json",
+        docs_url=None if cfg.environment == "production" else "/docs",
+        redoc_url=None if cfg.environment == "production" else "/redoc",
         lifespan=lifespan,
     )
+    app.state.settings = cfg
+    app.state.rate_limiter = InMemorySlidingWindowLimiter()
 
-    # Middleware (outermost runs first on request)
-    app.add_middleware(SecurityHeadersMiddleware)
-    app.add_middleware(RequestContextMiddleware)
+    # Starlette wraps middleware in reverse order: last added runs first on request.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=cfg.cors_origins,
@@ -67,6 +69,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
     )
+    app.add_middleware(SecurityHeadersMiddleware)
+    app.add_middleware(RequestContextMiddleware)
 
     register_exception_handlers(app)
 

@@ -6,6 +6,9 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.core.rate_limit import rate_limit
+from app.core.security import get_optional_current_user
+from app.modules.auth.models import User
 from app.modules.media.schemas import MediaCategoryOut, MediaDownloadResponse, MediaItemOut
 from app.modules.media.service import (
     generate_media_download,
@@ -50,10 +53,18 @@ async def get_media_items(
     )
 
 
-@router.post("/items/{item_id}/download", response_model=MediaDownloadResponse)
+media_download_limit = rate_limit("media_download", lambda s: s.rate_limit_public_action_per_minute)
+
+
+@router.post(
+    "/items/{item_id}/download",
+    response_model=MediaDownloadResponse,
+    dependencies=[Depends(media_download_limit)],
+)
 async def download_media_item(
     item_id: uuid.UUID,
+    current_user: User | None = Depends(get_optional_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> MediaDownloadResponse:
     """Issue a time-limited download URL and record a privacy-safe download counter."""
-    return await generate_media_download(db, item_id)
+    return await generate_media_download(db, item_id, user=current_user)

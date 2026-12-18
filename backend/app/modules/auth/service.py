@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import delete, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import get_settings
+from app.core.config import Settings, get_settings
 from app.core.exceptions import ConflictError, UnauthorizedError
 from app.core.security import (
     create_access_token,
@@ -24,11 +24,12 @@ async def _issue_token_pair(
     user: User,
     *,
     device_name: str | None = None,
+    settings: Settings | None = None,
 ) -> TokenPairResponse:
-    settings = get_settings()
-    access_token, expires_in = create_access_token(user.id, user.role, settings=settings)
+    cfg = settings or get_settings()
+    access_token, expires_in = create_access_token(user.id, user.role, settings=cfg)
     raw_refresh = generate_refresh_token()
-    expires_at = datetime.now(UTC) + timedelta(days=settings.refresh_token_expire_days)
+    expires_at = datetime.now(UTC) + timedelta(days=cfg.refresh_token_expire_days)
 
     db.add(
         RefreshToken(
@@ -49,7 +50,12 @@ async def _issue_token_pair(
     )
 
 
-async def register_user(db: AsyncSession, payload: RegisterRequest) -> TokenPairResponse:
+async def register_user(
+    db: AsyncSession,
+    payload: RegisterRequest,
+    *,
+    settings: Settings | None = None,
+) -> TokenPairResponse:
     """Create a new user with default preferences and issue initial tokens."""
     normalized_email = payload.email.strip().lower()
     existing = await db.execute(select(User).where(User.email == normalized_email))
@@ -67,7 +73,7 @@ async def register_user(db: AsyncSession, payload: RegisterRequest) -> TokenPair
     await db.flush()
     db.add(UserPreference(user_id=user.id))
 
-    return await _issue_token_pair(db, user, device_name=payload.device_name)
+    return await _issue_token_pair(db, user, device_name=payload.device_name, settings=settings)
 
 
 async def authenticate_user(
@@ -76,6 +82,7 @@ async def authenticate_user(
     password: str,
     *,
     device_name: str | None = None,
+    settings: Settings | None = None,
 ) -> TokenPairResponse:
     """Verify credentials and issue JWT access + refresh token pair."""
     normalized_email = email.strip().lower()
@@ -88,7 +95,7 @@ async def authenticate_user(
         raise UnauthorizedError("User account is disabled")
 
     user.last_login_at = datetime.now(UTC)
-    return await _issue_token_pair(db, user, device_name=device_name)
+    return await _issue_token_pair(db, user, device_name=device_name, settings=settings)
 
 
 async def refresh_session(
@@ -96,6 +103,7 @@ async def refresh_session(
     raw_refresh_token: str,
     *,
     device_name: str | None = None,
+    settings: Settings | None = None,
 ) -> TokenPairResponse:
     """Rotate a valid refresh token; revoke all user sessions on reuse detection."""
     token_hash = hash_refresh_token(raw_refresh_token)
@@ -130,7 +138,12 @@ async def refresh_session(
         raise UnauthorizedError("User account is inactive")
 
     stored.revoked_at = now
-    return await _issue_token_pair(db, user, device_name=device_name or stored.device_name)
+    return await _issue_token_pair(
+        db,
+        user,
+        device_name=device_name or stored.device_name,
+        settings=settings,
+    )
 
 
 async def revoke_refresh_token(db: AsyncSession, raw_refresh_token: str, user: User) -> None:

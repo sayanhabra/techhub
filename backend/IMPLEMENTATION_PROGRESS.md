@@ -1,0 +1,25 @@
+# TechHub+ Backend – Implementation Progress
+
+## Module-by-Module Status
+
+| Module | Implemented Features | Partially Implemented / Config Only | Pending / Not Implemented | Test Evidence |
+|---|---|---|---|---|
+| **health** | `GET /health/live`, `GET /health/ready` (`SELECT 1` DB check, `200`/`503`) | — | Optional S3 dependency probe | `tests/test_health.py::test_health_live_and_ready` (PASS) + live PG smoke test (PASS) |
+| **auth** | Register, login, JWT (`iss`/`aud`/`jti`), refresh rotation + reuse detection, logout, `DELETE /account`, rate limiting | — | Password reset, change password, email verification, session list, Argon2id migration | `tests/test_auth_users.py` (2 tests PASS), `tests/test_security.py` (JWT & rate-limit tests PASS), Phase 7 live PG checks |
+| **users** | `GET/PATCH /users/me`, `GET/PATCH /users/me/preferences` (auto-created defaults) | `is_premium` flag exists on `User` | Subscription/IAP webhook verification, profile avatar | `tests/test_auth_users.py::test_profile_preferences_logout_and_delete` (PASS), Phase 7 live PG checks |
+| **catalog** | `GET /bootstrap` (with TechHub+ brand palette), `/categories`, `/tools` (filtered, active-category joined), `/flags` | — | `GET /tools/{slug}`, tool versioning rules | `tests/test_catalog.py::test_catalog_bootstrap_and_filters` (PASS), Phase 7 & 9 live PG smoke tests |
+| **sync** | Favorites CRUD, metadata-only `ToolHistory` (paginated + clear), offline-first `Note` batch upsert (`client_id`) & soft delete | — | `updated_since` incremental delta sync, bulk query optimization in `notes/batch`, optimistic locking | `tests/test_sync.py::test_favorites_history_and_notes_sync` (PASS), Phase 7 live PG IDOR & sync checks |
+| **guides** | `GET /guides` (platform filter), `GET /guides/{slug}` with `disclaimer`, `steps_json`, `android_min_sdk` | — | Guide search, admin update/delete | `tests/test_differentiation.py::test_guides_media_offers_and_notifications` (PASS), Phase 7 live PG checks |
+| **media** | Categories, paginated items, S3 presigned/public download URLs, `is_premium` enforcement (`401`/`403`/`200`), atomic `download_count`, key/filename validation | — | Admin item update/delete, automated S3 bucket lifecycle | `tests/test_differentiation.py` (2 tests PASS), `tests/test_security.py` (PASS), Phase 7 live PG checks |
+| **offers** | Active & non-expired offers listing (`offer_type`, `operator`, `trending`), atomic `click_count` + rate-limited click endpoint | — | Admin offer update/delete, affiliate postback webhook | `tests/test_differentiation.py::test_guides_media_offers_and_notifications` (PASS), Phase 7 live PG checks |
+| **notifications** | Guest/user FCM `DeviceToken` registration (hijack-protected), personal + broadcast feed, per-user `NotificationRead` tracking | `FCM_PROJECT_ID` & `FCM_SERVICE_ACCOUNT_JSON` config fields | Actual outbound Firebase Cloud Messaging push delivery, device token deregistration (`DELETE`) | `tests/test_differentiation.py` (2 tests PASS), `tests/test_security.py` (PASS), Phase 7 live PG checks |
+| **ai** | Credit balance + daily UTC reset, `summarize`, `translate`, `grammar`, `caption`, `email-writer`, atomic SQL credit reservation + refund on error, `AIUsageLog`, prompt-delimiter validation, rate limit | `OpenAICompatibleProvider` implemented (tested via code review; live paid API calls intentionally not executed) | `GET /ai/usage` history endpoint, OCR / document assistant | `tests/test_ai.py::test_ai_utilities_and_credit_quota` (PASS, includes 5x concurrency test), `tests/test_security.py` (PASS), Phase 7 live PG 5x concurrency check |
+| **admin** | `GET /metrics`, create category/tool/guide/media-category/media-item/offer/notification, `PATCH /tools/{id}`, `PUT /flags`, presigned S3 upload URL, grant AI credits | — | `PATCH`/`DELETE` for categories/guides/media/offers, user management & audit log table | `tests/test_admin.py::test_admin_rbac_and_operations` (PASS), `tests/test_security.py` (PASS), Phase 7 live PG checks |
+
+---
+
+## Infrastructure & Cross-Cutting Progress
+
+- **Database & Migrations:** `0001_initial_schema` and `0002_notification_reads` implemented (`17` app tables + `alembic_version`). Verified on PostgreSQL 17.6 (`techhubdb`) and disposable SQLite (`test_alembic_upgrade_and_downgrade`).
+- **Rate Limiting:** `InMemorySlidingWindowLimiter` implemented and tested (`tests/test_security.py`); `RATE_LIMIT_BACKEND=redis` / `REDIS_URL` is a **configuration placeholder only** (not implemented).
+- **CI/CD & Containers:** [backend-ci.yml](file:///d:/TechHub/.github/workflows/backend-ci.yml), [Dockerfile](file:///d:/TechHub/backend/Dockerfile), [.dockerignore](file:///d:/TechHub/backend/.dockerignore), [docker-compose.yml](file:///d:/TechHub/backend/docker-compose.yml), [docker-compose.prod.yml](file:///d:/TechHub/backend/docker-compose.prod.yml), and [.env.prod.example](file:///d:/TechHub/backend/.env.prod.example) created; Docker runtime execution is **NOT TESTED** locally due to missing Docker Engine.

@@ -5,10 +5,13 @@ from datetime import UTC, datetime, timedelta
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.security import create_access_token, hash_password
+from app.modules.auth.models import User
 from app.modules.guides.models import RecoveryGuide
 from app.modules.media.models import MediaCategory, MediaItem
 from app.modules.notifications.models import NotificationLog
 from app.modules.offers.models import Offer
+from tests.conftest import TEST_SETTINGS
 
 
 async def test_guides_media_offers_and_notifications(
@@ -122,3 +125,73 @@ async def test_guides_media_offers_and_notifications(
     )
     assert mark.status_code == 200
     assert mark.json()["is_read"] is True
+
+
+async def test_premium_media_access_and_broadcast_read_isolation(
+    client: AsyncClient,
+    db_session: AsyncSession,
+    user_headers: dict[str, str],
+) -> None:
+    media_cat = MediaCategory(
+        slug="pro-wallpapers",
+        name="Pro Wallpapers",
+        media_type="wallpaper",
+    )
+    premium_user = User(
+        email="pro@techhub.in",
+        password_hash=hash_password("StrongPass123!"),
+        full_name="Pro User",
+        role="user",
+        is_premium=True,
+    )
+    broadcast = NotificationLog(
+        user_id=None,
+        title="Broadcast Update",
+        body="Available to all users",
+    )
+    db_session.add_all([media_cat, premium_user, broadcast])
+    await db_session.flush()
+
+    premium_item = MediaItem(
+        category_id=media_cat.id,
+        title="Amoled Horizon",
+        media_type="wallpaper",
+        s3_object_key="wallpapers/amoled_horizon.png",
+        mime_type="image/png",
+        is_premium=True,
+    )
+    db_session.add(premium_item)
+    await db_session.commit()
+
+    # Premium media requires authenticated premium account
+    anon_dl = await client.post(f"/api/v1/media/items/{premium_item.id}/download")
+    assert anon_dl.status_code == 401
+
+    free_dl = await client.post(
+        f"/api/v1/media/items/{premium_item.id}/download",
+        headers=user_headers,
+    )
+    assert free_dl.status_code == 403
+
+    pro_token, _ = create_access_token(premium_user.id, premium_user.role, settings=TEST_SETTINGS)
+    pro_headers = {"Authorization": f"Bearer {pro_token}"}
+    pro_dl = await client.post(
+        f"/api/v1/media/items/{premium_item.id}/download",
+        headers=pro_headers,
+    )
+    assert pro_dl.status_code == 200
+
+    # Broadcast read state is isolated per user
+    mark_user1 = await client.post(
+        f"/api/v1/notifications/{broadcast.id}/read",
+        headers=user_headers,
+    )
+    assert mark_user1.status_code == 200
+    assert mark_user1.json()["is_read"] is True
+
+    user1_feed = await client.get("/api/v1/notifications", headers=user_headers)
+    assert user1_feed.json()[0]["is_read"] is True
+
+    user2_feed = await client.get("/api/v1/notifications", headers=pro_headers)
+    assert user2_feed.status_code == 200
+    assert user2_feed.json()[0]["is_read"] is False

@@ -3,6 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
+from fastapi import Request
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -31,9 +32,21 @@ class Settings(BaseSettings):
         min_length=32,
     )
     jwt_algorithm: str = "HS256"
+    jwt_issuer: str = "techhub-api"
+    jwt_audience: str = "techhub-app"
     access_token_expire_minutes: int = Field(default=30, ge=5, le=1440)
     refresh_token_expire_days: int = Field(default=30, ge=1, le=365)
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
+
+    # Rate Limiting & Proxy Trust
+    rate_limit_enabled: bool = True
+    rate_limit_backend: Literal["memory", "redis"] = "memory"
+    redis_url: str | None = None
+    trust_proxy_headers: bool = False
+    trusted_proxy_ips: list[str] = Field(default_factory=lambda: ["127.0.0.1"])
+    rate_limit_auth_per_minute: int = Field(default=10, ge=1, le=1000)
+    rate_limit_public_action_per_minute: int = Field(default=30, ge=1, le=5000)
+    rate_limit_ai_per_minute: int = Field(default=20, ge=1, le=1000)
 
     # Database
     database_url: str = "postgresql+asyncpg://techhub:techhub_dev_password@localhost:5432/techhub"
@@ -64,15 +77,35 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_production_secrets(self) -> "Settings":
-        """Reject insecure default JWT secrets when running in production."""
-        if self.environment == "production" and "dev-only" in self.jwt_secret_key:
+        """Reject insecure defaults, weak secrets, and dev settings in production."""
+        if self.environment != "production":
+            return self
+
+        insecure_markers = ("dev-only", "change-me", "local-docker", "test-suite")
+        if any(marker in self.jwt_secret_key for marker in insecure_markers):
             raise ValueError(
                 "JWT_SECRET_KEY must be overridden with a strong secret in production."
             )
-        if self.environment == "production" and "change-me" in self.jwt_secret_key:
-            raise ValueError(
-                "JWT_SECRET_KEY must be overridden with a strong secret in production."
-            )
+        if len(set(self.jwt_secret_key)) < 12:
+            raise ValueError("JWT_SECRET_KEY has insufficient character entropy for production.")
+        if self.debug:
+            raise ValueError("DEBUG must be false in production.")
+        if "*" in self.cors_origins:
+            raise ValueError("Wildcard '*' in CORS_ORIGINS is forbidden in production.")
+        if self.is_sqlite:
+            raise ValueError("SQLite database_url is not supported in production.")
+
+        dev_db_markers = ("techhub_dev_password", ":12345@", "postgres:postgres@")
+        if any(marker in self.database_url for marker in dev_db_markers):
+            raise ValueError("Development database credentials are forbidden in production.")
+
+        if self.s3_access_key_id == "minioadmin" or self.s3_secret_access_key == "minioadmin":
+            raise ValueError("Default MinIO credentials are forbidden in production.")
+
+        for s3_url in (self.s3_endpoint_url, self.s3_public_base_url):
+            if s3_url and ("localhost" in s3_url or "127.0.0.1" in s3_url):
+                raise ValueError("Localhost S3 URLs are forbidden in production.")
+
         return self
 
     @property
@@ -85,3 +118,8 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """Return cached application settings instance."""
     return Settings()
+
+
+def get_request_settings(request: Request) -> Settings:
+    """Return app-scoped settings if set on app.state, else cached Settings."""
+    return getattr(request.app.state, "settings", None) or get_settings()

@@ -1,11 +1,12 @@
-"""AI utility execution with daily free-credit reset and cost audit logging."""
+"""AI utility execution with atomic credit reservation and cost audit logging."""
 
 from datetime import UTC, datetime
 
-from sqlalchemy import select
+from sqlalchemy import case, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import get_settings
+from app.core.config import Settings, get_settings
 from app.core.exceptions import BadRequestError, QuotaExceededError
 from app.modules.ai.models import AICreditBalance, AIUsageLog
 from app.modules.ai.providers import get_ai_provider
@@ -13,28 +14,49 @@ from app.modules.ai.schemas import AICreditBalanceOut, AIUtilityResponse
 from app.modules.auth.models import User
 
 
-async def get_or_refresh_credits(db: AsyncSession, user: User) -> AICreditBalance:
+async def get_or_refresh_credits(
+    db: AsyncSession,
+    user: User,
+    *,
+    settings: Settings | None = None,
+) -> AICreditBalance:
     """Fetch user's AI credit balance and refresh free daily allowance if a new UTC day began."""
-    settings = get_settings()
+    cfg = settings or get_settings()
     today = datetime.now(UTC).date()
 
     result = await db.execute(select(AICreditBalance).where(AICreditBalance.user_id == user.id))
     balance = result.scalar_one_or_none()
     if balance is None:
-        balance = AICreditBalance(
-            user_id=user.id,
-            free_daily_remaining=settings.ai_free_daily_credits,
-            last_free_reset_date=today,
-            paid_credits=0,
-        )
-        db.add(balance)
-        await db.commit()
-        await db.refresh(balance)
-        return balance
+        try:
+            async with db.begin_nested():
+                balance = AICreditBalance(
+                    user_id=user.id,
+                    free_daily_remaining=cfg.ai_free_daily_credits,
+                    last_free_reset_date=today,
+                    paid_credits=0,
+                )
+                db.add(balance)
+                await db.flush()
+            await db.commit()
+            await db.refresh(balance)
+            return balance
+        except IntegrityError:
+            balance = (
+                await db.execute(select(AICreditBalance).where(AICreditBalance.user_id == user.id))
+            ).scalar_one()
 
     if balance.last_free_reset_date < today:
-        balance.free_daily_remaining = settings.ai_free_daily_credits
-        balance.last_free_reset_date = today
+        await db.execute(
+            update(AICreditBalance)
+            .where(
+                AICreditBalance.user_id == user.id,
+                AICreditBalance.last_free_reset_date < today,
+            )
+            .values(
+                free_daily_remaining=cfg.ai_free_daily_credits,
+                last_free_reset_date=today,
+            )
+        )
         await db.commit()
         await db.refresh(balance)
 
@@ -50,24 +72,36 @@ def to_credit_balance_out(balance: AICreditBalance) -> AICreditBalanceOut:
     )
 
 
-async def add_paid_credits(db: AsyncSession, user_id, credits: int) -> AICreditBalance:
+async def add_paid_credits(
+    db: AsyncSession,
+    user_id,
+    credits: int,
+    *,
+    settings: Settings | None = None,
+) -> AICreditBalance:
     """Grant paid/bonus AI credits to a user (admin operation)."""
-    settings = get_settings()
+    cfg = settings or get_settings()
     today = datetime.now(UTC).date()
     result = await db.execute(select(AICreditBalance).where(AICreditBalance.user_id == user_id))
     balance = result.scalar_one_or_none()
     if balance is None:
         balance = AICreditBalance(
             user_id=user_id,
-            free_daily_remaining=settings.ai_free_daily_credits,
+            free_daily_remaining=cfg.ai_free_daily_credits,
             last_free_reset_date=today,
             paid_credits=credits,
         )
         db.add(balance)
     else:
-        balance.paid_credits += credits
+        await db.execute(
+            update(AICreditBalance)
+            .where(AICreditBalance.user_id == user_id)
+            .values(paid_credits=AICreditBalance.paid_credits + credits)
+        )
     await db.commit()
-    await db.refresh(balance)
+    balance = (
+        await db.execute(select(AICreditBalance).where(AICreditBalance.user_id == user_id))
+    ).scalar_one()
     return balance
 
 
@@ -79,31 +113,58 @@ async def run_ai_task(
     system_prompt: str,
     user_prompt: str,
     credit_cost: int = 1,
+    settings: Settings | None = None,
 ) -> AIUtilityResponse:
-    """Enforce input bounds and credits, call AI provider, and persist usage log."""
-    settings = get_settings()
-    if len(user_prompt) > settings.ai_max_input_chars:
+    """Enforce input bounds and atomic credit reservation, call provider, and log usage."""
+    cfg = settings or get_settings()
+    if len(user_prompt) > cfg.ai_max_input_chars:
         raise BadRequestError(
-            f"Input exceeds maximum allowed length of {settings.ai_max_input_chars} characters"
+            f"Input exceeds maximum allowed length of {cfg.ai_max_input_chars} characters"
         )
 
-    balance = await get_or_refresh_credits(db, user)
-    total_available = balance.free_daily_remaining + balance.paid_credits
-    if total_available < credit_cost:
+    await get_or_refresh_credits(db, user, settings=cfg)
+
+    # Atomically reserve credits in SQL before calling external AI provider.
+    deduct_free = case(
+        (AICreditBalance.free_daily_remaining >= credit_cost, credit_cost),
+        else_=AICreditBalance.free_daily_remaining,
+    )
+    deduct_paid = credit_cost - deduct_free
+
+    reserved = (
+        await db.execute(
+            update(AICreditBalance)
+            .where(
+                AICreditBalance.user_id == user.id,
+                (AICreditBalance.free_daily_remaining + AICreditBalance.paid_credits)
+                >= credit_cost,
+            )
+            .values(
+                free_daily_remaining=AICreditBalance.free_daily_remaining - deduct_free,
+                paid_credits=AICreditBalance.paid_credits - deduct_paid,
+            )
+            .returning(AICreditBalance.free_daily_remaining, AICreditBalance.paid_credits)
+        )
+    ).first()
+    await db.commit()
+
+    if reserved is None:
         raise QuotaExceededError("Insufficient AI credits. Try again tomorrow or add credits.")
 
-    provider = get_ai_provider(settings)
-    result = await provider.complete(system_prompt=system_prompt, user_prompt=user_prompt)
+    new_free, new_paid = int(reserved[0]), int(reserved[1])
 
-    # Deduct free daily credits first, then paid credits.
-    remaining_to_charge = credit_cost
-    if balance.free_daily_remaining >= remaining_to_charge:
-        balance.free_daily_remaining -= remaining_to_charge
-        remaining_to_charge = 0
-    else:
-        remaining_to_charge -= balance.free_daily_remaining
-        balance.free_daily_remaining = 0
-        balance.paid_credits -= remaining_to_charge
+    provider = get_ai_provider(cfg)
+    try:
+        result = await provider.complete(system_prompt=system_prompt, user_prompt=user_prompt)
+    except Exception:
+        # Refund reserved credits if the upstream AI call fails.
+        await db.execute(
+            update(AICreditBalance)
+            .where(AICreditBalance.user_id == user.id)
+            .values(paid_credits=AICreditBalance.paid_credits + credit_cost)
+        )
+        await db.commit()
+        raise
 
     db.add(
         AIUsageLog(
@@ -118,7 +179,6 @@ async def run_ai_task(
         )
     )
     await db.commit()
-    await db.refresh(balance)
 
     return AIUtilityResponse(
         task_type=task_type,
@@ -126,5 +186,5 @@ async def run_ai_task(
         provider=result.provider,
         model_name=result.model_name,
         credits_charged=credit_cost,
-        credits_remaining=balance.free_daily_remaining + balance.paid_credits,
+        credits_remaining=new_free + new_paid,
     )

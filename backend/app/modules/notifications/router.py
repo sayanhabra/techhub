@@ -40,8 +40,7 @@ async def get_notifications(
     db: AsyncSession = Depends(get_db),
 ) -> list[NotificationOut]:
     """List personal and broadcast notifications for the authenticated user."""
-    rows = await list_user_notifications(db, current_user, limit=limit)
-    return [NotificationOut.model_validate(r) for r in rows]
+    return await list_user_notifications(db, current_user, limit=limit)
 
 
 @router.post("/{notification_id}/read", response_model=NotificationOut)
@@ -51,5 +50,4 @@ async def read_notification(
     db: AsyncSession = Depends(get_db),
 ) -> NotificationOut:
     """Mark a notification as read."""
-    row = await mark_notification_read(db, current_user, notification_id)
-    return NotificationOut.model_validate(row)
+    return await mark_notification_read(db, current_user, notification_id)

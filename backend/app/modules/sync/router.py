@@ -1,8 +1,9 @@
 """User sync API routes (favorites, privacy-safe tool history, digital notes)."""
 
 import uuid
+from typing import Literal
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Path, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
@@ -54,8 +55,8 @@ async def put_favorite(
 
 @router.delete("/favorites/{target_type}/{target_id}", response_model=MessageResponse)
 async def delete_favorite(
-    target_type: str,
-    target_id: str,
+    target_type: Literal["tool", "media", "guide", "offer"],
+    target_id: str = Path(min_length=1, max_length=120),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> MessageResponse:

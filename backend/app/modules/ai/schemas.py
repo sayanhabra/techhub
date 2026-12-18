@@ -22,8 +22,8 @@ class AISummarizeRequest(APIModel):
 
 class AITranslateRequest(APIModel):
     text: str = Field(min_length=1, max_length=8000)
-    target_language: str = Field(min_length=2, max_length=40)
-    source_language: str | None = Field(default=None, max_length=40)
+    target_language: str = Field(min_length=2, max_length=40, pattern=r"^[A-Za-z0-9 _()-]+$")
+    source_language: str | None = Field(default=None, max_length=40, pattern=r"^[A-Za-z0-9 _()-]+$")
 
 
 class AIGrammarRequest(APIModel):
@@ -39,7 +39,7 @@ class AICaptionRequest(APIModel):
 
 class AIEmailRequest(APIModel):
     purpose: str = Field(min_length=5, max_length=2000)
-    recipient_role: str = Field(default="colleague", max_length=80)
+    recipient_role: str = Field(default="colleague", max_length=80, pattern=r"^[A-Za-z0-9 _()-]+$")
     tone: Literal["formal", "friendly", "concise"] = "formal"
 
 

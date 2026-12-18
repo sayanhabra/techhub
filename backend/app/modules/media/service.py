@@ -1,13 +1,16 @@
 """Entertainment media service with S3 presigned URL generation."""
 
+import re
 import uuid
+from pathlib import Path
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
-from app.core.exceptions import ConflictError, NotFoundError
+from app.core.exceptions import ConflictError, ForbiddenError, NotFoundError, UnauthorizedError
 from app.core.storage import get_storage_service
+from app.modules.auth.models import User
 from app.modules.media.models import MediaCategory, MediaItem
 from app.modules.media.schemas import (
     MediaCategoryCreate,
@@ -59,19 +62,23 @@ async def list_media_items(
     limit: int = 20,
     offset: int = 0,
 ) -> tuple[list[MediaItem], int]:
-    base = select(MediaItem).where(MediaItem.is_active.is_(True))
-    count_stmt = select(func.count(MediaItem.id)).where(MediaItem.is_active.is_(True))
+    base = (
+        select(MediaItem)
+        .join(MediaCategory, MediaItem.category_id == MediaCategory.id)
+        .where(MediaItem.is_active.is_(True), MediaCategory.is_active.is_(True))
+    )
+    count_stmt = (
+        select(func.count(MediaItem.id))
+        .join(MediaCategory, MediaItem.category_id == MediaCategory.id)
+        .where(MediaItem.is_active.is_(True), MediaCategory.is_active.is_(True))
+    )
 
     if media_type:
         base = base.where(MediaItem.media_type == media_type)
         count_stmt = count_stmt.where(MediaItem.media_type == media_type)
     if category_slug:
-        base = base.join(MediaCategory, MediaItem.category_id == MediaCategory.id).where(
-            MediaCategory.slug == category_slug
-        )
-        count_stmt = count_stmt.join(
-            MediaCategory, MediaItem.category_id == MediaCategory.id
-        ).where(MediaCategory.slug == category_slug)
+        base = base.where(MediaCategory.slug == category_slug)
+        count_stmt = count_stmt.where(MediaCategory.slug == category_slug)
 
     total = int((await db.execute(count_stmt)).scalar_one() or 0)
     rows = (
@@ -88,17 +95,40 @@ async def list_media_items(
     return list(rows), total
 
 
-async def generate_media_download(db: AsyncSession, item_id: uuid.UUID) -> MediaDownloadResponse:
-    item = await db.get(MediaItem, item_id)
-    if item is None or not item.is_active:
+async def generate_media_download(
+    db: AsyncSession, item_id: uuid.UUID, *, user: User | None = None
+) -> MediaDownloadResponse:
+    stmt = (
+        select(MediaItem)
+        .join(MediaCategory, MediaItem.category_id == MediaCategory.id)
+        .where(
+            MediaItem.id == item_id,
+            MediaItem.is_active.is_(True),
+            MediaCategory.is_active.is_(True),
+        )
+    )
+    item = (await db.execute(stmt)).scalar_one_or_none()
+    if item is None:
         raise NotFoundError("Media item not found")
 
-    item.download_count += 1
+    if item.is_premium:
+        if user is None:
+            raise UnauthorizedError("Authentication required to download premium media")
+        if not user.is_premium and user.role != "admin":
+            raise ForbiddenError("Premium subscription required to download this media item")
+
+    await db.execute(
+        update(MediaItem)
+        .where(MediaItem.id == item_id)
+        .values(download_count=MediaItem.download_count + 1)
+    )
     await db.commit()
 
     storage = get_storage_service()
     settings = get_settings()
-    safe_filename = f"{item.title.lower().replace(' ', '_')}"
+    stem = re.sub(r"[^a-z0-9_-]+", "_", item.title.lower()).strip("_-") or "media"
+    ext = Path(item.s3_object_key).suffix
+    safe_filename = f"{stem}{ext}"
     return MediaDownloadResponse(
         item_id=item.id,
         download_url=storage.build_download_url(item.s3_object_key, filename=safe_filename),

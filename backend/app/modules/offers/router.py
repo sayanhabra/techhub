@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.core.rate_limit import rate_limit
 from app.modules.offers.schemas import OfferClickResponse, OfferOut
 from app.modules.offers.service import list_active_offers, record_offer_click
 from app.shared.schemas import PaginatedResponse
@@ -38,7 +39,14 @@ async def get_offers(
     )
 
 
-@router.post("/{offer_id}/click", response_model=OfferClickResponse)
+offer_click_limit = rate_limit("offer_click", lambda s: s.rate_limit_public_action_per_minute)
+
+
+@router.post(
+    "/{offer_id}/click",
+    response_model=OfferClickResponse,
+    dependencies=[Depends(offer_click_limit)],
+)
 async def click_offer(
     offer_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),

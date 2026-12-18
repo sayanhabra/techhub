@@ -5,7 +5,7 @@ from app.modules.auth.models import RefreshToken, User
 from app.modules.catalog.models import Category, FeatureFlag, Tool
 from app.modules.guides.models import RecoveryGuide
 from app.modules.media.models import MediaCategory, MediaItem
-from app.modules.notifications.models import DeviceToken, NotificationLog
+from app.modules.notifications.models import DeviceToken, NotificationLog, NotificationRead
 from app.modules.offers.models import Offer
 from app.modules.sync.models import Note, ToolHistory, UserFavorite
 from app.modules.users.models import UserPreference
@@ -20,6 +20,7 @@ __all__ = [
     "MediaItem",
     "Note",
     "NotificationLog",
+    "NotificationRead",
     "Offer",
     "RecoveryGuide",
     "RefreshToken",

@@ -46,17 +46,15 @@ async def list_tools(
     featured_only: bool = False,
     active_only: bool = True,
 ) -> list[Tool]:
-    stmt = select(Tool)
+    stmt = select(Tool).join(Category, Tool.category_id == Category.id)
     if active_only:
-        stmt = stmt.where(Tool.is_active.is_(True))
+        stmt = stmt.where(Tool.is_active.is_(True), Category.is_active.is_(True))
     if featured_only:
         stmt = stmt.where(Tool.is_featured.is_(True))
     if execution_mode:
         stmt = stmt.where(Tool.execution_mode == execution_mode)
     if category_slug:
-        stmt = stmt.join(Category, Tool.category_id == Category.id).where(
-            Category.slug == category_slug
-        )
+        stmt = stmt.where(Category.slug == category_slug)
     stmt = stmt.order_by(Tool.sort_order.asc(), Tool.name.asc())
     result = await db.execute(stmt)
     return list(result.scalars().all())
