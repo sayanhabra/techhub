@@ -1,0 +1,93 @@
+"""TechHub+ Modular Monolith FastAPI Application."""
+
+import logging
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+
+from fastapi import APIRouter, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.core.config import Settings, get_settings
+from app.core.database import engine
+from app.core.exceptions import register_exception_handlers
+from app.core.logging import configure_logging
+from app.core.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
+from app.modules.admin.router import router as admin_router
+from app.modules.ai.router import router as ai_router
+from app.modules.auth.router import router as auth_router
+from app.modules.catalog.router import router as catalog_router
+from app.modules.guides.router import router as guides_router
+from app.modules.health.router import router as health_router
+from app.modules.media.router import router as media_router
+from app.modules.notifications.router import router as notifications_router
+from app.modules.offers.router import router as offers_router
+from app.modules.sync.router import router as sync_router
+from app.modules.users.router import router as users_router
+
+logger = logging.getLogger("techhub.app")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
+    """Startup and graceful shutdown hooks."""
+    logger.info("TechHub+ backend starting up")
+    yield
+    await engine.dispose()
+    logger.info("TechHub+ backend shut down cleanly")
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    """Create and configure the FastAPI application instance."""
+    cfg = settings or get_settings()
+    configure_logging(
+        log_level=cfg.log_level,
+        json_logs=cfg.environment in {"staging", "production"},
+    )
+
+    app = FastAPI(
+        title=cfg.app_name,
+        version=cfg.app_version,
+        description=(
+            "TechHub+ Smart Tools. Smarter Life. — Modular monolith backend supporting "
+            "offline-first utilities, dynamic catalog, privacy-safe user sync, guides, "
+            "media, offers, notifications, and cost-controlled AI utilities."
+        ),
+        docs_url="/docs" if cfg.environment != "production" else None,
+        redoc_url="/redoc" if cfg.environment != "production" else None,
+        lifespan=lifespan,
+    )
+
+    # Middleware (outermost runs first on request)
+    app.add_middleware(SecurityHeadersMiddleware)
+    app.add_middleware(RequestContextMiddleware)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=cfg.cors_origins,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
+    )
+
+    register_exception_handlers(app)
+
+    # Health probes at root
+    app.include_router(health_router)
+
+    # Versioned API v1 routes
+    api_v1 = APIRouter(prefix=cfg.api_v1_prefix)
+    api_v1.include_router(auth_router)
+    api_v1.include_router(users_router)
+    api_v1.include_router(catalog_router)
+    api_v1.include_router(sync_router)
+    api_v1.include_router(guides_router)
+    api_v1.include_router(media_router)
+    api_v1.include_router(offers_router)
+    api_v1.include_router(notifications_router)
+    api_v1.include_router(ai_router)
+    api_v1.include_router(admin_router)
+    app.include_router(api_v1)
+
+    return app
+
+
+app = create_app()
