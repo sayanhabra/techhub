@@ -2,13 +2,19 @@
 
 import asyncio
 from logging.config import fileConfig
+from typing import Any
 
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
-from sqlalchemy.ext.asyncio import async_engine_from_config
+from sqlalchemy.ext.asyncio import create_async_engine
 
 from alembic import context
 from app.core.config import get_settings
+from app.core.db_url import (
+    NormalizedDatabaseConfig,
+    normalize_database_url,
+    resolve_migration_database_url,
+)
 from app.shared import model_registry  # noqa: F401
 from app.shared.models import Base
 
@@ -20,12 +26,26 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 
-def get_database_url() -> str:
-    """Resolve database URL from Alembic x-arg or application settings."""
+def get_database_config() -> NormalizedDatabaseConfig:
+    """Resolve and normalize the Alembic target database URL and TLS options."""
+    settings = get_settings()
     x_args = context.get_x_argument(as_dictionary=True)
-    if "db_url" in x_args:
-        return x_args["db_url"]
-    return config.get_main_option("sqlalchemy.url") or get_settings().database_url
+    raw_url = resolve_migration_database_url(
+        database_url=settings.database_url,
+        migration_database_url=settings.migration_database_url,
+        x_db_url=x_args.get("db_url"),
+        ini_url=config.get_main_option("sqlalchemy.url"),
+    )
+    is_sqlite = raw_url.startswith("sqlite")
+    return normalize_database_url(
+        raw_url,
+        connect_timeout=None if is_sqlite else settings.db_connect_timeout,
+    )
+
+
+def get_database_url() -> str:
+    """Return normalized database URL string for Alembic offline/online runs."""
+    return get_database_config().url
 
 
 def run_migrations_offline() -> None:
@@ -56,15 +76,18 @@ def do_run_migrations(connection: Connection) -> None:
 
 
 async def run_async_migrations() -> None:
-    """Create async engine and run migrations via run_sync."""
-    section = config.get_section(config.config_ini_section, {})
-    section["sqlalchemy.url"] = get_database_url()
+    """Create async engine with NullPool and run migrations via run_sync."""
+    settings = get_settings()
+    db_cfg = get_database_config()
 
-    connectable = async_engine_from_config(
-        section,
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
+    kwargs: dict[str, Any] = {
+        "poolclass": pool.NullPool,
+        "echo": settings.db_echo,
+    }
+    if db_cfg.connect_args:
+        kwargs["connect_args"] = db_cfg.connect_args
+
+    connectable = create_async_engine(db_cfg.url, **kwargs)
 
     async with connectable.connect() as connection:
         await connection.run_sync(do_run_migrations)

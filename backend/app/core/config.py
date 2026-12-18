@@ -50,8 +50,11 @@ class Settings(BaseSettings):
 
     # Database
     database_url: str = "postgresql+asyncpg://techhub:techhub_dev_password@localhost:5432/techhub"
-    db_pool_size: int = Field(default=10, ge=1, le=100)
-    db_max_overflow: int = Field(default=20, ge=0, le=100)
+    migration_database_url: str | None = None
+    db_pool_size: int = Field(default=5, ge=1, le=100)
+    db_max_overflow: int = Field(default=5, ge=0, le=100)
+    db_pool_recycle: int = Field(default=300, ge=30, le=3600)
+    db_connect_timeout: int = Field(default=15, ge=1, le=120)
     db_echo: bool = False
 
     # S3-Compatible Object Storage
@@ -96,8 +99,9 @@ class Settings(BaseSettings):
             raise ValueError("SQLite database_url is not supported in production.")
 
         dev_db_markers = ("techhub_dev_password", ":12345@", "postgres:postgres@")
-        if any(marker in self.database_url for marker in dev_db_markers):
-            raise ValueError("Development database credentials are forbidden in production.")
+        for db_candidate in (self.database_url, self.migration_database_url):
+            if db_candidate and any(marker in db_candidate for marker in dev_db_markers):
+                raise ValueError("Development database credentials are forbidden in production.")
 
         if self.s3_access_key_id == "minioadmin" or self.s3_secret_access_key == "minioadmin":
             raise ValueError("Default MinIO credentials are forbidden in production.")
@@ -111,7 +115,7 @@ class Settings(BaseSettings):
     @property
     def is_sqlite(self) -> bool:
         """Return True when configured with a SQLite database URL."""
-        return self.database_url.startswith("sqlite")
+        return self.database_url.strip().startswith("sqlite")
 
 
 @lru_cache(maxsize=1)
