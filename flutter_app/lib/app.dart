@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:techhub_app/core/bootstrap/app_bootstrap.dart';
 import 'package:techhub_app/core/constants/app_durations.dart';
 import 'package:techhub_app/core/localization/locale_controller.dart';
+import 'package:techhub_app/core/network/network_providers.dart';
 import 'package:techhub_app/core/providers/shared_preferences_provider.dart';
 import 'package:techhub_app/core/routing/app_router.dart';
 import 'package:techhub_app/core/theme/app_theme.dart';
@@ -22,12 +24,10 @@ const List<LocalizationsDelegate<dynamic>> _techHubLocalizationDelegates = [
 /// Startup shell that displays a branded splash/error state while local
 /// dependencies initialize, then mounts the root [ProviderScope] and [TechHubApp].
 class TechHubBootstrapApp extends StatefulWidget {
-  const TechHubBootstrapApp({
-    super.key,
-    this.loader,
-  });
+  const TechHubBootstrapApp({super.key, this.loader, this.httpClientAdapter});
 
   final SharedPreferencesLoader? loader;
+  final HttpClientAdapter? httpClientAdapter;
 
   @override
   State<TechHubBootstrapApp> createState() => _TechHubBootstrapAppState();
@@ -82,6 +82,10 @@ class _TechHubBootstrapAppState extends State<TechHubBootstrapApp> {
         return ProviderScope(
           overrides: [
             sharedPreferencesProvider.overrideWithValue(snapshot.data!),
+            if (widget.httpClientAdapter != null)
+              httpClientAdapterOverrideProvider.overrideWithValue(
+                widget.httpClientAdapter,
+              ),
           ],
           child: const TechHubApp(),
         );
@@ -106,7 +110,10 @@ class TechHubApp extends ConsumerWidget {
       themeMode: themeMode,
       theme: AppTheme.light(locale),
       darkTheme: AppTheme.dark(locale),
-      themeAnimationDuration: AppDurations.resolve(context, AppDurations.normal),
+      themeAnimationDuration: AppDurations.resolve(
+        context,
+        AppDurations.normal,
+      ),
       themeAnimationCurve: Curves.easeInOut,
       locale: locale,
       supportedLocales: LocaleController.supportedLocales,

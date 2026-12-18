@@ -3,11 +3,7 @@ import 'package:techhub_app/core/constants/app_spacing.dart';
 
 /// Standard TechHub+ loading indicator with optional accessible status label.
 class TechHubLoadingIndicator extends StatelessWidget {
-  const TechHubLoadingIndicator({
-    super.key,
-    this.label,
-    this.size = 28,
-  });
+  const TechHubLoadingIndicator({super.key, this.label, this.size = 28});
 
   final String? label;
   final double size;
@@ -30,10 +26,7 @@ class TechHubLoadingIndicator extends StatelessWidget {
             ),
             if (label != null) ...[
               const SizedBox(height: AppSpacing.sm),
-              Text(
-                label!,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
+              Text(label!, style: Theme.of(context).textTheme.bodyMedium),
             ],
           ],
         ),

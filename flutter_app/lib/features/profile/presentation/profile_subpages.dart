@@ -30,7 +30,10 @@ class AppSettingsScreen extends ConsumerWidget {
               segments: [
                 ButtonSegment(value: ThemeMode.light, label: Text(l10n.light)),
                 ButtonSegment(value: ThemeMode.dark, label: Text(l10n.dark)),
-                ButtonSegment(value: ThemeMode.system, label: Text(l10n.system)),
+                ButtonSegment(
+                  value: ThemeMode.system,
+                  label: Text(l10n.system),
+                ),
               ],
               selected: {themeMode},
               onSelectionChanged: (selection) {
@@ -83,10 +86,7 @@ enum LegalDocumentType { privacy, terms }
 
 /// Reusable legal information screen for Privacy Policy and Terms.
 class LegalInfoScreen extends StatelessWidget {
-  const LegalInfoScreen({
-    super.key,
-    required this.type,
-  });
+  const LegalInfoScreen({super.key, required this.type});
 
   final LegalDocumentType type;
 

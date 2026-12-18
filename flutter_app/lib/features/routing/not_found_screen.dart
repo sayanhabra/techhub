@@ -7,10 +7,7 @@ import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
 /// Fallback screen displayed for unknown or malformed routes.
 class NotFoundScreen extends StatelessWidget {
-  const NotFoundScreen({
-    super.key,
-    this.location,
-  });
+  const NotFoundScreen({super.key, this.location});
 
   final String? location;
 

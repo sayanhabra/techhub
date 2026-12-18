@@ -1,0 +1,101 @@
+import 'package:flutter/foundation.dart';
+
+/// Supported deployment environments configured via `--dart-define=APP_ENV`.
+enum AppEnvironment {
+  dev,
+  staging,
+  prod;
+
+  static AppEnvironment fromString(String value) {
+    return switch (value.trim().toLowerCase()) {
+      'prod' || 'production' => AppEnvironment.prod,
+      'staging' => AppEnvironment.staging,
+      _ => AppEnvironment.dev,
+    };
+  }
+}
+
+/// Centralized, immutable runtime configuration for networking and logging.
+@immutable
+class AppConfig {
+  const AppConfig({
+    required this.environment,
+    required this.apiBaseUrl,
+    this.connectTimeout = const Duration(seconds: 15),
+    this.receiveTimeout = const Duration(seconds: 30),
+    this.sendTimeout = const Duration(seconds: 30),
+    this.enableHttpLogging = false,
+  });
+
+  /// Default base URL for the Android emulator reaching a local FastAPI host.
+  static const String defaultEmulatorApiBaseUrl = 'http://10.0.2.2:8000/api/v1';
+
+  /// Default base URL when running directly on a local desktop/iOS host.
+  static const String defaultLocalhostApiBaseUrl =
+      'http://127.0.0.1:8000/api/v1';
+
+  final AppEnvironment environment;
+  final String apiBaseUrl;
+  final Duration connectTimeout;
+  final Duration receiveTimeout;
+  final Duration sendTimeout;
+  final bool enableHttpLogging;
+
+  /// Root host URL without `/api/v1`, used for root endpoints like `/health/live`.
+  String get rootBaseUrl {
+    const suffix = '/api/v1';
+    if (apiBaseUrl.endsWith(suffix)) {
+      return apiBaseUrl.substring(0, apiBaseUrl.length - suffix.length);
+    }
+    return apiBaseUrl;
+  }
+
+  /// Resolves compile-time environment values from `--dart-define`.
+  ///
+  /// - `APP_ENV`: `dev` (default), `staging`, or `prod`.
+  /// - `API_BASE_URL`: Explicit base URL (e.g. physical-device LAN IP in dev,
+  ///   or required HTTPS URL in production).
+  factory AppConfig.fromEnvironment({
+    String? environmentOverride,
+    String? apiBaseUrlOverride,
+  }) {
+    const envRaw = String.fromEnvironment('APP_ENV', defaultValue: 'dev');
+    const urlRaw = String.fromEnvironment('API_BASE_URL', defaultValue: '');
+
+    final env = AppEnvironment.fromString(environmentOverride ?? envRaw);
+    final configuredUrl = (apiBaseUrlOverride ?? urlRaw).trim();
+
+    if (env == AppEnvironment.prod) {
+      if (configuredUrl.isEmpty) {
+        throw StateError(
+          'API_BASE_URL must be provided via --dart-define when APP_ENV=prod.',
+        );
+      }
+      if (!configuredUrl.startsWith('https://')) {
+        throw StateError('API_BASE_URL must use HTTPS when APP_ENV=prod.');
+      }
+      return AppConfig(
+        environment: env,
+        apiBaseUrl: _stripTrailingSlash(configuredUrl),
+        enableHttpLogging: false,
+      );
+    }
+
+    final resolvedUrl = configuredUrl.isNotEmpty
+        ? _stripTrailingSlash(configuredUrl)
+        : defaultEmulatorApiBaseUrl;
+
+    return AppConfig(
+      environment: env,
+      apiBaseUrl: resolvedUrl,
+      enableHttpLogging: kDebugMode,
+    );
+  }
+
+  static String _stripTrailingSlash(String url) {
+    if (url.endsWith('/')) {
+      return url.substring(0, url.length - 1);
+    }
+    return url;
+  }
+}

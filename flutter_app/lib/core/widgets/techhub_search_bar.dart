@@ -46,13 +46,12 @@ class TechHubSearchBar extends StatelessWidget {
           hintText: hintText,
           filled: true,
           fillColor: theme.colorScheme.surface,
-          prefixIcon: Icon(
-            Icons.search_rounded,
-            color: colors.textSecondary,
-          ),
+          prefixIcon: Icon(Icons.search_rounded, color: colors.textSecondary),
           suffixIcon: hasQuery && onClear != null
               ? IconButton(
-                  tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+                  tooltip: MaterialLocalizations.of(
+                    context,
+                  ).deleteButtonTooltip,
                   onPressed: onClear,
                   icon: const Icon(Icons.close_rounded),
                 )

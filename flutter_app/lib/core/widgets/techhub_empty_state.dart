@@ -37,11 +37,7 @@ class TechHubEmptyState extends StatelessWidget {
               color: colors.surfaceVariant,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              icon,
-              size: 28,
-              color: theme.colorScheme.primary,
-            ),
+            child: Icon(icon, size: 28, color: theme.colorScheme.primary),
           ),
           const SizedBox(height: AppSpacing.md),
           Text(

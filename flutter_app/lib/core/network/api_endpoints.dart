@@ -1,0 +1,77 @@
+/// Backend API path constants synchronized with `backend/API_CONTRACT.md`.
+abstract final class ApiEndpoints {
+  // Root health endpoints (mounted at rootBaseUrl, outside /api/v1)
+  static const String healthLive = '/health/live';
+  static const String healthReady = '/health/ready';
+
+  // Authentication (/api/v1/auth)
+  static const String register = '/auth/register';
+  static const String login = '/auth/login';
+  static const String refresh = '/auth/refresh';
+  static const String logout = '/auth/logout';
+  static const String account = '/auth/account';
+
+  // Users & Preferences (/api/v1/users)
+  static const String currentUser = '/users/me';
+  static const String userPreferences = '/users/me/preferences';
+
+  // Dynamic Catalog (/api/v1/catalog)
+  static const String catalogBootstrap = '/catalog/bootstrap';
+  static const String catalogCategories = '/catalog/categories';
+  static const String catalogTools = '/catalog/tools';
+  static const String catalogFlags = '/catalog/flags';
+
+  // User Sync (/api/v1/sync)
+  static const String syncFavorites = '/sync/favorites';
+  static const String syncHistory = '/sync/history';
+  static const String syncNotes = '/sync/notes';
+  static const String syncNotesBatch = '/sync/notes/batch';
+
+  // Recovery Guides (/api/v1/guides)
+  static const String guides = '/guides';
+  static const String guideBySlug = '/guides/{slug}';
+
+  // Entertainment Media (/api/v1/media)
+  static const String mediaCategories = '/media/categories';
+  static const String mediaItems = '/media/items';
+  static const String mediaItemDownload = '/media/items/{item_id}/download';
+
+  // Offers & Recharge (/api/v1/offers)
+  static const String offers = '/offers';
+  static const String offerClick = '/offers/{offer_id}/click';
+
+  // Notifications (/api/v1/notifications)
+  static const String notificationDevices = '/notifications/devices';
+  static const String notifications = '/notifications';
+  static const String notificationRead =
+      '/notifications/{notification_id}/read';
+
+  // AI Utilities (/api/v1/ai)
+  static const String aiCredits = '/ai/credits';
+  static const String aiSummarize = '/ai/summarize';
+  static const String aiTranslate = '/ai/translate';
+  static const String aiGrammar = '/ai/grammar';
+  static const String aiCaption = '/ai/caption';
+  static const String aiEmailWriter = '/ai/email-writer';
+
+  /// Endpoints that must never trigger access-token refresh or attach Bearer auth.
+  static const Set<String> refreshExcludedPaths = {login, register, refresh};
+
+  /// Normalizes a request path and checks whether it is excluded from refresh.
+  static bool isRefreshExcluded(String requestPath) {
+    final normalized = _normalizePath(requestPath);
+    return refreshExcludedPaths.any(
+      (excluded) =>
+          normalized == excluded || normalized.endsWith('/api/v1$excluded'),
+    );
+  }
+
+  static String _normalizePath(String rawPath) {
+    final uri = Uri.tryParse(rawPath);
+    final path = uri?.path ?? rawPath;
+    if (path.length > 1 && path.endsWith('/')) {
+      return path.substring(0, path.length - 1);
+    }
+    return path;
+  }
+}

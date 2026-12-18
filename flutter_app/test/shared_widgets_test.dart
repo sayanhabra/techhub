@@ -16,9 +16,7 @@ Widget _wrapWithTheme(Widget child, {bool disableAnimations = false}) {
     data: MediaQueryData(disableAnimations: disableAnimations),
     child: MaterialApp(
       theme: AppTheme.light(const Locale('en')),
-      home: Scaffold(
-        body: Center(child: child),
-      ),
+      home: Scaffold(body: Center(child: child)),
     ),
   );
 }
@@ -28,8 +26,9 @@ void main() {
     GoogleFonts.config.allowRuntimeFetching = false;
   });
 
-  testWidgets('TechHubPrimaryButton handles tap and disables during loading',
-      (WidgetTester tester) async {
+  testWidgets('TechHubPrimaryButton handles tap and disables during loading', (
+    WidgetTester tester,
+  ) async {
     var tapCount = 0;
 
     await tester.pumpWidget(
@@ -62,16 +61,14 @@ void main() {
     expect(tapCount, 1);
   });
 
-  testWidgets('TechHubSecondaryButton triggers callback when enabled',
-      (WidgetTester tester) async {
+  testWidgets('TechHubSecondaryButton triggers callback when enabled', (
+    WidgetTester tester,
+  ) async {
     var tapped = false;
 
     await tester.pumpWidget(
       _wrapWithTheme(
-        TechHubSecondaryButton(
-          label: 'Cancel',
-          onPressed: () => tapped = true,
-        ),
+        TechHubSecondaryButton(label: 'Cancel', onPressed: () => tapped = true),
       ),
     );
 
@@ -80,8 +77,9 @@ void main() {
     expect(tapped, isTrue);
   });
 
-  testWidgets('TechHubCard supports tap interaction and semantics',
-      (WidgetTester tester) async {
+  testWidgets('TechHubCard supports tap interaction and semantics', (
+    WidgetTester tester,
+  ) async {
     final semanticsHandle = tester.ensureSemantics();
     try {
       var tapped = false;
@@ -97,10 +95,7 @@ void main() {
       );
 
       expect(find.text('Inside Card'), findsOneWidget);
-      expect(
-        find.bySemanticsLabel(RegExp('Sample Tool Card')),
-        findsOneWidget,
-      );
+      expect(find.bySemanticsLabel(RegExp('Sample Tool Card')), findsOneWidget);
 
       await tester.tap(find.text('Inside Card'));
       await tester.pump();
@@ -110,31 +105,34 @@ void main() {
     }
   });
 
-  testWidgets('TechHubTextField displays label, hint, error, and updates text',
-      (WidgetTester tester) async {
-    String latestValue = '';
+  testWidgets(
+    'TechHubTextField displays label, hint, error, and updates text',
+    (WidgetTester tester) async {
+      String latestValue = '';
 
-    await tester.pumpWidget(
-      _wrapWithTheme(
-        TechHubTextField(
-          label: 'Search Label',
-          hintText: 'Type here',
-          errorText: 'Required field',
-          onChanged: (value) => latestValue = value,
+      await tester.pumpWidget(
+        _wrapWithTheme(
+          TechHubTextField(
+            label: 'Search Label',
+            hintText: 'Type here',
+            errorText: 'Required field',
+            onChanged: (value) => latestValue = value,
+          ),
         ),
-      ),
-    );
+      );
 
-    expect(find.text('Search Label'), findsOneWidget);
-    expect(find.text('Type here'), findsOneWidget);
-    expect(find.text('Required field'), findsOneWidget);
+      expect(find.text('Search Label'), findsOneWidget);
+      expect(find.text('Type here'), findsOneWidget);
+      expect(find.text('Required field'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextFormField), 'PDF Merge');
-    expect(latestValue, 'PDF Merge');
-  });
+      await tester.enterText(find.byType(TextFormField), 'PDF Merge');
+      expect(latestValue, 'PDF Merge');
+    },
+  );
 
-  testWidgets('TechHubSectionHeader and TechHubEmptyState handle actions',
-      (WidgetTester tester) async {
+  testWidgets('TechHubSectionHeader and TechHubEmptyState handle actions', (
+    WidgetTester tester,
+  ) async {
     var headerTapped = false;
     var retryTapped = false;
 
@@ -172,8 +170,9 @@ void main() {
     expect(retryTapped, isTrue);
   });
 
-  testWidgets('TechHubLoadingIndicator displays progress and optional label',
-      (WidgetTester tester) async {
+  testWidgets('TechHubLoadingIndicator displays progress and optional label', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       _wrapWithTheme(const TechHubLoadingIndicator(label: 'Preparing...')),
     );
@@ -182,8 +181,9 @@ void main() {
     expect(find.text('Preparing...'), findsOneWidget);
   });
 
-  testWidgets('AppDurations.resolve respects MediaQuery.disableAnimations',
-      (WidgetTester tester) async {
+  testWidgets('AppDurations.resolve respects MediaQuery.disableAnimations', (
+    WidgetTester tester,
+  ) async {
     late Duration resolvedNormal;
     late Duration resolvedDisabled;
 
@@ -204,8 +204,10 @@ void main() {
       _wrapWithTheme(
         Builder(
           builder: (context) {
-            resolvedDisabled =
-                AppDurations.resolve(context, AppDurations.normal);
+            resolvedDisabled = AppDurations.resolve(
+              context,
+              AppDurations.normal,
+            );
             return const SizedBox.shrink();
           },
         ),
@@ -215,8 +217,9 @@ void main() {
     expect(resolvedDisabled, Duration.zero);
   });
 
-  testWidgets('DesignSystemPreviewScreen allows switching theme and language',
-      (WidgetTester tester) async {
+  testWidgets('DesignSystemPreviewScreen allows switching theme and language', (
+    WidgetTester tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
 

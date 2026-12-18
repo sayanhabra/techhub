@@ -8,10 +8,7 @@ abstract final class AppDurations {
   static const Duration slow = Duration(milliseconds: 450);
 
   /// Returns [Duration.zero] when the user has enabled reduced motion.
-  static Duration resolve(
-    BuildContext context, [
-    Duration duration = normal,
-  ]) {
+  static Duration resolve(BuildContext context, [Duration duration = normal]) {
     if (MediaQuery.disableAnimationsOf(context)) {
       return Duration.zero;
     }

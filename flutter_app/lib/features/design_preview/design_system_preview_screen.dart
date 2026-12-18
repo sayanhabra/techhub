@@ -57,9 +57,7 @@ class _DesignSystemPreviewScreenState
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.designSystemPreview),
-      ),
+      appBar: AppBar(title: Text(l10n.designSystemPreview)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.symmetric(
@@ -173,7 +171,9 @@ class _DesignSystemPreviewScreenState
                               height: 36,
                               decoration: BoxDecoration(
                                 color: item.$2,
-                                borderRadius: BorderRadius.circular(AppRadii.xs),
+                                borderRadius: BorderRadius.circular(
+                                  AppRadii.xs,
+                                ),
                               ),
                             ),
                             const SizedBox(height: AppSpacing.xs),
@@ -204,13 +204,22 @@ class _DesignSystemPreviewScreenState
                 children: [
                   Text('Display Small', style: textTheme.displaySmall),
                   const SizedBox(height: AppSpacing.xs),
-                  Text('Heading / Headline Small', style: textTheme.headlineSmall),
+                  Text(
+                    'Heading / Headline Small',
+                    style: textTheme.headlineSmall,
+                  ),
                   const SizedBox(height: AppSpacing.xs),
                   Text('Title Large', style: textTheme.titleLarge),
                   const SizedBox(height: AppSpacing.xs),
-                  Text('Body Large — ${l10n.tagline}', style: textTheme.bodyLarge),
+                  Text(
+                    'Body Large — ${l10n.tagline}',
+                    style: textTheme.bodyLarge,
+                  ),
                   const SizedBox(height: AppSpacing.xxs),
-                  Text('Body Medium — ${l10n.sampleCardSubtitle}', style: textTheme.bodyMedium),
+                  Text(
+                    'Body Medium — ${l10n.sampleCardSubtitle}',
+                    style: textTheme.bodyMedium,
+                  ),
                   const SizedBox(height: AppSpacing.xxs),
                   Text('Caption / Body Small', style: textTheme.bodySmall),
                 ],
@@ -259,15 +268,24 @@ class _DesignSystemPreviewScreenState
               onTap: () {},
               child: Row(
                 children: [
-                  Icon(Icons.picture_as_pdf_rounded, color: theme.colorScheme.primary),
+                  Icon(
+                    Icons.picture_as_pdf_rounded,
+                    color: theme.colorScheme.primary,
+                  ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l10n.sampleCardTitle, style: textTheme.titleMedium),
+                        Text(
+                          l10n.sampleCardTitle,
+                          style: textTheme.titleMedium,
+                        ),
                         const SizedBox(height: AppSpacing.xxs),
-                        Text(l10n.sampleCardSubtitle, style: textTheme.bodyMedium),
+                        Text(
+                          l10n.sampleCardSubtitle,
+                          style: textTheme.bodyMedium,
+                        ),
                       ],
                     ),
                   ),
@@ -275,9 +293,7 @@ class _DesignSystemPreviewScreenState
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            TechHubCard(
-              child: TechHubLoadingIndicator(label: l10n.loading),
-            ),
+            TechHubCard(child: TechHubLoadingIndicator(label: l10n.loading)),
             const SizedBox(height: AppSpacing.md),
             TechHubCard(
               child: TechHubEmptyState(

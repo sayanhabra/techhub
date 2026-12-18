@@ -6,12 +6,18 @@ abstract final class AppRoutes {
   static const String favorites = '/favorites';
   static const String profile = '/profile';
 
+  // Authentication routes
+  static const String login = '/login';
+  static const String register = '/register';
+
   // Nested / secondary routes
+  static const String accountSegment = 'account';
   static const String settingsSegment = 'settings';
   static const String privacySegment = 'privacy';
   static const String termsSegment = 'terms';
   static const String aboutSegment = 'about';
 
+  static const String accountDetails = '/profile/account';
   static const String appSettings = '/profile/settings';
   static const String privacyPolicy = '/profile/privacy';
   static const String termsAndConditions = '/profile/terms';

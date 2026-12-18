@@ -5,10 +5,7 @@ import 'package:techhub_app/l10n/generated/app_localizations.dart';
 /// Responsive persistent navigation shell using [NavigationBar] on phones
 /// and [NavigationRail] on wide / tablet viewports.
 class TechHubBottomNavShell extends StatelessWidget {
-  const TechHubBottomNavShell({
-    super.key,
-    required this.navigationShell,
-  });
+  const TechHubBottomNavShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 

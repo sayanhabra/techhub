@@ -8,15 +8,15 @@ part of 'locale_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Manages and persists the application's active [Locale] (English or Bengali).
+/// Manages and persists the application's active [Locale] (English, Bengali, or Hindi).
 
 @ProviderFor(LocaleController)
 final localeControllerProvider = LocaleControllerProvider._();
 
-/// Manages and persists the application's active [Locale] (English or Bengali).
+/// Manages and persists the application's active [Locale] (English, Bengali, or Hindi).
 final class LocaleControllerProvider
     extends $NotifierProvider<LocaleController, Locale> {
-  /// Manages and persists the application's active [Locale] (English or Bengali).
+  /// Manages and persists the application's active [Locale] (English, Bengali, or Hindi).
   LocaleControllerProvider._()
     : super(
         from: null,
@@ -44,9 +44,9 @@ final class LocaleControllerProvider
   }
 }
 
-String _$localeControllerHash() => r'a49165014ea11adcdc40ad9fc2880e196fdc21ba';
+String _$localeControllerHash() => r'38004ed0694b924089aad1667e41ce90ffb856de';
 
-/// Manages and persists the application's active [Locale] (English or Bengali).
+/// Manages and persists the application's active [Locale] (English, Bengali, or Hindi).
 
 abstract class _$LocaleController extends $Notifier<Locale> {
   Locale build();

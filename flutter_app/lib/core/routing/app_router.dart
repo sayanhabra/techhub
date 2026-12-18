@@ -3,7 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/widgets/techhub_bottom_nav_shell.dart';
-import 'package:techhub_app/features/catalog/presentation/tool_detail_placeholder_screen.dart';
+import 'package:techhub_app/features/auth/domain/auth_state.dart';
+import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:techhub_app/features/auth/presentation/screens/account_screen.dart';
+import 'package:techhub_app/features/auth/presentation/screens/auth_gate_screen.dart';
+import 'package:techhub_app/features/auth/presentation/screens/login_screen.dart';
+import 'package:techhub_app/features/auth/presentation/screens/register_screen.dart';
+import 'package:techhub_app/features/catalog/presentation/screens/tool_detail_screen.dart';
 import 'package:techhub_app/features/design_preview/design_system_preview_screen.dart';
 import 'package:techhub_app/features/explore/presentation/explore_screen.dart';
 import 'package:techhub_app/features/favorites/presentation/favorites_screen.dart';
@@ -15,28 +21,105 @@ import 'package:techhub_app/features/routing/not_found_screen.dart';
 /// Overridable initial route path (used for deep-link tests).
 final initialLocationProvider = Provider<String>((ref) => AppRoutes.home);
 
-/// Keeps a single [GoRouter] instance alive across theme and locale rebuilds.
+/// Keeps a single [GoRouter] instance alive across theme, locale, and auth rebuilds.
 final appRouterProvider = Provider<GoRouter>((ref) {
   final initialLocation = ref.watch(initialLocationProvider);
-  final router = createAppRouter(initialLocation: initialLocation);
+  final refreshNotifier = ValueNotifier<int>(0);
+  ref.onDispose(refreshNotifier.dispose);
+
+  ref.listen<AuthState>(authControllerProvider, (_, _) {
+    refreshNotifier.value++;
+  });
+
+  final router = createAppRouter(
+    initialLocation: initialLocation,
+    readAuthState: () => ref.read(authControllerProvider),
+    refreshListenable: refreshNotifier,
+  );
   ref.onDispose(router.dispose);
   return router;
 });
 
-/// Centralized declarative router for TechHub+.
+bool _isProtectedPath(String path) => path == AppRoutes.accountDetails;
+
+bool _isAuthPath(String path) =>
+    path == AppRoutes.login || path == AppRoutes.register;
+
+/// Validates optional `redirect` query params to prevent open redirects or loops.
+String? sanitizeRedirectTarget(String? raw) {
+  if (raw == null || raw.isEmpty) return null;
+  if (!raw.startsWith('/') || raw.startsWith('//')) return null;
+  final parsed = Uri.tryParse(raw);
+  if (parsed == null || _isAuthPath(parsed.path)) return null;
+  return raw;
+}
+
+/// Centralized declarative router for TechHub+ with auth & guest protection.
 GoRouter createAppRouter({
   String initialLocation = AppRoutes.home,
   GlobalKey<NavigatorState>? rootNavigatorKey,
+  AuthState Function()? readAuthState,
+  Listenable? refreshListenable,
 }) {
-  final rootKey = rootNavigatorKey ?? GlobalKey<NavigatorState>(debugLabel: 'root');
+  final rootKey =
+      rootNavigatorKey ?? GlobalKey<NavigatorState>(debugLabel: 'root');
 
   return GoRouter(
     navigatorKey: rootKey,
     initialLocation: initialLocation,
+    refreshListenable: refreshListenable,
+    redirect: (context, state) {
+      if (readAuthState == null) return null;
+      final authState = readAuthState();
+      final path = state.uri.path;
+
+      if (authState.isInitializing) {
+        return null;
+      }
+
+      if (authState.isAuthenticated) {
+        if (_isAuthPath(path)) {
+          final target = sanitizeRedirectTarget(
+            state.uri.queryParameters['redirect'],
+          );
+          return target ?? AppRoutes.home;
+        }
+        return null;
+      }
+
+      if (_isProtectedPath(path)) {
+        if (authState.justSignedOut) {
+          return AppRoutes.home;
+        }
+        return Uri(
+          path: AppRoutes.login,
+          queryParameters: {'redirect': state.uri.toString()},
+        ).toString();
+      }
+
+      return null;
+    },
     routes: [
+      GoRoute(path: AppRoutes.root, redirect: (_, _) => AppRoutes.home),
       GoRoute(
-        path: AppRoutes.root,
-        redirect: (_, _) => AppRoutes.home,
+        path: AppRoutes.login,
+        name: 'login',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => LoginScreen(
+          redirectTo: sanitizeRedirectTarget(
+            state.uri.queryParameters['redirect'],
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        name: 'register',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => RegisterScreen(
+          redirectTo: sanitizeRedirectTarget(
+            state.uri.queryParameters['redirect'],
+          ),
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -81,6 +164,13 @@ GoRouter createAppRouter({
                 builder: (context, state) => const ProfileScreen(),
                 routes: [
                   GoRoute(
+                    path: AppRoutes.accountSegment,
+                    name: 'accountDetails',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const AuthGateScreen(child: AccountScreen()),
+                  ),
+                  GoRoute(
                     path: AppRoutes.settingsSegment,
                     name: 'appSettings',
                     parentNavigatorKey: rootKey,
@@ -90,17 +180,15 @@ GoRouter createAppRouter({
                     path: AppRoutes.privacySegment,
                     name: 'privacyPolicy',
                     parentNavigatorKey: rootKey,
-                    builder: (context, state) => const LegalInfoScreen(
-                      type: LegalDocumentType.privacy,
-                    ),
+                    builder: (context, state) =>
+                        const LegalInfoScreen(type: LegalDocumentType.privacy),
                   ),
                   GoRoute(
                     path: AppRoutes.termsSegment,
                     name: 'termsAndConditions',
                     parentNavigatorKey: rootKey,
-                    builder: (context, state) => const LegalInfoScreen(
-                      type: LegalDocumentType.terms,
-                    ),
+                    builder: (context, state) =>
+                        const LegalInfoScreen(type: LegalDocumentType.terms),
                   ),
                   GoRoute(
                     path: AppRoutes.aboutSegment,
@@ -118,7 +206,7 @@ GoRouter createAppRouter({
         path: AppRoutes.toolDetailPattern,
         name: 'toolDetail',
         parentNavigatorKey: rootKey,
-        builder: (context, state) => ToolDetailPlaceholderScreen(
+        builder: (context, state) => ToolDetailScreen(
           slug: state.pathParameters['slug'] ?? '',
           heroTag: state.extra as String?,
         ),
@@ -130,8 +218,7 @@ GoRouter createAppRouter({
         builder: (context, state) => const DesignSystemPreviewScreen(),
       ),
     ],
-    errorBuilder: (context, state) => NotFoundScreen(
-      location: state.uri.toString(),
-    ),
+    errorBuilder: (context, state) =>
+        NotFoundScreen(location: state.uri.toString()),
   );
 }

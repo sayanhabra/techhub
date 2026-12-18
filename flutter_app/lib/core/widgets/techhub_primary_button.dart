@@ -46,15 +46,15 @@ class _TechHubPrimaryButtonState extends State<TechHubPrimaryButton> {
             ],
           )
         : widget.icon != null
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(widget.icon, size: 18),
-                  const SizedBox(width: AppSpacing.xs),
-                  Text(widget.label),
-                ],
-              )
-            : Text(widget.label);
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(widget.icon, size: 18),
+              const SizedBox(width: AppSpacing.xs),
+              Text(widget.label),
+            ],
+          )
+        : Text(widget.label);
 
     final button = FilledButton(
       onPressed: isEnabled ? widget.onPressed : null,

@@ -675,6 +675,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} tools'**
   String toolsCount(int count);
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signUp;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// No description provided for @welcomeBackAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to TechHub+'**
+  String get welcomeBackAuth;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access cloud sync, AI credits, and your saved tools.'**
+  String get loginSubtitle;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a free TechHub+ account using your email.'**
+  String get registerSubtitle;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'you@example.com'**
+  String get emailHint;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get passwordHint;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @confirmPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get confirmPasswordHint;
+
+  /// No description provided for @fullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullNameLabel;
+
+  /// No description provided for @fullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your full name'**
+  String get fullNameHint;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @continueAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue as Guest'**
+  String get continueAsGuest;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign In'**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @noAccountYet.
+  ///
+  /// In en, this message translates to:
+  /// **'New to TechHub+? Create Account'**
+  String get noAccountYet;
+
+  /// No description provided for @agreeTermsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the Terms & Conditions and Privacy Policy.'**
+  String get agreeTermsLabel;
+
+  /// No description provided for @mustAgreeTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the Terms & Conditions and Privacy Policy.'**
+  String get mustAgreeTerms;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email address.'**
+  String get emailRequired;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address.'**
+  String get emailInvalid;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password.'**
+  String get passwordRequired;
+
+  /// No description provided for @passwordMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters.'**
+  String get passwordMinLength;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @fullNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name.'**
+  String get fullNameRequired;
+
+  /// No description provided for @fullNameMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be at least 2 characters.'**
+  String get fullNameMinLength;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get logout;
+
+  /// No description provided for @logoutConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out?'**
+  String get logoutConfirmTitle;
+
+  /// No description provided for @logoutConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You can continue using offline tools as a guest after logging out.'**
+  String get logoutConfirmMessage;
+
+  /// No description provided for @loggedOutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out safely.'**
+  String get loggedOutMessage;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account Permanently?'**
+  String get deleteAccountConfirmTitle;
+
+  /// No description provided for @deleteAccountConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your TechHub+ account and all synced cloud data.'**
+  String get deleteAccountConfirmMessage;
+
+  /// No description provided for @accountDeletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and synced data have been deleted.'**
+  String get accountDeletedMessage;
+
+  /// No description provided for @authenticatedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get authenticatedStatus;
+
+  /// No description provided for @guestModeBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest Mode'**
+  String get guestModeBadge;
+
+  /// No description provided for @memberBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get memberBadge;
+
+  /// No description provided for @accountDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Details'**
+  String get accountDetailsTitle;
+
+  /// No description provided for @accountEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get accountEmailLabel;
+
+  /// No description provided for @accountRoleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Role'**
+  String get accountRoleLabel;
+
+  /// No description provided for @sessionExpiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get sessionExpiredMessage;
+
+  /// No description provided for @authInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email or password.'**
+  String get authInvalidCredentials;
+
+  /// No description provided for @authEmailConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists.'**
+  String get authEmailConflict;
+
+  /// No description provided for @authRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait and try again.'**
+  String get authRateLimited;
+
+  /// No description provided for @authNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Network unavailable. Check your connection and retry.'**
+  String get authNetworkError;
+
+  /// No description provided for @authGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication could not be completed. Please try again.'**
+  String get authGenericError;
+
+  /// No description provided for @welcomeUserGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back, {name}'**
+  String welcomeUserGreeting(String name);
+
+  /// No description provided for @featuredTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured Tools'**
+  String get featuredTools;
+
+  /// No description provided for @hybridMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid'**
+  String get hybridMode;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load More'**
+  String get loadMore;
+
+  /// No description provided for @noResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get noResultsTitle;
+
+  /// No description provided for @noToolsAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tools available'**
+  String get noToolsAvailableTitle;
+
+  /// No description provided for @noToolsAvailableSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The catalog is currently empty. Pull down or retry to check again.'**
+  String get noToolsAvailableSubtitle;
+
+  /// No description provided for @catalogLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load catalog'**
+  String get catalogLoadErrorTitle;
+
+  /// No description provided for @toolDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool Details'**
+  String get toolDetailsTitle;
+
+  /// No description provided for @minAppVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum App Version'**
+  String get minAppVersionLabel;
+
+  /// No description provided for @executionModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Execution Mode'**
+  String get executionModeLabel;
+
+  /// No description provided for @featuredTagLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get featuredTagLabel;
+
+  /// No description provided for @clientSearchNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to live catalog; search filters fetched tools by name and description.'**
+  String get clientSearchNotice;
+
+  /// No description provided for @favoritesSyncDeferredNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite syncing with your TechHub+ account will arrive in a future phase.'**
+  String get favoritesSyncDeferredNotice;
 }
 
 class _AppLocalizationsDelegate

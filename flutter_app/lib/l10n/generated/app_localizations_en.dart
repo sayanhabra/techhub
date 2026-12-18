@@ -316,4 +316,205 @@ class AppLocalizationsEn extends AppLocalizations {
   String toolsCount(int count) {
     return '$count tools';
   }
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get signUp => 'Sign Up';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get welcomeBackAuth => 'Sign in to TechHub+';
+
+  @override
+  String get loginSubtitle =>
+      'Access cloud sync, AI credits, and your saved tools.';
+
+  @override
+  String get registerSubtitle =>
+      'Create a free TechHub+ account using your email.';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get emailHint => 'you@example.com';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get passwordHint => 'Enter your password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm Password';
+
+  @override
+  String get confirmPasswordHint => 'Re-enter your password';
+
+  @override
+  String get fullNameLabel => 'Full Name';
+
+  @override
+  String get fullNameHint => 'Your full name';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get continueAsGuest => 'Continue as Guest';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account? Sign In';
+
+  @override
+  String get noAccountYet => 'New to TechHub+? Create Account';
+
+  @override
+  String get agreeTermsLabel =>
+      'I agree to the Terms & Conditions and Privacy Policy.';
+
+  @override
+  String get mustAgreeTerms =>
+      'Please accept the Terms & Conditions and Privacy Policy.';
+
+  @override
+  String get emailRequired => 'Please enter your email address.';
+
+  @override
+  String get emailInvalid => 'Please enter a valid email address.';
+
+  @override
+  String get passwordRequired => 'Please enter your password.';
+
+  @override
+  String get passwordMinLength => 'Password must be at least 8 characters.';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match.';
+
+  @override
+  String get fullNameRequired => 'Please enter your full name.';
+
+  @override
+  String get fullNameMinLength => 'Name must be at least 2 characters.';
+
+  @override
+  String get logout => 'Log Out';
+
+  @override
+  String get logoutConfirmTitle => 'Log Out?';
+
+  @override
+  String get logoutConfirmMessage =>
+      'You can continue using offline tools as a guest after logging out.';
+
+  @override
+  String get loggedOutMessage => 'Signed out safely.';
+
+  @override
+  String get deleteAccount => 'Delete Account';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Delete Account Permanently?';
+
+  @override
+  String get deleteAccountConfirmMessage =>
+      'This permanently deletes your TechHub+ account and all synced cloud data.';
+
+  @override
+  String get accountDeletedMessage =>
+      'Your account and synced data have been deleted.';
+
+  @override
+  String get authenticatedStatus => 'Signed in';
+
+  @override
+  String get guestModeBadge => 'Guest Mode';
+
+  @override
+  String get memberBadge => 'Member';
+
+  @override
+  String get accountDetailsTitle => 'Account Details';
+
+  @override
+  String get accountEmailLabel => 'Email';
+
+  @override
+  String get accountRoleLabel => 'Account Role';
+
+  @override
+  String get sessionExpiredMessage =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get authInvalidCredentials => 'Invalid email or password.';
+
+  @override
+  String get authEmailConflict => 'An account with this email already exists.';
+
+  @override
+  String get authRateLimited => 'Too many attempts. Please wait and try again.';
+
+  @override
+  String get authNetworkError =>
+      'Network unavailable. Check your connection and retry.';
+
+  @override
+  String get authGenericError =>
+      'Authentication could not be completed. Please try again.';
+
+  @override
+  String welcomeUserGreeting(String name) {
+    return 'Welcome back, $name';
+  }
+
+  @override
+  String get featuredTools => 'Featured Tools';
+
+  @override
+  String get hybridMode => 'Hybrid';
+
+  @override
+  String get loadMore => 'Load More';
+
+  @override
+  String get noResultsTitle => 'No results';
+
+  @override
+  String get noToolsAvailableTitle => 'No tools available';
+
+  @override
+  String get noToolsAvailableSubtitle =>
+      'The catalog is currently empty. Pull down or retry to check again.';
+
+  @override
+  String get catalogLoadErrorTitle => 'Unable to load catalog';
+
+  @override
+  String get toolDetailsTitle => 'Tool Details';
+
+  @override
+  String get minAppVersionLabel => 'Minimum App Version';
+
+  @override
+  String get executionModeLabel => 'Execution Mode';
+
+  @override
+  String get featuredTagLabel => 'Featured';
+
+  @override
+  String get clientSearchNotice =>
+      'Connected to live catalog; search filters fetched tools by name and description.';
+
+  @override
+  String get favoritesSyncDeferredNotice =>
+      'Favorite syncing with your TechHub+ account will arrive in a future phase.';
 }

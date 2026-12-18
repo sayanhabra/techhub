@@ -28,10 +28,7 @@ class SplashScreen extends StatelessWidget {
                   height: 80,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [
-                        theme.colorScheme.primary,
-                        colors.primaryLight,
-                      ],
+                      colors: [theme.colorScheme.primary, colors.primaryLight],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -46,10 +43,7 @@ class SplashScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
-                Text(
-                  l10n.appName,
-                  style: theme.textTheme.headlineSmall,
-                ),
+                Text(l10n.appName, style: theme.textTheme.headlineSmall),
                 const SizedBox(height: AppSpacing.xxs),
                 Text(
                   l10n.tagline,
@@ -69,10 +63,7 @@ class SplashScreen extends StatelessWidget {
 
 /// Graceful fallback screen displayed if startup initialization fails.
 class BootstrapErrorScreen extends StatelessWidget {
-  const BootstrapErrorScreen({
-    super.key,
-    required this.onRetry,
-  });
+  const BootstrapErrorScreen({super.key, required this.onRetry});
 
   final VoidCallback onRetry;
 

@@ -5,11 +5,15 @@ import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
-import 'package:techhub_app/features/catalog/presentation/demo_catalog_data.dart';
-import 'package:techhub_app/features/favorites/presentation/demo_favorites_controller.dart';
+import 'package:techhub_app/features/catalog/domain/catalog_bootstrap.dart';
+import 'package:techhub_app/features/catalog/domain/catalog_tool.dart';
+import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
+import 'package:techhub_app/features/catalog/presentation/controllers/explore_catalog_controller.dart';
+import 'package:techhub_app/features/catalog/presentation/utils/catalog_visual_mapper.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
-/// Explore screen with interactive category selection, search, and presentation catalog.
+/// Explore screen connected to live FastAPI catalog categories and tools,
+/// supporting category filtering, debounced client-side search, and pull-to-refresh.
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({
     super.key,
@@ -26,20 +30,32 @@ class ExploreScreen extends ConsumerStatefulWidget {
 
 class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   final TextEditingController _searchController = TextEditingController();
-  DemoToolCategoryId? _selectedCategory;
-  String _query = '';
 
   @override
   void initState() {
     super.initState();
-    _selectedCategory = _parseCategory(widget.initialCategoryParam);
+    if (widget.initialCategoryParam != null &&
+        widget.initialCategoryParam!.isNotEmpty) {
+      Future.microtask(() {
+        if (!mounted) return;
+        ref
+            .read(exploreCatalogControllerProvider.notifier)
+            .selectCategory(widget.initialCategoryParam);
+      });
+    }
   }
 
   @override
   void didUpdateWidget(covariant ExploreScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.initialCategoryParam != oldWidget.initialCategoryParam) {
-      _selectedCategory = _parseCategory(widget.initialCategoryParam);
+    if (widget.initialCategoryParam != oldWidget.initialCategoryParam &&
+        widget.initialCategoryParam != null) {
+      Future.microtask(() {
+        if (!mounted) return;
+        ref
+            .read(exploreCatalogControllerProvider.notifier)
+            .selectCategory(widget.initialCategoryParam);
+      });
     }
   }
 
@@ -49,20 +65,11 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     super.dispose();
   }
 
-  DemoToolCategoryId? _parseCategory(String? raw) {
-    if (raw == null || raw.isEmpty) return null;
-    for (final id in DemoToolCategoryId.values) {
-      if (id.name == raw) return id;
-    }
-    return null;
-  }
-
-  void _clearFilters() {
-    _searchController.clear();
-    setState(() {
-      _query = '';
-      _selectedCategory = null;
-    });
+  Future<void> _onRefresh() async {
+    await Future.wait([
+      ref.read(catalogBootstrapControllerProvider.notifier).refresh(),
+      ref.read(exploreCatalogControllerProvider.notifier).refresh(),
+    ]);
   }
 
   @override
@@ -70,236 +77,268 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = context.techHubColors;
-    final favorites = ref.watch(demoFavoritesProvider);
+    final bootstrapAsync = ref.watch(catalogBootstrapControllerProvider);
+    final exploreState = ref.watch(exploreCatalogControllerProvider);
 
-    final trimmedQuery = _query.trim().toLowerCase();
-    final hasActiveFilter = trimmedQuery.isNotEmpty || _selectedCategory != null;
+    if (_searchController.text != exploreState.searchQuery) {
+      _searchController.value = TextEditingValue(
+        text: exploreState.searchQuery,
+        selection: TextSelection.collapsed(
+          offset: exploreState.searchQuery.length,
+        ),
+      );
+    }
 
-    final filteredTools = DemoCatalogData.tools.where((tool) {
-      final matchesCategory =
-          _selectedCategory == null || tool.categoryId == _selectedCategory;
-      final matchesQuery = trimmedQuery.isEmpty ||
-          tool.title.toLowerCase().contains(trimmedQuery) ||
-          tool.subtitle.toLowerCase().contains(trimmedQuery);
-      return matchesCategory && matchesQuery;
-    }).toList();
-
-    final popularTools =
-        DemoCatalogData.tools.where((t) => t.isPopular).toList();
-    final recentTools =
-        DemoCatalogData.tools.where((t) => t.isRecentlyAdded).toList();
+    final bootstrap = bootstrapAsync.asData?.value;
+    final categories = bootstrap?.categories ?? const [];
+    final visibleTools = exploreState.filteredTools;
 
     final screenWidth = MediaQuery.sizeOf(context).width;
     final crossAxisCount = screenWidth >= 900
         ? 3
         : screenWidth >= 560
-            ? 3
-            : 2;
+        ? 3
+        : 2;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.explore),
-      ),
+      appBar: AppBar(title: Text(l10n.explore)),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.screenHorizontal,
-            AppSpacing.sm,
-            AppSpacing.screenHorizontal,
-            AppSpacing.xl,
-          ),
-          children: [
-            // Clear Phase 3 Demo Catalog Notice
-            TechHubCard(
-              backgroundColor: colors.surfaceVariant,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.info_outline_rounded,
-                    size: 18,
-                    color: theme.colorScheme.primary,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  Expanded(
-                    child: Text(
-                      l10n.demoCatalogNotice,
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ),
-                ],
-              ),
+        child: RefreshIndicator(
+          onRefresh: _onRefresh,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.screenHorizontal,
+              AppSpacing.sm,
+              AppSpacing.screenHorizontal,
+              AppSpacing.xl,
             ),
-            const SizedBox(height: AppSpacing.md),
-
-            // Search Input
-            TechHubSearchBar(
-              controller: _searchController,
-              hintText: l10n.searchToolsHint,
-              autofocus: widget.autofocusSearch,
-              onChanged: (value) => setState(() => _query = value),
-              onClear: () {
-                _searchController.clear();
-                setState(() => _query = '');
-              },
-            ),
-            const SizedBox(height: AppSpacing.md),
-
-            // Category Selection Filter Chips
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  ChoiceChip(
-                    label: Text(l10n.allCategories),
-                    selected: _selectedCategory == null,
-                    onSelected: (_) => setState(() => _selectedCategory = null),
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  for (final cat in DemoCatalogData.categories) ...[
-                    ChoiceChip(
-                      label: Text(cat.localizedTitle(l10n)),
-                      selected: _selectedCategory == cat.id,
-                      onSelected: (selected) {
-                        setState(() {
-                          _selectedCategory = selected ? cat.id : null;
-                        });
-                      },
+            children: [
+              // Transparent notice: live catalog + client-side text search
+              TechHubCard(
+                backgroundColor: colors.surfaceVariant,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.md,
+                  vertical: AppSpacing.sm,
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.info_outline_rounded,
+                      size: 18,
+                      color: theme.colorScheme.primary,
                     ),
                     const SizedBox(width: AppSpacing.xs),
+                    Expanded(
+                      child: Text(
+                        l10n.clientSearchNotice,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
                   ],
-                ],
+                ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.sectionGap),
+              const SizedBox(height: AppSpacing.md),
 
-            if (hasActiveFilter) ...[
+              // Debounced Search Input
+              TechHubSearchBar(
+                controller: _searchController,
+                hintText: l10n.searchToolsHint,
+                autofocus: widget.autofocusSearch,
+                onChanged: (value) => ref
+                    .read(exploreCatalogControllerProvider.notifier)
+                    .setSearchQuery(value),
+                onClear: () {
+                  _searchController.clear();
+                  ref
+                      .read(exploreCatalogControllerProvider.notifier)
+                      .clearSearchQuery();
+                },
+              ),
+              const SizedBox(height: AppSpacing.md),
+
+              // Category Filter Chips
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    ChoiceChip(
+                      label: Text(l10n.allCategories),
+                      selected: exploreState.selectedCategorySlug == null,
+                      onSelected: (_) => ref
+                          .read(exploreCatalogControllerProvider.notifier)
+                          .selectCategory(null),
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    for (final cat in categories) ...[
+                      ChoiceChip(
+                        label: Text(cat.name),
+                        selected: exploreState.selectedCategorySlug == cat.slug,
+                        onSelected: (selected) => ref
+                            .read(exploreCatalogControllerProvider.notifier)
+                            .selectCategory(selected ? cat.slug : null),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sectionGap),
+
+              // Optional Category Grid when viewing all without search query
+              if (!exploreState.hasActiveFilter && categories.isNotEmpty) ...[
+                TechHubSectionHeader(title: l10n.toolCategories),
+                const SizedBox(height: AppSpacing.sm),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: categories.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    crossAxisSpacing: AppSpacing.sm,
+                    mainAxisSpacing: AppSpacing.sm,
+                    mainAxisExtent: 132,
+                  ),
+                  itemBuilder: (context, index) {
+                    final cat = categories[index];
+                    final count = bootstrap?.toolCountForCategory(cat.id) ?? 0;
+                    return TechHubCategoryCard(
+                      title: cat.name,
+                      countLabel: l10n.toolsCount(count),
+                      icon: CatalogVisualMapper.iconFromName(cat.iconName),
+                      accentColor: CatalogVisualMapper.parseAccentColor(
+                        cat.accentHex,
+                      ),
+                      isSelected: exploreState.selectedCategorySlug == cat.slug,
+                      onTap: () => ref
+                          .read(exploreCatalogControllerProvider.notifier)
+                          .selectCategory(cat.slug),
+                    );
+                  },
+                ),
+                const SizedBox(height: AppSpacing.sectionGap),
+              ],
+
+              // Tools Header
               TechHubSectionHeader(
-                title: _selectedCategory != null
-                    ? DemoCatalogData.categoryById(_selectedCategory!)
-                        .localizedTitle(l10n)
-                    : l10n.search,
-                actionLabel: l10n.clearFilters,
-                onActionTap: _clearFilters,
+                title: exploreState.selectedCategorySlug != null
+                    ? categories
+                              .where(
+                                (c) =>
+                                    c.slug == exploreState.selectedCategorySlug,
+                              )
+                              .map((c) => c.name)
+                              .firstOrNull ??
+                          l10n.exploreTools
+                    : l10n.exploreTools,
+                actionLabel: exploreState.hasActiveFilter
+                    ? l10n.clearFilters
+                    : null,
+                onActionTap: exploreState.hasActiveFilter
+                    ? () {
+                        _searchController.clear();
+                        ref
+                            .read(exploreCatalogControllerProvider.notifier)
+                            .clearFilters();
+                      }
+                    : null,
               ),
               const SizedBox(height: AppSpacing.sm),
-              if (filteredTools.isEmpty)
+
+              if (exploreState.isLoading)
+                TechHubCard(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppSpacing.lg,
+                    ),
+                    child: TechHubLoadingIndicator(label: l10n.loading),
+                  ),
+                )
+              else if (exploreState.error != null)
+                TechHubCard(
+                  child: TechHubEmptyState(
+                    icon: Icons.cloud_off_rounded,
+                    title: l10n.catalogLoadErrorTitle,
+                    subtitle: exploreState.error!.message,
+                    actionLabel: l10n.retry,
+                    onAction: () => ref
+                        .read(exploreCatalogControllerProvider.notifier)
+                        .refresh(),
+                  ),
+                )
+              else if (visibleTools.isEmpty && exploreState.hasActiveFilter)
                 TechHubCard(
                   child: TechHubEmptyState(
                     icon: Icons.search_off_rounded,
-                    title: l10n.emptySearchTitle,
+                    title: l10n.noResultsTitle,
                     subtitle: l10n.emptySearchSubtitle,
                     actionLabel: l10n.clearFilters,
-                    onAction: _clearFilters,
+                    onAction: () {
+                      _searchController.clear();
+                      ref
+                          .read(exploreCatalogControllerProvider.notifier)
+                          .clearFilters();
+                    },
+                  ),
+                )
+              else if (visibleTools.isEmpty)
+                TechHubCard(
+                  child: TechHubEmptyState(
+                    icon: Icons.apps_outage_rounded,
+                    title: l10n.noToolsAvailableTitle,
+                    subtitle: l10n.noToolsAvailableSubtitle,
+                    actionLabel: l10n.retry,
+                    onAction: () => ref
+                        .read(exploreCatalogControllerProvider.notifier)
+                        .refresh(),
                   ),
                 )
               else
-                for (var i = 0; i < filteredTools.length; i++) ...[
-                  _buildToolCard(
-                    context: context,
-                    l10n: l10n,
-                    tool: filteredTools[i],
-                    isFavorite: favorites.contains(filteredTools[i].slug),
+                for (var i = 0; i < visibleTools.length; i++) ...[
+                  _ExploreToolCardItem(
+                    tool: visibleTools[i],
+                    bootstrap: bootstrap,
                   ),
-                  if (i < filteredTools.length - 1)
+                  if (i < visibleTools.length - 1)
                     const SizedBox(height: AppSpacing.sm),
                 ],
-            ] else ...[
-              // Category Grid
-              TechHubSectionHeader(title: l10n.toolCategories),
-              const SizedBox(height: AppSpacing.sm),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: DemoCatalogData.categories.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
-                  crossAxisSpacing: AppSpacing.sm,
-                  mainAxisSpacing: AppSpacing.sm,
-                  mainAxisExtent: 132,
-                ),
-                itemBuilder: (context, index) {
-                  final cat = DemoCatalogData.categories[index];
-                  return TechHubCategoryCard(
-                    title: cat.localizedTitle(l10n),
-                    countLabel: l10n.toolsCount(cat.toolCount),
-                    icon: cat.icon,
-                    accentColor: cat.accentColor,
-                    isSelected: _selectedCategory == cat.id,
-                    onTap: () => setState(() => _selectedCategory = cat.id),
-                  );
-                },
-              ),
-              const SizedBox(height: AppSpacing.sectionGap),
-
-              // Popular Tools
-              TechHubSectionHeader(title: l10n.popularTools),
-              const SizedBox(height: AppSpacing.sm),
-              for (var i = 0; i < popularTools.length; i++) ...[
-                _buildToolCard(
-                  context: context,
-                  l10n: l10n,
-                  tool: popularTools[i],
-                  isFavorite: favorites.contains(popularTools[i].slug),
-                ),
-                if (i < popularTools.length - 1)
-                  const SizedBox(height: AppSpacing.sm),
-              ],
-              const SizedBox(height: AppSpacing.sectionGap),
-
-              // Recently Added
-              TechHubSectionHeader(title: l10n.recentlyAdded),
-              const SizedBox(height: AppSpacing.sm),
-              for (var i = 0; i < recentTools.length; i++) ...[
-                _buildToolCard(
-                  context: context,
-                  l10n: l10n,
-                  tool: recentTools[i],
-                  isFavorite: favorites.contains(recentTools[i].slug),
-                  heroSuffix: '-recent',
-                ),
-                if (i < recentTools.length - 1)
-                  const SizedBox(height: AppSpacing.sm),
-              ],
             ],
-          ],
+          ),
         ),
       ),
     );
   }
+}
 
-  Widget _buildToolCard({
-    required BuildContext context,
-    required AppLocalizations l10n,
-    required DemoTool tool,
-    required bool isFavorite,
-    String heroSuffix = '',
-  }) {
-    final category = DemoCatalogData.categoryById(tool.categoryId);
-    final heroTag = 'explore-tool-${tool.slug}$heroSuffix';
+class _ExploreToolCardItem extends StatelessWidget {
+  const _ExploreToolCardItem({required this.tool, required this.bootstrap});
+
+  final CatalogTool tool;
+  final CatalogBootstrap? bootstrap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final category = bootstrap?.categoryById(tool.categoryId);
+    final accentColor = category != null
+        ? CatalogVisualMapper.parseAccentColor(category.accentHex)
+        : Theme.of(context).colorScheme.primary;
+    final heroTag = 'explore-tool-${tool.slug}';
 
     return TechHubToolCard(
       heroTag: heroTag,
-      title: tool.title,
-      subtitle: tool.subtitle,
-      icon: tool.icon,
-      accentColor: category.accentColor,
-      availabilityLabel:
-          tool.isOfflineCapable ? l10n.offlineReady : l10n.onlineRequired,
+      title: tool.name,
+      subtitle: tool.shortDescription,
+      icon: CatalogVisualMapper.iconFromName(tool.iconName),
+      accentColor: accentColor,
+      availabilityLabel: CatalogVisualMapper.executionModeLabel(
+        tool.executionMode,
+        l10n,
+      ),
       isOfflineCapable: tool.isOfflineCapable,
       premiumLabel: tool.isPremium ? l10n.premiumLabel : null,
-      isFavorite: isFavorite,
-      favoriteTooltip: isFavorite ? l10n.removeFavorite : l10n.favorites,
-      onFavoriteToggle: () {
-        ref.read(demoFavoritesProvider.notifier).toggle(tool.slug);
-      },
-      onTap: () => context.push(
-        AppRoutes.toolDetailPath(tool.slug),
-        extra: heroTag,
-      ),
+      onTap: () =>
+          context.push(AppRoutes.toolDetailPath(tool.slug), extra: heroTag),
     );
   }
 }

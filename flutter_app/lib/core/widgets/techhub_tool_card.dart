@@ -108,7 +108,9 @@ class TechHubToolCard extends StatelessWidget {
                 isFavorite
                     ? Icons.favorite_rounded
                     : Icons.favorite_border_rounded,
-                color: isFavorite ? theme.colorScheme.error : colors.textSecondary,
+                color: isFavorite
+                    ? theme.colorScheme.error
+                    : colors.textSecondary,
               ),
             ),
         ],
@@ -130,9 +132,9 @@ class _StatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: color,
-        );
+    final textStyle = Theme.of(
+      context,
+    ).textTheme.labelSmall?.copyWith(color: color);
 
     return Container(
       padding: const EdgeInsets.symmetric(

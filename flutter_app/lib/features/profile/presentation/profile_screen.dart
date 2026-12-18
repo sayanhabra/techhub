@@ -1,17 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/localization/locale_controller.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/theme/theme_controller.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
+import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
-/// Profile screen featuring persistent theme & language preferences and app links.
+/// Profile screen featuring authentication entry, persisted preferences, and app links.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
+
+  Future<void> _confirmLogout(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.logoutConfirmTitle),
+        content: Text(l10n.logoutConfirmMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.logout),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      await ref.read(authControllerProvider.notifier).logout();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(l10n.loggedOutMessage)));
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,11 +52,11 @@ class ProfileScreen extends ConsumerWidget {
     final colors = context.techHubColors;
     final themeMode = ref.watch(themeControllerProvider);
     final locale = ref.watch(localeControllerProvider);
+    final authState = ref.watch(authControllerProvider);
+    final user = authState.user;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.profile),
-      ),
+      appBar: AppBar(title: Text(l10n.profile)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
@@ -34,74 +66,116 @@ class ProfileScreen extends ConsumerWidget {
             AppSpacing.xl,
           ),
           children: [
-            // Guest Profile Header Placeholder (no fake authentication)
+            // Authenticated or Guest Header
             TechHubCard(
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  CircleAvatar(
-                    radius: 28,
-                    backgroundColor: colors.surfaceVariant,
-                    child: Icon(
-                      Icons.person_outline_rounded,
-                      size: 28,
-                      color: theme.colorScheme.primary,
-                    ),
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 28,
+                        backgroundColor: colors.surfaceVariant,
+                        child: Icon(
+                          authState.isAuthenticated
+                              ? Icons.verified_user_outlined
+                              : Icons.person_outline_rounded,
+                          size: 28,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              user?.fullName ?? l10n.guestUser,
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: AppSpacing.xxs),
+                            Text(
+                              user?.email ?? l10n.guestSubtitle,
+                              style: theme.textTheme.bodyMedium,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.sm,
+                          vertical: AppSpacing.xxs,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.surfaceVariant,
+                          borderRadius: AppRadii.chip,
+                        ),
+                        child: Text(
+                          authState.isAuthenticated
+                              ? l10n.memberBadge
+                              : l10n.guestModeBadge,
+                          style: theme.textTheme.labelSmall,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  if (!authState.isAuthenticated) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    Row(
                       children: [
-                        Text(l10n.guestUser, style: theme.textTheme.titleMedium),
-                        const SizedBox(height: AppSpacing.xxs),
-                        Text(
-                          l10n.guestSubtitle,
-                          style: theme.textTheme.bodyMedium,
+                        Expanded(
+                          child: TechHubPrimaryButton(
+                            label: l10n.signIn,
+                            onPressed: () => context.push(
+                              Uri(
+                                path: AppRoutes.login,
+                                queryParameters: {
+                                  'redirect': AppRoutes.profile,
+                                },
+                              ).toString(),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: TechHubSecondaryButton(
+                            label: l10n.createAccount,
+                            onPressed: () => context.push(
+                              Uri(
+                                path: AppRoutes.register,
+                                queryParameters: {
+                                  'redirect': AppRoutes.profile,
+                                },
+                              ).toString(),
+                            ),
+                          ),
                         ),
                       ],
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),
             const SizedBox(height: AppSpacing.md),
 
-            // Honest Account Entry Placeholder
+            // Protected Account Details / Logout Entry
             TechHubCard(
-              onTap: () => showDialog<void>(
-                context: context,
-                builder: (ctx) => AlertDialog(
-                  title: Text(l10n.accountSignInPlaceholder),
-                  content: Text(l10n.accountSignInComingSoon),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.of(ctx).pop(),
-                      child: Text(l10n.cancel),
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  _ProfileNavTile(
+                    icon: Icons.manage_accounts_outlined,
+                    title: l10n.accountDetailsTitle,
+                    onTap: () => context.push(AppRoutes.accountDetails),
+                  ),
+                  if (authState.isAuthenticated) ...[
+                    const Divider(),
+                    _ProfileNavTile(
+                      icon: Icons.logout_rounded,
+                      title: l10n.logout,
+                      onTap: () => _confirmLogout(context, ref),
                     ),
                   ],
-                ),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.login_rounded, color: theme.colorScheme.primary),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.accountSignInPlaceholder,
-                          style: theme.textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: AppSpacing.xxs),
-                        Text(
-                          l10n.accountSignInComingSoon,
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(Icons.chevron_right_rounded),
                 ],
               ),
             ),
