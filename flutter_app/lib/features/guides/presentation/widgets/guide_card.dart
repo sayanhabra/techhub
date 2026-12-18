@@ -7,7 +7,7 @@ import 'package:techhub_app/features/guides/domain/entities/guide_entity.dart';
 import 'package:techhub_app/features/guides/presentation/widgets/guide_visuals.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
-/// Summary card for a recovery/backup guide with bookmark action and metadata badges.
+/// Summary card for a recovery/safety guide with bookmark action and metadata badges.
 class GuideCard extends StatelessWidget {
   const GuideCard({
     super.key,
@@ -76,12 +76,25 @@ class GuideCard extends StatelessWidget {
                   runSpacing: AppSpacing.xxs,
                   children: [
                     _GuideBadge(
-                      label: GuideVisuals.platformLabel(guide.platform, l10n),
+                      label: guide.categoryName.isNotEmpty
+                          ? guide.categoryName
+                          : GuideVisuals.platformLabel(guide.platform, l10n),
                       color: accent,
                     ),
                     _GuideBadge(
                       label: l10n.guideStepsCount(guide.steps.length),
                       color: theme.colorScheme.primary,
+                    ),
+                    _GuideBadge(
+                      label: l10n.guideReadTime(guide.estimatedReadMinutes),
+                      color: colors.textSecondary,
+                    ),
+                    _GuideBadge(
+                      label: GuideVisuals.difficultyLabel(
+                        guide.difficulty,
+                        l10n,
+                      ),
+                      color: theme.colorScheme.secondary,
                     ),
                     if (guide.cachedAt != null)
                       _GuideBadge(

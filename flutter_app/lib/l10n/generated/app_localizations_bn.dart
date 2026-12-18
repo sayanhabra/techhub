@@ -956,4 +956,82 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get openGuidesAction => 'গাইড দেখুন';
+
+  @override
+  String get saveToDeviceAction => 'ডিভাইসে সংরক্ষণ করুন';
+
+  @override
+  String get savingToDeviceLabel => 'সংরক্ষণ হচ্ছে...';
+
+  @override
+  String get shareImageAction => 'ছবি শেয়ার করুন';
+
+  @override
+  String get compressAnotherImageAction => 'আরেকটি ছবি কম্প্রেস করুন';
+
+  @override
+  String get compressedPreviewLabel => 'কম্প্রেসড প্রিভিউ';
+
+  @override
+  String get imageSavedSuccess =>
+      'কম্প্রেস করা ছবি আপনার ডিভাইসের গ্যালারিতে সংরক্ষিত হয়েছে।';
+
+  @override
+  String get imageSavePermissionDenied =>
+      'এই ডিভাইসে ছবি সংরক্ষণ করতে স্টোরেজ অনুমতি প্রয়োজন।';
+
+  @override
+  String get imageSaveNotEnoughSpace =>
+      'ছবি সংরক্ষণ করার জন্য পর্যাপ্ত স্টোরেজ নেই।';
+
+  @override
+  String get imageSaveFailed =>
+      'কম্প্রেস করা ছবি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get imageShareFailed =>
+      'কম্প্রেস করা ছবি শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get imageShareCancelled => 'শেয়ার করা বাতিল হয়েছে।';
+
+  @override
+  String get guidesFeaturedTitle => 'নির্বাচিত গাইড';
+
+  @override
+  String get guidesAllCategories => 'সব বিভাগ';
+
+  @override
+  String guideReadTime(int minutes) {
+    return '$minutes মিনিট পাঠ';
+  }
+
+  @override
+  String get guideDifficultyBeginner => 'সহজ';
+
+  @override
+  String get guideDifficultyIntermediate => 'মাঝারি';
+
+  @override
+  String get guideDifficultyAdvanced => 'উন্নত';
+
+  @override
+  String get guidePrerequisitesTitle => 'পূর্বশর্ত';
+
+  @override
+  String get guideWarningsTitle => 'সতর্কবার্তা';
+
+  @override
+  String get guideRelatedTitle => 'সম্পর্কিত গাইড';
+
+  @override
+  String get guideLoadMore => 'আরও গাইড দেখুন';
+
+  @override
+  String get guideFeaturedOnlyFilter => 'নির্বাচিত';
+
+  @override
+  String guideFallbackLanguageBadge(String language) {
+    return '$language ভাষার বিষয়বস্তু দেখানো হচ্ছে';
+  }
 }

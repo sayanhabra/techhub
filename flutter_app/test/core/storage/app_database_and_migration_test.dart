@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:drift/drift.dart' hide isNotNull;
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,7 +16,7 @@ void main() {
       final db = AppDatabase.inMemory();
       addTearDown(db.close);
 
-      expect(db.schemaVersion, 3);
+      expect(db.schemaVersion, 5);
 
       final fkRows = await db.customSelect('PRAGMA foreign_keys').get();
       expect(fkRows.single.data['foreign_keys'], 1);
@@ -81,7 +81,7 @@ void main() {
           );
       final snapshotJson = await db.exportSafeMetadataSnapshot();
       final decoded = jsonDecode(snapshotJson) as Map<String, dynamic>;
-      expect(decoded['schema_version'], 3);
+      expect(decoded['schema_version'], 5);
       expect((decoded['favorites'] as List), hasLength(1));
       expect(snapshotJson, isNot(contains('Private user text')));
     });
@@ -317,7 +317,7 @@ void main() {
         );
         addTearDown(upgraded.close);
 
-        expect(upgraded.schemaVersion, 3);
+        expect(upgraded.schemaVersion, 5);
         final favs = await upgraded.select(upgraded.favoriteTools).get();
         final notes = await upgraded.select(upgraded.localNotes).get();
         expect(favs, hasLength(1));
@@ -374,6 +374,320 @@ void main() {
           await upgraded.select(upgraded.guideReadingStates).get(),
           hasLength(1),
         );
+      },
+    );
+
+    test(
+      'upgrades v3 database to v4, adds lastAttemptAt/lastSyncCursor/serverVersion, and purges owner data safely',
+      () async {
+        final tempDir = Directory.systemTemp.createTempSync(
+          'techhub_v3_to_v4_',
+        );
+        addTearDown(() {
+          if (tempDir.existsSync()) tempDir.deleteSync(recursive: true);
+        });
+        final dbFile = File('${tempDir.path}/legacy_v3.sqlite');
+
+        final upgraded = AppDatabase(
+          NativeDatabase(
+            dbFile,
+            setup: (rawDb) {
+              if (rawDb.userVersion == 0) {
+                rawDb.execute('''
+                CREATE TABLE favorite_tools (
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  slug TEXT NOT NULL,
+                  tool_name TEXT NOT NULL,
+                  category_slug TEXT NULL,
+                  category_name TEXT NULL,
+                  short_description TEXT NOT NULL DEFAULT '',
+                  icon_name TEXT NOT NULL DEFAULT 'build',
+                  execution_mode TEXT NOT NULL DEFAULT 'offline',
+                  is_premium INTEGER NOT NULL DEFAULT 0,
+                  sync_status TEXT NOT NULL DEFAULT 'localOnly',
+                  server_id TEXT NULL,
+                  created_at INTEGER NOT NULL,
+                  PRIMARY KEY (owner_user_id, slug)
+                );
+                CREATE TABLE recent_tools (
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  slug TEXT NOT NULL,
+                  tool_name TEXT NOT NULL,
+                  category_slug TEXT NULL,
+                  category_name TEXT NULL,
+                  last_summary TEXT NOT NULL DEFAULT '',
+                  last_used_at INTEGER NOT NULL,
+                  execution_count INTEGER NOT NULL DEFAULT 1,
+                  PRIMARY KEY (owner_user_id, slug)
+                );
+                CREATE TABLE tool_execution_logs (
+                  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  slug TEXT NOT NULL,
+                  tool_name TEXT NOT NULL,
+                  status TEXT NOT NULL,
+                  safe_summary TEXT NOT NULL,
+                  duration_ms INTEGER NULL,
+                  sync_status TEXT NOT NULL DEFAULT 'localOnly',
+                  executed_at INTEGER NOT NULL
+                );
+                CREATE TABLE local_notes (
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  id TEXT NOT NULL,
+                  title TEXT NOT NULL,
+                  content TEXT NOT NULL,
+                  is_pinned INTEGER NOT NULL DEFAULT 0,
+                  sync_status TEXT NOT NULL DEFAULT 'localOnly',
+                  is_deleted INTEGER NOT NULL DEFAULT 0,
+                  server_id TEXT NULL,
+                  server_updated_at INTEGER NULL,
+                  conflict_server_title TEXT NULL,
+                  conflict_server_content TEXT NULL,
+                  conflict_server_pinned INTEGER NULL,
+                  conflict_server_updated_at INTEGER NULL,
+                  created_at INTEGER NOT NULL,
+                  updated_at INTEGER NOT NULL,
+                  PRIMARY KEY (owner_user_id, id)
+                );
+                CREATE TABLE sync_operations (
+                  operation_id TEXT NOT NULL PRIMARY KEY,
+                  owner_user_id TEXT NOT NULL,
+                  entity_type TEXT NOT NULL,
+                  entity_id TEXT NOT NULL,
+                  operation_type TEXT NOT NULL,
+                  payload_json TEXT NOT NULL,
+                  created_at INTEGER NOT NULL,
+                  retry_count INTEGER NOT NULL DEFAULT 0,
+                  next_retry_at INTEGER NULL,
+                  last_error_code TEXT NULL,
+                  status TEXT NOT NULL DEFAULT 'pending'
+                );
+                CREATE TABLE sync_metadata (
+                  owner_user_id TEXT NOT NULL PRIMARY KEY,
+                  last_synced_at INTEGER NULL,
+                  last_error_code TEXT NULL
+                );
+                CREATE TABLE cached_guides (
+                  slug TEXT NOT NULL PRIMARY KEY,
+                  server_id TEXT NOT NULL,
+                  platform TEXT NOT NULL,
+                  title TEXT NOT NULL,
+                  summary TEXT NOT NULL,
+                  disclaimer TEXT NOT NULL,
+                  steps_json TEXT NOT NULL,
+                  android_min_sdk INTEGER NOT NULL DEFAULT 26,
+                  sort_order INTEGER NOT NULL DEFAULT 0,
+                  server_updated_at INTEGER NOT NULL,
+                  cached_at INTEGER NOT NULL
+                );
+                CREATE TABLE guide_bookmarks (
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  slug TEXT NOT NULL,
+                  title_snapshot TEXT NOT NULL,
+                  platform TEXT NOT NULL,
+                  created_at INTEGER NOT NULL,
+                  PRIMARY KEY (owner_user_id, slug)
+                );
+                CREATE TABLE guide_reading_states (
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  slug TEXT NOT NULL,
+                  completed_steps_json TEXT NOT NULL DEFAULT '[]',
+                  updated_at INTEGER NOT NULL,
+                  PRIMARY KEY (owner_user_id, slug)
+                );
+                INSERT INTO favorite_tools (owner_user_id, slug, tool_name, created_at)
+                  VALUES ('user-del', 'gst-calculator', 'GST Calculator', 1766052000),
+                         ('guest', 'upi-qr-generator', 'UPI QR', 1766052000);
+                INSERT INTO local_notes (owner_user_id, id, title, content, created_at, updated_at)
+                  VALUES ('user-del', 'n-del', 'Delete Me', 'Body', 1766052000, 1766052000);
+                INSERT INTO sync_operations (operation_id, owner_user_id, entity_type, entity_id, operation_type, payload_json, created_at)
+                  VALUES ('op-v3', 'user-del', 'note', 'n-del', 'upsert', '{}', 1766052000);
+                INSERT INTO sync_metadata (owner_user_id, last_synced_at)
+                  VALUES ('user-del', 1766052000);
+                PRAGMA user_version = 3;
+              ''');
+              }
+            },
+          ),
+        );
+        addTearDown(upgraded.close);
+
+        expect(upgraded.schemaVersion, 5);
+        final op = await upgraded.select(upgraded.syncOperations).getSingle();
+        expect(op.lastAttemptAt, isNull);
+        final note = await upgraded.select(upgraded.localNotes).getSingle();
+        expect(note.serverVersion, isNull);
+        final meta = await upgraded.select(upgraded.syncMetadata).getSingle();
+        expect(meta.lastSyncCursor, isNull);
+
+        await upgraded.purgeOwnerData('user-del');
+        final remainingFavs = await upgraded
+            .select(upgraded.favoriteTools)
+            .get();
+        expect(remainingFavs, hasLength(1));
+        expect(remainingFavs.single.ownerUserId, guestOwnerUserId);
+        expect(await upgraded.select(upgraded.localNotes).get(), isEmpty);
+        expect(await upgraded.select(upgraded.syncOperations).get(), isEmpty);
+        expect(await upgraded.select(upgraded.syncMetadata).get(), isEmpty);
+      },
+    );
+
+    test(
+      'upgrades v4 cached_guides to v5 composite key (slug, actual_language) cleanly',
+      () async {
+        final tempDir = Directory.systemTemp.createTempSync(
+          'techhub_v4_to_v5_',
+        );
+        addTearDown(() {
+          if (tempDir.existsSync()) tempDir.deleteSync(recursive: true);
+        });
+        final dbFile = File('${tempDir.path}/legacy_v4.sqlite');
+
+        final upgraded = AppDatabase(
+          NativeDatabase(
+            dbFile,
+            setup: (rawDb) {
+              if (rawDb.userVersion == 0) {
+                rawDb.execute('''
+                CREATE TABLE favorite_tools (
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  slug TEXT NOT NULL,
+                  tool_name TEXT NOT NULL,
+                  category_slug TEXT NULL,
+                  category_name TEXT NULL,
+                  short_description TEXT NOT NULL DEFAULT '',
+                  icon_name TEXT NOT NULL DEFAULT 'build',
+                  execution_mode TEXT NOT NULL DEFAULT 'offline',
+                  is_premium INTEGER NOT NULL DEFAULT 0,
+                  sync_status TEXT NOT NULL DEFAULT 'localOnly',
+                  server_id TEXT NULL,
+                  created_at INTEGER NOT NULL,
+                  PRIMARY KEY (owner_user_id, slug)
+                );
+                CREATE TABLE recent_tools (
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  slug TEXT NOT NULL,
+                  tool_name TEXT NOT NULL,
+                  category_slug TEXT NULL,
+                  category_name TEXT NULL,
+                  last_summary TEXT NOT NULL DEFAULT '',
+                  last_used_at INTEGER NOT NULL,
+                  execution_count INTEGER NOT NULL DEFAULT 1,
+                  PRIMARY KEY (owner_user_id, slug)
+                );
+                CREATE TABLE tool_execution_logs (
+                  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  slug TEXT NOT NULL,
+                  tool_name TEXT NOT NULL,
+                  status TEXT NOT NULL,
+                  safe_summary TEXT NOT NULL,
+                  duration_ms INTEGER NULL,
+                  sync_status TEXT NOT NULL DEFAULT 'localOnly',
+                  executed_at INTEGER NOT NULL
+                );
+                CREATE TABLE local_notes (
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  id TEXT NOT NULL,
+                  title TEXT NOT NULL,
+                  content TEXT NOT NULL,
+                  is_pinned INTEGER NOT NULL DEFAULT 0,
+                  sync_status TEXT NOT NULL DEFAULT 'localOnly',
+                  is_deleted INTEGER NOT NULL DEFAULT 0,
+                  server_id TEXT NULL,
+                  server_version INTEGER NULL,
+                  server_updated_at INTEGER NULL,
+                  conflict_server_title TEXT NULL,
+                  conflict_server_content TEXT NULL,
+                  conflict_server_pinned INTEGER NULL,
+                  conflict_server_updated_at INTEGER NULL,
+                  created_at INTEGER NOT NULL,
+                  updated_at INTEGER NOT NULL,
+                  PRIMARY KEY (owner_user_id, id)
+                );
+                CREATE TABLE sync_operations (
+                  operation_id TEXT NOT NULL PRIMARY KEY,
+                  owner_user_id TEXT NOT NULL,
+                  entity_type TEXT NOT NULL,
+                  entity_id TEXT NOT NULL,
+                  operation_type TEXT NOT NULL,
+                  payload_json TEXT NOT NULL,
+                  created_at INTEGER NOT NULL,
+                  last_attempt_at INTEGER NULL,
+                  retry_count INTEGER NOT NULL DEFAULT 0,
+                  next_retry_at INTEGER NULL,
+                  last_error_code TEXT NULL,
+                  status TEXT NOT NULL DEFAULT 'pending'
+                );
+                CREATE TABLE sync_metadata (
+                  owner_user_id TEXT NOT NULL PRIMARY KEY,
+                  last_synced_at INTEGER NULL,
+                  last_sync_cursor TEXT NULL,
+                  last_error_code TEXT NULL
+                );
+                CREATE TABLE cached_guides (
+                  slug TEXT NOT NULL PRIMARY KEY,
+                  server_id TEXT NOT NULL,
+                  platform TEXT NOT NULL,
+                  title TEXT NOT NULL,
+                  summary TEXT NOT NULL,
+                  disclaimer TEXT NOT NULL,
+                  steps_json TEXT NOT NULL,
+                  android_min_sdk INTEGER NOT NULL DEFAULT 26,
+                  sort_order INTEGER NOT NULL DEFAULT 0,
+                  server_updated_at INTEGER NOT NULL,
+                  cached_at INTEGER NOT NULL
+                );
+                CREATE TABLE guide_bookmarks (
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  slug TEXT NOT NULL,
+                  title_snapshot TEXT NOT NULL,
+                  platform TEXT NOT NULL,
+                  created_at INTEGER NOT NULL,
+                  PRIMARY KEY (owner_user_id, slug)
+                );
+                CREATE TABLE guide_reading_states (
+                  owner_user_id TEXT NOT NULL DEFAULT 'guest',
+                  slug TEXT NOT NULL,
+                  completed_steps_json TEXT NOT NULL DEFAULT '[]',
+                  updated_at INTEGER NOT NULL,
+                  PRIMARY KEY (owner_user_id, slug)
+                );
+                INSERT INTO cached_guides (slug, server_id, platform, title, summary, disclaimer, steps_json, server_updated_at, cached_at)
+                  VALUES ('wa-guide', 'srv-1', 'whatsapp', 'Old EN Title', 'Summary', 'Disclaimer', '[]', 1766052000, 1766052000);
+                PRAGMA user_version = 4;
+              ''');
+              }
+            },
+          ),
+        );
+        addTearDown(upgraded.close);
+
+        expect(upgraded.schemaVersion, 5);
+        final rowsBefore = await upgraded.select(upgraded.cachedGuides).get();
+        expect(rowsBefore, hasLength(1));
+        expect(rowsBefore.single.actualLanguage, 'en');
+
+        final now = DateTime.utc(2026, 12, 19, 10, 0);
+        await upgraded
+            .into(upgraded.cachedGuides)
+            .insert(
+              CachedGuidesCompanion.insert(
+                slug: 'wa-guide',
+                serverId: 'srv-1',
+                platform: 'whatsapp',
+                title: 'বাংলা শিরোনাম',
+                summary: 'সারাংশ',
+                disclaimer: 'সতর্কতা',
+                stepsJson: '[]',
+                actualLanguage: const Value('bn'),
+                requestedLanguage: const Value('bn'),
+                serverUpdatedAt: now,
+                cachedAt: now,
+              ),
+            );
+        final rowsAfter = await upgraded.select(upgraded.cachedGuides).get();
+        expect(rowsAfter, hasLength(2));
       },
     );
   });

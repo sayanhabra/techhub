@@ -1932,6 +1932,17 @@ class $LocalNotesTable extends LocalNotes
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _serverVersionMeta = const VerificationMeta(
+    'serverVersion',
+  );
+  @override
+  late final GeneratedColumn<int> serverVersion = GeneratedColumn<int>(
+    'server_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _serverUpdatedAtMeta = const VerificationMeta(
     'serverUpdatedAt',
   );
@@ -2022,6 +2033,7 @@ class $LocalNotesTable extends LocalNotes
     syncStatus,
     isDeleted,
     serverId,
+    serverVersion,
     serverUpdatedAt,
     conflictServerTitle,
     conflictServerContent,
@@ -2094,6 +2106,15 @@ class $LocalNotesTable extends LocalNotes
       context.handle(
         _serverIdMeta,
         serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
+      );
+    }
+    if (data.containsKey('server_version')) {
+      context.handle(
+        _serverVersionMeta,
+        serverVersion.isAcceptableOrUnknown(
+          data['server_version']!,
+          _serverVersionMeta,
+        ),
       );
     }
     if (data.containsKey('server_updated_at')) {
@@ -2198,6 +2219,10 @@ class $LocalNotesTable extends LocalNotes
         DriftSqlType.string,
         data['${effectivePrefix}server_id'],
       ),
+      serverVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}server_version'],
+      ),
       serverUpdatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}server_updated_at'],
@@ -2244,6 +2269,7 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
   final String syncStatus;
   final bool isDeleted;
   final String? serverId;
+  final int? serverVersion;
   final DateTime? serverUpdatedAt;
   final String? conflictServerTitle;
   final String? conflictServerContent;
@@ -2260,6 +2286,7 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
     required this.syncStatus,
     required this.isDeleted,
     this.serverId,
+    this.serverVersion,
     this.serverUpdatedAt,
     this.conflictServerTitle,
     this.conflictServerContent,
@@ -2280,6 +2307,9 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
     map['is_deleted'] = Variable<bool>(isDeleted);
     if (!nullToAbsent || serverId != null) {
       map['server_id'] = Variable<String>(serverId);
+    }
+    if (!nullToAbsent || serverVersion != null) {
+      map['server_version'] = Variable<int>(serverVersion);
     }
     if (!nullToAbsent || serverUpdatedAt != null) {
       map['server_updated_at'] = Variable<DateTime>(serverUpdatedAt);
@@ -2315,6 +2345,9 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
       serverId: serverId == null && nullToAbsent
           ? const Value.absent()
           : Value(serverId),
+      serverVersion: serverVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverVersion),
       serverUpdatedAt: serverUpdatedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(serverUpdatedAt),
@@ -2349,6 +2382,7 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
       syncStatus: serializer.fromJson<String>(json['syncStatus']),
       isDeleted: serializer.fromJson<bool>(json['isDeleted']),
       serverId: serializer.fromJson<String?>(json['serverId']),
+      serverVersion: serializer.fromJson<int?>(json['serverVersion']),
       serverUpdatedAt: serializer.fromJson<DateTime?>(json['serverUpdatedAt']),
       conflictServerTitle: serializer.fromJson<String?>(
         json['conflictServerTitle'],
@@ -2378,6 +2412,7 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
       'syncStatus': serializer.toJson<String>(syncStatus),
       'isDeleted': serializer.toJson<bool>(isDeleted),
       'serverId': serializer.toJson<String?>(serverId),
+      'serverVersion': serializer.toJson<int?>(serverVersion),
       'serverUpdatedAt': serializer.toJson<DateTime?>(serverUpdatedAt),
       'conflictServerTitle': serializer.toJson<String?>(conflictServerTitle),
       'conflictServerContent': serializer.toJson<String?>(
@@ -2401,6 +2436,7 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
     String? syncStatus,
     bool? isDeleted,
     Value<String?> serverId = const Value.absent(),
+    Value<int?> serverVersion = const Value.absent(),
     Value<DateTime?> serverUpdatedAt = const Value.absent(),
     Value<String?> conflictServerTitle = const Value.absent(),
     Value<String?> conflictServerContent = const Value.absent(),
@@ -2417,6 +2453,9 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
     syncStatus: syncStatus ?? this.syncStatus,
     isDeleted: isDeleted ?? this.isDeleted,
     serverId: serverId.present ? serverId.value : this.serverId,
+    serverVersion: serverVersion.present
+        ? serverVersion.value
+        : this.serverVersion,
     serverUpdatedAt: serverUpdatedAt.present
         ? serverUpdatedAt.value
         : this.serverUpdatedAt,
@@ -2449,6 +2488,9 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
           : this.syncStatus,
       isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
       serverId: data.serverId.present ? data.serverId.value : this.serverId,
+      serverVersion: data.serverVersion.present
+          ? data.serverVersion.value
+          : this.serverVersion,
       serverUpdatedAt: data.serverUpdatedAt.present
           ? data.serverUpdatedAt.value
           : this.serverUpdatedAt,
@@ -2480,6 +2522,7 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
           ..write('syncStatus: $syncStatus, ')
           ..write('isDeleted: $isDeleted, ')
           ..write('serverId: $serverId, ')
+          ..write('serverVersion: $serverVersion, ')
           ..write('serverUpdatedAt: $serverUpdatedAt, ')
           ..write('conflictServerTitle: $conflictServerTitle, ')
           ..write('conflictServerContent: $conflictServerContent, ')
@@ -2501,6 +2544,7 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
     syncStatus,
     isDeleted,
     serverId,
+    serverVersion,
     serverUpdatedAt,
     conflictServerTitle,
     conflictServerContent,
@@ -2521,6 +2565,7 @@ class LocalNote extends DataClass implements Insertable<LocalNote> {
           other.syncStatus == this.syncStatus &&
           other.isDeleted == this.isDeleted &&
           other.serverId == this.serverId &&
+          other.serverVersion == this.serverVersion &&
           other.serverUpdatedAt == this.serverUpdatedAt &&
           other.conflictServerTitle == this.conflictServerTitle &&
           other.conflictServerContent == this.conflictServerContent &&
@@ -2539,6 +2584,7 @@ class LocalNotesCompanion extends UpdateCompanion<LocalNote> {
   final Value<String> syncStatus;
   final Value<bool> isDeleted;
   final Value<String?> serverId;
+  final Value<int?> serverVersion;
   final Value<DateTime?> serverUpdatedAt;
   final Value<String?> conflictServerTitle;
   final Value<String?> conflictServerContent;
@@ -2556,6 +2602,7 @@ class LocalNotesCompanion extends UpdateCompanion<LocalNote> {
     this.syncStatus = const Value.absent(),
     this.isDeleted = const Value.absent(),
     this.serverId = const Value.absent(),
+    this.serverVersion = const Value.absent(),
     this.serverUpdatedAt = const Value.absent(),
     this.conflictServerTitle = const Value.absent(),
     this.conflictServerContent = const Value.absent(),
@@ -2574,6 +2621,7 @@ class LocalNotesCompanion extends UpdateCompanion<LocalNote> {
     this.syncStatus = const Value.absent(),
     this.isDeleted = const Value.absent(),
     this.serverId = const Value.absent(),
+    this.serverVersion = const Value.absent(),
     this.serverUpdatedAt = const Value.absent(),
     this.conflictServerTitle = const Value.absent(),
     this.conflictServerContent = const Value.absent(),
@@ -2596,6 +2644,7 @@ class LocalNotesCompanion extends UpdateCompanion<LocalNote> {
     Expression<String>? syncStatus,
     Expression<bool>? isDeleted,
     Expression<String>? serverId,
+    Expression<int>? serverVersion,
     Expression<DateTime>? serverUpdatedAt,
     Expression<String>? conflictServerTitle,
     Expression<String>? conflictServerContent,
@@ -2614,6 +2663,7 @@ class LocalNotesCompanion extends UpdateCompanion<LocalNote> {
       if (syncStatus != null) 'sync_status': syncStatus,
       if (isDeleted != null) 'is_deleted': isDeleted,
       if (serverId != null) 'server_id': serverId,
+      if (serverVersion != null) 'server_version': serverVersion,
       if (serverUpdatedAt != null) 'server_updated_at': serverUpdatedAt,
       if (conflictServerTitle != null)
         'conflict_server_title': conflictServerTitle,
@@ -2638,6 +2688,7 @@ class LocalNotesCompanion extends UpdateCompanion<LocalNote> {
     Value<String>? syncStatus,
     Value<bool>? isDeleted,
     Value<String?>? serverId,
+    Value<int?>? serverVersion,
     Value<DateTime?>? serverUpdatedAt,
     Value<String?>? conflictServerTitle,
     Value<String?>? conflictServerContent,
@@ -2656,6 +2707,7 @@ class LocalNotesCompanion extends UpdateCompanion<LocalNote> {
       syncStatus: syncStatus ?? this.syncStatus,
       isDeleted: isDeleted ?? this.isDeleted,
       serverId: serverId ?? this.serverId,
+      serverVersion: serverVersion ?? this.serverVersion,
       serverUpdatedAt: serverUpdatedAt ?? this.serverUpdatedAt,
       conflictServerTitle: conflictServerTitle ?? this.conflictServerTitle,
       conflictServerContent:
@@ -2695,6 +2747,9 @@ class LocalNotesCompanion extends UpdateCompanion<LocalNote> {
     }
     if (serverId.present) {
       map['server_id'] = Variable<String>(serverId.value);
+    }
+    if (serverVersion.present) {
+      map['server_version'] = Variable<int>(serverVersion.value);
     }
     if (serverUpdatedAt.present) {
       map['server_updated_at'] = Variable<DateTime>(serverUpdatedAt.value);
@@ -2742,6 +2797,7 @@ class LocalNotesCompanion extends UpdateCompanion<LocalNote> {
           ..write('syncStatus: $syncStatus, ')
           ..write('isDeleted: $isDeleted, ')
           ..write('serverId: $serverId, ')
+          ..write('serverVersion: $serverVersion, ')
           ..write('serverUpdatedAt: $serverUpdatedAt, ')
           ..write('conflictServerTitle: $conflictServerTitle, ')
           ..write('conflictServerContent: $conflictServerContent, ')
@@ -2838,6 +2894,18 @@ class $SyncOperationsTable extends SyncOperations
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _lastAttemptAtMeta = const VerificationMeta(
+    'lastAttemptAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastAttemptAt =
+      GeneratedColumn<DateTime>(
+        'last_attempt_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _retryCountMeta = const VerificationMeta(
     'retryCount',
   );
@@ -2891,6 +2959,7 @@ class $SyncOperationsTable extends SyncOperations
     operationType,
     payloadJson,
     createdAt,
+    lastAttemptAt,
     retryCount,
     nextRetryAt,
     lastErrorCode,
@@ -2976,6 +3045,15 @@ class $SyncOperationsTable extends SyncOperations
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('last_attempt_at')) {
+      context.handle(
+        _lastAttemptAtMeta,
+        lastAttemptAt.isAcceptableOrUnknown(
+          data['last_attempt_at']!,
+          _lastAttemptAtMeta,
+        ),
+      );
+    }
     if (data.containsKey('retry_count')) {
       context.handle(
         _retryCountMeta,
@@ -3043,6 +3121,10 @@ class $SyncOperationsTable extends SyncOperations
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      lastAttemptAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_attempt_at'],
+      ),
       retryCount: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}retry_count'],
@@ -3076,6 +3158,7 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
   final String operationType;
   final String payloadJson;
   final DateTime createdAt;
+  final DateTime? lastAttemptAt;
   final int retryCount;
   final DateTime? nextRetryAt;
   final String? lastErrorCode;
@@ -3088,6 +3171,7 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
     required this.operationType,
     required this.payloadJson,
     required this.createdAt,
+    this.lastAttemptAt,
     required this.retryCount,
     this.nextRetryAt,
     this.lastErrorCode,
@@ -3103,6 +3187,9 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
     map['operation_type'] = Variable<String>(operationType);
     map['payload_json'] = Variable<String>(payloadJson);
     map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || lastAttemptAt != null) {
+      map['last_attempt_at'] = Variable<DateTime>(lastAttemptAt);
+    }
     map['retry_count'] = Variable<int>(retryCount);
     if (!nullToAbsent || nextRetryAt != null) {
       map['next_retry_at'] = Variable<DateTime>(nextRetryAt);
@@ -3123,6 +3210,9 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
       operationType: Value(operationType),
       payloadJson: Value(payloadJson),
       createdAt: Value(createdAt),
+      lastAttemptAt: lastAttemptAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastAttemptAt),
       retryCount: Value(retryCount),
       nextRetryAt: nextRetryAt == null && nullToAbsent
           ? const Value.absent()
@@ -3147,6 +3237,7 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
       operationType: serializer.fromJson<String>(json['operationType']),
       payloadJson: serializer.fromJson<String>(json['payloadJson']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      lastAttemptAt: serializer.fromJson<DateTime?>(json['lastAttemptAt']),
       retryCount: serializer.fromJson<int>(json['retryCount']),
       nextRetryAt: serializer.fromJson<DateTime?>(json['nextRetryAt']),
       lastErrorCode: serializer.fromJson<String?>(json['lastErrorCode']),
@@ -3164,6 +3255,7 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
       'operationType': serializer.toJson<String>(operationType),
       'payloadJson': serializer.toJson<String>(payloadJson),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'lastAttemptAt': serializer.toJson<DateTime?>(lastAttemptAt),
       'retryCount': serializer.toJson<int>(retryCount),
       'nextRetryAt': serializer.toJson<DateTime?>(nextRetryAt),
       'lastErrorCode': serializer.toJson<String?>(lastErrorCode),
@@ -3179,6 +3271,7 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
     String? operationType,
     String? payloadJson,
     DateTime? createdAt,
+    Value<DateTime?> lastAttemptAt = const Value.absent(),
     int? retryCount,
     Value<DateTime?> nextRetryAt = const Value.absent(),
     Value<String?> lastErrorCode = const Value.absent(),
@@ -3191,6 +3284,9 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
     operationType: operationType ?? this.operationType,
     payloadJson: payloadJson ?? this.payloadJson,
     createdAt: createdAt ?? this.createdAt,
+    lastAttemptAt: lastAttemptAt.present
+        ? lastAttemptAt.value
+        : this.lastAttemptAt,
     retryCount: retryCount ?? this.retryCount,
     nextRetryAt: nextRetryAt.present ? nextRetryAt.value : this.nextRetryAt,
     lastErrorCode: lastErrorCode.present
@@ -3217,6 +3313,9 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
           ? data.payloadJson.value
           : this.payloadJson,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      lastAttemptAt: data.lastAttemptAt.present
+          ? data.lastAttemptAt.value
+          : this.lastAttemptAt,
       retryCount: data.retryCount.present
           ? data.retryCount.value
           : this.retryCount,
@@ -3240,6 +3339,7 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
           ..write('operationType: $operationType, ')
           ..write('payloadJson: $payloadJson, ')
           ..write('createdAt: $createdAt, ')
+          ..write('lastAttemptAt: $lastAttemptAt, ')
           ..write('retryCount: $retryCount, ')
           ..write('nextRetryAt: $nextRetryAt, ')
           ..write('lastErrorCode: $lastErrorCode, ')
@@ -3257,6 +3357,7 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
     operationType,
     payloadJson,
     createdAt,
+    lastAttemptAt,
     retryCount,
     nextRetryAt,
     lastErrorCode,
@@ -3273,6 +3374,7 @@ class SyncOperation extends DataClass implements Insertable<SyncOperation> {
           other.operationType == this.operationType &&
           other.payloadJson == this.payloadJson &&
           other.createdAt == this.createdAt &&
+          other.lastAttemptAt == this.lastAttemptAt &&
           other.retryCount == this.retryCount &&
           other.nextRetryAt == this.nextRetryAt &&
           other.lastErrorCode == this.lastErrorCode &&
@@ -3287,6 +3389,7 @@ class SyncOperationsCompanion extends UpdateCompanion<SyncOperation> {
   final Value<String> operationType;
   final Value<String> payloadJson;
   final Value<DateTime> createdAt;
+  final Value<DateTime?> lastAttemptAt;
   final Value<int> retryCount;
   final Value<DateTime?> nextRetryAt;
   final Value<String?> lastErrorCode;
@@ -3300,6 +3403,7 @@ class SyncOperationsCompanion extends UpdateCompanion<SyncOperation> {
     this.operationType = const Value.absent(),
     this.payloadJson = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.lastAttemptAt = const Value.absent(),
     this.retryCount = const Value.absent(),
     this.nextRetryAt = const Value.absent(),
     this.lastErrorCode = const Value.absent(),
@@ -3314,6 +3418,7 @@ class SyncOperationsCompanion extends UpdateCompanion<SyncOperation> {
     required String operationType,
     required String payloadJson,
     required DateTime createdAt,
+    this.lastAttemptAt = const Value.absent(),
     this.retryCount = const Value.absent(),
     this.nextRetryAt = const Value.absent(),
     this.lastErrorCode = const Value.absent(),
@@ -3334,6 +3439,7 @@ class SyncOperationsCompanion extends UpdateCompanion<SyncOperation> {
     Expression<String>? operationType,
     Expression<String>? payloadJson,
     Expression<DateTime>? createdAt,
+    Expression<DateTime>? lastAttemptAt,
     Expression<int>? retryCount,
     Expression<DateTime>? nextRetryAt,
     Expression<String>? lastErrorCode,
@@ -3348,6 +3454,7 @@ class SyncOperationsCompanion extends UpdateCompanion<SyncOperation> {
       if (operationType != null) 'operation_type': operationType,
       if (payloadJson != null) 'payload_json': payloadJson,
       if (createdAt != null) 'created_at': createdAt,
+      if (lastAttemptAt != null) 'last_attempt_at': lastAttemptAt,
       if (retryCount != null) 'retry_count': retryCount,
       if (nextRetryAt != null) 'next_retry_at': nextRetryAt,
       if (lastErrorCode != null) 'last_error_code': lastErrorCode,
@@ -3364,6 +3471,7 @@ class SyncOperationsCompanion extends UpdateCompanion<SyncOperation> {
     Value<String>? operationType,
     Value<String>? payloadJson,
     Value<DateTime>? createdAt,
+    Value<DateTime?>? lastAttemptAt,
     Value<int>? retryCount,
     Value<DateTime?>? nextRetryAt,
     Value<String?>? lastErrorCode,
@@ -3378,6 +3486,7 @@ class SyncOperationsCompanion extends UpdateCompanion<SyncOperation> {
       operationType: operationType ?? this.operationType,
       payloadJson: payloadJson ?? this.payloadJson,
       createdAt: createdAt ?? this.createdAt,
+      lastAttemptAt: lastAttemptAt ?? this.lastAttemptAt,
       retryCount: retryCount ?? this.retryCount,
       nextRetryAt: nextRetryAt ?? this.nextRetryAt,
       lastErrorCode: lastErrorCode ?? this.lastErrorCode,
@@ -3410,6 +3519,9 @@ class SyncOperationsCompanion extends UpdateCompanion<SyncOperation> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (lastAttemptAt.present) {
+      map['last_attempt_at'] = Variable<DateTime>(lastAttemptAt.value);
+    }
     if (retryCount.present) {
       map['retry_count'] = Variable<int>(retryCount.value);
     }
@@ -3438,6 +3550,7 @@ class SyncOperationsCompanion extends UpdateCompanion<SyncOperation> {
           ..write('operationType: $operationType, ')
           ..write('payloadJson: $payloadJson, ')
           ..write('createdAt: $createdAt, ')
+          ..write('lastAttemptAt: $lastAttemptAt, ')
           ..write('retryCount: $retryCount, ')
           ..write('nextRetryAt: $nextRetryAt, ')
           ..write('lastErrorCode: $lastErrorCode, ')
@@ -3476,6 +3589,17 @@ class $SyncMetadataTable extends SyncMetadata
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _lastSyncCursorMeta = const VerificationMeta(
+    'lastSyncCursor',
+  );
+  @override
+  late final GeneratedColumn<String> lastSyncCursor = GeneratedColumn<String>(
+    'last_sync_cursor',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _lastErrorCodeMeta = const VerificationMeta(
     'lastErrorCode',
   );
@@ -3491,6 +3615,7 @@ class $SyncMetadataTable extends SyncMetadata
   List<GeneratedColumn> get $columns => [
     ownerUserId,
     lastSyncedAt,
+    lastSyncCursor,
     lastErrorCode,
   ];
   @override
@@ -3525,6 +3650,15 @@ class $SyncMetadataTable extends SyncMetadata
         ),
       );
     }
+    if (data.containsKey('last_sync_cursor')) {
+      context.handle(
+        _lastSyncCursorMeta,
+        lastSyncCursor.isAcceptableOrUnknown(
+          data['last_sync_cursor']!,
+          _lastSyncCursorMeta,
+        ),
+      );
+    }
     if (data.containsKey('last_error_code')) {
       context.handle(
         _lastErrorCodeMeta,
@@ -3551,6 +3685,10 @@ class $SyncMetadataTable extends SyncMetadata
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_synced_at'],
       ),
+      lastSyncCursor: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_sync_cursor'],
+      ),
       lastErrorCode: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}last_error_code'],
@@ -3568,10 +3706,12 @@ class SyncMetadataData extends DataClass
     implements Insertable<SyncMetadataData> {
   final String ownerUserId;
   final DateTime? lastSyncedAt;
+  final String? lastSyncCursor;
   final String? lastErrorCode;
   const SyncMetadataData({
     required this.ownerUserId,
     this.lastSyncedAt,
+    this.lastSyncCursor,
     this.lastErrorCode,
   });
   @override
@@ -3580,6 +3720,9 @@ class SyncMetadataData extends DataClass
     map['owner_user_id'] = Variable<String>(ownerUserId);
     if (!nullToAbsent || lastSyncedAt != null) {
       map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || lastSyncCursor != null) {
+      map['last_sync_cursor'] = Variable<String>(lastSyncCursor);
     }
     if (!nullToAbsent || lastErrorCode != null) {
       map['last_error_code'] = Variable<String>(lastErrorCode);
@@ -3593,6 +3736,9 @@ class SyncMetadataData extends DataClass
       lastSyncedAt: lastSyncedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(lastSyncedAt),
+      lastSyncCursor: lastSyncCursor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncCursor),
       lastErrorCode: lastErrorCode == null && nullToAbsent
           ? const Value.absent()
           : Value(lastErrorCode),
@@ -3607,6 +3753,7 @@ class SyncMetadataData extends DataClass
     return SyncMetadataData(
       ownerUserId: serializer.fromJson<String>(json['ownerUserId']),
       lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      lastSyncCursor: serializer.fromJson<String?>(json['lastSyncCursor']),
       lastErrorCode: serializer.fromJson<String?>(json['lastErrorCode']),
     );
   }
@@ -3616,6 +3763,7 @@ class SyncMetadataData extends DataClass
     return <String, dynamic>{
       'ownerUserId': serializer.toJson<String>(ownerUserId),
       'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'lastSyncCursor': serializer.toJson<String?>(lastSyncCursor),
       'lastErrorCode': serializer.toJson<String?>(lastErrorCode),
     };
   }
@@ -3623,10 +3771,14 @@ class SyncMetadataData extends DataClass
   SyncMetadataData copyWith({
     String? ownerUserId,
     Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<String?> lastSyncCursor = const Value.absent(),
     Value<String?> lastErrorCode = const Value.absent(),
   }) => SyncMetadataData(
     ownerUserId: ownerUserId ?? this.ownerUserId,
     lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    lastSyncCursor: lastSyncCursor.present
+        ? lastSyncCursor.value
+        : this.lastSyncCursor,
     lastErrorCode: lastErrorCode.present
         ? lastErrorCode.value
         : this.lastErrorCode,
@@ -3639,6 +3791,9 @@ class SyncMetadataData extends DataClass
       lastSyncedAt: data.lastSyncedAt.present
           ? data.lastSyncedAt.value
           : this.lastSyncedAt,
+      lastSyncCursor: data.lastSyncCursor.present
+          ? data.lastSyncCursor.value
+          : this.lastSyncCursor,
       lastErrorCode: data.lastErrorCode.present
           ? data.lastErrorCode.value
           : this.lastErrorCode,
@@ -3650,48 +3805,56 @@ class SyncMetadataData extends DataClass
     return (StringBuffer('SyncMetadataData(')
           ..write('ownerUserId: $ownerUserId, ')
           ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('lastSyncCursor: $lastSyncCursor, ')
           ..write('lastErrorCode: $lastErrorCode')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(ownerUserId, lastSyncedAt, lastErrorCode);
+  int get hashCode =>
+      Object.hash(ownerUserId, lastSyncedAt, lastSyncCursor, lastErrorCode);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is SyncMetadataData &&
           other.ownerUserId == this.ownerUserId &&
           other.lastSyncedAt == this.lastSyncedAt &&
+          other.lastSyncCursor == this.lastSyncCursor &&
           other.lastErrorCode == this.lastErrorCode);
 }
 
 class SyncMetadataCompanion extends UpdateCompanion<SyncMetadataData> {
   final Value<String> ownerUserId;
   final Value<DateTime?> lastSyncedAt;
+  final Value<String?> lastSyncCursor;
   final Value<String?> lastErrorCode;
   final Value<int> rowid;
   const SyncMetadataCompanion({
     this.ownerUserId = const Value.absent(),
     this.lastSyncedAt = const Value.absent(),
+    this.lastSyncCursor = const Value.absent(),
     this.lastErrorCode = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SyncMetadataCompanion.insert({
     required String ownerUserId,
     this.lastSyncedAt = const Value.absent(),
+    this.lastSyncCursor = const Value.absent(),
     this.lastErrorCode = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : ownerUserId = Value(ownerUserId);
   static Insertable<SyncMetadataData> custom({
     Expression<String>? ownerUserId,
     Expression<DateTime>? lastSyncedAt,
+    Expression<String>? lastSyncCursor,
     Expression<String>? lastErrorCode,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (ownerUserId != null) 'owner_user_id': ownerUserId,
       if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (lastSyncCursor != null) 'last_sync_cursor': lastSyncCursor,
       if (lastErrorCode != null) 'last_error_code': lastErrorCode,
       if (rowid != null) 'rowid': rowid,
     });
@@ -3700,12 +3863,14 @@ class SyncMetadataCompanion extends UpdateCompanion<SyncMetadataData> {
   SyncMetadataCompanion copyWith({
     Value<String>? ownerUserId,
     Value<DateTime?>? lastSyncedAt,
+    Value<String?>? lastSyncCursor,
     Value<String?>? lastErrorCode,
     Value<int>? rowid,
   }) {
     return SyncMetadataCompanion(
       ownerUserId: ownerUserId ?? this.ownerUserId,
       lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      lastSyncCursor: lastSyncCursor ?? this.lastSyncCursor,
       lastErrorCode: lastErrorCode ?? this.lastErrorCode,
       rowid: rowid ?? this.rowid,
     );
@@ -3719,6 +3884,9 @@ class SyncMetadataCompanion extends UpdateCompanion<SyncMetadataData> {
     }
     if (lastSyncedAt.present) {
       map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (lastSyncCursor.present) {
+      map['last_sync_cursor'] = Variable<String>(lastSyncCursor.value);
     }
     if (lastErrorCode.present) {
       map['last_error_code'] = Variable<String>(lastErrorCode.value);
@@ -3734,6 +3902,7 @@ class SyncMetadataCompanion extends UpdateCompanion<SyncMetadataData> {
     return (StringBuffer('SyncMetadataCompanion(')
           ..write('ownerUserId: $ownerUserId, ')
           ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('lastSyncCursor: $lastSyncCursor, ')
           ..write('lastErrorCode: $lastErrorCode, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -3778,6 +3947,30 @@ class $CachedGuidesTable extends CachedGuides
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _categorySlugMeta = const VerificationMeta(
+    'categorySlug',
+  );
+  @override
+  late final GeneratedColumn<String> categorySlug = GeneratedColumn<String>(
+    'category_slug',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('android-data-recovery'),
+  );
+  static const VerificationMeta _categoryNameMeta = const VerificationMeta(
+    'categoryName',
+  );
+  @override
+  late final GeneratedColumn<String> categoryName = GeneratedColumn<String>(
+    'category_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('Android Data Recovery'),
+  );
   static const VerificationMeta _titleMeta = const VerificationMeta('title');
   @override
   late final GeneratedColumn<String> title = GeneratedColumn<String>(
@@ -3809,6 +4002,55 @@ class $CachedGuidesTable extends CachedGuides
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _difficultyMeta = const VerificationMeta(
+    'difficulty',
+  );
+  @override
+  late final GeneratedColumn<String> difficulty = GeneratedColumn<String>(
+    'difficulty',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('beginner'),
+  );
+  static const VerificationMeta _estimatedReadMinutesMeta =
+      const VerificationMeta('estimatedReadMinutes');
+  @override
+  late final GeneratedColumn<int> estimatedReadMinutes = GeneratedColumn<int>(
+    'estimated_read_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(4),
+  );
+  static const VerificationMeta _isFeaturedMeta = const VerificationMeta(
+    'isFeatured',
+  );
+  @override
+  late final GeneratedColumn<bool> isFeatured = GeneratedColumn<bool>(
+    'is_featured',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_featured" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _coverImageRefMeta = const VerificationMeta(
+    'coverImageRef',
+  );
+  @override
+  late final GeneratedColumn<String> coverImageRef = GeneratedColumn<String>(
+    'cover_image_ref',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _stepsJsonMeta = const VerificationMeta(
     'stepsJson',
   );
@@ -3819,6 +4061,43 @@ class $CachedGuidesTable extends CachedGuides
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
+  );
+  static const VerificationMeta _warningsJsonMeta = const VerificationMeta(
+    'warningsJson',
+  );
+  @override
+  late final GeneratedColumn<String> warningsJson = GeneratedColumn<String>(
+    'warnings_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _prerequisitesJsonMeta = const VerificationMeta(
+    'prerequisitesJson',
+  );
+  @override
+  late final GeneratedColumn<String> prerequisitesJson =
+      GeneratedColumn<String>(
+        'prerequisites_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('[]'),
+      );
+  static const VerificationMeta _relatedSlugsJsonMeta = const VerificationMeta(
+    'relatedSlugsJson',
+  );
+  @override
+  late final GeneratedColumn<String> relatedSlugsJson = GeneratedColumn<String>(
+    'related_slugs_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
   );
   static const VerificationMeta _androidMinSdkMeta = const VerificationMeta(
     'androidMinSdk',
@@ -3843,6 +4122,45 @@ class $CachedGuidesTable extends CachedGuides
     type: DriftSqlType.int,
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _requestedLanguageMeta = const VerificationMeta(
+    'requestedLanguage',
+  );
+  @override
+  late final GeneratedColumn<String> requestedLanguage =
+      GeneratedColumn<String>(
+        'requested_language',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('en'),
+      );
+  static const VerificationMeta _actualLanguageMeta = const VerificationMeta(
+    'actualLanguage',
+  );
+  @override
+  late final GeneratedColumn<String> actualLanguage = GeneratedColumn<String>(
+    'actual_language',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('en'),
+  );
+  static const VerificationMeta _isFallbackLanguageMeta =
+      const VerificationMeta('isFallbackLanguage');
+  @override
+  late final GeneratedColumn<bool> isFallbackLanguage = GeneratedColumn<bool>(
+    'is_fallback_language',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_fallback_language" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
   );
   static const VerificationMeta _serverUpdatedAtMeta = const VerificationMeta(
     'serverUpdatedAt',
@@ -3872,12 +4190,24 @@ class $CachedGuidesTable extends CachedGuides
     slug,
     serverId,
     platform,
+    categorySlug,
+    categoryName,
     title,
     summary,
     disclaimer,
+    difficulty,
+    estimatedReadMinutes,
+    isFeatured,
+    coverImageRef,
     stepsJson,
+    warningsJson,
+    prerequisitesJson,
+    relatedSlugsJson,
     androidMinSdk,
     sortOrder,
+    requestedLanguage,
+    actualLanguage,
+    isFallbackLanguage,
     serverUpdatedAt,
     cachedAt,
   ];
@@ -3917,6 +4247,24 @@ class $CachedGuidesTable extends CachedGuides
     } else if (isInserting) {
       context.missing(_platformMeta);
     }
+    if (data.containsKey('category_slug')) {
+      context.handle(
+        _categorySlugMeta,
+        categorySlug.isAcceptableOrUnknown(
+          data['category_slug']!,
+          _categorySlugMeta,
+        ),
+      );
+    }
+    if (data.containsKey('category_name')) {
+      context.handle(
+        _categoryNameMeta,
+        categoryName.isAcceptableOrUnknown(
+          data['category_name']!,
+          _categoryNameMeta,
+        ),
+      );
+    }
     if (data.containsKey('title')) {
       context.handle(
         _titleMeta,
@@ -3941,6 +4289,36 @@ class $CachedGuidesTable extends CachedGuides
     } else if (isInserting) {
       context.missing(_disclaimerMeta);
     }
+    if (data.containsKey('difficulty')) {
+      context.handle(
+        _difficultyMeta,
+        difficulty.isAcceptableOrUnknown(data['difficulty']!, _difficultyMeta),
+      );
+    }
+    if (data.containsKey('estimated_read_minutes')) {
+      context.handle(
+        _estimatedReadMinutesMeta,
+        estimatedReadMinutes.isAcceptableOrUnknown(
+          data['estimated_read_minutes']!,
+          _estimatedReadMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_featured')) {
+      context.handle(
+        _isFeaturedMeta,
+        isFeatured.isAcceptableOrUnknown(data['is_featured']!, _isFeaturedMeta),
+      );
+    }
+    if (data.containsKey('cover_image_ref')) {
+      context.handle(
+        _coverImageRefMeta,
+        coverImageRef.isAcceptableOrUnknown(
+          data['cover_image_ref']!,
+          _coverImageRefMeta,
+        ),
+      );
+    }
     if (data.containsKey('steps_json')) {
       context.handle(
         _stepsJsonMeta,
@@ -3948,6 +4326,33 @@ class $CachedGuidesTable extends CachedGuides
       );
     } else if (isInserting) {
       context.missing(_stepsJsonMeta);
+    }
+    if (data.containsKey('warnings_json')) {
+      context.handle(
+        _warningsJsonMeta,
+        warningsJson.isAcceptableOrUnknown(
+          data['warnings_json']!,
+          _warningsJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('prerequisites_json')) {
+      context.handle(
+        _prerequisitesJsonMeta,
+        prerequisitesJson.isAcceptableOrUnknown(
+          data['prerequisites_json']!,
+          _prerequisitesJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('related_slugs_json')) {
+      context.handle(
+        _relatedSlugsJsonMeta,
+        relatedSlugsJson.isAcceptableOrUnknown(
+          data['related_slugs_json']!,
+          _relatedSlugsJsonMeta,
+        ),
+      );
     }
     if (data.containsKey('android_min_sdk')) {
       context.handle(
@@ -3962,6 +4367,33 @@ class $CachedGuidesTable extends CachedGuides
       context.handle(
         _sortOrderMeta,
         sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    if (data.containsKey('requested_language')) {
+      context.handle(
+        _requestedLanguageMeta,
+        requestedLanguage.isAcceptableOrUnknown(
+          data['requested_language']!,
+          _requestedLanguageMeta,
+        ),
+      );
+    }
+    if (data.containsKey('actual_language')) {
+      context.handle(
+        _actualLanguageMeta,
+        actualLanguage.isAcceptableOrUnknown(
+          data['actual_language']!,
+          _actualLanguageMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_fallback_language')) {
+      context.handle(
+        _isFallbackLanguageMeta,
+        isFallbackLanguage.isAcceptableOrUnknown(
+          data['is_fallback_language']!,
+          _isFallbackLanguageMeta,
+        ),
       );
     }
     if (data.containsKey('server_updated_at')) {
@@ -3987,7 +4419,7 @@ class $CachedGuidesTable extends CachedGuides
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {slug};
+  Set<GeneratedColumn> get $primaryKey => {slug, actualLanguage};
   @override
   CachedGuide map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -4004,6 +4436,14 @@ class $CachedGuidesTable extends CachedGuides
         DriftSqlType.string,
         data['${effectivePrefix}platform'],
       )!,
+      categorySlug: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_slug'],
+      )!,
+      categoryName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_name'],
+      )!,
       title: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}title'],
@@ -4016,9 +4456,37 @@ class $CachedGuidesTable extends CachedGuides
         DriftSqlType.string,
         data['${effectivePrefix}disclaimer'],
       )!,
+      difficulty: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}difficulty'],
+      )!,
+      estimatedReadMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}estimated_read_minutes'],
+      )!,
+      isFeatured: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_featured'],
+      )!,
+      coverImageRef: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cover_image_ref'],
+      ),
       stepsJson: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}steps_json'],
+      )!,
+      warningsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}warnings_json'],
+      )!,
+      prerequisitesJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}prerequisites_json'],
+      )!,
+      relatedSlugsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}related_slugs_json'],
       )!,
       androidMinSdk: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
@@ -4027,6 +4495,18 @@ class $CachedGuidesTable extends CachedGuides
       sortOrder: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}sort_order'],
+      )!,
+      requestedLanguage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}requested_language'],
+      )!,
+      actualLanguage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}actual_language'],
+      )!,
+      isFallbackLanguage: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_fallback_language'],
       )!,
       serverUpdatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
@@ -4049,24 +4529,48 @@ class CachedGuide extends DataClass implements Insertable<CachedGuide> {
   final String slug;
   final String serverId;
   final String platform;
+  final String categorySlug;
+  final String categoryName;
   final String title;
   final String summary;
   final String disclaimer;
+  final String difficulty;
+  final int estimatedReadMinutes;
+  final bool isFeatured;
+  final String? coverImageRef;
   final String stepsJson;
+  final String warningsJson;
+  final String prerequisitesJson;
+  final String relatedSlugsJson;
   final int androidMinSdk;
   final int sortOrder;
+  final String requestedLanguage;
+  final String actualLanguage;
+  final bool isFallbackLanguage;
   final DateTime serverUpdatedAt;
   final DateTime cachedAt;
   const CachedGuide({
     required this.slug,
     required this.serverId,
     required this.platform,
+    required this.categorySlug,
+    required this.categoryName,
     required this.title,
     required this.summary,
     required this.disclaimer,
+    required this.difficulty,
+    required this.estimatedReadMinutes,
+    required this.isFeatured,
+    this.coverImageRef,
     required this.stepsJson,
+    required this.warningsJson,
+    required this.prerequisitesJson,
+    required this.relatedSlugsJson,
     required this.androidMinSdk,
     required this.sortOrder,
+    required this.requestedLanguage,
+    required this.actualLanguage,
+    required this.isFallbackLanguage,
     required this.serverUpdatedAt,
     required this.cachedAt,
   });
@@ -4076,12 +4580,26 @@ class CachedGuide extends DataClass implements Insertable<CachedGuide> {
     map['slug'] = Variable<String>(slug);
     map['server_id'] = Variable<String>(serverId);
     map['platform'] = Variable<String>(platform);
+    map['category_slug'] = Variable<String>(categorySlug);
+    map['category_name'] = Variable<String>(categoryName);
     map['title'] = Variable<String>(title);
     map['summary'] = Variable<String>(summary);
     map['disclaimer'] = Variable<String>(disclaimer);
+    map['difficulty'] = Variable<String>(difficulty);
+    map['estimated_read_minutes'] = Variable<int>(estimatedReadMinutes);
+    map['is_featured'] = Variable<bool>(isFeatured);
+    if (!nullToAbsent || coverImageRef != null) {
+      map['cover_image_ref'] = Variable<String>(coverImageRef);
+    }
     map['steps_json'] = Variable<String>(stepsJson);
+    map['warnings_json'] = Variable<String>(warningsJson);
+    map['prerequisites_json'] = Variable<String>(prerequisitesJson);
+    map['related_slugs_json'] = Variable<String>(relatedSlugsJson);
     map['android_min_sdk'] = Variable<int>(androidMinSdk);
     map['sort_order'] = Variable<int>(sortOrder);
+    map['requested_language'] = Variable<String>(requestedLanguage);
+    map['actual_language'] = Variable<String>(actualLanguage);
+    map['is_fallback_language'] = Variable<bool>(isFallbackLanguage);
     map['server_updated_at'] = Variable<DateTime>(serverUpdatedAt);
     map['cached_at'] = Variable<DateTime>(cachedAt);
     return map;
@@ -4092,12 +4610,26 @@ class CachedGuide extends DataClass implements Insertable<CachedGuide> {
       slug: Value(slug),
       serverId: Value(serverId),
       platform: Value(platform),
+      categorySlug: Value(categorySlug),
+      categoryName: Value(categoryName),
       title: Value(title),
       summary: Value(summary),
       disclaimer: Value(disclaimer),
+      difficulty: Value(difficulty),
+      estimatedReadMinutes: Value(estimatedReadMinutes),
+      isFeatured: Value(isFeatured),
+      coverImageRef: coverImageRef == null && nullToAbsent
+          ? const Value.absent()
+          : Value(coverImageRef),
       stepsJson: Value(stepsJson),
+      warningsJson: Value(warningsJson),
+      prerequisitesJson: Value(prerequisitesJson),
+      relatedSlugsJson: Value(relatedSlugsJson),
       androidMinSdk: Value(androidMinSdk),
       sortOrder: Value(sortOrder),
+      requestedLanguage: Value(requestedLanguage),
+      actualLanguage: Value(actualLanguage),
+      isFallbackLanguage: Value(isFallbackLanguage),
       serverUpdatedAt: Value(serverUpdatedAt),
       cachedAt: Value(cachedAt),
     );
@@ -4112,12 +4644,26 @@ class CachedGuide extends DataClass implements Insertable<CachedGuide> {
       slug: serializer.fromJson<String>(json['slug']),
       serverId: serializer.fromJson<String>(json['serverId']),
       platform: serializer.fromJson<String>(json['platform']),
+      categorySlug: serializer.fromJson<String>(json['categorySlug']),
+      categoryName: serializer.fromJson<String>(json['categoryName']),
       title: serializer.fromJson<String>(json['title']),
       summary: serializer.fromJson<String>(json['summary']),
       disclaimer: serializer.fromJson<String>(json['disclaimer']),
+      difficulty: serializer.fromJson<String>(json['difficulty']),
+      estimatedReadMinutes: serializer.fromJson<int>(
+        json['estimatedReadMinutes'],
+      ),
+      isFeatured: serializer.fromJson<bool>(json['isFeatured']),
+      coverImageRef: serializer.fromJson<String?>(json['coverImageRef']),
       stepsJson: serializer.fromJson<String>(json['stepsJson']),
+      warningsJson: serializer.fromJson<String>(json['warningsJson']),
+      prerequisitesJson: serializer.fromJson<String>(json['prerequisitesJson']),
+      relatedSlugsJson: serializer.fromJson<String>(json['relatedSlugsJson']),
       androidMinSdk: serializer.fromJson<int>(json['androidMinSdk']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      requestedLanguage: serializer.fromJson<String>(json['requestedLanguage']),
+      actualLanguage: serializer.fromJson<String>(json['actualLanguage']),
+      isFallbackLanguage: serializer.fromJson<bool>(json['isFallbackLanguage']),
       serverUpdatedAt: serializer.fromJson<DateTime>(json['serverUpdatedAt']),
       cachedAt: serializer.fromJson<DateTime>(json['cachedAt']),
     );
@@ -4129,12 +4675,24 @@ class CachedGuide extends DataClass implements Insertable<CachedGuide> {
       'slug': serializer.toJson<String>(slug),
       'serverId': serializer.toJson<String>(serverId),
       'platform': serializer.toJson<String>(platform),
+      'categorySlug': serializer.toJson<String>(categorySlug),
+      'categoryName': serializer.toJson<String>(categoryName),
       'title': serializer.toJson<String>(title),
       'summary': serializer.toJson<String>(summary),
       'disclaimer': serializer.toJson<String>(disclaimer),
+      'difficulty': serializer.toJson<String>(difficulty),
+      'estimatedReadMinutes': serializer.toJson<int>(estimatedReadMinutes),
+      'isFeatured': serializer.toJson<bool>(isFeatured),
+      'coverImageRef': serializer.toJson<String?>(coverImageRef),
       'stepsJson': serializer.toJson<String>(stepsJson),
+      'warningsJson': serializer.toJson<String>(warningsJson),
+      'prerequisitesJson': serializer.toJson<String>(prerequisitesJson),
+      'relatedSlugsJson': serializer.toJson<String>(relatedSlugsJson),
       'androidMinSdk': serializer.toJson<int>(androidMinSdk),
       'sortOrder': serializer.toJson<int>(sortOrder),
+      'requestedLanguage': serializer.toJson<String>(requestedLanguage),
+      'actualLanguage': serializer.toJson<String>(actualLanguage),
+      'isFallbackLanguage': serializer.toJson<bool>(isFallbackLanguage),
       'serverUpdatedAt': serializer.toJson<DateTime>(serverUpdatedAt),
       'cachedAt': serializer.toJson<DateTime>(cachedAt),
     };
@@ -4144,24 +4702,50 @@ class CachedGuide extends DataClass implements Insertable<CachedGuide> {
     String? slug,
     String? serverId,
     String? platform,
+    String? categorySlug,
+    String? categoryName,
     String? title,
     String? summary,
     String? disclaimer,
+    String? difficulty,
+    int? estimatedReadMinutes,
+    bool? isFeatured,
+    Value<String?> coverImageRef = const Value.absent(),
     String? stepsJson,
+    String? warningsJson,
+    String? prerequisitesJson,
+    String? relatedSlugsJson,
     int? androidMinSdk,
     int? sortOrder,
+    String? requestedLanguage,
+    String? actualLanguage,
+    bool? isFallbackLanguage,
     DateTime? serverUpdatedAt,
     DateTime? cachedAt,
   }) => CachedGuide(
     slug: slug ?? this.slug,
     serverId: serverId ?? this.serverId,
     platform: platform ?? this.platform,
+    categorySlug: categorySlug ?? this.categorySlug,
+    categoryName: categoryName ?? this.categoryName,
     title: title ?? this.title,
     summary: summary ?? this.summary,
     disclaimer: disclaimer ?? this.disclaimer,
+    difficulty: difficulty ?? this.difficulty,
+    estimatedReadMinutes: estimatedReadMinutes ?? this.estimatedReadMinutes,
+    isFeatured: isFeatured ?? this.isFeatured,
+    coverImageRef: coverImageRef.present
+        ? coverImageRef.value
+        : this.coverImageRef,
     stepsJson: stepsJson ?? this.stepsJson,
+    warningsJson: warningsJson ?? this.warningsJson,
+    prerequisitesJson: prerequisitesJson ?? this.prerequisitesJson,
+    relatedSlugsJson: relatedSlugsJson ?? this.relatedSlugsJson,
     androidMinSdk: androidMinSdk ?? this.androidMinSdk,
     sortOrder: sortOrder ?? this.sortOrder,
+    requestedLanguage: requestedLanguage ?? this.requestedLanguage,
+    actualLanguage: actualLanguage ?? this.actualLanguage,
+    isFallbackLanguage: isFallbackLanguage ?? this.isFallbackLanguage,
     serverUpdatedAt: serverUpdatedAt ?? this.serverUpdatedAt,
     cachedAt: cachedAt ?? this.cachedAt,
   );
@@ -4170,16 +4754,52 @@ class CachedGuide extends DataClass implements Insertable<CachedGuide> {
       slug: data.slug.present ? data.slug.value : this.slug,
       serverId: data.serverId.present ? data.serverId.value : this.serverId,
       platform: data.platform.present ? data.platform.value : this.platform,
+      categorySlug: data.categorySlug.present
+          ? data.categorySlug.value
+          : this.categorySlug,
+      categoryName: data.categoryName.present
+          ? data.categoryName.value
+          : this.categoryName,
       title: data.title.present ? data.title.value : this.title,
       summary: data.summary.present ? data.summary.value : this.summary,
       disclaimer: data.disclaimer.present
           ? data.disclaimer.value
           : this.disclaimer,
+      difficulty: data.difficulty.present
+          ? data.difficulty.value
+          : this.difficulty,
+      estimatedReadMinutes: data.estimatedReadMinutes.present
+          ? data.estimatedReadMinutes.value
+          : this.estimatedReadMinutes,
+      isFeatured: data.isFeatured.present
+          ? data.isFeatured.value
+          : this.isFeatured,
+      coverImageRef: data.coverImageRef.present
+          ? data.coverImageRef.value
+          : this.coverImageRef,
       stepsJson: data.stepsJson.present ? data.stepsJson.value : this.stepsJson,
+      warningsJson: data.warningsJson.present
+          ? data.warningsJson.value
+          : this.warningsJson,
+      prerequisitesJson: data.prerequisitesJson.present
+          ? data.prerequisitesJson.value
+          : this.prerequisitesJson,
+      relatedSlugsJson: data.relatedSlugsJson.present
+          ? data.relatedSlugsJson.value
+          : this.relatedSlugsJson,
       androidMinSdk: data.androidMinSdk.present
           ? data.androidMinSdk.value
           : this.androidMinSdk,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      requestedLanguage: data.requestedLanguage.present
+          ? data.requestedLanguage.value
+          : this.requestedLanguage,
+      actualLanguage: data.actualLanguage.present
+          ? data.actualLanguage.value
+          : this.actualLanguage,
+      isFallbackLanguage: data.isFallbackLanguage.present
+          ? data.isFallbackLanguage.value
+          : this.isFallbackLanguage,
       serverUpdatedAt: data.serverUpdatedAt.present
           ? data.serverUpdatedAt.value
           : this.serverUpdatedAt,
@@ -4193,12 +4813,24 @@ class CachedGuide extends DataClass implements Insertable<CachedGuide> {
           ..write('slug: $slug, ')
           ..write('serverId: $serverId, ')
           ..write('platform: $platform, ')
+          ..write('categorySlug: $categorySlug, ')
+          ..write('categoryName: $categoryName, ')
           ..write('title: $title, ')
           ..write('summary: $summary, ')
           ..write('disclaimer: $disclaimer, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('estimatedReadMinutes: $estimatedReadMinutes, ')
+          ..write('isFeatured: $isFeatured, ')
+          ..write('coverImageRef: $coverImageRef, ')
           ..write('stepsJson: $stepsJson, ')
+          ..write('warningsJson: $warningsJson, ')
+          ..write('prerequisitesJson: $prerequisitesJson, ')
+          ..write('relatedSlugsJson: $relatedSlugsJson, ')
           ..write('androidMinSdk: $androidMinSdk, ')
           ..write('sortOrder: $sortOrder, ')
+          ..write('requestedLanguage: $requestedLanguage, ')
+          ..write('actualLanguage: $actualLanguage, ')
+          ..write('isFallbackLanguage: $isFallbackLanguage, ')
           ..write('serverUpdatedAt: $serverUpdatedAt, ')
           ..write('cachedAt: $cachedAt')
           ..write(')'))
@@ -4206,19 +4838,31 @@ class CachedGuide extends DataClass implements Insertable<CachedGuide> {
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     slug,
     serverId,
     platform,
+    categorySlug,
+    categoryName,
     title,
     summary,
     disclaimer,
+    difficulty,
+    estimatedReadMinutes,
+    isFeatured,
+    coverImageRef,
     stepsJson,
+    warningsJson,
+    prerequisitesJson,
+    relatedSlugsJson,
     androidMinSdk,
     sortOrder,
+    requestedLanguage,
+    actualLanguage,
+    isFallbackLanguage,
     serverUpdatedAt,
     cachedAt,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4226,12 +4870,24 @@ class CachedGuide extends DataClass implements Insertable<CachedGuide> {
           other.slug == this.slug &&
           other.serverId == this.serverId &&
           other.platform == this.platform &&
+          other.categorySlug == this.categorySlug &&
+          other.categoryName == this.categoryName &&
           other.title == this.title &&
           other.summary == this.summary &&
           other.disclaimer == this.disclaimer &&
+          other.difficulty == this.difficulty &&
+          other.estimatedReadMinutes == this.estimatedReadMinutes &&
+          other.isFeatured == this.isFeatured &&
+          other.coverImageRef == this.coverImageRef &&
           other.stepsJson == this.stepsJson &&
+          other.warningsJson == this.warningsJson &&
+          other.prerequisitesJson == this.prerequisitesJson &&
+          other.relatedSlugsJson == this.relatedSlugsJson &&
           other.androidMinSdk == this.androidMinSdk &&
           other.sortOrder == this.sortOrder &&
+          other.requestedLanguage == this.requestedLanguage &&
+          other.actualLanguage == this.actualLanguage &&
+          other.isFallbackLanguage == this.isFallbackLanguage &&
           other.serverUpdatedAt == this.serverUpdatedAt &&
           other.cachedAt == this.cachedAt);
 }
@@ -4240,12 +4896,24 @@ class CachedGuidesCompanion extends UpdateCompanion<CachedGuide> {
   final Value<String> slug;
   final Value<String> serverId;
   final Value<String> platform;
+  final Value<String> categorySlug;
+  final Value<String> categoryName;
   final Value<String> title;
   final Value<String> summary;
   final Value<String> disclaimer;
+  final Value<String> difficulty;
+  final Value<int> estimatedReadMinutes;
+  final Value<bool> isFeatured;
+  final Value<String?> coverImageRef;
   final Value<String> stepsJson;
+  final Value<String> warningsJson;
+  final Value<String> prerequisitesJson;
+  final Value<String> relatedSlugsJson;
   final Value<int> androidMinSdk;
   final Value<int> sortOrder;
+  final Value<String> requestedLanguage;
+  final Value<String> actualLanguage;
+  final Value<bool> isFallbackLanguage;
   final Value<DateTime> serverUpdatedAt;
   final Value<DateTime> cachedAt;
   final Value<int> rowid;
@@ -4253,12 +4921,24 @@ class CachedGuidesCompanion extends UpdateCompanion<CachedGuide> {
     this.slug = const Value.absent(),
     this.serverId = const Value.absent(),
     this.platform = const Value.absent(),
+    this.categorySlug = const Value.absent(),
+    this.categoryName = const Value.absent(),
     this.title = const Value.absent(),
     this.summary = const Value.absent(),
     this.disclaimer = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.estimatedReadMinutes = const Value.absent(),
+    this.isFeatured = const Value.absent(),
+    this.coverImageRef = const Value.absent(),
     this.stepsJson = const Value.absent(),
+    this.warningsJson = const Value.absent(),
+    this.prerequisitesJson = const Value.absent(),
+    this.relatedSlugsJson = const Value.absent(),
     this.androidMinSdk = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.requestedLanguage = const Value.absent(),
+    this.actualLanguage = const Value.absent(),
+    this.isFallbackLanguage = const Value.absent(),
     this.serverUpdatedAt = const Value.absent(),
     this.cachedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -4267,12 +4947,24 @@ class CachedGuidesCompanion extends UpdateCompanion<CachedGuide> {
     required String slug,
     required String serverId,
     required String platform,
+    this.categorySlug = const Value.absent(),
+    this.categoryName = const Value.absent(),
     required String title,
     required String summary,
     required String disclaimer,
+    this.difficulty = const Value.absent(),
+    this.estimatedReadMinutes = const Value.absent(),
+    this.isFeatured = const Value.absent(),
+    this.coverImageRef = const Value.absent(),
     required String stepsJson,
+    this.warningsJson = const Value.absent(),
+    this.prerequisitesJson = const Value.absent(),
+    this.relatedSlugsJson = const Value.absent(),
     this.androidMinSdk = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.requestedLanguage = const Value.absent(),
+    this.actualLanguage = const Value.absent(),
+    this.isFallbackLanguage = const Value.absent(),
     required DateTime serverUpdatedAt,
     required DateTime cachedAt,
     this.rowid = const Value.absent(),
@@ -4289,12 +4981,24 @@ class CachedGuidesCompanion extends UpdateCompanion<CachedGuide> {
     Expression<String>? slug,
     Expression<String>? serverId,
     Expression<String>? platform,
+    Expression<String>? categorySlug,
+    Expression<String>? categoryName,
     Expression<String>? title,
     Expression<String>? summary,
     Expression<String>? disclaimer,
+    Expression<String>? difficulty,
+    Expression<int>? estimatedReadMinutes,
+    Expression<bool>? isFeatured,
+    Expression<String>? coverImageRef,
     Expression<String>? stepsJson,
+    Expression<String>? warningsJson,
+    Expression<String>? prerequisitesJson,
+    Expression<String>? relatedSlugsJson,
     Expression<int>? androidMinSdk,
     Expression<int>? sortOrder,
+    Expression<String>? requestedLanguage,
+    Expression<String>? actualLanguage,
+    Expression<bool>? isFallbackLanguage,
     Expression<DateTime>? serverUpdatedAt,
     Expression<DateTime>? cachedAt,
     Expression<int>? rowid,
@@ -4303,12 +5007,26 @@ class CachedGuidesCompanion extends UpdateCompanion<CachedGuide> {
       if (slug != null) 'slug': slug,
       if (serverId != null) 'server_id': serverId,
       if (platform != null) 'platform': platform,
+      if (categorySlug != null) 'category_slug': categorySlug,
+      if (categoryName != null) 'category_name': categoryName,
       if (title != null) 'title': title,
       if (summary != null) 'summary': summary,
       if (disclaimer != null) 'disclaimer': disclaimer,
+      if (difficulty != null) 'difficulty': difficulty,
+      if (estimatedReadMinutes != null)
+        'estimated_read_minutes': estimatedReadMinutes,
+      if (isFeatured != null) 'is_featured': isFeatured,
+      if (coverImageRef != null) 'cover_image_ref': coverImageRef,
       if (stepsJson != null) 'steps_json': stepsJson,
+      if (warningsJson != null) 'warnings_json': warningsJson,
+      if (prerequisitesJson != null) 'prerequisites_json': prerequisitesJson,
+      if (relatedSlugsJson != null) 'related_slugs_json': relatedSlugsJson,
       if (androidMinSdk != null) 'android_min_sdk': androidMinSdk,
       if (sortOrder != null) 'sort_order': sortOrder,
+      if (requestedLanguage != null) 'requested_language': requestedLanguage,
+      if (actualLanguage != null) 'actual_language': actualLanguage,
+      if (isFallbackLanguage != null)
+        'is_fallback_language': isFallbackLanguage,
       if (serverUpdatedAt != null) 'server_updated_at': serverUpdatedAt,
       if (cachedAt != null) 'cached_at': cachedAt,
       if (rowid != null) 'rowid': rowid,
@@ -4319,12 +5037,24 @@ class CachedGuidesCompanion extends UpdateCompanion<CachedGuide> {
     Value<String>? slug,
     Value<String>? serverId,
     Value<String>? platform,
+    Value<String>? categorySlug,
+    Value<String>? categoryName,
     Value<String>? title,
     Value<String>? summary,
     Value<String>? disclaimer,
+    Value<String>? difficulty,
+    Value<int>? estimatedReadMinutes,
+    Value<bool>? isFeatured,
+    Value<String?>? coverImageRef,
     Value<String>? stepsJson,
+    Value<String>? warningsJson,
+    Value<String>? prerequisitesJson,
+    Value<String>? relatedSlugsJson,
     Value<int>? androidMinSdk,
     Value<int>? sortOrder,
+    Value<String>? requestedLanguage,
+    Value<String>? actualLanguage,
+    Value<bool>? isFallbackLanguage,
     Value<DateTime>? serverUpdatedAt,
     Value<DateTime>? cachedAt,
     Value<int>? rowid,
@@ -4333,12 +5063,24 @@ class CachedGuidesCompanion extends UpdateCompanion<CachedGuide> {
       slug: slug ?? this.slug,
       serverId: serverId ?? this.serverId,
       platform: platform ?? this.platform,
+      categorySlug: categorySlug ?? this.categorySlug,
+      categoryName: categoryName ?? this.categoryName,
       title: title ?? this.title,
       summary: summary ?? this.summary,
       disclaimer: disclaimer ?? this.disclaimer,
+      difficulty: difficulty ?? this.difficulty,
+      estimatedReadMinutes: estimatedReadMinutes ?? this.estimatedReadMinutes,
+      isFeatured: isFeatured ?? this.isFeatured,
+      coverImageRef: coverImageRef ?? this.coverImageRef,
       stepsJson: stepsJson ?? this.stepsJson,
+      warningsJson: warningsJson ?? this.warningsJson,
+      prerequisitesJson: prerequisitesJson ?? this.prerequisitesJson,
+      relatedSlugsJson: relatedSlugsJson ?? this.relatedSlugsJson,
       androidMinSdk: androidMinSdk ?? this.androidMinSdk,
       sortOrder: sortOrder ?? this.sortOrder,
+      requestedLanguage: requestedLanguage ?? this.requestedLanguage,
+      actualLanguage: actualLanguage ?? this.actualLanguage,
+      isFallbackLanguage: isFallbackLanguage ?? this.isFallbackLanguage,
       serverUpdatedAt: serverUpdatedAt ?? this.serverUpdatedAt,
       cachedAt: cachedAt ?? this.cachedAt,
       rowid: rowid ?? this.rowid,
@@ -4357,6 +5099,12 @@ class CachedGuidesCompanion extends UpdateCompanion<CachedGuide> {
     if (platform.present) {
       map['platform'] = Variable<String>(platform.value);
     }
+    if (categorySlug.present) {
+      map['category_slug'] = Variable<String>(categorySlug.value);
+    }
+    if (categoryName.present) {
+      map['category_name'] = Variable<String>(categoryName.value);
+    }
     if (title.present) {
       map['title'] = Variable<String>(title.value);
     }
@@ -4366,14 +5114,44 @@ class CachedGuidesCompanion extends UpdateCompanion<CachedGuide> {
     if (disclaimer.present) {
       map['disclaimer'] = Variable<String>(disclaimer.value);
     }
+    if (difficulty.present) {
+      map['difficulty'] = Variable<String>(difficulty.value);
+    }
+    if (estimatedReadMinutes.present) {
+      map['estimated_read_minutes'] = Variable<int>(estimatedReadMinutes.value);
+    }
+    if (isFeatured.present) {
+      map['is_featured'] = Variable<bool>(isFeatured.value);
+    }
+    if (coverImageRef.present) {
+      map['cover_image_ref'] = Variable<String>(coverImageRef.value);
+    }
     if (stepsJson.present) {
       map['steps_json'] = Variable<String>(stepsJson.value);
+    }
+    if (warningsJson.present) {
+      map['warnings_json'] = Variable<String>(warningsJson.value);
+    }
+    if (prerequisitesJson.present) {
+      map['prerequisites_json'] = Variable<String>(prerequisitesJson.value);
+    }
+    if (relatedSlugsJson.present) {
+      map['related_slugs_json'] = Variable<String>(relatedSlugsJson.value);
     }
     if (androidMinSdk.present) {
       map['android_min_sdk'] = Variable<int>(androidMinSdk.value);
     }
     if (sortOrder.present) {
       map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (requestedLanguage.present) {
+      map['requested_language'] = Variable<String>(requestedLanguage.value);
+    }
+    if (actualLanguage.present) {
+      map['actual_language'] = Variable<String>(actualLanguage.value);
+    }
+    if (isFallbackLanguage.present) {
+      map['is_fallback_language'] = Variable<bool>(isFallbackLanguage.value);
     }
     if (serverUpdatedAt.present) {
       map['server_updated_at'] = Variable<DateTime>(serverUpdatedAt.value);
@@ -4393,12 +5171,24 @@ class CachedGuidesCompanion extends UpdateCompanion<CachedGuide> {
           ..write('slug: $slug, ')
           ..write('serverId: $serverId, ')
           ..write('platform: $platform, ')
+          ..write('categorySlug: $categorySlug, ')
+          ..write('categoryName: $categoryName, ')
           ..write('title: $title, ')
           ..write('summary: $summary, ')
           ..write('disclaimer: $disclaimer, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('estimatedReadMinutes: $estimatedReadMinutes, ')
+          ..write('isFeatured: $isFeatured, ')
+          ..write('coverImageRef: $coverImageRef, ')
           ..write('stepsJson: $stepsJson, ')
+          ..write('warningsJson: $warningsJson, ')
+          ..write('prerequisitesJson: $prerequisitesJson, ')
+          ..write('relatedSlugsJson: $relatedSlugsJson, ')
           ..write('androidMinSdk: $androidMinSdk, ')
           ..write('sortOrder: $sortOrder, ')
+          ..write('requestedLanguage: $requestedLanguage, ')
+          ..write('actualLanguage: $actualLanguage, ')
+          ..write('isFallbackLanguage: $isFallbackLanguage, ')
           ..write('serverUpdatedAt: $serverUpdatedAt, ')
           ..write('cachedAt: $cachedAt, ')
           ..write('rowid: $rowid')
@@ -5156,6 +5946,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_cached_guides_platform_sort',
     'CREATE INDEX idx_cached_guides_platform_sort ON cached_guides (platform, sort_order, title)',
   );
+  late final Index idxCachedGuidesLangCatSort = Index(
+    'idx_cached_guides_lang_cat_sort',
+    'CREATE INDEX idx_cached_guides_lang_cat_sort ON cached_guides (actual_language, category_slug, sort_order, title)',
+  );
   late final Index idxGuideBookmarksOwnerCreated = Index(
     'idx_guide_bookmarks_owner_created',
     'CREATE INDEX idx_guide_bookmarks_owner_created ON guide_bookmarks (owner_user_id, created_at)',
@@ -5182,6 +5976,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxSyncOpsOwnerStatusNext,
     idxSyncOpsEntity,
     idxCachedGuidesPlatformSort,
+    idxCachedGuidesLangCatSort,
     idxGuideBookmarksOwnerCreated,
   ];
 }
@@ -6130,6 +6925,7 @@ typedef $$LocalNotesTableCreateCompanionBuilder =
       Value<String> syncStatus,
       Value<bool> isDeleted,
       Value<String?> serverId,
+      Value<int?> serverVersion,
       Value<DateTime?> serverUpdatedAt,
       Value<String?> conflictServerTitle,
       Value<String?> conflictServerContent,
@@ -6149,6 +6945,7 @@ typedef $$LocalNotesTableUpdateCompanionBuilder =
       Value<String> syncStatus,
       Value<bool> isDeleted,
       Value<String?> serverId,
+      Value<int?> serverVersion,
       Value<DateTime?> serverUpdatedAt,
       Value<String?> conflictServerTitle,
       Value<String?> conflictServerContent,
@@ -6205,6 +7002,11 @@ class $$LocalNotesTableFilterComposer
 
   ColumnFilters<String> get serverId => $composableBuilder(
     column: $table.serverId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6293,6 +7095,11 @@ class $$LocalNotesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get serverUpdatedAt => $composableBuilder(
     column: $table.serverUpdatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -6366,6 +7173,11 @@ class $$LocalNotesTableAnnotationComposer
   GeneratedColumn<String> get serverId =>
       $composableBuilder(column: $table.serverId, builder: (column) => column);
 
+  GeneratedColumn<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<DateTime> get serverUpdatedAt => $composableBuilder(
     column: $table.serverUpdatedAt,
     builder: (column) => column,
@@ -6437,6 +7249,7 @@ class $$LocalNotesTableTableManager
                 Value<String> syncStatus = const Value.absent(),
                 Value<bool> isDeleted = const Value.absent(),
                 Value<String?> serverId = const Value.absent(),
+                Value<int?> serverVersion = const Value.absent(),
                 Value<DateTime?> serverUpdatedAt = const Value.absent(),
                 Value<String?> conflictServerTitle = const Value.absent(),
                 Value<String?> conflictServerContent = const Value.absent(),
@@ -6454,6 +7267,7 @@ class $$LocalNotesTableTableManager
                 syncStatus: syncStatus,
                 isDeleted: isDeleted,
                 serverId: serverId,
+                serverVersion: serverVersion,
                 serverUpdatedAt: serverUpdatedAt,
                 conflictServerTitle: conflictServerTitle,
                 conflictServerContent: conflictServerContent,
@@ -6473,6 +7287,7 @@ class $$LocalNotesTableTableManager
                 Value<String> syncStatus = const Value.absent(),
                 Value<bool> isDeleted = const Value.absent(),
                 Value<String?> serverId = const Value.absent(),
+                Value<int?> serverVersion = const Value.absent(),
                 Value<DateTime?> serverUpdatedAt = const Value.absent(),
                 Value<String?> conflictServerTitle = const Value.absent(),
                 Value<String?> conflictServerContent = const Value.absent(),
@@ -6490,6 +7305,7 @@ class $$LocalNotesTableTableManager
                 syncStatus: syncStatus,
                 isDeleted: isDeleted,
                 serverId: serverId,
+                serverVersion: serverVersion,
                 serverUpdatedAt: serverUpdatedAt,
                 conflictServerTitle: conflictServerTitle,
                 conflictServerContent: conflictServerContent,
@@ -6539,6 +7355,7 @@ typedef $$SyncOperationsTableCreateCompanionBuilder =
       required String operationType,
       required String payloadJson,
       required DateTime createdAt,
+      Value<DateTime?> lastAttemptAt,
       Value<int> retryCount,
       Value<DateTime?> nextRetryAt,
       Value<String?> lastErrorCode,
@@ -6554,6 +7371,7 @@ typedef $$SyncOperationsTableUpdateCompanionBuilder =
       Value<String> operationType,
       Value<String> payloadJson,
       Value<DateTime> createdAt,
+      Value<DateTime?> lastAttemptAt,
       Value<int> retryCount,
       Value<DateTime?> nextRetryAt,
       Value<String?> lastErrorCode,
@@ -6602,6 +7420,11 @@ class $$SyncOperationsTableFilterComposer
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastAttemptAt => $composableBuilder(
+    column: $table.lastAttemptAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6670,6 +7493,11 @@ class $$SyncOperationsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get lastAttemptAt => $composableBuilder(
+    column: $table.lastAttemptAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get retryCount => $composableBuilder(
     column: $table.retryCount,
     builder: (column) => ColumnOrderings(column),
@@ -6731,6 +7559,11 @@ class $$SyncOperationsTableAnnotationComposer
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
+  GeneratedColumn<DateTime> get lastAttemptAt => $composableBuilder(
+    column: $table.lastAttemptAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get retryCount => $composableBuilder(
     column: $table.retryCount,
     builder: (column) => column,
@@ -6790,6 +7623,7 @@ class $$SyncOperationsTableTableManager
                 Value<String> operationType = const Value.absent(),
                 Value<String> payloadJson = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime?> lastAttemptAt = const Value.absent(),
                 Value<int> retryCount = const Value.absent(),
                 Value<DateTime?> nextRetryAt = const Value.absent(),
                 Value<String?> lastErrorCode = const Value.absent(),
@@ -6803,6 +7637,7 @@ class $$SyncOperationsTableTableManager
                 operationType: operationType,
                 payloadJson: payloadJson,
                 createdAt: createdAt,
+                lastAttemptAt: lastAttemptAt,
                 retryCount: retryCount,
                 nextRetryAt: nextRetryAt,
                 lastErrorCode: lastErrorCode,
@@ -6818,6 +7653,7 @@ class $$SyncOperationsTableTableManager
                 required String operationType,
                 required String payloadJson,
                 required DateTime createdAt,
+                Value<DateTime?> lastAttemptAt = const Value.absent(),
                 Value<int> retryCount = const Value.absent(),
                 Value<DateTime?> nextRetryAt = const Value.absent(),
                 Value<String?> lastErrorCode = const Value.absent(),
@@ -6831,6 +7667,7 @@ class $$SyncOperationsTableTableManager
                 operationType: operationType,
                 payloadJson: payloadJson,
                 createdAt: createdAt,
+                lastAttemptAt: lastAttemptAt,
                 retryCount: retryCount,
                 nextRetryAt: nextRetryAt,
                 lastErrorCode: lastErrorCode,
@@ -6875,6 +7712,7 @@ typedef $$SyncMetadataTableCreateCompanionBuilder =
     SyncMetadataCompanion Function({
       required String ownerUserId,
       Value<DateTime?> lastSyncedAt,
+      Value<String?> lastSyncCursor,
       Value<String?> lastErrorCode,
       Value<int> rowid,
     });
@@ -6882,6 +7720,7 @@ typedef $$SyncMetadataTableUpdateCompanionBuilder =
     SyncMetadataCompanion Function({
       Value<String> ownerUserId,
       Value<DateTime?> lastSyncedAt,
+      Value<String?> lastSyncCursor,
       Value<String?> lastErrorCode,
       Value<int> rowid,
     });
@@ -6902,6 +7741,11 @@ class $$SyncMetadataTableFilterComposer
 
   ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
     column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastSyncCursor => $composableBuilder(
+    column: $table.lastSyncCursor,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6930,6 +7774,11 @@ class $$SyncMetadataTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get lastSyncCursor => $composableBuilder(
+    column: $table.lastSyncCursor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get lastErrorCode => $composableBuilder(
     column: $table.lastErrorCode,
     builder: (column) => ColumnOrderings(column),
@@ -6952,6 +7801,11 @@ class $$SyncMetadataTableAnnotationComposer
 
   GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
     column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastSyncCursor => $composableBuilder(
+    column: $table.lastSyncCursor,
     builder: (column) => column,
   );
 
@@ -6994,11 +7848,13 @@ class $$SyncMetadataTableTableManager
               ({
                 Value<String> ownerUserId = const Value.absent(),
                 Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<String?> lastSyncCursor = const Value.absent(),
                 Value<String?> lastErrorCode = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SyncMetadataCompanion(
                 ownerUserId: ownerUserId,
                 lastSyncedAt: lastSyncedAt,
+                lastSyncCursor: lastSyncCursor,
                 lastErrorCode: lastErrorCode,
                 rowid: rowid,
               ),
@@ -7006,11 +7862,13 @@ class $$SyncMetadataTableTableManager
               ({
                 required String ownerUserId,
                 Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<String?> lastSyncCursor = const Value.absent(),
                 Value<String?> lastErrorCode = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SyncMetadataCompanion.insert(
                 ownerUserId: ownerUserId,
                 lastSyncedAt: lastSyncedAt,
+                lastSyncCursor: lastSyncCursor,
                 lastErrorCode: lastErrorCode,
                 rowid: rowid,
               ),
@@ -7053,12 +7911,24 @@ typedef $$CachedGuidesTableCreateCompanionBuilder =
       required String slug,
       required String serverId,
       required String platform,
+      Value<String> categorySlug,
+      Value<String> categoryName,
       required String title,
       required String summary,
       required String disclaimer,
+      Value<String> difficulty,
+      Value<int> estimatedReadMinutes,
+      Value<bool> isFeatured,
+      Value<String?> coverImageRef,
       required String stepsJson,
+      Value<String> warningsJson,
+      Value<String> prerequisitesJson,
+      Value<String> relatedSlugsJson,
       Value<int> androidMinSdk,
       Value<int> sortOrder,
+      Value<String> requestedLanguage,
+      Value<String> actualLanguage,
+      Value<bool> isFallbackLanguage,
       required DateTime serverUpdatedAt,
       required DateTime cachedAt,
       Value<int> rowid,
@@ -7068,12 +7938,24 @@ typedef $$CachedGuidesTableUpdateCompanionBuilder =
       Value<String> slug,
       Value<String> serverId,
       Value<String> platform,
+      Value<String> categorySlug,
+      Value<String> categoryName,
       Value<String> title,
       Value<String> summary,
       Value<String> disclaimer,
+      Value<String> difficulty,
+      Value<int> estimatedReadMinutes,
+      Value<bool> isFeatured,
+      Value<String?> coverImageRef,
       Value<String> stepsJson,
+      Value<String> warningsJson,
+      Value<String> prerequisitesJson,
+      Value<String> relatedSlugsJson,
       Value<int> androidMinSdk,
       Value<int> sortOrder,
+      Value<String> requestedLanguage,
+      Value<String> actualLanguage,
+      Value<bool> isFallbackLanguage,
       Value<DateTime> serverUpdatedAt,
       Value<DateTime> cachedAt,
       Value<int> rowid,
@@ -7103,6 +7985,16 @@ class $$CachedGuidesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get categorySlug => $composableBuilder(
+    column: $table.categorySlug,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryName => $composableBuilder(
+    column: $table.categoryName,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get title => $composableBuilder(
     column: $table.title,
     builder: (column) => ColumnFilters(column),
@@ -7118,8 +8010,43 @@ class $$CachedGuidesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get estimatedReadMinutes => $composableBuilder(
+    column: $table.estimatedReadMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isFeatured => $composableBuilder(
+    column: $table.isFeatured,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get coverImageRef => $composableBuilder(
+    column: $table.coverImageRef,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get stepsJson => $composableBuilder(
     column: $table.stepsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get warningsJson => $composableBuilder(
+    column: $table.warningsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get prerequisitesJson => $composableBuilder(
+    column: $table.prerequisitesJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get relatedSlugsJson => $composableBuilder(
+    column: $table.relatedSlugsJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7130,6 +8057,21 @@ class $$CachedGuidesTableFilterComposer
 
   ColumnFilters<int> get sortOrder => $composableBuilder(
     column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get requestedLanguage => $composableBuilder(
+    column: $table.requestedLanguage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get actualLanguage => $composableBuilder(
+    column: $table.actualLanguage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isFallbackLanguage => $composableBuilder(
+    column: $table.isFallbackLanguage,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7168,6 +8110,16 @@ class $$CachedGuidesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get categorySlug => $composableBuilder(
+    column: $table.categorySlug,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryName => $composableBuilder(
+    column: $table.categoryName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get title => $composableBuilder(
     column: $table.title,
     builder: (column) => ColumnOrderings(column),
@@ -7183,8 +8135,43 @@ class $$CachedGuidesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get estimatedReadMinutes => $composableBuilder(
+    column: $table.estimatedReadMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isFeatured => $composableBuilder(
+    column: $table.isFeatured,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get coverImageRef => $composableBuilder(
+    column: $table.coverImageRef,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get stepsJson => $composableBuilder(
     column: $table.stepsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get warningsJson => $composableBuilder(
+    column: $table.warningsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get prerequisitesJson => $composableBuilder(
+    column: $table.prerequisitesJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get relatedSlugsJson => $composableBuilder(
+    column: $table.relatedSlugsJson,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -7195,6 +8182,21 @@ class $$CachedGuidesTableOrderingComposer
 
   ColumnOrderings<int> get sortOrder => $composableBuilder(
     column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get requestedLanguage => $composableBuilder(
+    column: $table.requestedLanguage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get actualLanguage => $composableBuilder(
+    column: $table.actualLanguage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isFallbackLanguage => $composableBuilder(
+    column: $table.isFallbackLanguage,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -7227,6 +8229,16 @@ class $$CachedGuidesTableAnnotationComposer
   GeneratedColumn<String> get platform =>
       $composableBuilder(column: $table.platform, builder: (column) => column);
 
+  GeneratedColumn<String> get categorySlug => $composableBuilder(
+    column: $table.categorySlug,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get categoryName => $composableBuilder(
+    column: $table.categoryName,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get title =>
       $composableBuilder(column: $table.title, builder: (column) => column);
 
@@ -7238,8 +8250,43 @@ class $$CachedGuidesTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get estimatedReadMinutes => $composableBuilder(
+    column: $table.estimatedReadMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isFeatured => $composableBuilder(
+    column: $table.isFeatured,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get coverImageRef => $composableBuilder(
+    column: $table.coverImageRef,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get stepsJson =>
       $composableBuilder(column: $table.stepsJson, builder: (column) => column);
+
+  GeneratedColumn<String> get warningsJson => $composableBuilder(
+    column: $table.warningsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get prerequisitesJson => $composableBuilder(
+    column: $table.prerequisitesJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get relatedSlugsJson => $composableBuilder(
+    column: $table.relatedSlugsJson,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get androidMinSdk => $composableBuilder(
     column: $table.androidMinSdk,
@@ -7248,6 +8295,21 @@ class $$CachedGuidesTableAnnotationComposer
 
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<String> get requestedLanguage => $composableBuilder(
+    column: $table.requestedLanguage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get actualLanguage => $composableBuilder(
+    column: $table.actualLanguage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isFallbackLanguage => $composableBuilder(
+    column: $table.isFallbackLanguage,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get serverUpdatedAt => $composableBuilder(
     column: $table.serverUpdatedAt,
@@ -7292,12 +8354,24 @@ class $$CachedGuidesTableTableManager
                 Value<String> slug = const Value.absent(),
                 Value<String> serverId = const Value.absent(),
                 Value<String> platform = const Value.absent(),
+                Value<String> categorySlug = const Value.absent(),
+                Value<String> categoryName = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<String> summary = const Value.absent(),
                 Value<String> disclaimer = const Value.absent(),
+                Value<String> difficulty = const Value.absent(),
+                Value<int> estimatedReadMinutes = const Value.absent(),
+                Value<bool> isFeatured = const Value.absent(),
+                Value<String?> coverImageRef = const Value.absent(),
                 Value<String> stepsJson = const Value.absent(),
+                Value<String> warningsJson = const Value.absent(),
+                Value<String> prerequisitesJson = const Value.absent(),
+                Value<String> relatedSlugsJson = const Value.absent(),
                 Value<int> androidMinSdk = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String> requestedLanguage = const Value.absent(),
+                Value<String> actualLanguage = const Value.absent(),
+                Value<bool> isFallbackLanguage = const Value.absent(),
                 Value<DateTime> serverUpdatedAt = const Value.absent(),
                 Value<DateTime> cachedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -7305,12 +8379,24 @@ class $$CachedGuidesTableTableManager
                 slug: slug,
                 serverId: serverId,
                 platform: platform,
+                categorySlug: categorySlug,
+                categoryName: categoryName,
                 title: title,
                 summary: summary,
                 disclaimer: disclaimer,
+                difficulty: difficulty,
+                estimatedReadMinutes: estimatedReadMinutes,
+                isFeatured: isFeatured,
+                coverImageRef: coverImageRef,
                 stepsJson: stepsJson,
+                warningsJson: warningsJson,
+                prerequisitesJson: prerequisitesJson,
+                relatedSlugsJson: relatedSlugsJson,
                 androidMinSdk: androidMinSdk,
                 sortOrder: sortOrder,
+                requestedLanguage: requestedLanguage,
+                actualLanguage: actualLanguage,
+                isFallbackLanguage: isFallbackLanguage,
                 serverUpdatedAt: serverUpdatedAt,
                 cachedAt: cachedAt,
                 rowid: rowid,
@@ -7320,12 +8406,24 @@ class $$CachedGuidesTableTableManager
                 required String slug,
                 required String serverId,
                 required String platform,
+                Value<String> categorySlug = const Value.absent(),
+                Value<String> categoryName = const Value.absent(),
                 required String title,
                 required String summary,
                 required String disclaimer,
+                Value<String> difficulty = const Value.absent(),
+                Value<int> estimatedReadMinutes = const Value.absent(),
+                Value<bool> isFeatured = const Value.absent(),
+                Value<String?> coverImageRef = const Value.absent(),
                 required String stepsJson,
+                Value<String> warningsJson = const Value.absent(),
+                Value<String> prerequisitesJson = const Value.absent(),
+                Value<String> relatedSlugsJson = const Value.absent(),
                 Value<int> androidMinSdk = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String> requestedLanguage = const Value.absent(),
+                Value<String> actualLanguage = const Value.absent(),
+                Value<bool> isFallbackLanguage = const Value.absent(),
                 required DateTime serverUpdatedAt,
                 required DateTime cachedAt,
                 Value<int> rowid = const Value.absent(),
@@ -7333,12 +8431,24 @@ class $$CachedGuidesTableTableManager
                 slug: slug,
                 serverId: serverId,
                 platform: platform,
+                categorySlug: categorySlug,
+                categoryName: categoryName,
                 title: title,
                 summary: summary,
                 disclaimer: disclaimer,
+                difficulty: difficulty,
+                estimatedReadMinutes: estimatedReadMinutes,
+                isFeatured: isFeatured,
+                coverImageRef: coverImageRef,
                 stepsJson: stepsJson,
+                warningsJson: warningsJson,
+                prerequisitesJson: prerequisitesJson,
+                relatedSlugsJson: relatedSlugsJson,
                 androidMinSdk: androidMinSdk,
                 sortOrder: sortOrder,
+                requestedLanguage: requestedLanguage,
+                actualLanguage: actualLanguage,
+                isFallbackLanguage: isFallbackLanguage,
                 serverUpdatedAt: serverUpdatedAt,
                 cachedAt: cachedAt,
                 rowid: rowid,

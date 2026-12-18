@@ -346,5 +346,149 @@ void main() {
         );
       },
     );
+
+    test(
+      'caches English and Bengali translations independently and falls back cleanly offline',
+      () async {
+        final db = AppDatabase.inMemory();
+        addTearDown(db.close);
+
+        var offline = false;
+        final adapter = MockHttpClientAdapter((options, _) async {
+          if (offline) {
+            throw DioException.connectionError(
+              requestOptions: options,
+              reason: 'Offline',
+            );
+          }
+          final lang = options.queryParameters['lang']?.toString() ?? 'en';
+          final base = _whatsappGuideJson();
+          if (lang == 'bn') {
+            base['title'] = 'WhatsApp চ্যাট রিস্টোর';
+            base['requested_language'] = 'bn';
+            base['actual_language'] = 'bn';
+          }
+          return _json(base, 200);
+        });
+
+        final repo = GuidesRepositoryImpl(
+          api: GuidesApi(_buildMockDio(adapter)),
+          local: GuidesLocalDataSource(db),
+        );
+
+        final en = await repo.fetchGuideBySlug(
+          'whatsapp-google-drive-restore',
+          languageCode: 'en',
+        );
+        final bn = await repo.fetchGuideBySlug(
+          'whatsapp-google-drive-restore',
+          languageCode: 'bn',
+        );
+        expect(en!.guide.actualLanguage, 'en');
+        expect(bn!.guide.actualLanguage, 'bn');
+        expect(await db.select(db.cachedGuides).get(), hasLength(2));
+
+        // Offline Hindi lookup falls back cleanly to cached English row.
+        offline = true;
+        final fallbackHi = await repo.fetchGuideBySlug(
+          'whatsapp-google-drive-restore',
+          languageCode: 'hi',
+        );
+        expect(fallbackHi, isNotNull);
+        expect(fallbackHi!.isFromCache, isTrue);
+        expect(fallbackHi.guide.actualLanguage, 'en');
+        expect(fallbackHi.guide.isFallbackLanguage, isTrue);
+      },
+    );
+
+    test(
+      'supports pagination (limit + 1) and authenticated remote bookmark/progress sync',
+      () async {
+        final db = AppDatabase.inMemory();
+        addTearDown(db.close);
+        final calls = <String>[];
+
+        final adapter = MockHttpClientAdapter((options, _) async {
+          calls.add('${options.method} ${options.path}');
+          if (options.path == '/guides' && options.method == 'GET') {
+            final limit = (options.queryParameters['limit'] as num?)?.toInt();
+            // Return 2 items when limit=2 (limit=1 + 1 sentinel) -> hasMore=true.
+            if (limit == 2) {
+              return _json([_whatsappGuideJson(), _androidGuideJson()], 200);
+            }
+            return _json([_androidGuideJson()], 200);
+          }
+          if (options.path == '/guides/me/bookmarks') {
+            return _json([
+              {
+                'id': 'bm-1',
+                'guide_slug': 'whatsapp-google-drive-restore',
+                'created_at': '2026-12-18T10:00:00Z',
+              },
+            ], 200);
+          }
+          if (options.path == '/guides/me/progress') {
+            return _json([
+              {
+                'guide_slug': 'whatsapp-google-drive-restore',
+                'completed_steps': [1, 2],
+                'updated_at': '2026-12-18T10:00:00Z',
+              },
+            ], 200);
+          }
+          if (options.path.endsWith('/bookmark')) {
+            return _json({
+              'id': 'bm-2',
+              'guide_slug': 'android-storage-recovery',
+              'created_at': '2026-12-18T12:00:00Z',
+            }, 200);
+          }
+          if (options.path.endsWith('/progress')) {
+            return _json({
+              'guide_slug': 'android-storage-recovery',
+              'completed_steps': [1],
+              'updated_at': '2026-12-18T12:00:00Z',
+            }, 200);
+          }
+          return _json({}, 200);
+        });
+
+        final local = GuidesLocalDataSource(
+          db,
+          readOwnerUserId: () => 'user-1',
+        );
+        final repo = GuidesRepositoryImpl(
+          api: GuidesApi(_buildMockDio(adapter)),
+          local: local,
+          isAuthenticated: () => true,
+        );
+
+        final page1 = await repo.fetchGuides(limit: 1, offset: 0);
+        expect(page1.guides, hasLength(1));
+        expect(page1.hasMore, isTrue);
+
+        await repo.syncUserGuideStateIfAuthenticated();
+        expect(
+          await local.watchBookmarkedSlugs().first,
+          contains('whatsapp-google-drive-restore'),
+        );
+        expect(
+          await local
+              .watchCompletedSteps('whatsapp-google-drive-restore')
+              .first,
+          equals({1, 2}),
+        );
+
+        final stepRes = await repo.toggleStepCompleted(
+          'android-storage-recovery',
+          1,
+        );
+        expect(stepRes, equals({1}));
+        expect(
+          calls,
+          contains('PUT /guides/android-storage-recovery/progress'),
+        );
+      },
+    );
   });
 }

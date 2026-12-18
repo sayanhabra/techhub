@@ -55,6 +55,7 @@ dependencies:
   drift: ^2.36.0
   drift_flutter: ^0.3.1
   connectivity_plus: ^7.3.2
+  gal: ^3.0.2
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +73,8 @@ dev_dependencies:
   json_serializable: ^6.15.2
   freezed: ^4.0.0-dev.3
   drift_dev: ^2.36.0
+  integration_test:
+    sdk: flutter
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

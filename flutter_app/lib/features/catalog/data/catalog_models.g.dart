@@ -125,14 +125,44 @@ _RecoveryGuideDto _$RecoveryGuideDtoFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       slug: json['slug'] as String,
       platform: json['platform'] as String,
+      categorySlug: json['category_slug'] as String? ?? 'android-data-recovery',
+      categoryName: json['category_name'] as String? ?? 'Android Data Recovery',
       title: json['title'] as String,
       summary: json['summary'] as String,
       disclaimer: json['disclaimer'] as String,
+      difficulty: json['difficulty'] as String? ?? 'beginner',
+      estimatedReadMinutes:
+          (json['estimated_read_minutes'] as num?)?.toInt() ?? 4,
+      isFeatured: json['is_featured'] as bool? ?? false,
+      coverImageRef: json['cover_image_ref'] as String?,
       stepsJson: (json['steps_json'] as List<dynamic>)
           .map((e) => GuideStepDto.fromJson(e as Map<String, dynamic>))
           .toList(),
+      warningsJson:
+          (json['warnings_json'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      prerequisitesJson:
+          (json['prerequisites_json'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      relatedSlugsJson:
+          (json['related_slugs_json'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
       androidMinSdk: (json['android_min_sdk'] as num).toInt(),
       sortOrder: (json['sort_order'] as num).toInt(),
+      requestedLanguage: json['requested_language'] as String? ?? 'en',
+      actualLanguage: json['actual_language'] as String? ?? 'en',
+      isFallbackLanguage: json['is_fallback_language'] as bool? ?? false,
+      availableLanguages:
+          (json['available_languages'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>['en'],
       updatedAt: DateTime.parse(json['updated_at'] as String),
     );
 
@@ -141,11 +171,24 @@ Map<String, dynamic> _$RecoveryGuideDtoToJson(_RecoveryGuideDto instance) =>
       'id': instance.id,
       'slug': instance.slug,
       'platform': instance.platform,
+      'category_slug': instance.categorySlug,
+      'category_name': instance.categoryName,
       'title': instance.title,
       'summary': instance.summary,
       'disclaimer': instance.disclaimer,
+      'difficulty': instance.difficulty,
+      'estimated_read_minutes': instance.estimatedReadMinutes,
+      'is_featured': instance.isFeatured,
+      'cover_image_ref': instance.coverImageRef,
       'steps_json': instance.stepsJson,
+      'warnings_json': instance.warningsJson,
+      'prerequisites_json': instance.prerequisitesJson,
+      'related_slugs_json': instance.relatedSlugsJson,
       'android_min_sdk': instance.androidMinSdk,
       'sort_order': instance.sortOrder,
+      'requested_language': instance.requestedLanguage,
+      'actual_language': instance.actualLanguage,
+      'is_fallback_language': instance.isFallbackLanguage,
+      'available_languages': instance.availableLanguages,
       'updated_at': instance.updatedAt.toIso8601String(),
     };

@@ -12,7 +12,7 @@ import 'package:techhub_app/features/guides/presentation/widgets/guide_visuals.d
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
 /// Recovery Guides directory & category view supporting offline Drift caching,
-/// platform filters, debounced search, and per-account bookmarks.
+/// dynamic categories, featured spotlight, debounced search, pagination, and bookmarks.
 class GuidesScreen extends ConsumerStatefulWidget {
   const GuidesScreen({super.key, this.initialPlatform});
 
@@ -31,6 +31,13 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
     super.dispose();
   }
 
+  String _formatDate(DateTime utcTime) {
+    final local = utcTime.toLocal();
+    final hh = local.hour.toString().padLeft(2, '0');
+    final mm = local.minute.toString().padLeft(2, '0');
+    return '${local.year}-${local.month.toString().padLeft(2, '0')}-${local.day.toString().padLeft(2, '0')} $hh:$mm';
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -43,6 +50,9 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
         ref.watch(bookmarkedGuideSlugsProvider).asData?.value ??
         const <String>{};
     final visibleGuides = guidesState.filtered(bookmarkedSlugs);
+    final featuredGuides = !guidesState.hasActiveFilter
+        ? visibleGuides.where((g) => g.isFeatured).toList(growable: false)
+        : const <GuideEntity>[];
 
     final screenTitle = widget.initialPlatform != null
         ? '${l10n.guidesTitle} • ${GuideVisuals.platformLabel(widget.initialPlatform!, l10n)}'
@@ -56,6 +66,7 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final isTablet = constraints.maxWidth >= 720;
+              final categories = guidesState.categories;
 
               return ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -75,7 +86,7 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
 
-                  // Platform Category Chips + Saved Filter
+                  // Categories / Platform Filter Chips + Featured + Saved
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
@@ -84,27 +95,72 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                           label: Text(l10n.allPlatforms),
                           selected:
                               guidesState.selectedPlatform == null &&
+                              guidesState.selectedCategorySlug == null &&
+                              !guidesState.featuredOnly &&
                               !guidesState.bookmarkedOnly,
                           onSelected: (_) =>
-                              ref.read(provider.notifier).selectPlatform(null),
+                              ref.read(provider.notifier).clearFilters(),
                         ),
                         const SizedBox(width: AppSpacing.xs),
-                        for (final platform in GuidePlatform.values) ...[
-                          FilterChip(
-                            avatar: Icon(
-                              GuideVisuals.platformIcon(platform),
-                              size: 16,
+                        if (categories.length > 1 &&
+                            widget.initialPlatform == null)
+                          for (final category in categories) ...[
+                            FilterChip(
+                              label: Text(
+                                '${category.name} (${category.guideCount})',
+                              ),
+                              selected:
+                                  guidesState.selectedCategorySlug ==
+                                  category.slug,
+                              onSelected: (_) => ref
+                                  .read(provider.notifier)
+                                  .selectCategory(
+                                    guidesState.selectedCategorySlug ==
+                                            category.slug
+                                        ? null
+                                        : category.slug,
+                                  ),
                             ),
-                            label: Text(
-                              GuideVisuals.platformLabel(platform, l10n),
+                            const SizedBox(width: AppSpacing.xs),
+                          ]
+                        else
+                          for (final platform in const [
+                            GuidePlatform.whatsapp,
+                            GuidePlatform.googleDrive,
+                            GuidePlatform.photos,
+                            GuidePlatform.android,
+                            GuidePlatform.account,
+                            GuidePlatform.files,
+                            GuidePlatform.backup,
+                            GuidePlatform.privacy,
+                          ]) ...[
+                            FilterChip(
+                              avatar: Icon(
+                                GuideVisuals.platformIcon(platform),
+                                size: 16,
+                              ),
+                              label: Text(
+                                GuideVisuals.platformLabel(platform, l10n),
+                              ),
+                              selected:
+                                  guidesState.selectedPlatform == platform,
+                              onSelected: (_) => ref
+                                  .read(provider.notifier)
+                                  .selectPlatform(platform),
                             ),
-                            selected: guidesState.selectedPlatform == platform,
-                            onSelected: (_) => ref
-                                .read(provider.notifier)
-                                .selectPlatform(platform),
+                            const SizedBox(width: AppSpacing.xs),
+                          ],
+                        FilterChip(
+                          avatar: const Icon(
+                            Icons.star_outline_rounded,
+                            size: 16,
                           ),
-                          const SizedBox(width: AppSpacing.xs),
-                        ],
+                          label: Text(l10n.guideFeaturedOnlyFilter),
+                          selected: guidesState.featuredOnly,
+                          onSelected: (_) =>
+                              ref.read(provider.notifier).toggleFeaturedOnly(),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
                         FilterChip(
                           avatar: const Icon(Icons.bookmark_rounded, size: 16),
                           label: Text(l10n.savedBookmarksFilter),
@@ -135,12 +191,95 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                           ),
                           const SizedBox(width: AppSpacing.xs),
                           Expanded(
-                            child: Text(
-                              l10n.guideCachedOfflineBanner,
-                              style: theme.textTheme.bodySmall,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  l10n.guideCachedOfflineBanner,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                                if (guidesState.lastUpdatedAt != null)
+                                  Text(
+                                    '${l10n.updatedLabel}: ${_formatDate(guidesState.lastUpdatedAt!)}',
+                                    style: theme.textTheme.labelSmall,
+                                  ),
+                              ],
                             ),
                           ),
                         ],
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                  ],
+
+                  if (featuredGuides.isNotEmpty && !guidesState.isLoading) ...[
+                    TechHubSectionHeader(title: l10n.guidesFeaturedTitle),
+                    const SizedBox(height: AppSpacing.xs),
+                    SizedBox(
+                      height: 152,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: featuredGuides.length,
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(width: AppSpacing.sm),
+                        itemBuilder: (context, idx) {
+                          final g = featuredGuides[idx];
+                          final accent = GuideVisuals.platformColor(g.platform);
+                          return SizedBox(
+                            width: 260,
+                            child: TechHubCard(
+                              onTap: () => context.push(
+                                AppRoutes.guideDetailPath(g.slug),
+                              ),
+                              padding: const EdgeInsets.all(AppSpacing.md),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        GuideVisuals.platformIcon(g.platform),
+                                        color: accent,
+                                        size: 20,
+                                      ),
+                                      const SizedBox(width: AppSpacing.xs),
+                                      Expanded(
+                                        child: Text(
+                                          g.categoryName,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(color: accent),
+                                        ),
+                                      ),
+                                      Text(
+                                        l10n.guideReadTime(
+                                          g.estimatedReadMinutes,
+                                        ),
+                                        style: theme.textTheme.labelSmall,
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: AppSpacing.xs),
+                                  Text(
+                                    g.title,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.titleSmall,
+                                  ),
+                                  const Spacer(),
+                                  Text(
+                                    g.summary,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     ),
                     const SizedBox(height: AppSpacing.md),
@@ -213,7 +352,7 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                             crossAxisCount: 2,
                             crossAxisSpacing: AppSpacing.md,
                             mainAxisSpacing: AppSpacing.md,
-                            mainAxisExtent: 224,
+                            mainAxisExtent: 256,
                           ),
                       itemBuilder: (context, index) => _buildCard(
                         context,
@@ -235,6 +374,19 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                       if (i < visibleGuides.length - 1)
                         const SizedBox(height: AppSpacing.sm),
                     ],
+
+                  if (guidesState.hasMore && !guidesState.isLoading) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    TechHubSecondaryButton(
+                      label: guidesState.isLoadingMore
+                          ? l10n.loading
+                          : l10n.guideLoadMore,
+                      isExpanded: true,
+                      onPressed: guidesState.isLoadingMore
+                          ? null
+                          : () => ref.read(provider.notifier).loadMore(),
+                    ),
+                  ],
                 ],
               );
             },

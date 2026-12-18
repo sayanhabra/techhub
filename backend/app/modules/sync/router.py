@@ -1,6 +1,7 @@
 """User sync API routes (favorites, privacy-safe tool history, digital notes)."""
 
 import uuid
+from datetime import datetime
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Path, Query, status
@@ -13,7 +14,9 @@ from app.modules.sync.schemas import (
     FavoriteOut,
     FavoriteUpsertRequest,
     NoteBatchSyncRequest,
+    NoteConflictOut,
     NoteOut,
+    NoteSyncResponse,
     ToolHistoryCreate,
     ToolHistoryOut,
 )
@@ -26,6 +29,7 @@ from app.modules.sync.service import (
     list_notes,
     record_history,
     remove_favorite,
+    sync_notes_optimistic,
     upsert_notes_batch,
 )
 from app.shared.schemas import MessageResponse, PaginatedResponse
@@ -36,10 +40,11 @@ router = APIRouter(prefix="/sync", tags=["User Sync"])
 @router.get("/favorites", response_model=list[FavoriteOut])
 async def get_favorites(
     target_type: str | None = Query(default=None),
+    since: datetime | None = Query(default=None),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> list[FavoriteOut]:
-    rows = await list_favorites(db, current_user, target_type=target_type)
+    rows = await list_favorites(db, current_user, target_type=target_type, since=since)
     return [FavoriteOut.model_validate(r) for r in rows]
 
 
@@ -68,10 +73,11 @@ async def delete_favorite(
 async def get_history(
     limit: int = Query(default=30, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
+    since: datetime | None = Query(default=None),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> PaginatedResponse[ToolHistoryOut]:
-    rows, total = await list_history(db, current_user, limit=limit, offset=offset)
+    rows, total = await list_history(db, current_user, limit=limit, offset=offset, since=since)
     return PaginatedResponse(
         items=[ToolHistoryOut.model_validate(r) for r in rows],
         total=total,
@@ -102,10 +108,11 @@ async def delete_all_history(
 @router.get("/notes", response_model=list[NoteOut])
 async def get_notes(
     include_deleted: bool = Query(default=False),
+    since: datetime | None = Query(default=None),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> list[NoteOut]:
-    rows = await list_notes(db, current_user, include_deleted=include_deleted)
+    rows = await list_notes(db, current_user, include_deleted=include_deleted, since=since)
     return [NoteOut.model_validate(r) for r in rows]
 
 
@@ -117,6 +124,28 @@ async def sync_notes(
 ) -> list[NoteOut]:
     rows = await upsert_notes_batch(db, current_user, payload.notes)
     return [NoteOut.model_validate(r) for r in rows]
+
+
+@router.post("/notes/sync", response_model=NoteSyncResponse)
+async def sync_notes_with_conflicts(
+    payload: NoteBatchSyncRequest,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> NoteSyncResponse:
+    """Optimistic version-checked note batch sync returning both synced items and conflicts."""
+    saved, conflicts, server_time = await sync_notes_optimistic(db, current_user, payload.notes)
+    return NoteSyncResponse(
+        synced=[NoteOut.model_validate(r) for r in saved],
+        conflicts=[
+            NoteConflictOut(
+                client_id=cid,
+                expected_version=exp,
+                server_note=NoteOut.model_validate(srv_note),
+            )
+            for cid, exp, srv_note in conflicts
+        ],
+        server_time=server_time,
+    )
 
 
 @router.delete("/notes/{note_id}", response_model=MessageResponse)

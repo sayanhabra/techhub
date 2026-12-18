@@ -9,7 +9,7 @@ from app.core.database import async_session_factory
 from app.core.security import hash_password
 from app.modules.auth.models import User
 from app.modules.catalog.models import Category, FeatureFlag, Tool
-from app.modules.guides.models import RecoveryGuide
+from app.modules.guides.seed_catalog import seed_multilingual_guides
 from app.modules.users.models import UserPreference
 
 SEED_CATEGORIES = [
@@ -208,48 +208,7 @@ async def run_seed() -> None:
             if existing_flag is None:
                 db.add(FeatureFlag(key=key, is_enabled=enabled, description=desc))
 
-        guide_slug = "whatsapp-google-drive-restore"
-        existing_guide = (
-            await db.execute(select(RecoveryGuide).where(RecoveryGuide.slug == guide_slug))
-        ).scalar_one_or_none()
-        if existing_guide is None:
-            db.add(
-                RecoveryGuide(
-                    slug=guide_slug,
-                    platform="whatsapp",
-                    title="Restore WhatsApp Chats from Google Drive Backup",
-                    summary=(
-                        "Official steps to restore encrypted WhatsApp backups "
-                        "linked to your Google account."
-                    ),
-                    disclaimer=(
-                        "TechHub+ provides educational guidance only. WhatsApp backups require "
-                        "the same phone number and Google account used when the backup was created."
-                    ),
-                    steps_json=[
-                        {
-                            "step_number": 1,
-                            "title": "Verify Google Account",
-                            "instruction": (
-                                "Ensure the device is signed into the Google account "
-                                "holding your backup."
-                            ),
-                            "android_settings_action": "android.settings.SYNC_SETTINGS",
-                        },
-                        {
-                            "step_number": 2,
-                            "title": "Reinstall & Verify Number",
-                            "instruction": (
-                                "Open WhatsApp, verify your phone number, "
-                                "and tap Restore when prompted."
-                            ),
-                            "android_settings_action": None,
-                        },
-                    ],
-                    android_min_sdk=26,
-                    sort_order=1,
-                )
-            )
+        await seed_multilingual_guides(db)
 
         admin_email = os.getenv("SEED_ADMIN_EMAIL")
         admin_password = os.getenv("SEED_ADMIN_PASSWORD")

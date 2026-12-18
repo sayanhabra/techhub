@@ -277,6 +277,54 @@ final class ImageCompressExecutorProvider
 String _$imageCompressExecutorHash() =>
     r'cf41a7d354a7318c69d531846a3c5362dc8d0c64';
 
+@ProviderFor(imageExportService)
+final imageExportServiceProvider = ImageExportServiceProvider._();
+
+final class ImageExportServiceProvider
+    extends
+        $FunctionalProvider<
+          ImageExportService,
+          ImageExportService,
+          ImageExportService
+        >
+    with $Provider<ImageExportService> {
+  ImageExportServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'imageExportServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$imageExportServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<ImageExportService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ImageExportService create(Ref ref) {
+    return imageExportService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ImageExportService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ImageExportService>(value),
+    );
+  }
+}
+
+String _$imageExportServiceHash() =>
+    r'3727c607d9c60e7ad1b15a8f5bcb0017565a91dd';
+
 @ProviderFor(toolRegistry)
 final toolRegistryProvider = ToolRegistryProvider._();
 

@@ -5,7 +5,7 @@ import 'package:techhub_app/features/sync/domain/sync_repository.dart';
 import 'package:techhub_app/features/sync/domain/sync_status.dart';
 
 /// Drift/SQLite implementation of [SyncQueueRepository] enforcing per-account
-/// partitioning, operation collapsing, and rejection of guest writes.
+/// partitioning, operation collapsing, last-attempt auditing, and guest rejection.
 class DriftSyncQueueRepository implements SyncQueueRepository {
   const DriftSyncQueueRepository(this._db);
 
@@ -62,6 +62,7 @@ class DriftSyncQueueRepository implements SyncQueueRepository {
               operationType: operation.operationType.name,
               payloadJson: operation.payloadJson,
               createdAt: operation.createdAt.toUtc(),
+              lastAttemptAt: Value(operation.lastAttemptAt?.toUtc()),
               retryCount: Value(operation.retryCount),
               nextRetryAt: Value(operation.nextRetryAt?.toUtc()),
               lastErrorCode: Value(operation.lastErrorCode),
@@ -125,13 +126,45 @@ class DriftSyncQueueRepository implements SyncQueueRepository {
   }
 
   @override
+  Future<DateTime?> getNextRetryAt(String ownerUserId) async {
+    if (ownerUserId == guestOwnerUserId || ownerUserId.trim().isEmpty) {
+      return null;
+    }
+    final row =
+        await (_db.select(_db.syncOperations)
+              ..where(
+                (t) =>
+                    t.ownerUserId.equals(ownerUserId) &
+                    t.status.equals(SyncOperationStatus.pending.name) &
+                    t.nextRetryAt.isNotNull(),
+              )
+              ..orderBy([(t) => OrderingTerm.asc(t.nextRetryAt)])
+              ..limit(1))
+            .getSingleOrNull();
+    return row?.nextRetryAt;
+  }
+
+  @override
+  Future<String?> getSyncCursor(String ownerUserId) async {
+    if (ownerUserId == guestOwnerUserId || ownerUserId.trim().isEmpty) {
+      return null;
+    }
+    final row = await (_db.select(
+      _db.syncMetadata,
+    )..where((t) => t.ownerUserId.equals(ownerUserId))).getSingleOrNull();
+    return row?.lastSyncCursor;
+  }
+
+  @override
   Future<void> markInProgress(List<String> operationIds) async {
     if (operationIds.isEmpty) return;
+    final now = DateTime.now().toUtc();
     await (_db.update(
       _db.syncOperations,
     )..where((t) => t.operationId.isIn(operationIds))).write(
       SyncOperationsCompanion(
         status: Value(SyncOperationStatus.inProgress.name),
+        lastAttemptAt: Value(now),
       ),
     );
   }
@@ -151,11 +184,13 @@ class DriftSyncQueueRepository implements SyncQueueRepository {
     required DateTime nextRetryAt,
     required String errorCode,
   }) async {
+    final now = DateTime.now().toUtc();
     await (_db.update(
       _db.syncOperations,
     )..where((t) => t.operationId.equals(operationId))).write(
       SyncOperationsCompanion(
         status: Value(SyncOperationStatus.pending.name),
+        lastAttemptAt: Value(now),
         retryCount: Value(nextRetryCount),
         nextRetryAt: Value(nextRetryAt.toUtc()),
         lastErrorCode: Value(errorCode),
@@ -168,11 +203,13 @@ class DriftSyncQueueRepository implements SyncQueueRepository {
     required String operationId,
     required String errorCode,
   }) async {
+    final now = DateTime.now().toUtc();
     await (_db.update(
       _db.syncOperations,
     )..where((t) => t.operationId.equals(operationId))).write(
       SyncOperationsCompanion(
         status: Value(SyncOperationStatus.failedPermanent.name),
+        lastAttemptAt: Value(now),
         lastErrorCode: Value(errorCode),
       ),
     );
@@ -249,6 +286,7 @@ class DriftSyncQueueRepository implements SyncQueueRepository {
   Future<void> recordSyncMetadata({
     required String ownerUserId,
     DateTime? lastSyncedAt,
+    String? lastSyncCursor,
     String? lastErrorCode,
     bool clearError = false,
   }) async {
@@ -265,6 +303,7 @@ class DriftSyncQueueRepository implements SyncQueueRepository {
               lastSyncedAt: Value(
                 lastSyncedAt?.toUtc() ?? existing?.lastSyncedAt,
               ),
+              lastSyncCursor: Value(lastSyncCursor ?? existing?.lastSyncCursor),
               lastErrorCode: Value(
                 clearError ? null : (lastErrorCode ?? existing?.lastErrorCode),
               ),
@@ -306,6 +345,7 @@ class DriftSyncQueueRepository implements SyncQueueRepository {
       failedCount: failedCount,
       conflictCount: conflicts.length,
       lastSyncedAt: meta?.lastSyncedAt,
+      lastSyncCursor: meta?.lastSyncCursor,
       lastErrorCode: meta?.lastErrorCode,
     );
   }
@@ -319,6 +359,7 @@ class DriftSyncQueueRepository implements SyncQueueRepository {
       operationType: SyncOperationType.fromStorage(row.operationType),
       payloadJson: row.payloadJson,
       createdAt: row.createdAt,
+      lastAttemptAt: row.lastAttemptAt,
       retryCount: row.retryCount,
       nextRetryAt: row.nextRetryAt,
       lastErrorCode: row.lastErrorCode,

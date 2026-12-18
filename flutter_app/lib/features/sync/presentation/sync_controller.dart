@@ -1,19 +1,23 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:techhub_app/core/localization/locale_controller.dart';
 import 'package:techhub_app/core/network/network_providers.dart';
 import 'package:techhub_app/core/storage/app_database.dart'
     show guestOwnerUserId;
 import 'package:techhub_app/core/storage/database_providers.dart';
+import 'package:techhub_app/core/theme/theme_controller.dart';
 import 'package:techhub_app/features/auth/domain/auth_state.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
 import 'package:techhub_app/features/sync/data/connectivity_monitor.dart';
 import 'package:techhub_app/features/sync/data/sync_engine.dart';
 import 'package:techhub_app/features/sync/data/sync_queue_repository.dart';
+import 'package:techhub_app/features/sync/domain/sync_operation.dart';
 import 'package:techhub_app/features/sync/domain/sync_repository.dart';
 import 'package:techhub_app/features/sync/domain/sync_status.dart';
 
@@ -53,6 +57,14 @@ SyncEngine syncEngine(Ref ref) {
     readActiveOwnerUserId: () => ref.read(activeOwnerUserIdProvider),
     readCatalogBootstrap: () =>
         ref.read(catalogBootstrapControllerProvider).asData?.value,
+    onRemotePreferencesPulled: (remote) async {
+      if (!ref.mounted) return;
+      final syncNotifier = ref.read(syncControllerProvider.notifier);
+      await syncNotifier.applyRemotePreferences(
+        themeMode: remote.themeMode,
+        languageCode: remote.languageCode,
+      );
+    },
   );
 }
 
@@ -60,6 +72,8 @@ SyncEngine syncEngine(Ref ref) {
 class SyncController extends _$SyncController {
   bool _isSyncing = false;
   bool _isOnline = true;
+  bool _suppressPreferenceEnqueue = false;
+  Timer? _retryTimer;
   SyncCycleOutcome? _lastOutcome;
   SyncQueueSummary _latestSummary = const SyncQueueSummary(
     pendingCount: 0,
@@ -75,6 +89,8 @@ class SyncController extends _$SyncController {
 
     _isSyncing = false;
     _lastOutcome = null;
+    _retryTimer?.cancel();
+    _retryTimer = null;
     _latestSummary = const SyncQueueSummary(
       pendingCount: 0,
       failedCount: 0,
@@ -113,6 +129,23 @@ class SyncController extends _$SyncController {
           _isOnline &&
           !_isSyncing) {
         unawaited(syncNow());
+      } else if (summary.pendingCount > 0 && authState.isAuthenticated) {
+        unawaited(_scheduleNextDeferredRetry(owner));
+      }
+    });
+
+    ref.listen<ThemeMode>(themeControllerProvider, (prev, next) {
+      if (prev != next && !_suppressPreferenceEnqueue) {
+        unawaited(_enqueuePreferenceChange(owner, themeMode: next.name));
+      }
+    });
+
+    ref.listen<Locale>(localeControllerProvider, (prev, next) {
+      if (prev?.languageCode != next.languageCode &&
+          !_suppressPreferenceEnqueue) {
+        unawaited(
+          _enqueuePreferenceChange(owner, languageCode: next.languageCode),
+        );
       }
     });
 
@@ -125,6 +158,7 @@ class SyncController extends _$SyncController {
     );
 
     ref.onDispose(() {
+      _retryTimer?.cancel();
       connectivitySub.cancel();
       queueSummarySub.cancel();
       lifecycleListener.dispose();
@@ -139,6 +173,90 @@ class SyncController extends _$SyncController {
     }
 
     return _deriveState(authState);
+  }
+
+  Future<void> _enqueuePreferenceChange(
+    String owner, {
+    String? themeMode,
+    String? languageCode,
+  }) async {
+    if (owner == guestOwnerUserId || owner.trim().isEmpty || !ref.mounted) {
+      return;
+    }
+    final activeTheme = themeMode ?? ref.read(themeControllerProvider).name;
+    final activeLang =
+        languageCode ?? ref.read(localeControllerProvider).languageCode;
+    await ref
+        .read(syncQueueRepositoryProvider)
+        .enqueueOperation(
+          SyncOperationRecord(
+            operationId: SyncUuid.v4(),
+            ownerUserId: owner,
+            entityType: SyncEntityType.preference,
+            entityId: 'user-preferences',
+            operationType: SyncOperationType.update,
+            payloadJson: jsonEncode({
+              'theme_mode': activeTheme,
+              'language_code': activeLang,
+            }),
+            createdAt: DateTime.now().toUtc(),
+            retryCount: 0,
+            status: SyncOperationStatus.pending,
+          ),
+        );
+  }
+
+  /// Applies server preferences safely without triggering a redundant outgoing sync op.
+  Future<void> applyRemotePreferences({
+    required String themeMode,
+    required String languageCode,
+  }) async {
+    if (!ref.mounted) return;
+    _suppressPreferenceEnqueue = true;
+    try {
+      final parsedTheme = switch (themeMode) {
+        'light' => ThemeMode.light,
+        'dark' => ThemeMode.dark,
+        _ => ThemeMode.system,
+      };
+      await ref
+          .read(themeControllerProvider.notifier)
+          .setThemeMode(parsedTheme);
+      await ref
+          .read(localeControllerProvider.notifier)
+          .setLocale(Locale(languageCode));
+    } finally {
+      _suppressPreferenceEnqueue = false;
+    }
+  }
+
+  Future<void> _scheduleNextDeferredRetry(String owner) async {
+    if (!ref.mounted) return;
+    final nextRetry = await ref
+        .read(syncQueueRepositoryProvider)
+        .getNextRetryAt(owner);
+    if (!ref.mounted || nextRetry == null) return;
+
+    final delay = nextRetry.toUtc().difference(DateTime.now().toUtc());
+    _retryTimer?.cancel();
+    if (delay <= Duration.zero) {
+      if (_isOnline && !_isSyncing) {
+        unawaited(syncNow());
+      }
+      return;
+    }
+    // Cap active timer safely to avoid excessive wait scheduling in tests/idle sessions.
+    final clampedDelay = delay > const Duration(minutes: 10)
+        ? const Duration(minutes: 10)
+        : delay;
+    _retryTimer = Timer(clampedDelay, () {
+      if (ref.mounted &&
+          ref.read(authControllerProvider).isAuthenticated &&
+          _isOnline &&
+          !_isSyncing) {
+        unawaited(syncNow());
+      }
+    });
   }
 
   Future<SyncCycleOutcome> syncNow({
@@ -158,6 +276,8 @@ class SyncController extends _$SyncController {
       return ref.read(syncEngineProvider).synchronize();
     }
 
+    _retryTimer?.cancel();
+    _retryTimer = null;
     _isSyncing = true;
     _lastOutcome = null;
     _recomputeState();
@@ -170,6 +290,9 @@ class SyncController extends _$SyncController {
       _isSyncing = false;
       _lastOutcome = outcome;
       _recomputeState(lastOutcome: outcome);
+      if (outcome.status == SyncCycleStatus.partialFailure) {
+        unawaited(_scheduleNextDeferredRetry(authState.user!.id));
+      }
       return outcome;
     } catch (_) {
       _isSyncing = false;

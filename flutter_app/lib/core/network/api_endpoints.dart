@@ -26,10 +26,17 @@ abstract final class ApiEndpoints {
   static const String syncHistory = '/sync/history';
   static const String syncNotes = '/sync/notes';
   static const String syncNotesBatch = '/sync/notes/batch';
+  static const String syncNotesSync = '/sync/notes/sync';
 
   // Recovery Guides (/api/v1/guides)
   static const String guides = '/guides';
+  static const String guidesCategories = '/guides/categories';
+  static const String guidesBrowse = '/guides/browse';
+  static const String guidesMyBookmarks = '/guides/me/bookmarks';
+  static const String guidesMyProgress = '/guides/me/progress';
   static const String guideBySlug = '/guides/{slug}';
+  static const String guideBookmark = '/guides/{slug}/bookmark';
+  static const String guideProgress = '/guides/{slug}/progress';
 
   // Entertainment Media (/api/v1/media)
   static const String mediaCategories = '/media/categories';

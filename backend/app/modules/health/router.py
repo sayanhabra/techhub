@@ -1,5 +1,7 @@
 """Liveness and readiness probe endpoints."""
 
+import logging
+
 from fastapi import APIRouter, Depends, status
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
@@ -8,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import get_settings
 from app.core.database import get_db
 
+logger = logging.getLogger("techhub.health")
 router = APIRouter(tags=["Health"])
 
 
@@ -32,7 +35,8 @@ async def readiness(db: AsyncSession = Depends(get_db)) -> JSONResponse:
             status_code=status.HTTP_200_OK,
             content={"status": "ready", "database": "connected"},
         )
-    except Exception:
+    except Exception as exc:
+        logger.warning("Readiness database check failed: %s", type(exc).__name__)
         return JSONResponse(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             content={"status": "degraded", "database": "unreachable"},

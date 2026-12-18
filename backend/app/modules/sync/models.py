@@ -43,13 +43,17 @@ class ToolHistory(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """Privacy-first tool activity log storing metadata only (never personal files/content)."""
 
     __tablename__ = "tool_history"
-    __table_args__ = (Index("ix_tool_history_user_created", "user_id", "created_at"),)
+    __table_args__ = (
+        UniqueConstraint("user_id", "client_op_id", name="uq_tool_history_user_client_op"),
+        Index("ix_tool_history_user_created", "user_id", "created_at"),
+    )
 
     user_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
+    client_op_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     tool_slug: Mapped[str] = mapped_column(String(80), nullable=False, index=True)
     action_label: Mapped[str] = mapped_column(String(120), nullable=False)
     file_count: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
@@ -80,3 +84,4 @@ class Note(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     is_pinned: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     is_archived: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     is_deleted: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)

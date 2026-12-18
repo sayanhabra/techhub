@@ -550,5 +550,77 @@ void main() {
         );
       },
     );
+
+    testWidgets(
+      'displays featured spotlight, prerequisites, warnings, related guides, and fallback badge',
+      (tester) async {
+        final richGuides = [
+          {
+            ..._sampleGuides.first,
+            'category_slug': 'whatsapp-recovery',
+            'category_name': 'WhatsApp Recovery',
+            'difficulty': 'beginner',
+            'estimated_read_minutes': 4,
+            'is_featured': true,
+            'prerequisites_json': ['Same Google account signed in'],
+            'warnings_json': ['Never share your OTP'],
+            'related_slugs_json': ['android-storage-recovery'],
+            'requested_language': 'bn',
+            'actual_language': 'en',
+            'is_fallback_language': true,
+          },
+          {
+            ..._sampleGuides.last,
+            'category_slug': 'android-data-recovery',
+            'category_name': 'Android Data Recovery',
+            'difficulty': 'intermediate',
+            'estimated_read_minutes': 5,
+            'is_featured': false,
+          },
+        ];
+
+        final adapter = MockHttpClientAdapter((options, _) async {
+          if (options.path == '/guides') {
+            final cat = options.queryParameters['category'];
+            final filtered = cat == null
+                ? richGuides
+                : richGuides.where((g) => g['category_slug'] == cat).toList();
+            return _json(filtered, 200);
+          }
+          if (options.path == '/guides/whatsapp-google-drive-restore') {
+            return _json(richGuides.first, 200);
+          }
+          return _json(richGuides.last, 200);
+        });
+
+        await _pumpGuidesApp(tester, adapter: adapter);
+
+        // Featured spotlight + dynamic category chips appear.
+        expect(find.text('Featured Guides'), findsOneWidget);
+        expect(find.text('WhatsApp Recovery (1)'), findsOneWidget);
+        expect(find.text('Android Data Recovery (1)'), findsOneWidget);
+        expect(find.text('4 min read'), findsWidgets);
+
+        // Open first guide and verify prerequisites, warnings, related guide, and fallback chip.
+        await tester.tap(
+          find.text('Restore WhatsApp Chats from Google Drive').last,
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Prerequisites'), findsOneWidget);
+        expect(find.text('Same Google account signed in'), findsOneWidget);
+        expect(find.text('Safety Warnings'), findsOneWidget);
+        expect(find.text('Never share your OTP'), findsOneWidget);
+        expect(find.text('Showing English content'), findsOneWidget);
+
+        await tester.scrollUntilVisible(
+          find.text('android-storage-recovery'),
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(find.text('Related Guides'), findsOneWidget);
+        expect(find.text('android-storage-recovery'), findsOneWidget);
+      },
+    );
   });
 }

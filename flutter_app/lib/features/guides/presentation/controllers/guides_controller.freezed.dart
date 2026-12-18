@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GuidesListState {
 
- List<GuideEntity> get guides; GuidePlatform? get selectedPlatform; String get searchQuery; bool get bookmarkedOnly; bool get isLoading; bool get isFromCache; DateTime? get lastUpdatedAt; ApiException? get error;
+ List<GuideEntity> get guides; List<GuideCategoryEntity> get categories; GuidePlatform? get selectedPlatform; String? get selectedCategorySlug; String get searchQuery; bool get featuredOnly; bool get bookmarkedOnly; String get sortBy; bool get isLoading; bool get isLoadingMore; bool get hasMore; int get total; bool get isFromCache; DateTime? get lastUpdatedAt; ApiException? get error;
 /// Create a copy of GuidesListState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +26,16 @@ $GuidesListStateCopyWith<GuidesListState> get copyWith => _$GuidesListStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GuidesListState&&const DeepCollectionEquality().equals(other.guides, guides)&&(identical(other.selectedPlatform, selectedPlatform) || other.selectedPlatform == selectedPlatform)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&(identical(other.bookmarkedOnly, bookmarkedOnly) || other.bookmarkedOnly == bookmarkedOnly)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isFromCache, isFromCache) || other.isFromCache == isFromCache)&&(identical(other.lastUpdatedAt, lastUpdatedAt) || other.lastUpdatedAt == lastUpdatedAt)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GuidesListState&&const DeepCollectionEquality().equals(other.guides, guides)&&const DeepCollectionEquality().equals(other.categories, categories)&&(identical(other.selectedPlatform, selectedPlatform) || other.selectedPlatform == selectedPlatform)&&(identical(other.selectedCategorySlug, selectedCategorySlug) || other.selectedCategorySlug == selectedCategorySlug)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&(identical(other.featuredOnly, featuredOnly) || other.featuredOnly == featuredOnly)&&(identical(other.bookmarkedOnly, bookmarkedOnly) || other.bookmarkedOnly == bookmarkedOnly)&&(identical(other.sortBy, sortBy) || other.sortBy == sortBy)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.total, total) || other.total == total)&&(identical(other.isFromCache, isFromCache) || other.isFromCache == isFromCache)&&(identical(other.lastUpdatedAt, lastUpdatedAt) || other.lastUpdatedAt == lastUpdatedAt)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(guides),selectedPlatform,searchQuery,bookmarkedOnly,isLoading,isFromCache,lastUpdatedAt,error);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(guides),const DeepCollectionEquality().hash(categories),selectedPlatform,selectedCategorySlug,searchQuery,featuredOnly,bookmarkedOnly,sortBy,isLoading,isLoadingMore,hasMore,total,isFromCache,lastUpdatedAt,error);
 
 @override
 String toString() {
-  return 'GuidesListState(guides: $guides, selectedPlatform: $selectedPlatform, searchQuery: $searchQuery, bookmarkedOnly: $bookmarkedOnly, isLoading: $isLoading, isFromCache: $isFromCache, lastUpdatedAt: $lastUpdatedAt, error: $error)';
+  return 'GuidesListState(guides: $guides, categories: $categories, selectedPlatform: $selectedPlatform, selectedCategorySlug: $selectedCategorySlug, searchQuery: $searchQuery, featuredOnly: $featuredOnly, bookmarkedOnly: $bookmarkedOnly, sortBy: $sortBy, isLoading: $isLoading, isLoadingMore: $isLoadingMore, hasMore: $hasMore, total: $total, isFromCache: $isFromCache, lastUpdatedAt: $lastUpdatedAt, error: $error)';
 }
 
 
@@ -46,7 +46,7 @@ abstract mixin class $GuidesListStateCopyWith<$Res>  {
   factory $GuidesListStateCopyWith(GuidesListState value, $Res Function(GuidesListState) _then) = _$GuidesListStateCopyWithImpl;
 @useResult
 $Res call({
- List<GuideEntity> guides, GuidePlatform? selectedPlatform, String searchQuery, bool bookmarkedOnly, bool isLoading, bool isFromCache, DateTime? lastUpdatedAt, ApiException? error
+ List<GuideEntity> guides, List<GuideCategoryEntity> categories, GuidePlatform? selectedPlatform, String? selectedCategorySlug, String searchQuery, bool featuredOnly, bool bookmarkedOnly, String sortBy, bool isLoading, bool isLoadingMore, bool hasMore, int total, bool isFromCache, DateTime? lastUpdatedAt, ApiException? error
 });
 
 
@@ -63,14 +63,21 @@ class _$GuidesListStateCopyWithImpl<$Res>
 
 /// Create a copy of GuidesListState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? guides = null,Object? selectedPlatform = freezed,Object? searchQuery = null,Object? bookmarkedOnly = null,Object? isLoading = null,Object? isFromCache = null,Object? lastUpdatedAt = freezed,Object? error = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? guides = null,Object? categories = null,Object? selectedPlatform = freezed,Object? selectedCategorySlug = freezed,Object? searchQuery = null,Object? featuredOnly = null,Object? bookmarkedOnly = null,Object? sortBy = null,Object? isLoading = null,Object? isLoadingMore = null,Object? hasMore = null,Object? total = null,Object? isFromCache = null,Object? lastUpdatedAt = freezed,Object? error = freezed,}) {
   return _then(GuidesListState(
 guides: null == guides ? _self.guides : guides // ignore: cast_nullable_to_non_nullable
-as List<GuideEntity>,selectedPlatform: freezed == selectedPlatform ? _self.selectedPlatform : selectedPlatform // ignore: cast_nullable_to_non_nullable
-as GuidePlatform?,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
-as String,bookmarkedOnly: null == bookmarkedOnly ? _self.bookmarkedOnly : bookmarkedOnly // ignore: cast_nullable_to_non_nullable
-as bool,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,isFromCache: null == isFromCache ? _self.isFromCache : isFromCache // ignore: cast_nullable_to_non_nullable
+as List<GuideEntity>,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
+as List<GuideCategoryEntity>,selectedPlatform: freezed == selectedPlatform ? _self.selectedPlatform : selectedPlatform // ignore: cast_nullable_to_non_nullable
+as GuidePlatform?,selectedCategorySlug: freezed == selectedCategorySlug ? _self.selectedCategorySlug : selectedCategorySlug // ignore: cast_nullable_to_non_nullable
+as String?,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
+as String,featuredOnly: null == featuredOnly ? _self.featuredOnly : featuredOnly // ignore: cast_nullable_to_non_nullable
+as bool,bookmarkedOnly: null == bookmarkedOnly ? _self.bookmarkedOnly : bookmarkedOnly // ignore: cast_nullable_to_non_nullable
+as bool,sortBy: null == sortBy ? _self.sortBy : sortBy // ignore: cast_nullable_to_non_nullable
+as String,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
+as bool,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
+as int,isFromCache: null == isFromCache ? _self.isFromCache : isFromCache // ignore: cast_nullable_to_non_nullable
 as bool,lastUpdatedAt: freezed == lastUpdatedAt ? _self.lastUpdatedAt : lastUpdatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as ApiException?,
@@ -158,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<GuideEntity> guides,  GuidePlatform? selectedPlatform,  String searchQuery,  bool bookmarkedOnly,  bool isLoading,  bool isFromCache,  DateTime? lastUpdatedAt,  ApiException? error)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<GuideEntity> guides,  List<GuideCategoryEntity> categories,  GuidePlatform? selectedPlatform,  String? selectedCategorySlug,  String searchQuery,  bool featuredOnly,  bool bookmarkedOnly,  String sortBy,  bool isLoading,  bool isLoadingMore,  bool hasMore,  int total,  bool isFromCache,  DateTime? lastUpdatedAt,  ApiException? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GuidesListState() when $default != null:
-return $default(_that.guides,_that.selectedPlatform,_that.searchQuery,_that.bookmarkedOnly,_that.isLoading,_that.isFromCache,_that.lastUpdatedAt,_that.error);case _:
+return $default(_that.guides,_that.categories,_that.selectedPlatform,_that.selectedCategorySlug,_that.searchQuery,_that.featuredOnly,_that.bookmarkedOnly,_that.sortBy,_that.isLoading,_that.isLoadingMore,_that.hasMore,_that.total,_that.isFromCache,_that.lastUpdatedAt,_that.error);case _:
   return orElse();
 
 }
@@ -179,10 +186,10 @@ return $default(_that.guides,_that.selectedPlatform,_that.searchQuery,_that.book
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<GuideEntity> guides,  GuidePlatform? selectedPlatform,  String searchQuery,  bool bookmarkedOnly,  bool isLoading,  bool isFromCache,  DateTime? lastUpdatedAt,  ApiException? error)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<GuideEntity> guides,  List<GuideCategoryEntity> categories,  GuidePlatform? selectedPlatform,  String? selectedCategorySlug,  String searchQuery,  bool featuredOnly,  bool bookmarkedOnly,  String sortBy,  bool isLoading,  bool isLoadingMore,  bool hasMore,  int total,  bool isFromCache,  DateTime? lastUpdatedAt,  ApiException? error)  $default,) {final _that = this;
 switch (_that) {
 case _GuidesListState():
-return $default(_that.guides,_that.selectedPlatform,_that.searchQuery,_that.bookmarkedOnly,_that.isLoading,_that.isFromCache,_that.lastUpdatedAt,_that.error);case _:
+return $default(_that.guides,_that.categories,_that.selectedPlatform,_that.selectedCategorySlug,_that.searchQuery,_that.featuredOnly,_that.bookmarkedOnly,_that.sortBy,_that.isLoading,_that.isLoadingMore,_that.hasMore,_that.total,_that.isFromCache,_that.lastUpdatedAt,_that.error);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +206,10 @@ return $default(_that.guides,_that.selectedPlatform,_that.searchQuery,_that.book
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<GuideEntity> guides,  GuidePlatform? selectedPlatform,  String searchQuery,  bool bookmarkedOnly,  bool isLoading,  bool isFromCache,  DateTime? lastUpdatedAt,  ApiException? error)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<GuideEntity> guides,  List<GuideCategoryEntity> categories,  GuidePlatform? selectedPlatform,  String? selectedCategorySlug,  String searchQuery,  bool featuredOnly,  bool bookmarkedOnly,  String sortBy,  bool isLoading,  bool isLoadingMore,  bool hasMore,  int total,  bool isFromCache,  DateTime? lastUpdatedAt,  ApiException? error)?  $default,) {final _that = this;
 switch (_that) {
 case _GuidesListState() when $default != null:
-return $default(_that.guides,_that.selectedPlatform,_that.searchQuery,_that.bookmarkedOnly,_that.isLoading,_that.isFromCache,_that.lastUpdatedAt,_that.error);case _:
+return $default(_that.guides,_that.categories,_that.selectedPlatform,_that.selectedCategorySlug,_that.searchQuery,_that.featuredOnly,_that.bookmarkedOnly,_that.sortBy,_that.isLoading,_that.isLoadingMore,_that.hasMore,_that.total,_that.isFromCache,_that.lastUpdatedAt,_that.error);case _:
   return null;
 
 }
@@ -214,7 +221,7 @@ return $default(_that.guides,_that.selectedPlatform,_that.searchQuery,_that.book
 
 
 class _GuidesListState extends GuidesListState {
-  const _GuidesListState({ List<GuideEntity> guides = const <GuideEntity>[], this.selectedPlatform, this.searchQuery = '', this.bookmarkedOnly = false, this.isLoading = false, this.isFromCache = false, this.lastUpdatedAt, this.error}): _guides = guides,super._();
+  const _GuidesListState({ List<GuideEntity> guides = const <GuideEntity>[],  List<GuideCategoryEntity> categories = const <GuideCategoryEntity>[], this.selectedPlatform, this.selectedCategorySlug, this.searchQuery = '', this.featuredOnly = false, this.bookmarkedOnly = false, this.sortBy = 'order', this.isLoading = false, this.isLoadingMore = false, this.hasMore = false, this.total = 0, this.isFromCache = false, this.lastUpdatedAt, this.error}): _guides = guides,_categories = categories,super._();
   
 
  final  List<GuideEntity> _guides;
@@ -224,10 +231,23 @@ class _GuidesListState extends GuidesListState {
   return EqualUnmodifiableListView(_guides);
 }
 
+ final  List<GuideCategoryEntity> _categories;
+@override@JsonKey() List<GuideCategoryEntity> get categories {
+  if (_categories is EqualUnmodifiableListView) return _categories;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_categories);
+}
+
 @override final  GuidePlatform? selectedPlatform;
+@override final  String? selectedCategorySlug;
 @override@JsonKey() final  String searchQuery;
+@override@JsonKey() final  bool featuredOnly;
 @override@JsonKey() final  bool bookmarkedOnly;
+@override@JsonKey() final  String sortBy;
 @override@JsonKey() final  bool isLoading;
+@override@JsonKey() final  bool isLoadingMore;
+@override@JsonKey() final  bool hasMore;
+@override@JsonKey() final  int total;
 @override@JsonKey() final  bool isFromCache;
 @override final  DateTime? lastUpdatedAt;
 @override final  ApiException? error;
@@ -242,16 +262,16 @@ _$GuidesListStateCopyWith<_GuidesListState> get copyWith => __$GuidesListStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GuidesListState&&const DeepCollectionEquality().equals(other._guides, _guides)&&(identical(other.selectedPlatform, selectedPlatform) || other.selectedPlatform == selectedPlatform)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&(identical(other.bookmarkedOnly, bookmarkedOnly) || other.bookmarkedOnly == bookmarkedOnly)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isFromCache, isFromCache) || other.isFromCache == isFromCache)&&(identical(other.lastUpdatedAt, lastUpdatedAt) || other.lastUpdatedAt == lastUpdatedAt)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GuidesListState&&const DeepCollectionEquality().equals(other._guides, _guides)&&const DeepCollectionEquality().equals(other._categories, _categories)&&(identical(other.selectedPlatform, selectedPlatform) || other.selectedPlatform == selectedPlatform)&&(identical(other.selectedCategorySlug, selectedCategorySlug) || other.selectedCategorySlug == selectedCategorySlug)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&(identical(other.featuredOnly, featuredOnly) || other.featuredOnly == featuredOnly)&&(identical(other.bookmarkedOnly, bookmarkedOnly) || other.bookmarkedOnly == bookmarkedOnly)&&(identical(other.sortBy, sortBy) || other.sortBy == sortBy)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.total, total) || other.total == total)&&(identical(other.isFromCache, isFromCache) || other.isFromCache == isFromCache)&&(identical(other.lastUpdatedAt, lastUpdatedAt) || other.lastUpdatedAt == lastUpdatedAt)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_guides),selectedPlatform,searchQuery,bookmarkedOnly,isLoading,isFromCache,lastUpdatedAt,error);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_guides),const DeepCollectionEquality().hash(_categories),selectedPlatform,selectedCategorySlug,searchQuery,featuredOnly,bookmarkedOnly,sortBy,isLoading,isLoadingMore,hasMore,total,isFromCache,lastUpdatedAt,error);
 
 @override
 String toString() {
-  return 'GuidesListState(guides: $guides, selectedPlatform: $selectedPlatform, searchQuery: $searchQuery, bookmarkedOnly: $bookmarkedOnly, isLoading: $isLoading, isFromCache: $isFromCache, lastUpdatedAt: $lastUpdatedAt, error: $error)';
+  return 'GuidesListState(guides: $guides, categories: $categories, selectedPlatform: $selectedPlatform, selectedCategorySlug: $selectedCategorySlug, searchQuery: $searchQuery, featuredOnly: $featuredOnly, bookmarkedOnly: $bookmarkedOnly, sortBy: $sortBy, isLoading: $isLoading, isLoadingMore: $isLoadingMore, hasMore: $hasMore, total: $total, isFromCache: $isFromCache, lastUpdatedAt: $lastUpdatedAt, error: $error)';
 }
 
 
@@ -262,7 +282,7 @@ abstract mixin class _$GuidesListStateCopyWith<$Res> implements $GuidesListState
   factory _$GuidesListStateCopyWith(_GuidesListState value, $Res Function(_GuidesListState) _then) = __$GuidesListStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<GuideEntity> guides, GuidePlatform? selectedPlatform, String searchQuery, bool bookmarkedOnly, bool isLoading, bool isFromCache, DateTime? lastUpdatedAt, ApiException? error
+ List<GuideEntity> guides, List<GuideCategoryEntity> categories, GuidePlatform? selectedPlatform, String? selectedCategorySlug, String searchQuery, bool featuredOnly, bool bookmarkedOnly, String sortBy, bool isLoading, bool isLoadingMore, bool hasMore, int total, bool isFromCache, DateTime? lastUpdatedAt, ApiException? error
 });
 
 
@@ -279,14 +299,21 @@ class __$GuidesListStateCopyWithImpl<$Res>
 
 /// Create a copy of GuidesListState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? guides = null,Object? selectedPlatform = freezed,Object? searchQuery = null,Object? bookmarkedOnly = null,Object? isLoading = null,Object? isFromCache = null,Object? lastUpdatedAt = freezed,Object? error = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? guides = null,Object? categories = null,Object? selectedPlatform = freezed,Object? selectedCategorySlug = freezed,Object? searchQuery = null,Object? featuredOnly = null,Object? bookmarkedOnly = null,Object? sortBy = null,Object? isLoading = null,Object? isLoadingMore = null,Object? hasMore = null,Object? total = null,Object? isFromCache = null,Object? lastUpdatedAt = freezed,Object? error = freezed,}) {
   return _then(_GuidesListState(
 guides: null == guides ? _self._guides : guides // ignore: cast_nullable_to_non_nullable
-as List<GuideEntity>,selectedPlatform: freezed == selectedPlatform ? _self.selectedPlatform : selectedPlatform // ignore: cast_nullable_to_non_nullable
-as GuidePlatform?,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
-as String,bookmarkedOnly: null == bookmarkedOnly ? _self.bookmarkedOnly : bookmarkedOnly // ignore: cast_nullable_to_non_nullable
-as bool,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,isFromCache: null == isFromCache ? _self.isFromCache : isFromCache // ignore: cast_nullable_to_non_nullable
+as List<GuideEntity>,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
+as List<GuideCategoryEntity>,selectedPlatform: freezed == selectedPlatform ? _self.selectedPlatform : selectedPlatform // ignore: cast_nullable_to_non_nullable
+as GuidePlatform?,selectedCategorySlug: freezed == selectedCategorySlug ? _self.selectedCategorySlug : selectedCategorySlug // ignore: cast_nullable_to_non_nullable
+as String?,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
+as String,featuredOnly: null == featuredOnly ? _self.featuredOnly : featuredOnly // ignore: cast_nullable_to_non_nullable
+as bool,bookmarkedOnly: null == bookmarkedOnly ? _self.bookmarkedOnly : bookmarkedOnly // ignore: cast_nullable_to_non_nullable
+as bool,sortBy: null == sortBy ? _self.sortBy : sortBy // ignore: cast_nullable_to_non_nullable
+as String,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
+as bool,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
+as int,isFromCache: null == isFromCache ? _self.isFromCache : isFromCache // ignore: cast_nullable_to_non_nullable
 as bool,lastUpdatedAt: freezed == lastUpdatedAt ? _self.lastUpdatedAt : lastUpdatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as ApiException?,

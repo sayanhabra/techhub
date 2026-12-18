@@ -275,4 +275,267 @@ as ToolValidationCode?,
 
 }
 
+/// @nodoc
+mixin _$ImageExportState {
+
+ bool get isSaving; bool get isSharing; String? get savedFileName;
+/// Create a copy of ImageExportState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ImageExportStateCopyWith<ImageExportState> get copyWith => _$ImageExportStateCopyWithImpl<ImageExportState>(this as ImageExportState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageExportState&&(identical(other.isSaving, isSaving) || other.isSaving == isSaving)&&(identical(other.isSharing, isSharing) || other.isSharing == isSharing)&&(identical(other.savedFileName, savedFileName) || other.savedFileName == savedFileName));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,isSaving,isSharing,savedFileName);
+
+@override
+String toString() {
+  return 'ImageExportState(isSaving: $isSaving, isSharing: $isSharing, savedFileName: $savedFileName)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ImageExportStateCopyWith<$Res>  {
+  factory $ImageExportStateCopyWith(ImageExportState value, $Res Function(ImageExportState) _then) = _$ImageExportStateCopyWithImpl;
+@useResult
+$Res call({
+ bool isSaving, bool isSharing, String? savedFileName
+});
+
+
+
+
+}
+/// @nodoc
+class _$ImageExportStateCopyWithImpl<$Res>
+    implements $ImageExportStateCopyWith<$Res> {
+  _$ImageExportStateCopyWithImpl(this._self, this._then);
+
+  final ImageExportState _self;
+  final $Res Function(ImageExportState) _then;
+
+/// Create a copy of ImageExportState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? isSaving = null,Object? isSharing = null,Object? savedFileName = freezed,}) {
+  return _then(ImageExportState(
+isSaving: null == isSaving ? _self.isSaving : isSaving // ignore: cast_nullable_to_non_nullable
+as bool,isSharing: null == isSharing ? _self.isSharing : isSharing // ignore: cast_nullable_to_non_nullable
+as bool,savedFileName: freezed == savedFileName ? _self.savedFileName : savedFileName // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ImageExportState].
+extension ImageExportStatePatterns on ImageExportState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ImageExportState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ImageExportState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ImageExportState value)  $default,){
+final _that = this;
+switch (_that) {
+case _ImageExportState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ImageExportState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ImageExportState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isSaving,  bool isSharing,  String? savedFileName)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ImageExportState() when $default != null:
+return $default(_that.isSaving,_that.isSharing,_that.savedFileName);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isSaving,  bool isSharing,  String? savedFileName)  $default,) {final _that = this;
+switch (_that) {
+case _ImageExportState():
+return $default(_that.isSaving,_that.isSharing,_that.savedFileName);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isSaving,  bool isSharing,  String? savedFileName)?  $default,) {final _that = this;
+switch (_that) {
+case _ImageExportState() when $default != null:
+return $default(_that.isSaving,_that.isSharing,_that.savedFileName);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _ImageExportState implements ImageExportState {
+  const _ImageExportState({this.isSaving = false, this.isSharing = false, this.savedFileName});
+  
+
+@override@JsonKey() final  bool isSaving;
+@override@JsonKey() final  bool isSharing;
+@override final  String? savedFileName;
+
+/// Create a copy of ImageExportState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ImageExportStateCopyWith<_ImageExportState> get copyWith => __$ImageExportStateCopyWithImpl<_ImageExportState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageExportState&&(identical(other.isSaving, isSaving) || other.isSaving == isSaving)&&(identical(other.isSharing, isSharing) || other.isSharing == isSharing)&&(identical(other.savedFileName, savedFileName) || other.savedFileName == savedFileName));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,isSaving,isSharing,savedFileName);
+
+@override
+String toString() {
+  return 'ImageExportState(isSaving: $isSaving, isSharing: $isSharing, savedFileName: $savedFileName)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ImageExportStateCopyWith<$Res> implements $ImageExportStateCopyWith<$Res> {
+  factory _$ImageExportStateCopyWith(_ImageExportState value, $Res Function(_ImageExportState) _then) = __$ImageExportStateCopyWithImpl;
+@override @useResult
+$Res call({
+ bool isSaving, bool isSharing, String? savedFileName
+});
+
+
+
+
+}
+/// @nodoc
+class __$ImageExportStateCopyWithImpl<$Res>
+    implements _$ImageExportStateCopyWith<$Res> {
+  __$ImageExportStateCopyWithImpl(this._self, this._then);
+
+  final _ImageExportState _self;
+  final $Res Function(_ImageExportState) _then;
+
+/// Create a copy of ImageExportState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? isSaving = null,Object? isSharing = null,Object? savedFileName = freezed,}) {
+  return _then(_ImageExportState(
+isSaving: null == isSaving ? _self.isSaving : isSaving // ignore: cast_nullable_to_non_nullable
+as bool,isSharing: null == isSharing ? _self.isSharing : isSharing // ignore: cast_nullable_to_non_nullable
+as bool,savedFileName: freezed == savedFileName ? _self.savedFileName : savedFileName // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 // dart format on

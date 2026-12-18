@@ -1845,6 +1845,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse Guides'**
   String get openGuidesAction;
+
+  /// No description provided for @saveToDeviceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to Device'**
+  String get saveToDeviceAction;
+
+  /// No description provided for @savingToDeviceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get savingToDeviceLabel;
+
+  /// No description provided for @shareImageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Image'**
+  String get shareImageAction;
+
+  /// No description provided for @compressAnotherImageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress Another Image'**
+  String get compressAnotherImageAction;
+
+  /// No description provided for @compressedPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressed Preview'**
+  String get compressedPreviewLabel;
+
+  /// No description provided for @imageSavedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressed image saved to your device gallery.'**
+  String get imageSavedSuccess;
+
+  /// No description provided for @imageSavePermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage permission is required to save images on this device.'**
+  String get imageSavePermissionDenied;
+
+  /// No description provided for @imageSaveNotEnoughSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage space to save this image.'**
+  String get imageSaveNotEnoughSpace;
+
+  /// No description provided for @imageSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save compressed image. Please try again.'**
+  String get imageSaveFailed;
+
+  /// No description provided for @imageShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to share compressed image. Please try again.'**
+  String get imageShareFailed;
+
+  /// No description provided for @imageShareCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing cancelled.'**
+  String get imageShareCancelled;
+
+  /// No description provided for @guidesFeaturedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured Guides'**
+  String get guidesFeaturedTitle;
+
+  /// No description provided for @guidesAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All Categories'**
+  String get guidesAllCategories;
+
+  /// No description provided for @guideReadTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min read'**
+  String guideReadTime(int minutes);
+
+  /// No description provided for @guideDifficultyBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get guideDifficultyBeginner;
+
+  /// No description provided for @guideDifficultyIntermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get guideDifficultyIntermediate;
+
+  /// No description provided for @guideDifficultyAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get guideDifficultyAdvanced;
+
+  /// No description provided for @guidePrerequisitesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prerequisites'**
+  String get guidePrerequisitesTitle;
+
+  /// No description provided for @guideWarningsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Warnings'**
+  String get guideWarningsTitle;
+
+  /// No description provided for @guideRelatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Related Guides'**
+  String get guideRelatedTitle;
+
+  /// No description provided for @guideLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more guides'**
+  String get guideLoadMore;
+
+  /// No description provided for @guideFeaturedOnlyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get guideFeaturedOnlyFilter;
+
+  /// No description provided for @guideFallbackLanguageBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {language} content'**
+  String guideFallbackLanguageBadge(String language);
 }
 
 class _AppLocalizationsDelegate

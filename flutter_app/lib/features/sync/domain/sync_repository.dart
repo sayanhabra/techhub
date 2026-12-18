@@ -17,6 +17,10 @@ abstract interface class SyncQueueRepository {
     required String entityId,
   });
 
+  Future<DateTime?> getNextRetryAt(String ownerUserId);
+
+  Future<String?> getSyncCursor(String ownerUserId);
+
   Future<void> markInProgress(List<String> operationIds);
 
   Future<void> markCompleted(List<String> operationIds);
@@ -48,6 +52,7 @@ abstract interface class SyncQueueRepository {
   Future<void> recordSyncMetadata({
     required String ownerUserId,
     DateTime? lastSyncedAt,
+    String? lastSyncCursor,
     String? lastErrorCode,
     bool clearError = false,
   });

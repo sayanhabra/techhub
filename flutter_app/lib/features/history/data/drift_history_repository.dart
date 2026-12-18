@@ -121,7 +121,7 @@ class DriftHistoryRepository implements HistoryRepository {
       rawSummary: safeSummary,
     );
 
-    final logId = await _db.transaction(() async {
+    await _db.transaction(() async {
       final existing =
           await (_db.select(_db.recentTools)..where(
                 (t) => t.ownerUserId.equals(owner) & t.slug.equals(slug),
@@ -180,35 +180,35 @@ class DriftHistoryRepository implements HistoryRepository {
 
       await _trimRecentTools(owner);
       await _trimExecutionLogs(owner);
-      return insertedId;
-    });
 
-    if (_isAuthenticatedScope) {
-      final opId = SyncUuid.v4();
-      await _syncQueue!.enqueueOperation(
-        SyncOperationRecord(
-          operationId: opId,
-          ownerUserId: owner,
-          entityType: SyncEntityType.history,
-          entityId: 'log-$logId',
-          operationType: SyncOperationType.upsert,
-          payloadJson: jsonEncode({
-            'tool_slug': slug,
-            'action_label': sanitizedSummary.isEmpty
-                ? toolName
-                : sanitizedSummary,
-            'file_count': 1,
-            'bytes_processed': 0,
-            'bytes_saved': 0,
-            'duration_ms': durationMs ?? 0,
-            'metadata_json': {'client_op_id': opId},
-          }),
-          createdAt: timestamp,
-          retryCount: 0,
-          status: SyncOperationStatus.pending,
-        ),
-      );
-    }
+      if (_isAuthenticatedScope) {
+        final opId = SyncUuid.v4();
+        await _syncQueue!.enqueueOperation(
+          SyncOperationRecord(
+            operationId: opId,
+            ownerUserId: owner,
+            entityType: SyncEntityType.history,
+            entityId: 'log-$insertedId',
+            operationType: SyncOperationType.create,
+            payloadJson: jsonEncode({
+              'client_op_id': opId,
+              'tool_slug': slug,
+              'action_label': sanitizedSummary.isEmpty
+                  ? toolName
+                  : sanitizedSummary,
+              'file_count': 1,
+              'bytes_processed': 0,
+              'bytes_saved': 0,
+              'duration_ms': durationMs ?? 0,
+              'metadata_json': {'client_op_id': opId},
+            }),
+            createdAt: timestamp,
+            retryCount: 0,
+            status: SyncOperationStatus.pending,
+          ),
+        );
+      }
+    });
   }
 
   @override
@@ -254,12 +254,14 @@ class DriftHistoryRepository implements HistoryRepository {
   Future<void> clearExecutionLogs() async {
     await _ensureMigrated();
     final owner = _ownerUserId;
-    await (_db.delete(
-      _db.toolExecutionLogs,
-    )..where((t) => t.ownerUserId.equals(owner))).go();
-    if (_isAuthenticatedScope) {
-      await _enqueueHistoryClear(owner);
-    }
+    await _db.transaction(() async {
+      await (_db.delete(
+        _db.toolExecutionLogs,
+      )..where((t) => t.ownerUserId.equals(owner))).go();
+      if (_isAuthenticatedScope) {
+        await _enqueueHistoryClear(owner);
+      }
+    });
   }
 
   @override
@@ -273,10 +275,10 @@ class DriftHistoryRepository implements HistoryRepository {
       await (_db.delete(
         _db.toolExecutionLogs,
       )..where((t) => t.ownerUserId.equals(owner))).go();
+      if (_isAuthenticatedScope) {
+        await _enqueueHistoryClear(owner);
+      }
     });
-    if (_isAuthenticatedScope) {
-      await _enqueueHistoryClear(owner);
-    }
   }
 
   Future<void> _enqueueHistoryClear(String owner) {

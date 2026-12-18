@@ -36,6 +36,7 @@ class SyncQueueSummary {
     required this.failedCount,
     required this.conflictCount,
     this.lastSyncedAt,
+    this.lastSyncCursor,
     this.lastErrorCode,
   });
 
@@ -43,6 +44,7 @@ class SyncQueueSummary {
   final int failedCount;
   final int conflictCount;
   final DateTime? lastSyncedAt;
+  final String? lastSyncCursor;
   final String? lastErrorCode;
 }
 

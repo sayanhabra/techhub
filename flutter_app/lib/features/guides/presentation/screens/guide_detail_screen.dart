@@ -15,7 +15,8 @@ import 'package:techhub_app/features/guides/presentation/widgets/guide_visuals.d
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
 /// Step-by-step plain-text Recovery Guide reader (`/guides/:slug`) supporting
-/// offline cache display, bookmarks, share, disclaimer, and step progress.
+/// offline cache display, multilingual fallback badge, prerequisites, warnings,
+/// related guides, bookmarks, share, disclaimer, and step progress.
 class GuideDetailScreen extends ConsumerWidget {
   const GuideDetailScreen({super.key, required this.slug});
 
@@ -160,6 +161,10 @@ class GuideDetailScreen extends ConsumerWidget {
             final progress = totalSteps == 0
                 ? 0.0
                 : completedCount / totalSteps;
+            final showFallbackNote =
+                guide.isFallbackLanguage ||
+                (Localizations.localeOf(context).languageCode !=
+                    guide.actualLanguage);
 
             return Center(
               child: ConstrainedBox(
@@ -216,9 +221,26 @@ class GuideDetailScreen extends ConsumerWidget {
                             children: [
                               Chip(
                                 label: Text(
-                                  GuideVisuals.platformLabel(
-                                    guide.platform,
+                                  guide.categoryName.isNotEmpty
+                                      ? guide.categoryName
+                                      : GuideVisuals.platformLabel(
+                                          guide.platform,
+                                          l10n,
+                                        ),
+                                ),
+                              ),
+                              Chip(
+                                label: Text(
+                                  GuideVisuals.difficultyLabel(
+                                    guide.difficulty,
                                     l10n,
+                                  ),
+                                ),
+                              ),
+                              Chip(
+                                label: Text(
+                                  l10n.guideReadTime(
+                                    guide.estimatedReadMinutes,
                                   ),
                                 ),
                               ),
@@ -238,9 +260,20 @@ class GuideDetailScreen extends ConsumerWidget {
                                 Chip(label: Text(l10n.guideOfflineCopyBadge)),
                             ],
                           ),
-                          if (Localizations.localeOf(context).languageCode !=
-                              'en') ...[
+                          if (showFallbackNote) ...[
                             const SizedBox(height: AppSpacing.xs),
+                            Text(
+                              l10n.guideFallbackLanguageBadge(
+                                GuideVisuals.languageDisplayName(
+                                  guide.actualLanguage,
+                                  l10n,
+                                ),
+                              ),
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: colors.accent,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
                             Text(
                               l10n.guideServerContentNote,
                               style: theme.textTheme.bodySmall,
@@ -286,6 +319,26 @@ class GuideDetailScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppSpacing.md),
 
+                    if (guide.prerequisites.isNotEmpty) ...[
+                      _BulletSectionCard(
+                        icon: Icons.checklist_rtl_rounded,
+                        color: theme.colorScheme.primary,
+                        title: l10n.guidePrerequisitesTitle,
+                        items: guide.prerequisites,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
+
+                    if (guide.warnings.isNotEmpty) ...[
+                      _BulletSectionCard(
+                        icon: Icons.warning_amber_rounded,
+                        color: theme.colorScheme.error,
+                        title: l10n.guideWarningsTitle,
+                        items: guide.warnings,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
+
                     // Step Progress Indicator
                     if (totalSteps > 0) ...[
                       TechHubCard(
@@ -324,12 +377,92 @@ class GuideDetailScreen extends ConsumerWidget {
                       if (i < guide.steps.length - 1)
                         const SizedBox(height: AppSpacing.sm),
                     ],
+
+                    if (guide.relatedSlugs.isNotEmpty) ...[
+                      const SizedBox(height: AppSpacing.lg),
+                      TechHubSectionHeader(title: l10n.guideRelatedTitle),
+                      const SizedBox(height: AppSpacing.xs),
+                      TechHubCard(
+                        padding: EdgeInsets.zero,
+                        child: Column(
+                          children: [
+                            for (
+                              var i = 0;
+                              i < guide.relatedSlugs.length;
+                              i++
+                            ) ...[
+                              ListTile(
+                                leading: const Icon(Icons.menu_book_outlined),
+                                title: Text(guide.relatedSlugs[i]),
+                                trailing: const Icon(
+                                  Icons.chevron_right_rounded,
+                                ),
+                                onTap: () => context.push(
+                                  AppRoutes.guideDetailPath(
+                                    guide.relatedSlugs[i],
+                                  ),
+                                ),
+                              ),
+                              if (i < guide.relatedSlugs.length - 1)
+                                const Divider(),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+class _BulletSectionCard extends StatelessWidget {
+  const _BulletSectionCard({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.items,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String title;
+  final List<String> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return TechHubCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 18, color: color),
+              const SizedBox(width: AppSpacing.xs),
+              Text(
+                title,
+                style: theme.textTheme.titleSmall?.copyWith(color: color),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          for (final item in items) ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('• ', style: theme.textTheme.bodySmall),
+                Expanded(child: Text(item, style: theme.textTheme.bodySmall)),
+              ],
+            ),
+            const SizedBox(height: 2),
+          ],
+        ],
       ),
     );
   }

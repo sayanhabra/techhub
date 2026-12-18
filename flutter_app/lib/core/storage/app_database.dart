@@ -86,6 +86,7 @@ class LocalNotes extends Table {
       text().withDefault(const Constant('localOnly'))();
   BoolColumn get isDeleted => boolean().withDefault(const Constant(false))();
   TextColumn get serverId => text().nullable()();
+  IntColumn get serverVersion => integer().nullable()();
   DateTimeColumn get serverUpdatedAt => dateTime().nullable()();
   TextColumn get conflictServerTitle => text().nullable()();
   TextColumn get conflictServerContent => text().nullable()();
@@ -114,6 +115,7 @@ class SyncOperations extends Table {
   TextColumn get operationType => text()();
   TextColumn get payloadJson => text()();
   DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get lastAttemptAt => dateTime().nullable()();
   IntColumn get retryCount => integer().withDefault(const Constant(0))();
   DateTimeColumn get nextRetryAt => dateTime().nullable()();
   TextColumn get lastErrorCode => text().nullable()();
@@ -126,6 +128,7 @@ class SyncOperations extends Table {
 class SyncMetadata extends Table {
   TextColumn get ownerUserId => text()();
   DateTimeColumn get lastSyncedAt => dateTime().nullable()();
+  TextColumn get lastSyncCursor => text().nullable()();
   TextColumn get lastErrorCode => text().nullable()();
 
   @override
@@ -136,21 +139,43 @@ class SyncMetadata extends Table {
   name: 'idx_cached_guides_platform_sort',
   columns: {#platform, #sortOrder, #title},
 )
+@TableIndex(
+  name: 'idx_cached_guides_lang_cat_sort',
+  columns: {#actualLanguage, #categorySlug, #sortOrder, #title},
+)
 class CachedGuides extends Table {
   TextColumn get slug => text()();
   TextColumn get serverId => text()();
   TextColumn get platform => text()();
+  TextColumn get categorySlug =>
+      text().withDefault(const Constant('android-data-recovery'))();
+  TextColumn get categoryName =>
+      text().withDefault(const Constant('Android Data Recovery'))();
   TextColumn get title => text()();
   TextColumn get summary => text()();
   TextColumn get disclaimer => text()();
+  TextColumn get difficulty => text().withDefault(const Constant('beginner'))();
+  IntColumn get estimatedReadMinutes =>
+      integer().withDefault(const Constant(4))();
+  BoolColumn get isFeatured => boolean().withDefault(const Constant(false))();
+  TextColumn get coverImageRef => text().nullable()();
   TextColumn get stepsJson => text()();
+  TextColumn get warningsJson => text().withDefault(const Constant('[]'))();
+  TextColumn get prerequisitesJson =>
+      text().withDefault(const Constant('[]'))();
+  TextColumn get relatedSlugsJson => text().withDefault(const Constant('[]'))();
   IntColumn get androidMinSdk => integer().withDefault(const Constant(26))();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  TextColumn get requestedLanguage =>
+      text().withDefault(const Constant('en'))();
+  TextColumn get actualLanguage => text().withDefault(const Constant('en'))();
+  BoolColumn get isFallbackLanguage =>
+      boolean().withDefault(const Constant(false))();
   DateTimeColumn get serverUpdatedAt => dateTime()();
   DateTimeColumn get cachedAt => dateTime()();
 
   @override
-  Set<Column<Object>> get primaryKey => {slug};
+  Set<Column<Object>> get primaryKey => {slug, actualLanguage};
 }
 
 @TableIndex(
@@ -208,7 +233,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -247,6 +272,7 @@ class AppDatabase extends _$AppDatabase {
               localNotes.syncStatus,
               localNotes.isDeleted,
               localNotes.serverId,
+              localNotes.serverVersion,
               localNotes.serverUpdatedAt,
               localNotes.conflictServerTitle,
               localNotes.conflictServerContent,
@@ -264,12 +290,73 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(guideBookmarks);
         await m.createTable(guideReadingStates);
         await _createV3Indexes();
+        await _createV5Indexes();
+      }
+      if (from >= 2 && from < 4) {
+        await m.addColumn(localNotes, localNotes.serverVersion);
+        await m.addColumn(syncOperations, syncOperations.lastAttemptAt);
+        await m.addColumn(syncMetadata, syncMetadata.lastSyncCursor);
+      }
+      if (from >= 3 && from < 5) {
+        await m.alterTable(
+          TableMigration(
+            cachedGuides,
+            newColumns: [
+              cachedGuides.categorySlug,
+              cachedGuides.categoryName,
+              cachedGuides.difficulty,
+              cachedGuides.estimatedReadMinutes,
+              cachedGuides.isFeatured,
+              cachedGuides.coverImageRef,
+              cachedGuides.warningsJson,
+              cachedGuides.prerequisitesJson,
+              cachedGuides.relatedSlugsJson,
+              cachedGuides.requestedLanguage,
+              cachedGuides.actualLanguage,
+              cachedGuides.isFallbackLanguage,
+            ],
+          ),
+        );
+        await _createV5Indexes();
       }
     },
     beforeOpen: (OpeningDetails details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  /// Permanently purges all local account-scoped data for [ownerUserId], used
+  /// during account deletion while leaving guest or other accounts intact.
+  Future<void> purgeOwnerData(String ownerUserId) async {
+    final cleaned = ownerUserId.trim();
+    if (cleaned.isEmpty) return;
+    await transaction(() async {
+      await (delete(
+        favoriteTools,
+      )..where((t) => t.ownerUserId.equals(cleaned))).go();
+      await (delete(
+        recentTools,
+      )..where((t) => t.ownerUserId.equals(cleaned))).go();
+      await (delete(
+        toolExecutionLogs,
+      )..where((t) => t.ownerUserId.equals(cleaned))).go();
+      await (delete(
+        localNotes,
+      )..where((t) => t.ownerUserId.equals(cleaned))).go();
+      await (delete(
+        syncOperations,
+      )..where((t) => t.ownerUserId.equals(cleaned))).go();
+      await (delete(
+        syncMetadata,
+      )..where((t) => t.ownerUserId.equals(cleaned))).go();
+      await (delete(
+        guideBookmarks,
+      )..where((t) => t.ownerUserId.equals(cleaned))).go();
+      await (delete(
+        guideReadingStates,
+      )..where((t) => t.ownerUserId.equals(cleaned))).go();
+    });
+  }
 
   Future<void> _createV2Indexes() async {
     await customStatement(
@@ -301,6 +388,12 @@ class AppDatabase extends _$AppDatabase {
     );
     await customStatement(
       'CREATE INDEX IF NOT EXISTS idx_guide_bookmarks_owner_created ON guide_bookmarks (owner_user_id, created_at)',
+    );
+  }
+
+  Future<void> _createV5Indexes() async {
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_cached_guides_lang_cat_sort ON cached_guides (actual_language, category_slug, sort_order, title)',
     );
   }
 

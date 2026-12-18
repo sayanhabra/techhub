@@ -10,7 +10,7 @@ import 'package:techhub_app/features/sync/domain/sync_repository.dart';
 import 'package:techhub_app/features/sync/domain/sync_status.dart';
 
 /// Drift/SQLite-backed [FavoritesRepository] with per-account isolation
-/// (`ownerUserId`) and local-first outgoing sync queue writes.
+/// (`ownerUserId`) and atomic local-first outgoing sync queue writes.
 class DriftFavoritesRepository implements FavoritesRepository {
   DriftFavoritesRepository(
     this._db, {
@@ -65,51 +65,61 @@ class DriftFavoritesRepository implements FavoritesRepository {
   Future<void> addFavorite(FavoriteTool tool) async {
     final owner = _ownerUserId;
     await _db.transaction(() async {
+      final existed =
+          await (_db.select(_db.favoriteTools)..where(
+                (t) => t.ownerUserId.equals(owner) & t.slug.equals(tool.slug),
+              ))
+              .getSingleOrNull() !=
+          null;
       await _upsertLocal(owner, tool);
+      if (_isAuthenticatedScope) {
+        await _syncQueue!.enqueueOperation(
+          SyncOperationRecord(
+            operationId: SyncUuid.v4(),
+            ownerUserId: owner,
+            entityType: SyncEntityType.favorite,
+            entityId: tool.slug,
+            operationType: existed
+                ? SyncOperationType.update
+                : SyncOperationType.create,
+            payloadJson: jsonEncode({
+              'target_type': 'tool',
+              'target_id': tool.slug,
+              'label': tool.toolName,
+            }),
+            createdAt: DateTime.now().toUtc(),
+            retryCount: 0,
+            status: SyncOperationStatus.pending,
+          ),
+        );
+      }
     });
-    if (_isAuthenticatedScope) {
-      await _syncQueue!.enqueueOperation(
-        SyncOperationRecord(
-          operationId: SyncUuid.v4(),
-          ownerUserId: owner,
-          entityType: SyncEntityType.favorite,
-          entityId: tool.slug,
-          operationType: SyncOperationType.upsert,
-          payloadJson: jsonEncode({
-            'target_type': 'tool',
-            'target_id': tool.slug,
-            'label': tool.toolName,
-          }),
-          createdAt: DateTime.now().toUtc(),
-          retryCount: 0,
-          status: SyncOperationStatus.pending,
-        ),
-      );
-    }
   }
 
   @override
   Future<void> removeFavorite(String slug) async {
     final owner = _ownerUserId;
-    await (_db.delete(
-      _db.favoriteTools,
-    )..where((t) => t.ownerUserId.equals(owner) & t.slug.equals(slug))).go();
+    await _db.transaction(() async {
+      await (_db.delete(
+        _db.favoriteTools,
+      )..where((t) => t.ownerUserId.equals(owner) & t.slug.equals(slug))).go();
 
-    if (_isAuthenticatedScope) {
-      await _syncQueue!.enqueueOperation(
-        SyncOperationRecord(
-          operationId: SyncUuid.v4(),
-          ownerUserId: owner,
-          entityType: SyncEntityType.favorite,
-          entityId: slug,
-          operationType: SyncOperationType.delete,
-          payloadJson: jsonEncode({'target_type': 'tool', 'target_id': slug}),
-          createdAt: DateTime.now().toUtc(),
-          retryCount: 0,
-          status: SyncOperationStatus.pending,
-        ),
-      );
-    }
+      if (_isAuthenticatedScope) {
+        await _syncQueue!.enqueueOperation(
+          SyncOperationRecord(
+            operationId: SyncUuid.v4(),
+            ownerUserId: owner,
+            entityType: SyncEntityType.favorite,
+            entityId: slug,
+            operationType: SyncOperationType.delete,
+            payloadJson: jsonEncode({'target_type': 'tool', 'target_id': slug}),
+            createdAt: DateTime.now().toUtc(),
+            retryCount: 0,
+            status: SyncOperationStatus.pending,
+          ),
+        );
+      }
+    });
   }
 
   @override

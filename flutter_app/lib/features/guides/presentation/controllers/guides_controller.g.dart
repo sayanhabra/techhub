@@ -101,7 +101,7 @@ final class GuidesRepositoryProvider
   }
 }
 
-String _$guidesRepositoryHash() => r'0c9a11ff6d5a7d13cbd39e0bf9e631296efbae37';
+String _$guidesRepositoryHash() => r'0c0ed28d57b41a5a3a42e5299e67207a215946c9';
 
 @ProviderFor(bookmarkedGuideSlugs)
 final bookmarkedGuideSlugsProvider = BookmarkedGuideSlugsProvider._();
@@ -271,7 +271,7 @@ final class GuideDetailProvider
   }
 }
 
-String _$guideDetailHash() => r'7838641066eb1b7b006e27b6d2a314f1bf39a5d0';
+String _$guideDetailHash() => r'ab10f2aaf301e51fb603054932467fc47abdbd34';
 
 final class GuideDetailFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<GuideDetailFetchResult?>, String> {
@@ -340,7 +340,7 @@ final class GuidesControllerProvider
   }
 }
 
-String _$guidesControllerHash() => r'8550a6211745190fa5d04d520a161c5c9a192974';
+String _$guidesControllerHash() => r'65d241d5c247e8599e809089ea6db1ec0bd53baf';
 
 final class GuidesControllerFamily extends $Family
     with

@@ -94,12 +94,43 @@ abstract class RecoveryGuideDto with _$RecoveryGuideDto {
     required String id,
     required String slug,
     required String platform,
+    @JsonKey(name: 'category_slug')
+    @Default('android-data-recovery')
+    String categorySlug,
+    @JsonKey(name: 'category_name')
+    @Default('Android Data Recovery')
+    String categoryName,
     required String title,
     required String summary,
     required String disclaimer,
+    @Default('beginner') String difficulty,
+    @JsonKey(name: 'estimated_read_minutes')
+    @Default(4)
+    int estimatedReadMinutes,
+    @JsonKey(name: 'is_featured') @Default(false) bool isFeatured,
+    @JsonKey(name: 'cover_image_ref') String? coverImageRef,
     @JsonKey(name: 'steps_json') required List<GuideStepDto> stepsJson,
+    @JsonKey(name: 'warnings_json')
+    @Default(<String>[])
+    List<String> warningsJson,
+    @JsonKey(name: 'prerequisites_json')
+    @Default(<String>[])
+    List<String> prerequisitesJson,
+    @JsonKey(name: 'related_slugs_json')
+    @Default(<String>[])
+    List<String> relatedSlugsJson,
     @JsonKey(name: 'android_min_sdk') required int androidMinSdk,
     @JsonKey(name: 'sort_order') required int sortOrder,
+    @JsonKey(name: 'requested_language')
+    @Default('en')
+    String requestedLanguage,
+    @JsonKey(name: 'actual_language') @Default('en') String actualLanguage,
+    @JsonKey(name: 'is_fallback_language')
+    @Default(false)
+    bool isFallbackLanguage,
+    @JsonKey(name: 'available_languages')
+    @Default(<String>['en'])
+    List<String> availableLanguages,
     @JsonKey(name: 'updated_at') required DateTime updatedAt,
   }) = _RecoveryGuideDto;
 

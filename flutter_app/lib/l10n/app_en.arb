@@ -373,5 +373,42 @@
   "guidesNoBookmarksTitle": "No saved guides yet",
   "guidesNoBookmarksSubtitle": "Tap the bookmark icon on any guide to keep it handy.",
   "guideServerContentNote": "Guide instructions are shown in the server's published language.",
-  "openGuidesAction": "Browse Guides"
+  "openGuidesAction": "Browse Guides",
+  "saveToDeviceAction": "Save to Device",
+  "savingToDeviceLabel": "Saving...",
+  "shareImageAction": "Share Image",
+  "compressAnotherImageAction": "Compress Another Image",
+  "compressedPreviewLabel": "Compressed Preview",
+  "imageSavedSuccess": "Compressed image saved to your device gallery.",
+  "imageSavePermissionDenied": "Storage permission is required to save images on this device.",
+  "imageSaveNotEnoughSpace": "Not enough storage space to save this image.",
+  "imageSaveFailed": "Unable to save compressed image. Please try again.",
+  "imageShareFailed": "Unable to share compressed image. Please try again.",
+  "imageShareCancelled": "Sharing cancelled.",
+  "guidesFeaturedTitle": "Featured Guides",
+  "guidesAllCategories": "All Categories",
+  "guideReadTime": "{minutes} min read",
+  "@guideReadTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "guideDifficultyBeginner": "Beginner",
+  "guideDifficultyIntermediate": "Intermediate",
+  "guideDifficultyAdvanced": "Advanced",
+  "guidePrerequisitesTitle": "Prerequisites",
+  "guideWarningsTitle": "Safety Warnings",
+  "guideRelatedTitle": "Related Guides",
+  "guideLoadMore": "Load more guides",
+  "guideFeaturedOnlyFilter": "Featured",
+  "guideFallbackLanguageBadge": "Showing {language} content",
+  "@guideFallbackLanguageBadge": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  }
 }

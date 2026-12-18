@@ -1,10 +1,14 @@
+import 'dart:io';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
+import 'package:techhub_app/features/tools/data/image_export_service.dart';
+import 'package:techhub_app/features/tools/domain/tool_execution_result.dart';
 import 'package:techhub_app/features/tools/presentation/controllers/tool_execution_controllers.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/tool_common_widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
@@ -84,6 +88,80 @@ class _ImageCompressWorkspaceState
     await ref.read(imageCompressControllerProvider.notifier).reset();
   }
 
+  Future<void> _saveToDevice(ImageCompressOutput output) async {
+    final result = await ref
+        .read(imageExportControllerProvider.notifier)
+        .saveToDevice(output);
+    if (!mounted || result == null) return;
+
+    final l10n = AppLocalizations.of(context);
+    final colors = context.techHubColors;
+    final theme = Theme.of(context);
+
+    switch (result) {
+      case ImageSaveSuccess():
+        _showFeedback(
+          l10n.imageSavedSuccess,
+          backgroundColor: colors.success,
+          textColor: theme.colorScheme.onPrimary,
+        );
+      case ImageSaveFailure(:final type):
+        final message = switch (type) {
+          ImageSaveErrorType.missingFile => l10n.validationMissingFile,
+          ImageSaveErrorType.permissionDenied => l10n.imageSavePermissionDenied,
+          ImageSaveErrorType.notEnoughSpace => l10n.imageSaveNotEnoughSpace,
+          ImageSaveErrorType.unsupportedFormat =>
+            l10n.validationInvalidFileType,
+          ImageSaveErrorType.saveFailed => l10n.imageSaveFailed,
+        };
+        _showFeedback(
+          message,
+          backgroundColor: theme.colorScheme.error,
+          textColor: theme.colorScheme.onError,
+        );
+    }
+  }
+
+  Future<void> _shareCompressed(ImageCompressOutput output) async {
+    final l10n = AppLocalizations.of(context);
+    final result = await ref
+        .read(imageExportControllerProvider.notifier)
+        .shareCompressed(output, text: output.outputFileName);
+    if (!mounted || result == null) return;
+
+    final theme = Theme.of(context);
+    switch (result) {
+      case ImageShareSuccess():
+        break;
+      case ImageShareCancelled():
+        _showFeedback(l10n.imageShareCancelled);
+      case ImageShareFailure():
+        _showFeedback(
+          l10n.imageShareFailed,
+          backgroundColor: theme.colorScheme.error,
+          textColor: theme.colorScheme.onError,
+        );
+    }
+  }
+
+  void _showFeedback(
+    String message, {
+    Color? backgroundColor,
+    Color? textColor,
+  }) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          backgroundColor: backgroundColor,
+          content: Text(
+            message,
+            style: textColor == null ? null : TextStyle(color: textColor),
+          ),
+        ),
+      );
+  }
+
   String _formatBytes(int bytes) {
     final kb = bytes / 1024;
     if (kb >= 1024) {
@@ -98,6 +176,7 @@ class _ImageCompressWorkspaceState
     final theme = Theme.of(context);
     final colors = context.techHubColors;
     final runState = ref.watch(imageCompressControllerProvider);
+    final exportState = ref.watch(imageExportControllerProvider);
     final output = runState.output;
 
     final errorMessage =
@@ -188,13 +267,71 @@ class _ImageCompressWorkspaceState
         ),
         if (output != null) ...[
           const SizedBox(height: AppSpacing.md),
-          ToolResultCard(
-            onCopy: () => copyToolResult(context, output.outputFilePath),
-            onShare: () => SharePlus.instance.share(
-              ShareParams(files: [XFile(output.outputFilePath)]),
-            ),
+          TechHubCard(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.resultLabel,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.xs,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.surfaceVariant,
+                        borderRadius: AppRadii.chip,
+                      ),
+                      child: Text(
+                        output.formatLabel,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const Divider(),
+                const SizedBox(height: AppSpacing.sm),
+
+                // Compressed Image Preview
+                Text(
+                  l10n.compressedPreviewLabel,
+                  style: theme.textTheme.labelMedium,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Container(
+                  constraints: const BoxConstraints(
+                    minHeight: 140,
+                    maxHeight: 220,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceVariant,
+                    borderRadius: AppRadii.card,
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Image.file(
+                    File(output.outputFilePath),
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => Center(
+                      child: Icon(
+                        Icons.broken_image_outlined,
+                        size: 40,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Size & Reduction Metrics
                 ToolMetricRow(
                   label: l10n.originalSizeLabel,
                   value: _formatBytes(output.originalBytes),
@@ -212,6 +349,39 @@ class _ImageCompressWorkspaceState
                   label: l10n.imageDimensionLabel,
                   value:
                       '${output.width} × ${output.height} (${output.formatLabel})',
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Primary Save to Device & Secondary Share Actions
+                TechHubPrimaryButton(
+                  label: exportState.isSaving
+                      ? l10n.savingToDeviceLabel
+                      : l10n.saveToDeviceAction,
+                  icon: Icons.download_rounded,
+                  isLoading: exportState.isSaving,
+                  isExpanded: true,
+                  onPressed: exportState.isSaving
+                      ? null
+                      : () => _saveToDevice(output),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                TechHubSecondaryButton(
+                  label: l10n.shareImageAction,
+                  icon: Icons.share_outlined,
+                  isExpanded: true,
+                  onPressed: exportState.isSharing
+                      ? null
+                      : () => _shareCompressed(output),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Center(
+                  child: TextButton.icon(
+                    onPressed: (runState.isRunning || exportState.isSaving)
+                        ? null
+                        : _reset,
+                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    label: Text(l10n.compressAnotherImageAction),
+                  ),
                 ),
               ],
             ),

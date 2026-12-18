@@ -53,7 +53,18 @@ def configure_logging(log_level: str = "INFO", json_logs: bool = False) -> None:
     root.addHandler(handler)
     root.setLevel(log_level.upper())
 
-    for logger_name in ("uvicorn", "uvicorn.error", "uvicorn.access", "sqlalchemy.engine"):
+    for logger_name in (
+        "techhub",
+        "techhub.app",
+        "techhub.health",
+        "techhub.http",
+        "techhub.exceptions",
+        "uvicorn",
+        "uvicorn.error",
+        "uvicorn.access",
+        "sqlalchemy.engine",
+    ):
         logger = logging.getLogger(logger_name)
+        logger.disabled = False
         logger.handlers.clear()
         logger.propagate = True

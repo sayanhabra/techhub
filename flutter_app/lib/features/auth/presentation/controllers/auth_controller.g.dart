@@ -47,7 +47,7 @@ final class AuthControllerProvider
   }
 }
 
-String _$authControllerHash() => r'a53514dc38029eaef5a58fb8f36018eacf2b7f7c';
+String _$authControllerHash() => r'463ae1835b7db9b410279c8605995707320fc8ca';
 
 /// Centralized Riverpod authentication controller managing guest mode,
 /// session restoration, login, registration, logout, account deletion, and expiry.

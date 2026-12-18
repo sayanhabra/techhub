@@ -1,6 +1,7 @@
 """TechHub+ Modular Monolith FastAPI Application."""
 
 import logging
+import os
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
@@ -9,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import Settings, get_settings
 from app.core.database import engine
+from app.core.db_url import normalize_database_url
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
@@ -29,9 +31,31 @@ logger = logging.getLogger("techhub.app")
 
 
 @asynccontextmanager
-async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
-    """Startup and graceful shutdown hooks."""
-    logger.info("TechHub+ backend starting up")
+async def lifespan(app_instance: FastAPI) -> AsyncGenerator[None, None]:
+    """Startup and graceful shutdown hooks with non-secret runtime diagnostics."""
+    cfg: Settings = getattr(app_instance.state, "settings", None) or get_settings()
+    try:
+        db_cfg = normalize_database_url(cfg.database_url)
+        db_profile = (
+            "sqlite"
+            if db_cfg.is_sqlite
+            else (
+                "neon-pooler"
+                if db_cfg.is_pooler
+                else ("neon-direct" if db_cfg.is_neon else "postgres")
+            )
+        )
+    except Exception:
+        db_profile = "invalid"
+    logger.info(
+        "TechHub+ starting | env=%s port=%s db=%s pool=%s limiter=%s proxy=%s",
+        cfg.environment,
+        os.getenv("PORT", "unset"),
+        db_profile,
+        cfg.db_pool_size,
+        cfg.rate_limit_backend,
+        cfg.trust_proxy_headers,
+    )
     yield
     await engine.dispose()
     logger.info("TechHub+ backend shut down cleanly")

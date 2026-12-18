@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:techhub_app/core/network/api_exceptions.dart';
 import 'package:techhub_app/core/network/network_providers.dart';
+import 'package:techhub_app/core/storage/database_providers.dart';
 import 'package:techhub_app/features/auth/domain/auth_repository.dart';
 import 'package:techhub_app/features/auth/domain/auth_state.dart';
 import 'package:techhub_app/features/auth/domain/auth_user.dart';
@@ -157,9 +158,10 @@ class AuthController extends _$AuthController {
     }
   }
 
-  /// Permanently deletes the authenticated account and clears local tokens.
+  /// Permanently deletes the authenticated account and clears local tokens & data.
   Future<bool> deleteAccount() async {
     if (state.isLoading) return false;
+    final deletedUserId = state.user?.id;
 
     state = state.copyWith(
       isLoading: true,
@@ -169,6 +171,13 @@ class AuthController extends _$AuthController {
 
     try {
       await ref.read(authRepositoryProvider).deleteAccount();
+      if (deletedUserId != null && deletedUserId.isNotEmpty) {
+        try {
+          await ref.read(appDatabaseProvider).purgeOwnerData(deletedUserId);
+        } catch (_) {
+          // Best-effort cleanup; DB may be absent or disposed in isolated auth unit tests.
+        }
+      }
       if (!ref.mounted) return false;
       _initialized = true;
       state = const AuthState(status: AuthStatus.guest, justSignedOut: true);

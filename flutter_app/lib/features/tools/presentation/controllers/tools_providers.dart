@@ -5,6 +5,7 @@ import 'package:techhub_app/features/tools/data/executors/gst_calculator_executo
 import 'package:techhub_app/features/tools/data/executors/image_compress_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/upi_qr_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/wifi_qr_executor.dart';
+import 'package:techhub_app/features/tools/data/image_export_service.dart';
 import 'package:techhub_app/features/tools/data/local_notes_store.dart';
 import 'package:techhub_app/features/tools/data/tool_registry.dart';
 
@@ -41,6 +42,11 @@ DigitalNotesExecutor digitalNotesExecutor(Ref ref) {
 @Riverpod(keepAlive: true)
 ImageCompressExecutor imageCompressExecutor(Ref ref) {
   return ImageCompressExecutor();
+}
+
+@Riverpod(keepAlive: true)
+ImageExportService imageExportService(Ref ref) {
+  return DefaultImageExportService();
 }
 
 @Riverpod(keepAlive: true)

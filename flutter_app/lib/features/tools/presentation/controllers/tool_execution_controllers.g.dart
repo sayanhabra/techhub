@@ -310,7 +310,7 @@ final class ImageCompressControllerProvider
 }
 
 String _$imageCompressControllerHash() =>
-    r'e71984e1b221cdec03f708a1b079bfd76ab384ab';
+    r'e374cd9d656704e4db7b9030e8a15d64c768b085';
 
 abstract class _$ImageCompressController
     extends $Notifier<ToolRunState<ImageCompressOutput>> {
@@ -332,6 +332,59 @@ abstract class _$ImageCompressController
                 ToolRunState<ImageCompressOutput>
               >,
               ToolRunState<ImageCompressOutput>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(ImageExportController)
+final imageExportControllerProvider = ImageExportControllerProvider._();
+
+final class ImageExportControllerProvider
+    extends $NotifierProvider<ImageExportController, ImageExportState> {
+  ImageExportControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'imageExportControllerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$imageExportControllerHash();
+
+  @$internal
+  @override
+  ImageExportController create() => ImageExportController();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ImageExportState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ImageExportState>(value),
+    );
+  }
+}
+
+String _$imageExportControllerHash() =>
+    r'fd89b9b5aee6bd34fd8f319deaad91844910b6b9';
+
+abstract class _$ImageExportController extends $Notifier<ImageExportState> {
+  ImageExportState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<ImageExportState, ImageExportState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<ImageExportState, ImageExportState>,
+              ImageExportState,
               Object?,
               Object?
             >;

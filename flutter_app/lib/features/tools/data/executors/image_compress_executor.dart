@@ -129,7 +129,7 @@ class ImageCompressExecutor
       final baseName = _sanitizeBaseName(input.fileName);
       final outExt = compressed.format == 'PNG' ? 'png' : 'jpg';
       final outFileName =
-          '${baseName}_compressed_${DateTime.now().millisecondsSinceEpoch}.$outExt';
+          '${baseName}_compressed_${DateTime.now().microsecondsSinceEpoch}.$outExt';
       final outFile = File(
         '${outDir.path}${Platform.pathSeparator}$outFileName',
       );

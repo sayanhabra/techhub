@@ -21,9 +21,11 @@ class FavoriteOut(APIModel):
     target_id: str
     label: str
     created_at: datetime
+    updated_at: datetime
 
 
 class ToolHistoryCreate(APIModel):
+    client_op_id: str | None = Field(default=None, min_length=1, max_length=64)
     tool_slug: str = Field(min_length=2, max_length=80)
     action_label: str = Field(min_length=2, max_length=120)
     file_count: int = Field(default=1, ge=0, le=5000)
@@ -35,6 +37,7 @@ class ToolHistoryCreate(APIModel):
 
 class ToolHistoryOut(APIModel):
     id: uuid.UUID
+    client_op_id: str | None = None
     tool_slug: str
     action_label: str
     file_count: int
@@ -53,6 +56,7 @@ class NoteUpsertItem(APIModel):
     is_pinned: bool = False
     is_archived: bool = False
     is_deleted: bool = False
+    expected_version: int | None = Field(default=None, ge=1)
 
 
 class NoteBatchSyncRequest(APIModel):
@@ -68,5 +72,18 @@ class NoteOut(APIModel):
     is_pinned: bool
     is_archived: bool
     is_deleted: bool
+    version: int
     created_at: datetime
     updated_at: datetime
+
+
+class NoteConflictOut(APIModel):
+    client_id: str
+    expected_version: int
+    server_note: NoteOut
+
+
+class NoteSyncResponse(APIModel):
+    synced: list[NoteOut]
+    conflicts: list[NoteConflictOut]
+    server_time: datetime

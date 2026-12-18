@@ -285,7 +285,7 @@ as String,
 /// @nodoc
 mixin _$FavoriteOutDto {
 
- String get id;@JsonKey(name: 'target_type') String get targetType;@JsonKey(name: 'target_id') String get targetId; String get label;@JsonKey(name: 'created_at') DateTime get createdAt;
+ String get id;@JsonKey(name: 'target_type') String get targetType;@JsonKey(name: 'target_id') String get targetId; String get label;@JsonKey(name: 'created_at') DateTime get createdAt;@JsonKey(name: 'updated_at') DateTime? get updatedAt;
 /// Create a copy of FavoriteOutDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -298,16 +298,16 @@ $FavoriteOutDtoCopyWith<FavoriteOutDto> get copyWith => _$FavoriteOutDtoCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FavoriteOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.targetType, targetType) || other.targetType == targetType)&&(identical(other.targetId, targetId) || other.targetId == targetId)&&(identical(other.label, label) || other.label == label)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FavoriteOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.targetType, targetType) || other.targetType == targetType)&&(identical(other.targetId, targetId) || other.targetId == targetId)&&(identical(other.label, label) || other.label == label)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,targetType,targetId,label,createdAt);
+int get hashCode => Object.hash(runtimeType,id,targetType,targetId,label,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'FavoriteOutDto(id: $id, targetType: $targetType, targetId: $targetId, label: $label, createdAt: $createdAt)';
+  return 'FavoriteOutDto(id: $id, targetType: $targetType, targetId: $targetId, label: $label, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -318,7 +318,7 @@ abstract mixin class $FavoriteOutDtoCopyWith<$Res>  {
   factory $FavoriteOutDtoCopyWith(FavoriteOutDto value, $Res Function(FavoriteOutDto) _then) = _$FavoriteOutDtoCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'target_type') String targetType,@JsonKey(name: 'target_id') String targetId, String label,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'target_type') String targetType,@JsonKey(name: 'target_id') String targetId, String label,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'updated_at') DateTime? updatedAt
 });
 
 
@@ -335,14 +335,15 @@ class _$FavoriteOutDtoCopyWithImpl<$Res>
 
 /// Create a copy of FavoriteOutDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? targetType = null,Object? targetId = null,Object? label = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? targetType = null,Object? targetId = null,Object? label = null,Object? createdAt = null,Object? updatedAt = freezed,}) {
   return _then(FavoriteOutDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,targetType: null == targetType ? _self.targetType : targetType // ignore: cast_nullable_to_non_nullable
 as String,targetId: null == targetId ? _self.targetId : targetId // ignore: cast_nullable_to_non_nullable
 as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -427,10 +428,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'target_type')  String targetType, @JsonKey(name: 'target_id')  String targetId,  String label, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'target_type')  String targetType, @JsonKey(name: 'target_id')  String targetId,  String label, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FavoriteOutDto() when $default != null:
-return $default(_that.id,_that.targetType,_that.targetId,_that.label,_that.createdAt);case _:
+return $default(_that.id,_that.targetType,_that.targetId,_that.label,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -448,10 +449,10 @@ return $default(_that.id,_that.targetType,_that.targetId,_that.label,_that.creat
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'target_type')  String targetType, @JsonKey(name: 'target_id')  String targetId,  String label, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'target_type')  String targetType, @JsonKey(name: 'target_id')  String targetId,  String label, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _FavoriteOutDto():
-return $default(_that.id,_that.targetType,_that.targetId,_that.label,_that.createdAt);case _:
+return $default(_that.id,_that.targetType,_that.targetId,_that.label,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -468,10 +469,10 @@ return $default(_that.id,_that.targetType,_that.targetId,_that.label,_that.creat
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'target_type')  String targetType, @JsonKey(name: 'target_id')  String targetId,  String label, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'target_type')  String targetType, @JsonKey(name: 'target_id')  String targetId,  String label, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _FavoriteOutDto() when $default != null:
-return $default(_that.id,_that.targetType,_that.targetId,_that.label,_that.createdAt);case _:
+return $default(_that.id,_that.targetType,_that.targetId,_that.label,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -483,7 +484,7 @@ return $default(_that.id,_that.targetType,_that.targetId,_that.label,_that.creat
 @JsonSerializable()
 
 class _FavoriteOutDto implements FavoriteOutDto {
-  const _FavoriteOutDto({required this.id, @JsonKey(name: 'target_type') required this.targetType, @JsonKey(name: 'target_id') required this.targetId, required this.label, @JsonKey(name: 'created_at') required this.createdAt});
+  const _FavoriteOutDto({required this.id, @JsonKey(name: 'target_type') required this.targetType, @JsonKey(name: 'target_id') required this.targetId, required this.label, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt});
   factory _FavoriteOutDto.fromJson(Map<String, dynamic> json) => _$FavoriteOutDtoFromJson(json);
 
 @override final  String id;
@@ -491,6 +492,7 @@ class _FavoriteOutDto implements FavoriteOutDto {
 @override@JsonKey(name: 'target_id') final  String targetId;
 @override final  String label;
 @override@JsonKey(name: 'created_at') final  DateTime createdAt;
+@override@JsonKey(name: 'updated_at') final  DateTime? updatedAt;
 
 /// Create a copy of FavoriteOutDto
 /// with the given fields replaced by the non-null parameter values.
@@ -505,16 +507,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FavoriteOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.targetType, targetType) || other.targetType == targetType)&&(identical(other.targetId, targetId) || other.targetId == targetId)&&(identical(other.label, label) || other.label == label)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FavoriteOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.targetType, targetType) || other.targetType == targetType)&&(identical(other.targetId, targetId) || other.targetId == targetId)&&(identical(other.label, label) || other.label == label)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,targetType,targetId,label,createdAt);
+int get hashCode => Object.hash(runtimeType,id,targetType,targetId,label,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'FavoriteOutDto(id: $id, targetType: $targetType, targetId: $targetId, label: $label, createdAt: $createdAt)';
+  return 'FavoriteOutDto(id: $id, targetType: $targetType, targetId: $targetId, label: $label, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -525,7 +527,7 @@ abstract mixin class _$FavoriteOutDtoCopyWith<$Res> implements $FavoriteOutDtoCo
   factory _$FavoriteOutDtoCopyWith(_FavoriteOutDto value, $Res Function(_FavoriteOutDto) _then) = __$FavoriteOutDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'target_type') String targetType,@JsonKey(name: 'target_id') String targetId, String label,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'target_type') String targetType,@JsonKey(name: 'target_id') String targetId, String label,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'updated_at') DateTime? updatedAt
 });
 
 
@@ -542,14 +544,15 @@ class __$FavoriteOutDtoCopyWithImpl<$Res>
 
 /// Create a copy of FavoriteOutDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? targetType = null,Object? targetId = null,Object? label = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? targetType = null,Object? targetId = null,Object? label = null,Object? createdAt = null,Object? updatedAt = freezed,}) {
   return _then(_FavoriteOutDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,targetType: null == targetType ? _self.targetType : targetType // ignore: cast_nullable_to_non_nullable
 as String,targetId: null == targetId ? _self.targetId : targetId // ignore: cast_nullable_to_non_nullable
 as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -560,7 +563,7 @@ as DateTime,
 /// @nodoc
 mixin _$NoteUpsertItemDto {
 
-@JsonKey(name: 'client_id') String get clientId; String get title; String get content;@JsonKey(name: 'color_hex') String get colorHex;@JsonKey(name: 'is_pinned') bool get isPinned;@JsonKey(name: 'is_archived') bool get isArchived;@JsonKey(name: 'is_deleted') bool get isDeleted;
+@JsonKey(name: 'client_id') String get clientId; String get title; String get content;@JsonKey(name: 'color_hex') String get colorHex;@JsonKey(name: 'is_pinned') bool get isPinned;@JsonKey(name: 'is_archived') bool get isArchived;@JsonKey(name: 'is_deleted') bool get isDeleted;@JsonKey(name: 'expected_version') int? get expectedVersion;
 /// Create a copy of NoteUpsertItemDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -573,16 +576,16 @@ $NoteUpsertItemDtoCopyWith<NoteUpsertItemDto> get copyWith => _$NoteUpsertItemDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoteUpsertItemDto&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex)&&(identical(other.isPinned, isPinned) || other.isPinned == isPinned)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.isDeleted, isDeleted) || other.isDeleted == isDeleted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoteUpsertItemDto&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex)&&(identical(other.isPinned, isPinned) || other.isPinned == isPinned)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.isDeleted, isDeleted) || other.isDeleted == isDeleted)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,clientId,title,content,colorHex,isPinned,isArchived,isDeleted);
+int get hashCode => Object.hash(runtimeType,clientId,title,content,colorHex,isPinned,isArchived,isDeleted,expectedVersion);
 
 @override
 String toString() {
-  return 'NoteUpsertItemDto(clientId: $clientId, title: $title, content: $content, colorHex: $colorHex, isPinned: $isPinned, isArchived: $isArchived, isDeleted: $isDeleted)';
+  return 'NoteUpsertItemDto(clientId: $clientId, title: $title, content: $content, colorHex: $colorHex, isPinned: $isPinned, isArchived: $isArchived, isDeleted: $isDeleted, expectedVersion: $expectedVersion)';
 }
 
 
@@ -593,7 +596,7 @@ abstract mixin class $NoteUpsertItemDtoCopyWith<$Res>  {
   factory $NoteUpsertItemDtoCopyWith(NoteUpsertItemDto value, $Res Function(NoteUpsertItemDto) _then) = _$NoteUpsertItemDtoCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'client_id') String clientId, String title, String content,@JsonKey(name: 'color_hex') String colorHex,@JsonKey(name: 'is_pinned') bool isPinned,@JsonKey(name: 'is_archived') bool isArchived,@JsonKey(name: 'is_deleted') bool isDeleted
+@JsonKey(name: 'client_id') String clientId, String title, String content,@JsonKey(name: 'color_hex') String colorHex,@JsonKey(name: 'is_pinned') bool isPinned,@JsonKey(name: 'is_archived') bool isArchived,@JsonKey(name: 'is_deleted') bool isDeleted,@JsonKey(name: 'expected_version') int? expectedVersion
 });
 
 
@@ -610,7 +613,7 @@ class _$NoteUpsertItemDtoCopyWithImpl<$Res>
 
 /// Create a copy of NoteUpsertItemDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? clientId = null,Object? title = null,Object? content = null,Object? colorHex = null,Object? isPinned = null,Object? isArchived = null,Object? isDeleted = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? clientId = null,Object? title = null,Object? content = null,Object? colorHex = null,Object? isPinned = null,Object? isArchived = null,Object? isDeleted = null,Object? expectedVersion = freezed,}) {
   return _then(NoteUpsertItemDto(
 clientId: null == clientId ? _self.clientId : clientId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -619,7 +622,8 @@ as String,colorHex: null == colorHex ? _self.colorHex : colorHex // ignore: cast
 as String,isPinned: null == isPinned ? _self.isPinned : isPinned // ignore: cast_nullable_to_non_nullable
 as bool,isArchived: null == isArchived ? _self.isArchived : isArchived // ignore: cast_nullable_to_non_nullable
 as bool,isDeleted: null == isDeleted ? _self.isDeleted : isDeleted // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,expectedVersion: freezed == expectedVersion ? _self.expectedVersion : expectedVersion // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -704,10 +708,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted, @JsonKey(name: 'expected_version')  int? expectedVersion)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NoteUpsertItemDto() when $default != null:
-return $default(_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted);case _:
+return $default(_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted,_that.expectedVersion);case _:
   return orElse();
 
 }
@@ -725,10 +729,10 @@ return $default(_that.clientId,_that.title,_that.content,_that.colorHex,_that.is
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted, @JsonKey(name: 'expected_version')  int? expectedVersion)  $default,) {final _that = this;
 switch (_that) {
 case _NoteUpsertItemDto():
-return $default(_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted);case _:
+return $default(_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted,_that.expectedVersion);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -745,10 +749,10 @@ return $default(_that.clientId,_that.title,_that.content,_that.colorHex,_that.is
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted, @JsonKey(name: 'expected_version')  int? expectedVersion)?  $default,) {final _that = this;
 switch (_that) {
 case _NoteUpsertItemDto() when $default != null:
-return $default(_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted);case _:
+return $default(_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted,_that.expectedVersion);case _:
   return null;
 
 }
@@ -760,7 +764,7 @@ return $default(_that.clientId,_that.title,_that.content,_that.colorHex,_that.is
 @JsonSerializable()
 
 class _NoteUpsertItemDto implements NoteUpsertItemDto {
-  const _NoteUpsertItemDto({@JsonKey(name: 'client_id') required this.clientId, this.title = '', this.content = '', @JsonKey(name: 'color_hex') this.colorHex = '#FFFFFF', @JsonKey(name: 'is_pinned') this.isPinned = false, @JsonKey(name: 'is_archived') this.isArchived = false, @JsonKey(name: 'is_deleted') this.isDeleted = false});
+  const _NoteUpsertItemDto({@JsonKey(name: 'client_id') required this.clientId, this.title = '', this.content = '', @JsonKey(name: 'color_hex') this.colorHex = '#FFFFFF', @JsonKey(name: 'is_pinned') this.isPinned = false, @JsonKey(name: 'is_archived') this.isArchived = false, @JsonKey(name: 'is_deleted') this.isDeleted = false, @JsonKey(name: 'expected_version') this.expectedVersion});
   factory _NoteUpsertItemDto.fromJson(Map<String, dynamic> json) => _$NoteUpsertItemDtoFromJson(json);
 
 @override@JsonKey(name: 'client_id') final  String clientId;
@@ -770,6 +774,7 @@ class _NoteUpsertItemDto implements NoteUpsertItemDto {
 @override@JsonKey(name: 'is_pinned') final  bool isPinned;
 @override@JsonKey(name: 'is_archived') final  bool isArchived;
 @override@JsonKey(name: 'is_deleted') final  bool isDeleted;
+@override@JsonKey(name: 'expected_version') final  int? expectedVersion;
 
 /// Create a copy of NoteUpsertItemDto
 /// with the given fields replaced by the non-null parameter values.
@@ -784,16 +789,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoteUpsertItemDto&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex)&&(identical(other.isPinned, isPinned) || other.isPinned == isPinned)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.isDeleted, isDeleted) || other.isDeleted == isDeleted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoteUpsertItemDto&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex)&&(identical(other.isPinned, isPinned) || other.isPinned == isPinned)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.isDeleted, isDeleted) || other.isDeleted == isDeleted)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,clientId,title,content,colorHex,isPinned,isArchived,isDeleted);
+int get hashCode => Object.hash(runtimeType,clientId,title,content,colorHex,isPinned,isArchived,isDeleted,expectedVersion);
 
 @override
 String toString() {
-  return 'NoteUpsertItemDto(clientId: $clientId, title: $title, content: $content, colorHex: $colorHex, isPinned: $isPinned, isArchived: $isArchived, isDeleted: $isDeleted)';
+  return 'NoteUpsertItemDto(clientId: $clientId, title: $title, content: $content, colorHex: $colorHex, isPinned: $isPinned, isArchived: $isArchived, isDeleted: $isDeleted, expectedVersion: $expectedVersion)';
 }
 
 
@@ -804,7 +809,7 @@ abstract mixin class _$NoteUpsertItemDtoCopyWith<$Res> implements $NoteUpsertIte
   factory _$NoteUpsertItemDtoCopyWith(_NoteUpsertItemDto value, $Res Function(_NoteUpsertItemDto) _then) = __$NoteUpsertItemDtoCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'client_id') String clientId, String title, String content,@JsonKey(name: 'color_hex') String colorHex,@JsonKey(name: 'is_pinned') bool isPinned,@JsonKey(name: 'is_archived') bool isArchived,@JsonKey(name: 'is_deleted') bool isDeleted
+@JsonKey(name: 'client_id') String clientId, String title, String content,@JsonKey(name: 'color_hex') String colorHex,@JsonKey(name: 'is_pinned') bool isPinned,@JsonKey(name: 'is_archived') bool isArchived,@JsonKey(name: 'is_deleted') bool isDeleted,@JsonKey(name: 'expected_version') int? expectedVersion
 });
 
 
@@ -821,7 +826,7 @@ class __$NoteUpsertItemDtoCopyWithImpl<$Res>
 
 /// Create a copy of NoteUpsertItemDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? clientId = null,Object? title = null,Object? content = null,Object? colorHex = null,Object? isPinned = null,Object? isArchived = null,Object? isDeleted = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? clientId = null,Object? title = null,Object? content = null,Object? colorHex = null,Object? isPinned = null,Object? isArchived = null,Object? isDeleted = null,Object? expectedVersion = freezed,}) {
   return _then(_NoteUpsertItemDto(
 clientId: null == clientId ? _self.clientId : clientId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -830,7 +835,8 @@ as String,colorHex: null == colorHex ? _self.colorHex : colorHex // ignore: cast
 as String,isPinned: null == isPinned ? _self.isPinned : isPinned // ignore: cast_nullable_to_non_nullable
 as bool,isArchived: null == isArchived ? _self.isArchived : isArchived // ignore: cast_nullable_to_non_nullable
 as bool,isDeleted: null == isDeleted ? _self.isDeleted : isDeleted // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,expectedVersion: freezed == expectedVersion ? _self.expectedVersion : expectedVersion // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -1110,7 +1116,7 @@ as List<NoteUpsertItemDto>,
 /// @nodoc
 mixin _$NoteOutDto {
 
- String get id;@JsonKey(name: 'client_id') String get clientId; String get title; String get content;@JsonKey(name: 'color_hex') String get colorHex;@JsonKey(name: 'is_pinned') bool get isPinned;@JsonKey(name: 'is_archived') bool get isArchived;@JsonKey(name: 'is_deleted') bool get isDeleted;@JsonKey(name: 'created_at') DateTime get createdAt;@JsonKey(name: 'updated_at') DateTime get updatedAt;
+ String get id;@JsonKey(name: 'client_id') String get clientId; String get title; String get content;@JsonKey(name: 'color_hex') String get colorHex;@JsonKey(name: 'is_pinned') bool get isPinned;@JsonKey(name: 'is_archived') bool get isArchived;@JsonKey(name: 'is_deleted') bool get isDeleted; int get version;@JsonKey(name: 'created_at') DateTime get createdAt;@JsonKey(name: 'updated_at') DateTime get updatedAt;
 /// Create a copy of NoteOutDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1123,16 +1129,16 @@ $NoteOutDtoCopyWith<NoteOutDto> get copyWith => _$NoteOutDtoCopyWithImpl<NoteOut
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoteOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex)&&(identical(other.isPinned, isPinned) || other.isPinned == isPinned)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.isDeleted, isDeleted) || other.isDeleted == isDeleted)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoteOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex)&&(identical(other.isPinned, isPinned) || other.isPinned == isPinned)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.isDeleted, isDeleted) || other.isDeleted == isDeleted)&&(identical(other.version, version) || other.version == version)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,clientId,title,content,colorHex,isPinned,isArchived,isDeleted,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,clientId,title,content,colorHex,isPinned,isArchived,isDeleted,version,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'NoteOutDto(id: $id, clientId: $clientId, title: $title, content: $content, colorHex: $colorHex, isPinned: $isPinned, isArchived: $isArchived, isDeleted: $isDeleted, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'NoteOutDto(id: $id, clientId: $clientId, title: $title, content: $content, colorHex: $colorHex, isPinned: $isPinned, isArchived: $isArchived, isDeleted: $isDeleted, version: $version, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -1143,7 +1149,7 @@ abstract mixin class $NoteOutDtoCopyWith<$Res>  {
   factory $NoteOutDtoCopyWith(NoteOutDto value, $Res Function(NoteOutDto) _then) = _$NoteOutDtoCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'client_id') String clientId, String title, String content,@JsonKey(name: 'color_hex') String colorHex,@JsonKey(name: 'is_pinned') bool isPinned,@JsonKey(name: 'is_archived') bool isArchived,@JsonKey(name: 'is_deleted') bool isDeleted,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'updated_at') DateTime updatedAt
+ String id,@JsonKey(name: 'client_id') String clientId, String title, String content,@JsonKey(name: 'color_hex') String colorHex,@JsonKey(name: 'is_pinned') bool isPinned,@JsonKey(name: 'is_archived') bool isArchived,@JsonKey(name: 'is_deleted') bool isDeleted, int version,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'updated_at') DateTime updatedAt
 });
 
 
@@ -1160,7 +1166,7 @@ class _$NoteOutDtoCopyWithImpl<$Res>
 
 /// Create a copy of NoteOutDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? clientId = null,Object? title = null,Object? content = null,Object? colorHex = null,Object? isPinned = null,Object? isArchived = null,Object? isDeleted = null,Object? createdAt = null,Object? updatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? clientId = null,Object? title = null,Object? content = null,Object? colorHex = null,Object? isPinned = null,Object? isArchived = null,Object? isDeleted = null,Object? version = null,Object? createdAt = null,Object? updatedAt = null,}) {
   return _then(NoteOutDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,clientId: null == clientId ? _self.clientId : clientId // ignore: cast_nullable_to_non_nullable
@@ -1170,7 +1176,8 @@ as String,colorHex: null == colorHex ? _self.colorHex : colorHex // ignore: cast
 as String,isPinned: null == isPinned ? _self.isPinned : isPinned // ignore: cast_nullable_to_non_nullable
 as bool,isArchived: null == isArchived ? _self.isArchived : isArchived // ignore: cast_nullable_to_non_nullable
 as bool,isDeleted: null == isDeleted ? _self.isDeleted : isDeleted // ignore: cast_nullable_to_non_nullable
-as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as bool,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
@@ -1257,10 +1264,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted,  int version, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NoteOutDto() when $default != null:
-return $default(_that.id,_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted,_that.version,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -1278,10 +1285,10 @@ return $default(_that.id,_that.clientId,_that.title,_that.content,_that.colorHex
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted,  int version, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _NoteOutDto():
-return $default(_that.id,_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted,_that.version,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1298,10 +1305,10 @@ return $default(_that.id,_that.clientId,_that.title,_that.content,_that.colorHex
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'client_id')  String clientId,  String title,  String content, @JsonKey(name: 'color_hex')  String colorHex, @JsonKey(name: 'is_pinned')  bool isPinned, @JsonKey(name: 'is_archived')  bool isArchived, @JsonKey(name: 'is_deleted')  bool isDeleted,  int version, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _NoteOutDto() when $default != null:
-return $default(_that.id,_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.clientId,_that.title,_that.content,_that.colorHex,_that.isPinned,_that.isArchived,_that.isDeleted,_that.version,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -1313,7 +1320,7 @@ return $default(_that.id,_that.clientId,_that.title,_that.content,_that.colorHex
 @JsonSerializable()
 
 class _NoteOutDto implements NoteOutDto {
-  const _NoteOutDto({required this.id, @JsonKey(name: 'client_id') required this.clientId, required this.title, required this.content, @JsonKey(name: 'color_hex') required this.colorHex, @JsonKey(name: 'is_pinned') required this.isPinned, @JsonKey(name: 'is_archived') required this.isArchived, @JsonKey(name: 'is_deleted') required this.isDeleted, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'updated_at') required this.updatedAt});
+  const _NoteOutDto({required this.id, @JsonKey(name: 'client_id') required this.clientId, required this.title, required this.content, @JsonKey(name: 'color_hex') required this.colorHex, @JsonKey(name: 'is_pinned') required this.isPinned, @JsonKey(name: 'is_archived') required this.isArchived, @JsonKey(name: 'is_deleted') required this.isDeleted, this.version = 1, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'updated_at') required this.updatedAt});
   factory _NoteOutDto.fromJson(Map<String, dynamic> json) => _$NoteOutDtoFromJson(json);
 
 @override final  String id;
@@ -1324,6 +1331,7 @@ class _NoteOutDto implements NoteOutDto {
 @override@JsonKey(name: 'is_pinned') final  bool isPinned;
 @override@JsonKey(name: 'is_archived') final  bool isArchived;
 @override@JsonKey(name: 'is_deleted') final  bool isDeleted;
+@override@JsonKey() final  int version;
 @override@JsonKey(name: 'created_at') final  DateTime createdAt;
 @override@JsonKey(name: 'updated_at') final  DateTime updatedAt;
 
@@ -1340,16 +1348,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoteOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex)&&(identical(other.isPinned, isPinned) || other.isPinned == isPinned)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.isDeleted, isDeleted) || other.isDeleted == isDeleted)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoteOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex)&&(identical(other.isPinned, isPinned) || other.isPinned == isPinned)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived)&&(identical(other.isDeleted, isDeleted) || other.isDeleted == isDeleted)&&(identical(other.version, version) || other.version == version)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,clientId,title,content,colorHex,isPinned,isArchived,isDeleted,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,clientId,title,content,colorHex,isPinned,isArchived,isDeleted,version,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'NoteOutDto(id: $id, clientId: $clientId, title: $title, content: $content, colorHex: $colorHex, isPinned: $isPinned, isArchived: $isArchived, isDeleted: $isDeleted, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'NoteOutDto(id: $id, clientId: $clientId, title: $title, content: $content, colorHex: $colorHex, isPinned: $isPinned, isArchived: $isArchived, isDeleted: $isDeleted, version: $version, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -1360,7 +1368,7 @@ abstract mixin class _$NoteOutDtoCopyWith<$Res> implements $NoteOutDtoCopyWith<$
   factory _$NoteOutDtoCopyWith(_NoteOutDto value, $Res Function(_NoteOutDto) _then) = __$NoteOutDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'client_id') String clientId, String title, String content,@JsonKey(name: 'color_hex') String colorHex,@JsonKey(name: 'is_pinned') bool isPinned,@JsonKey(name: 'is_archived') bool isArchived,@JsonKey(name: 'is_deleted') bool isDeleted,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'updated_at') DateTime updatedAt
+ String id,@JsonKey(name: 'client_id') String clientId, String title, String content,@JsonKey(name: 'color_hex') String colorHex,@JsonKey(name: 'is_pinned') bool isPinned,@JsonKey(name: 'is_archived') bool isArchived,@JsonKey(name: 'is_deleted') bool isDeleted, int version,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'updated_at') DateTime updatedAt
 });
 
 
@@ -1377,7 +1385,7 @@ class __$NoteOutDtoCopyWithImpl<$Res>
 
 /// Create a copy of NoteOutDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? clientId = null,Object? title = null,Object? content = null,Object? colorHex = null,Object? isPinned = null,Object? isArchived = null,Object? isDeleted = null,Object? createdAt = null,Object? updatedAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? clientId = null,Object? title = null,Object? content = null,Object? colorHex = null,Object? isPinned = null,Object? isArchived = null,Object? isDeleted = null,Object? version = null,Object? createdAt = null,Object? updatedAt = null,}) {
   return _then(_NoteOutDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,clientId: null == clientId ? _self.clientId : clientId // ignore: cast_nullable_to_non_nullable
@@ -1387,8 +1395,577 @@ as String,colorHex: null == colorHex ? _self.colorHex : colorHex // ignore: cast
 as String,isPinned: null == isPinned ? _self.isPinned : isPinned // ignore: cast_nullable_to_non_nullable
 as bool,isArchived: null == isArchived ? _self.isArchived : isArchived // ignore: cast_nullable_to_non_nullable
 as bool,isDeleted: null == isDeleted ? _self.isDeleted : isDeleted // ignore: cast_nullable_to_non_nullable
-as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as bool,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$NoteConflictOutDto {
+
+@JsonKey(name: 'client_id') String get clientId;@JsonKey(name: 'expected_version') int get expectedVersion;@JsonKey(name: 'server_note') NoteOutDto get serverNote;
+/// Create a copy of NoteConflictOutDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NoteConflictOutDtoCopyWith<NoteConflictOutDto> get copyWith => _$NoteConflictOutDtoCopyWithImpl<NoteConflictOutDto>(this as NoteConflictOutDto, _$identity);
+
+  /// Serializes this NoteConflictOutDto to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoteConflictOutDto&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion)&&(identical(other.serverNote, serverNote) || other.serverNote == serverNote));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,clientId,expectedVersion,serverNote);
+
+@override
+String toString() {
+  return 'NoteConflictOutDto(clientId: $clientId, expectedVersion: $expectedVersion, serverNote: $serverNote)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $NoteConflictOutDtoCopyWith<$Res>  {
+  factory $NoteConflictOutDtoCopyWith(NoteConflictOutDto value, $Res Function(NoteConflictOutDto) _then) = _$NoteConflictOutDtoCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'client_id') String clientId,@JsonKey(name: 'expected_version') int expectedVersion,@JsonKey(name: 'server_note') NoteOutDto serverNote
+});
+
+
+$NoteOutDtoCopyWith<$Res> get serverNote;
+
+}
+/// @nodoc
+class _$NoteConflictOutDtoCopyWithImpl<$Res>
+    implements $NoteConflictOutDtoCopyWith<$Res> {
+  _$NoteConflictOutDtoCopyWithImpl(this._self, this._then);
+
+  final NoteConflictOutDto _self;
+  final $Res Function(NoteConflictOutDto) _then;
+
+/// Create a copy of NoteConflictOutDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? clientId = null,Object? expectedVersion = null,Object? serverNote = null,}) {
+  return _then(NoteConflictOutDto(
+clientId: null == clientId ? _self.clientId : clientId // ignore: cast_nullable_to_non_nullable
+as String,expectedVersion: null == expectedVersion ? _self.expectedVersion : expectedVersion // ignore: cast_nullable_to_non_nullable
+as int,serverNote: null == serverNote ? _self.serverNote : serverNote // ignore: cast_nullable_to_non_nullable
+as NoteOutDto,
+  ));
+}
+/// Create a copy of NoteConflictOutDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NoteOutDtoCopyWith<$Res> get serverNote {
+  
+  return $NoteOutDtoCopyWith<$Res>(_self.serverNote, (value) {
+    return _then(_self.copyWith(serverNote: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [NoteConflictOutDto].
+extension NoteConflictOutDtoPatterns on NoteConflictOutDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _NoteConflictOutDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _NoteConflictOutDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _NoteConflictOutDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _NoteConflictOutDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _NoteConflictOutDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _NoteConflictOutDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'client_id')  String clientId, @JsonKey(name: 'expected_version')  int expectedVersion, @JsonKey(name: 'server_note')  NoteOutDto serverNote)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _NoteConflictOutDto() when $default != null:
+return $default(_that.clientId,_that.expectedVersion,_that.serverNote);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'client_id')  String clientId, @JsonKey(name: 'expected_version')  int expectedVersion, @JsonKey(name: 'server_note')  NoteOutDto serverNote)  $default,) {final _that = this;
+switch (_that) {
+case _NoteConflictOutDto():
+return $default(_that.clientId,_that.expectedVersion,_that.serverNote);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'client_id')  String clientId, @JsonKey(name: 'expected_version')  int expectedVersion, @JsonKey(name: 'server_note')  NoteOutDto serverNote)?  $default,) {final _that = this;
+switch (_that) {
+case _NoteConflictOutDto() when $default != null:
+return $default(_that.clientId,_that.expectedVersion,_that.serverNote);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _NoteConflictOutDto implements NoteConflictOutDto {
+  const _NoteConflictOutDto({@JsonKey(name: 'client_id') required this.clientId, @JsonKey(name: 'expected_version') required this.expectedVersion, @JsonKey(name: 'server_note') required this.serverNote});
+  factory _NoteConflictOutDto.fromJson(Map<String, dynamic> json) => _$NoteConflictOutDtoFromJson(json);
+
+@override@JsonKey(name: 'client_id') final  String clientId;
+@override@JsonKey(name: 'expected_version') final  int expectedVersion;
+@override@JsonKey(name: 'server_note') final  NoteOutDto serverNote;
+
+/// Create a copy of NoteConflictOutDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NoteConflictOutDtoCopyWith<_NoteConflictOutDto> get copyWith => __$NoteConflictOutDtoCopyWithImpl<_NoteConflictOutDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$NoteConflictOutDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoteConflictOutDto&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.expectedVersion, expectedVersion) || other.expectedVersion == expectedVersion)&&(identical(other.serverNote, serverNote) || other.serverNote == serverNote));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,clientId,expectedVersion,serverNote);
+
+@override
+String toString() {
+  return 'NoteConflictOutDto(clientId: $clientId, expectedVersion: $expectedVersion, serverNote: $serverNote)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$NoteConflictOutDtoCopyWith<$Res> implements $NoteConflictOutDtoCopyWith<$Res> {
+  factory _$NoteConflictOutDtoCopyWith(_NoteConflictOutDto value, $Res Function(_NoteConflictOutDto) _then) = __$NoteConflictOutDtoCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'client_id') String clientId,@JsonKey(name: 'expected_version') int expectedVersion,@JsonKey(name: 'server_note') NoteOutDto serverNote
+});
+
+
+@override $NoteOutDtoCopyWith<$Res> get serverNote;
+
+}
+/// @nodoc
+class __$NoteConflictOutDtoCopyWithImpl<$Res>
+    implements _$NoteConflictOutDtoCopyWith<$Res> {
+  __$NoteConflictOutDtoCopyWithImpl(this._self, this._then);
+
+  final _NoteConflictOutDto _self;
+  final $Res Function(_NoteConflictOutDto) _then;
+
+/// Create a copy of NoteConflictOutDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? clientId = null,Object? expectedVersion = null,Object? serverNote = null,}) {
+  return _then(_NoteConflictOutDto(
+clientId: null == clientId ? _self.clientId : clientId // ignore: cast_nullable_to_non_nullable
+as String,expectedVersion: null == expectedVersion ? _self.expectedVersion : expectedVersion // ignore: cast_nullable_to_non_nullable
+as int,serverNote: null == serverNote ? _self.serverNote : serverNote // ignore: cast_nullable_to_non_nullable
+as NoteOutDto,
+  ));
+}
+
+/// Create a copy of NoteConflictOutDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NoteOutDtoCopyWith<$Res> get serverNote {
+  
+  return $NoteOutDtoCopyWith<$Res>(_self.serverNote, (value) {
+    return _then(_self.copyWith(serverNote: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$NoteSyncResponseDto {
+
+ List<NoteOutDto> get synced; List<NoteConflictOutDto> get conflicts;@JsonKey(name: 'server_time') DateTime get serverTime;
+/// Create a copy of NoteSyncResponseDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NoteSyncResponseDtoCopyWith<NoteSyncResponseDto> get copyWith => _$NoteSyncResponseDtoCopyWithImpl<NoteSyncResponseDto>(this as NoteSyncResponseDto, _$identity);
+
+  /// Serializes this NoteSyncResponseDto to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoteSyncResponseDto&&const DeepCollectionEquality().equals(other.synced, synced)&&const DeepCollectionEquality().equals(other.conflicts, conflicts)&&(identical(other.serverTime, serverTime) || other.serverTime == serverTime));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(synced),const DeepCollectionEquality().hash(conflicts),serverTime);
+
+@override
+String toString() {
+  return 'NoteSyncResponseDto(synced: $synced, conflicts: $conflicts, serverTime: $serverTime)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $NoteSyncResponseDtoCopyWith<$Res>  {
+  factory $NoteSyncResponseDtoCopyWith(NoteSyncResponseDto value, $Res Function(NoteSyncResponseDto) _then) = _$NoteSyncResponseDtoCopyWithImpl;
+@useResult
+$Res call({
+ List<NoteOutDto> synced, List<NoteConflictOutDto> conflicts,@JsonKey(name: 'server_time') DateTime serverTime
+});
+
+
+
+
+}
+/// @nodoc
+class _$NoteSyncResponseDtoCopyWithImpl<$Res>
+    implements $NoteSyncResponseDtoCopyWith<$Res> {
+  _$NoteSyncResponseDtoCopyWithImpl(this._self, this._then);
+
+  final NoteSyncResponseDto _self;
+  final $Res Function(NoteSyncResponseDto) _then;
+
+/// Create a copy of NoteSyncResponseDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? synced = null,Object? conflicts = null,Object? serverTime = null,}) {
+  return _then(NoteSyncResponseDto(
+synced: null == synced ? _self.synced : synced // ignore: cast_nullable_to_non_nullable
+as List<NoteOutDto>,conflicts: null == conflicts ? _self.conflicts : conflicts // ignore: cast_nullable_to_non_nullable
+as List<NoteConflictOutDto>,serverTime: null == serverTime ? _self.serverTime : serverTime // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [NoteSyncResponseDto].
+extension NoteSyncResponseDtoPatterns on NoteSyncResponseDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _NoteSyncResponseDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _NoteSyncResponseDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _NoteSyncResponseDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _NoteSyncResponseDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _NoteSyncResponseDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _NoteSyncResponseDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<NoteOutDto> synced,  List<NoteConflictOutDto> conflicts, @JsonKey(name: 'server_time')  DateTime serverTime)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _NoteSyncResponseDto() when $default != null:
+return $default(_that.synced,_that.conflicts,_that.serverTime);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<NoteOutDto> synced,  List<NoteConflictOutDto> conflicts, @JsonKey(name: 'server_time')  DateTime serverTime)  $default,) {final _that = this;
+switch (_that) {
+case _NoteSyncResponseDto():
+return $default(_that.synced,_that.conflicts,_that.serverTime);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<NoteOutDto> synced,  List<NoteConflictOutDto> conflicts, @JsonKey(name: 'server_time')  DateTime serverTime)?  $default,) {final _that = this;
+switch (_that) {
+case _NoteSyncResponseDto() when $default != null:
+return $default(_that.synced,_that.conflicts,_that.serverTime);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _NoteSyncResponseDto implements NoteSyncResponseDto {
+  const _NoteSyncResponseDto({required  List<NoteOutDto> synced, required  List<NoteConflictOutDto> conflicts, @JsonKey(name: 'server_time') required this.serverTime}): _synced = synced,_conflicts = conflicts;
+  factory _NoteSyncResponseDto.fromJson(Map<String, dynamic> json) => _$NoteSyncResponseDtoFromJson(json);
+
+ final  List<NoteOutDto> _synced;
+@override List<NoteOutDto> get synced {
+  if (_synced is EqualUnmodifiableListView) return _synced;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_synced);
+}
+
+ final  List<NoteConflictOutDto> _conflicts;
+@override List<NoteConflictOutDto> get conflicts {
+  if (_conflicts is EqualUnmodifiableListView) return _conflicts;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_conflicts);
+}
+
+@override@JsonKey(name: 'server_time') final  DateTime serverTime;
+
+/// Create a copy of NoteSyncResponseDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NoteSyncResponseDtoCopyWith<_NoteSyncResponseDto> get copyWith => __$NoteSyncResponseDtoCopyWithImpl<_NoteSyncResponseDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$NoteSyncResponseDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoteSyncResponseDto&&const DeepCollectionEquality().equals(other._synced, _synced)&&const DeepCollectionEquality().equals(other._conflicts, _conflicts)&&(identical(other.serverTime, serverTime) || other.serverTime == serverTime));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_synced),const DeepCollectionEquality().hash(_conflicts),serverTime);
+
+@override
+String toString() {
+  return 'NoteSyncResponseDto(synced: $synced, conflicts: $conflicts, serverTime: $serverTime)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$NoteSyncResponseDtoCopyWith<$Res> implements $NoteSyncResponseDtoCopyWith<$Res> {
+  factory _$NoteSyncResponseDtoCopyWith(_NoteSyncResponseDto value, $Res Function(_NoteSyncResponseDto) _then) = __$NoteSyncResponseDtoCopyWithImpl;
+@override @useResult
+$Res call({
+ List<NoteOutDto> synced, List<NoteConflictOutDto> conflicts,@JsonKey(name: 'server_time') DateTime serverTime
+});
+
+
+
+
+}
+/// @nodoc
+class __$NoteSyncResponseDtoCopyWithImpl<$Res>
+    implements _$NoteSyncResponseDtoCopyWith<$Res> {
+  __$NoteSyncResponseDtoCopyWithImpl(this._self, this._then);
+
+  final _NoteSyncResponseDto _self;
+  final $Res Function(_NoteSyncResponseDto) _then;
+
+/// Create a copy of NoteSyncResponseDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? synced = null,Object? conflicts = null,Object? serverTime = null,}) {
+  return _then(_NoteSyncResponseDto(
+synced: null == synced ? _self._synced : synced // ignore: cast_nullable_to_non_nullable
+as List<NoteOutDto>,conflicts: null == conflicts ? _self._conflicts : conflicts // ignore: cast_nullable_to_non_nullable
+as List<NoteConflictOutDto>,serverTime: null == serverTime ? _self.serverTime : serverTime // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }
@@ -1400,7 +1977,7 @@ as DateTime,
 /// @nodoc
 mixin _$ToolHistoryCreateDto {
 
-@JsonKey(name: 'tool_slug') String get toolSlug;@JsonKey(name: 'action_label') String get actionLabel;@JsonKey(name: 'file_count') int get fileCount;@JsonKey(name: 'bytes_processed') int get bytesProcessed;@JsonKey(name: 'bytes_saved') int get bytesSaved;@JsonKey(name: 'duration_ms') int get durationMs;@JsonKey(name: 'metadata_json') Map<String, dynamic> get metadataJson;
+@JsonKey(name: 'client_op_id') String? get clientOpId;@JsonKey(name: 'tool_slug') String get toolSlug;@JsonKey(name: 'action_label') String get actionLabel;@JsonKey(name: 'file_count') int get fileCount;@JsonKey(name: 'bytes_processed') int get bytesProcessed;@JsonKey(name: 'bytes_saved') int get bytesSaved;@JsonKey(name: 'duration_ms') int get durationMs;@JsonKey(name: 'metadata_json') Map<String, dynamic> get metadataJson;
 /// Create a copy of ToolHistoryCreateDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1413,16 +1990,16 @@ $ToolHistoryCreateDtoCopyWith<ToolHistoryCreateDto> get copyWith => _$ToolHistor
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToolHistoryCreateDto&&(identical(other.toolSlug, toolSlug) || other.toolSlug == toolSlug)&&(identical(other.actionLabel, actionLabel) || other.actionLabel == actionLabel)&&(identical(other.fileCount, fileCount) || other.fileCount == fileCount)&&(identical(other.bytesProcessed, bytesProcessed) || other.bytesProcessed == bytesProcessed)&&(identical(other.bytesSaved, bytesSaved) || other.bytesSaved == bytesSaved)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&const DeepCollectionEquality().equals(other.metadataJson, metadataJson));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToolHistoryCreateDto&&(identical(other.clientOpId, clientOpId) || other.clientOpId == clientOpId)&&(identical(other.toolSlug, toolSlug) || other.toolSlug == toolSlug)&&(identical(other.actionLabel, actionLabel) || other.actionLabel == actionLabel)&&(identical(other.fileCount, fileCount) || other.fileCount == fileCount)&&(identical(other.bytesProcessed, bytesProcessed) || other.bytesProcessed == bytesProcessed)&&(identical(other.bytesSaved, bytesSaved) || other.bytesSaved == bytesSaved)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&const DeepCollectionEquality().equals(other.metadataJson, metadataJson));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,toolSlug,actionLabel,fileCount,bytesProcessed,bytesSaved,durationMs,const DeepCollectionEquality().hash(metadataJson));
+int get hashCode => Object.hash(runtimeType,clientOpId,toolSlug,actionLabel,fileCount,bytesProcessed,bytesSaved,durationMs,const DeepCollectionEquality().hash(metadataJson));
 
 @override
 String toString() {
-  return 'ToolHistoryCreateDto(toolSlug: $toolSlug, actionLabel: $actionLabel, fileCount: $fileCount, bytesProcessed: $bytesProcessed, bytesSaved: $bytesSaved, durationMs: $durationMs, metadataJson: $metadataJson)';
+  return 'ToolHistoryCreateDto(clientOpId: $clientOpId, toolSlug: $toolSlug, actionLabel: $actionLabel, fileCount: $fileCount, bytesProcessed: $bytesProcessed, bytesSaved: $bytesSaved, durationMs: $durationMs, metadataJson: $metadataJson)';
 }
 
 
@@ -1433,7 +2010,7 @@ abstract mixin class $ToolHistoryCreateDtoCopyWith<$Res>  {
   factory $ToolHistoryCreateDtoCopyWith(ToolHistoryCreateDto value, $Res Function(ToolHistoryCreateDto) _then) = _$ToolHistoryCreateDtoCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'tool_slug') String toolSlug,@JsonKey(name: 'action_label') String actionLabel,@JsonKey(name: 'file_count') int fileCount,@JsonKey(name: 'bytes_processed') int bytesProcessed,@JsonKey(name: 'bytes_saved') int bytesSaved,@JsonKey(name: 'duration_ms') int durationMs,@JsonKey(name: 'metadata_json') Map<String, dynamic> metadataJson
+@JsonKey(name: 'client_op_id') String? clientOpId,@JsonKey(name: 'tool_slug') String toolSlug,@JsonKey(name: 'action_label') String actionLabel,@JsonKey(name: 'file_count') int fileCount,@JsonKey(name: 'bytes_processed') int bytesProcessed,@JsonKey(name: 'bytes_saved') int bytesSaved,@JsonKey(name: 'duration_ms') int durationMs,@JsonKey(name: 'metadata_json') Map<String, dynamic> metadataJson
 });
 
 
@@ -1450,9 +2027,10 @@ class _$ToolHistoryCreateDtoCopyWithImpl<$Res>
 
 /// Create a copy of ToolHistoryCreateDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? toolSlug = null,Object? actionLabel = null,Object? fileCount = null,Object? bytesProcessed = null,Object? bytesSaved = null,Object? durationMs = null,Object? metadataJson = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? clientOpId = freezed,Object? toolSlug = null,Object? actionLabel = null,Object? fileCount = null,Object? bytesProcessed = null,Object? bytesSaved = null,Object? durationMs = null,Object? metadataJson = null,}) {
   return _then(ToolHistoryCreateDto(
-toolSlug: null == toolSlug ? _self.toolSlug : toolSlug // ignore: cast_nullable_to_non_nullable
+clientOpId: freezed == clientOpId ? _self.clientOpId : clientOpId // ignore: cast_nullable_to_non_nullable
+as String?,toolSlug: null == toolSlug ? _self.toolSlug : toolSlug // ignore: cast_nullable_to_non_nullable
 as String,actionLabel: null == actionLabel ? _self.actionLabel : actionLabel // ignore: cast_nullable_to_non_nullable
 as String,fileCount: null == fileCount ? _self.fileCount : fileCount // ignore: cast_nullable_to_non_nullable
 as int,bytesProcessed: null == bytesProcessed ? _self.bytesProcessed : bytesProcessed // ignore: cast_nullable_to_non_nullable
@@ -1544,10 +2122,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'client_op_id')  String? clientOpId, @JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ToolHistoryCreateDto() when $default != null:
-return $default(_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson);case _:
+return $default(_that.clientOpId,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson);case _:
   return orElse();
 
 }
@@ -1565,10 +2143,10 @@ return $default(_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProc
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'client_op_id')  String? clientOpId, @JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson)  $default,) {final _that = this;
 switch (_that) {
 case _ToolHistoryCreateDto():
-return $default(_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson);case _:
+return $default(_that.clientOpId,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1585,10 +2163,10 @@ return $default(_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProc
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'client_op_id')  String? clientOpId, @JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson)?  $default,) {final _that = this;
 switch (_that) {
 case _ToolHistoryCreateDto() when $default != null:
-return $default(_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson);case _:
+return $default(_that.clientOpId,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson);case _:
   return null;
 
 }
@@ -1600,9 +2178,10 @@ return $default(_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProc
 @JsonSerializable()
 
 class _ToolHistoryCreateDto implements ToolHistoryCreateDto {
-  const _ToolHistoryCreateDto({@JsonKey(name: 'tool_slug') required this.toolSlug, @JsonKey(name: 'action_label') required this.actionLabel, @JsonKey(name: 'file_count') this.fileCount = 1, @JsonKey(name: 'bytes_processed') this.bytesProcessed = 0, @JsonKey(name: 'bytes_saved') this.bytesSaved = 0, @JsonKey(name: 'duration_ms') this.durationMs = 0, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson = const <String, dynamic>{}}): _metadataJson = metadataJson;
+  const _ToolHistoryCreateDto({@JsonKey(name: 'client_op_id') this.clientOpId, @JsonKey(name: 'tool_slug') required this.toolSlug, @JsonKey(name: 'action_label') required this.actionLabel, @JsonKey(name: 'file_count') this.fileCount = 1, @JsonKey(name: 'bytes_processed') this.bytesProcessed = 0, @JsonKey(name: 'bytes_saved') this.bytesSaved = 0, @JsonKey(name: 'duration_ms') this.durationMs = 0, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson = const <String, dynamic>{}}): _metadataJson = metadataJson;
   factory _ToolHistoryCreateDto.fromJson(Map<String, dynamic> json) => _$ToolHistoryCreateDtoFromJson(json);
 
+@override@JsonKey(name: 'client_op_id') final  String? clientOpId;
 @override@JsonKey(name: 'tool_slug') final  String toolSlug;
 @override@JsonKey(name: 'action_label') final  String actionLabel;
 @override@JsonKey(name: 'file_count') final  int fileCount;
@@ -1630,16 +2209,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToolHistoryCreateDto&&(identical(other.toolSlug, toolSlug) || other.toolSlug == toolSlug)&&(identical(other.actionLabel, actionLabel) || other.actionLabel == actionLabel)&&(identical(other.fileCount, fileCount) || other.fileCount == fileCount)&&(identical(other.bytesProcessed, bytesProcessed) || other.bytesProcessed == bytesProcessed)&&(identical(other.bytesSaved, bytesSaved) || other.bytesSaved == bytesSaved)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&const DeepCollectionEquality().equals(other._metadataJson, _metadataJson));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToolHistoryCreateDto&&(identical(other.clientOpId, clientOpId) || other.clientOpId == clientOpId)&&(identical(other.toolSlug, toolSlug) || other.toolSlug == toolSlug)&&(identical(other.actionLabel, actionLabel) || other.actionLabel == actionLabel)&&(identical(other.fileCount, fileCount) || other.fileCount == fileCount)&&(identical(other.bytesProcessed, bytesProcessed) || other.bytesProcessed == bytesProcessed)&&(identical(other.bytesSaved, bytesSaved) || other.bytesSaved == bytesSaved)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&const DeepCollectionEquality().equals(other._metadataJson, _metadataJson));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,toolSlug,actionLabel,fileCount,bytesProcessed,bytesSaved,durationMs,const DeepCollectionEquality().hash(_metadataJson));
+int get hashCode => Object.hash(runtimeType,clientOpId,toolSlug,actionLabel,fileCount,bytesProcessed,bytesSaved,durationMs,const DeepCollectionEquality().hash(_metadataJson));
 
 @override
 String toString() {
-  return 'ToolHistoryCreateDto(toolSlug: $toolSlug, actionLabel: $actionLabel, fileCount: $fileCount, bytesProcessed: $bytesProcessed, bytesSaved: $bytesSaved, durationMs: $durationMs, metadataJson: $metadataJson)';
+  return 'ToolHistoryCreateDto(clientOpId: $clientOpId, toolSlug: $toolSlug, actionLabel: $actionLabel, fileCount: $fileCount, bytesProcessed: $bytesProcessed, bytesSaved: $bytesSaved, durationMs: $durationMs, metadataJson: $metadataJson)';
 }
 
 
@@ -1650,7 +2229,7 @@ abstract mixin class _$ToolHistoryCreateDtoCopyWith<$Res> implements $ToolHistor
   factory _$ToolHistoryCreateDtoCopyWith(_ToolHistoryCreateDto value, $Res Function(_ToolHistoryCreateDto) _then) = __$ToolHistoryCreateDtoCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'tool_slug') String toolSlug,@JsonKey(name: 'action_label') String actionLabel,@JsonKey(name: 'file_count') int fileCount,@JsonKey(name: 'bytes_processed') int bytesProcessed,@JsonKey(name: 'bytes_saved') int bytesSaved,@JsonKey(name: 'duration_ms') int durationMs,@JsonKey(name: 'metadata_json') Map<String, dynamic> metadataJson
+@JsonKey(name: 'client_op_id') String? clientOpId,@JsonKey(name: 'tool_slug') String toolSlug,@JsonKey(name: 'action_label') String actionLabel,@JsonKey(name: 'file_count') int fileCount,@JsonKey(name: 'bytes_processed') int bytesProcessed,@JsonKey(name: 'bytes_saved') int bytesSaved,@JsonKey(name: 'duration_ms') int durationMs,@JsonKey(name: 'metadata_json') Map<String, dynamic> metadataJson
 });
 
 
@@ -1667,9 +2246,10 @@ class __$ToolHistoryCreateDtoCopyWithImpl<$Res>
 
 /// Create a copy of ToolHistoryCreateDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? toolSlug = null,Object? actionLabel = null,Object? fileCount = null,Object? bytesProcessed = null,Object? bytesSaved = null,Object? durationMs = null,Object? metadataJson = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? clientOpId = freezed,Object? toolSlug = null,Object? actionLabel = null,Object? fileCount = null,Object? bytesProcessed = null,Object? bytesSaved = null,Object? durationMs = null,Object? metadataJson = null,}) {
   return _then(_ToolHistoryCreateDto(
-toolSlug: null == toolSlug ? _self.toolSlug : toolSlug // ignore: cast_nullable_to_non_nullable
+clientOpId: freezed == clientOpId ? _self.clientOpId : clientOpId // ignore: cast_nullable_to_non_nullable
+as String?,toolSlug: null == toolSlug ? _self.toolSlug : toolSlug // ignore: cast_nullable_to_non_nullable
 as String,actionLabel: null == actionLabel ? _self.actionLabel : actionLabel // ignore: cast_nullable_to_non_nullable
 as String,fileCount: null == fileCount ? _self.fileCount : fileCount // ignore: cast_nullable_to_non_nullable
 as int,bytesProcessed: null == bytesProcessed ? _self.bytesProcessed : bytesProcessed // ignore: cast_nullable_to_non_nullable
@@ -1687,7 +2267,7 @@ as Map<String, dynamic>,
 /// @nodoc
 mixin _$ToolHistoryOutDto {
 
- String get id;@JsonKey(name: 'tool_slug') String get toolSlug;@JsonKey(name: 'action_label') String get actionLabel;@JsonKey(name: 'file_count') int get fileCount;@JsonKey(name: 'bytes_processed') int get bytesProcessed;@JsonKey(name: 'bytes_saved') int get bytesSaved;@JsonKey(name: 'duration_ms') int get durationMs;@JsonKey(name: 'metadata_json') Map<String, dynamic> get metadataJson;@JsonKey(name: 'created_at') DateTime get createdAt;
+ String get id;@JsonKey(name: 'client_op_id') String? get clientOpId;@JsonKey(name: 'tool_slug') String get toolSlug;@JsonKey(name: 'action_label') String get actionLabel;@JsonKey(name: 'file_count') int get fileCount;@JsonKey(name: 'bytes_processed') int get bytesProcessed;@JsonKey(name: 'bytes_saved') int get bytesSaved;@JsonKey(name: 'duration_ms') int get durationMs;@JsonKey(name: 'metadata_json') Map<String, dynamic> get metadataJson;@JsonKey(name: 'created_at') DateTime get createdAt;
 /// Create a copy of ToolHistoryOutDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1700,16 +2280,16 @@ $ToolHistoryOutDtoCopyWith<ToolHistoryOutDto> get copyWith => _$ToolHistoryOutDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToolHistoryOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.toolSlug, toolSlug) || other.toolSlug == toolSlug)&&(identical(other.actionLabel, actionLabel) || other.actionLabel == actionLabel)&&(identical(other.fileCount, fileCount) || other.fileCount == fileCount)&&(identical(other.bytesProcessed, bytesProcessed) || other.bytesProcessed == bytesProcessed)&&(identical(other.bytesSaved, bytesSaved) || other.bytesSaved == bytesSaved)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&const DeepCollectionEquality().equals(other.metadataJson, metadataJson)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToolHistoryOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.clientOpId, clientOpId) || other.clientOpId == clientOpId)&&(identical(other.toolSlug, toolSlug) || other.toolSlug == toolSlug)&&(identical(other.actionLabel, actionLabel) || other.actionLabel == actionLabel)&&(identical(other.fileCount, fileCount) || other.fileCount == fileCount)&&(identical(other.bytesProcessed, bytesProcessed) || other.bytesProcessed == bytesProcessed)&&(identical(other.bytesSaved, bytesSaved) || other.bytesSaved == bytesSaved)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&const DeepCollectionEquality().equals(other.metadataJson, metadataJson)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,toolSlug,actionLabel,fileCount,bytesProcessed,bytesSaved,durationMs,const DeepCollectionEquality().hash(metadataJson),createdAt);
+int get hashCode => Object.hash(runtimeType,id,clientOpId,toolSlug,actionLabel,fileCount,bytesProcessed,bytesSaved,durationMs,const DeepCollectionEquality().hash(metadataJson),createdAt);
 
 @override
 String toString() {
-  return 'ToolHistoryOutDto(id: $id, toolSlug: $toolSlug, actionLabel: $actionLabel, fileCount: $fileCount, bytesProcessed: $bytesProcessed, bytesSaved: $bytesSaved, durationMs: $durationMs, metadataJson: $metadataJson, createdAt: $createdAt)';
+  return 'ToolHistoryOutDto(id: $id, clientOpId: $clientOpId, toolSlug: $toolSlug, actionLabel: $actionLabel, fileCount: $fileCount, bytesProcessed: $bytesProcessed, bytesSaved: $bytesSaved, durationMs: $durationMs, metadataJson: $metadataJson, createdAt: $createdAt)';
 }
 
 
@@ -1720,7 +2300,7 @@ abstract mixin class $ToolHistoryOutDtoCopyWith<$Res>  {
   factory $ToolHistoryOutDtoCopyWith(ToolHistoryOutDto value, $Res Function(ToolHistoryOutDto) _then) = _$ToolHistoryOutDtoCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'tool_slug') String toolSlug,@JsonKey(name: 'action_label') String actionLabel,@JsonKey(name: 'file_count') int fileCount,@JsonKey(name: 'bytes_processed') int bytesProcessed,@JsonKey(name: 'bytes_saved') int bytesSaved,@JsonKey(name: 'duration_ms') int durationMs,@JsonKey(name: 'metadata_json') Map<String, dynamic> metadataJson,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'client_op_id') String? clientOpId,@JsonKey(name: 'tool_slug') String toolSlug,@JsonKey(name: 'action_label') String actionLabel,@JsonKey(name: 'file_count') int fileCount,@JsonKey(name: 'bytes_processed') int bytesProcessed,@JsonKey(name: 'bytes_saved') int bytesSaved,@JsonKey(name: 'duration_ms') int durationMs,@JsonKey(name: 'metadata_json') Map<String, dynamic> metadataJson,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -1737,10 +2317,11 @@ class _$ToolHistoryOutDtoCopyWithImpl<$Res>
 
 /// Create a copy of ToolHistoryOutDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? toolSlug = null,Object? actionLabel = null,Object? fileCount = null,Object? bytesProcessed = null,Object? bytesSaved = null,Object? durationMs = null,Object? metadataJson = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? clientOpId = freezed,Object? toolSlug = null,Object? actionLabel = null,Object? fileCount = null,Object? bytesProcessed = null,Object? bytesSaved = null,Object? durationMs = null,Object? metadataJson = null,Object? createdAt = null,}) {
   return _then(ToolHistoryOutDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,toolSlug: null == toolSlug ? _self.toolSlug : toolSlug // ignore: cast_nullable_to_non_nullable
+as String,clientOpId: freezed == clientOpId ? _self.clientOpId : clientOpId // ignore: cast_nullable_to_non_nullable
+as String?,toolSlug: null == toolSlug ? _self.toolSlug : toolSlug // ignore: cast_nullable_to_non_nullable
 as String,actionLabel: null == actionLabel ? _self.actionLabel : actionLabel // ignore: cast_nullable_to_non_nullable
 as String,fileCount: null == fileCount ? _self.fileCount : fileCount // ignore: cast_nullable_to_non_nullable
 as int,bytesProcessed: null == bytesProcessed ? _self.bytesProcessed : bytesProcessed // ignore: cast_nullable_to_non_nullable
@@ -1833,10 +2414,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'client_op_id')  String? clientOpId, @JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ToolHistoryOutDto() when $default != null:
-return $default(_that.id,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson,_that.createdAt);case _:
+return $default(_that.id,_that.clientOpId,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson,_that.createdAt);case _:
   return orElse();
 
 }
@@ -1854,10 +2435,10 @@ return $default(_that.id,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'client_op_id')  String? clientOpId, @JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _ToolHistoryOutDto():
-return $default(_that.id,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson,_that.createdAt);case _:
+return $default(_that.id,_that.clientOpId,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1874,10 +2455,10 @@ return $default(_that.id,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'client_op_id')  String? clientOpId, @JsonKey(name: 'tool_slug')  String toolSlug, @JsonKey(name: 'action_label')  String actionLabel, @JsonKey(name: 'file_count')  int fileCount, @JsonKey(name: 'bytes_processed')  int bytesProcessed, @JsonKey(name: 'bytes_saved')  int bytesSaved, @JsonKey(name: 'duration_ms')  int durationMs, @JsonKey(name: 'metadata_json')  Map<String, dynamic> metadataJson, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _ToolHistoryOutDto() when $default != null:
-return $default(_that.id,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson,_that.createdAt);case _:
+return $default(_that.id,_that.clientOpId,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.bytesProcessed,_that.bytesSaved,_that.durationMs,_that.metadataJson,_that.createdAt);case _:
   return null;
 
 }
@@ -1889,10 +2470,11 @@ return $default(_that.id,_that.toolSlug,_that.actionLabel,_that.fileCount,_that.
 @JsonSerializable()
 
 class _ToolHistoryOutDto implements ToolHistoryOutDto {
-  const _ToolHistoryOutDto({required this.id, @JsonKey(name: 'tool_slug') required this.toolSlug, @JsonKey(name: 'action_label') required this.actionLabel, @JsonKey(name: 'file_count') required this.fileCount, @JsonKey(name: 'bytes_processed') required this.bytesProcessed, @JsonKey(name: 'bytes_saved') required this.bytesSaved, @JsonKey(name: 'duration_ms') required this.durationMs, @JsonKey(name: 'metadata_json') required  Map<String, dynamic> metadataJson, @JsonKey(name: 'created_at') required this.createdAt}): _metadataJson = metadataJson;
+  const _ToolHistoryOutDto({required this.id, @JsonKey(name: 'client_op_id') this.clientOpId, @JsonKey(name: 'tool_slug') required this.toolSlug, @JsonKey(name: 'action_label') required this.actionLabel, @JsonKey(name: 'file_count') required this.fileCount, @JsonKey(name: 'bytes_processed') required this.bytesProcessed, @JsonKey(name: 'bytes_saved') required this.bytesSaved, @JsonKey(name: 'duration_ms') required this.durationMs, @JsonKey(name: 'metadata_json') required  Map<String, dynamic> metadataJson, @JsonKey(name: 'created_at') required this.createdAt}): _metadataJson = metadataJson;
   factory _ToolHistoryOutDto.fromJson(Map<String, dynamic> json) => _$ToolHistoryOutDtoFromJson(json);
 
 @override final  String id;
+@override@JsonKey(name: 'client_op_id') final  String? clientOpId;
 @override@JsonKey(name: 'tool_slug') final  String toolSlug;
 @override@JsonKey(name: 'action_label') final  String actionLabel;
 @override@JsonKey(name: 'file_count') final  int fileCount;
@@ -1921,16 +2503,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToolHistoryOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.toolSlug, toolSlug) || other.toolSlug == toolSlug)&&(identical(other.actionLabel, actionLabel) || other.actionLabel == actionLabel)&&(identical(other.fileCount, fileCount) || other.fileCount == fileCount)&&(identical(other.bytesProcessed, bytesProcessed) || other.bytesProcessed == bytesProcessed)&&(identical(other.bytesSaved, bytesSaved) || other.bytesSaved == bytesSaved)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&const DeepCollectionEquality().equals(other._metadataJson, _metadataJson)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToolHistoryOutDto&&(identical(other.id, id) || other.id == id)&&(identical(other.clientOpId, clientOpId) || other.clientOpId == clientOpId)&&(identical(other.toolSlug, toolSlug) || other.toolSlug == toolSlug)&&(identical(other.actionLabel, actionLabel) || other.actionLabel == actionLabel)&&(identical(other.fileCount, fileCount) || other.fileCount == fileCount)&&(identical(other.bytesProcessed, bytesProcessed) || other.bytesProcessed == bytesProcessed)&&(identical(other.bytesSaved, bytesSaved) || other.bytesSaved == bytesSaved)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&const DeepCollectionEquality().equals(other._metadataJson, _metadataJson)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,toolSlug,actionLabel,fileCount,bytesProcessed,bytesSaved,durationMs,const DeepCollectionEquality().hash(_metadataJson),createdAt);
+int get hashCode => Object.hash(runtimeType,id,clientOpId,toolSlug,actionLabel,fileCount,bytesProcessed,bytesSaved,durationMs,const DeepCollectionEquality().hash(_metadataJson),createdAt);
 
 @override
 String toString() {
-  return 'ToolHistoryOutDto(id: $id, toolSlug: $toolSlug, actionLabel: $actionLabel, fileCount: $fileCount, bytesProcessed: $bytesProcessed, bytesSaved: $bytesSaved, durationMs: $durationMs, metadataJson: $metadataJson, createdAt: $createdAt)';
+  return 'ToolHistoryOutDto(id: $id, clientOpId: $clientOpId, toolSlug: $toolSlug, actionLabel: $actionLabel, fileCount: $fileCount, bytesProcessed: $bytesProcessed, bytesSaved: $bytesSaved, durationMs: $durationMs, metadataJson: $metadataJson, createdAt: $createdAt)';
 }
 
 
@@ -1941,7 +2523,7 @@ abstract mixin class _$ToolHistoryOutDtoCopyWith<$Res> implements $ToolHistoryOu
   factory _$ToolHistoryOutDtoCopyWith(_ToolHistoryOutDto value, $Res Function(_ToolHistoryOutDto) _then) = __$ToolHistoryOutDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'tool_slug') String toolSlug,@JsonKey(name: 'action_label') String actionLabel,@JsonKey(name: 'file_count') int fileCount,@JsonKey(name: 'bytes_processed') int bytesProcessed,@JsonKey(name: 'bytes_saved') int bytesSaved,@JsonKey(name: 'duration_ms') int durationMs,@JsonKey(name: 'metadata_json') Map<String, dynamic> metadataJson,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'client_op_id') String? clientOpId,@JsonKey(name: 'tool_slug') String toolSlug,@JsonKey(name: 'action_label') String actionLabel,@JsonKey(name: 'file_count') int fileCount,@JsonKey(name: 'bytes_processed') int bytesProcessed,@JsonKey(name: 'bytes_saved') int bytesSaved,@JsonKey(name: 'duration_ms') int durationMs,@JsonKey(name: 'metadata_json') Map<String, dynamic> metadataJson,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -1958,10 +2540,11 @@ class __$ToolHistoryOutDtoCopyWithImpl<$Res>
 
 /// Create a copy of ToolHistoryOutDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? toolSlug = null,Object? actionLabel = null,Object? fileCount = null,Object? bytesProcessed = null,Object? bytesSaved = null,Object? durationMs = null,Object? metadataJson = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? clientOpId = freezed,Object? toolSlug = null,Object? actionLabel = null,Object? fileCount = null,Object? bytesProcessed = null,Object? bytesSaved = null,Object? durationMs = null,Object? metadataJson = null,Object? createdAt = null,}) {
   return _then(_ToolHistoryOutDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,toolSlug: null == toolSlug ? _self.toolSlug : toolSlug // ignore: cast_nullable_to_non_nullable
+as String,clientOpId: freezed == clientOpId ? _self.clientOpId : clientOpId // ignore: cast_nullable_to_non_nullable
+as String?,toolSlug: null == toolSlug ? _self.toolSlug : toolSlug // ignore: cast_nullable_to_non_nullable
 as String,actionLabel: null == actionLabel ? _self.actionLabel : actionLabel // ignore: cast_nullable_to_non_nullable
 as String,fileCount: null == fileCount ? _self.fileCount : fileCount // ignore: cast_nullable_to_non_nullable
 as int,bytesProcessed: null == bytesProcessed ? _self.bytesProcessed : bytesProcessed // ignore: cast_nullable_to_non_nullable
@@ -1970,6 +2553,565 @@ as int,durationMs: null == durationMs ? _self.durationMs : durationMs // ignore:
 as int,metadataJson: null == metadataJson ? _self._metadataJson : metadataJson // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$UserPreferenceOutDto {
+
+@JsonKey(name: 'theme_mode') String get themeMode;@JsonKey(name: 'language_code') String get languageCode;@JsonKey(name: 'default_pdf_quality') String get defaultPdfQuality;@JsonKey(name: 'default_image_quality') int get defaultImageQuality;@JsonKey(name: 'notifications_enabled') bool get notificationsEnabled;@JsonKey(name: 'analytics_opt_in') bool get analyticsOptIn;@JsonKey(name: 'updated_at') DateTime? get updatedAt;
+/// Create a copy of UserPreferenceOutDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UserPreferenceOutDtoCopyWith<UserPreferenceOutDto> get copyWith => _$UserPreferenceOutDtoCopyWithImpl<UserPreferenceOutDto>(this as UserPreferenceOutDto, _$identity);
+
+  /// Serializes this UserPreferenceOutDto to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserPreferenceOutDto&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode)&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.defaultPdfQuality, defaultPdfQuality) || other.defaultPdfQuality == defaultPdfQuality)&&(identical(other.defaultImageQuality, defaultImageQuality) || other.defaultImageQuality == defaultImageQuality)&&(identical(other.notificationsEnabled, notificationsEnabled) || other.notificationsEnabled == notificationsEnabled)&&(identical(other.analyticsOptIn, analyticsOptIn) || other.analyticsOptIn == analyticsOptIn)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,themeMode,languageCode,defaultPdfQuality,defaultImageQuality,notificationsEnabled,analyticsOptIn,updatedAt);
+
+@override
+String toString() {
+  return 'UserPreferenceOutDto(themeMode: $themeMode, languageCode: $languageCode, defaultPdfQuality: $defaultPdfQuality, defaultImageQuality: $defaultImageQuality, notificationsEnabled: $notificationsEnabled, analyticsOptIn: $analyticsOptIn, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UserPreferenceOutDtoCopyWith<$Res>  {
+  factory $UserPreferenceOutDtoCopyWith(UserPreferenceOutDto value, $Res Function(UserPreferenceOutDto) _then) = _$UserPreferenceOutDtoCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'theme_mode') String themeMode,@JsonKey(name: 'language_code') String languageCode,@JsonKey(name: 'default_pdf_quality') String defaultPdfQuality,@JsonKey(name: 'default_image_quality') int defaultImageQuality,@JsonKey(name: 'notifications_enabled') bool notificationsEnabled,@JsonKey(name: 'analytics_opt_in') bool analyticsOptIn,@JsonKey(name: 'updated_at') DateTime? updatedAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$UserPreferenceOutDtoCopyWithImpl<$Res>
+    implements $UserPreferenceOutDtoCopyWith<$Res> {
+  _$UserPreferenceOutDtoCopyWithImpl(this._self, this._then);
+
+  final UserPreferenceOutDto _self;
+  final $Res Function(UserPreferenceOutDto) _then;
+
+/// Create a copy of UserPreferenceOutDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? themeMode = null,Object? languageCode = null,Object? defaultPdfQuality = null,Object? defaultImageQuality = null,Object? notificationsEnabled = null,Object? analyticsOptIn = null,Object? updatedAt = freezed,}) {
+  return _then(UserPreferenceOutDto(
+themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
+as String,languageCode: null == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
+as String,defaultPdfQuality: null == defaultPdfQuality ? _self.defaultPdfQuality : defaultPdfQuality // ignore: cast_nullable_to_non_nullable
+as String,defaultImageQuality: null == defaultImageQuality ? _self.defaultImageQuality : defaultImageQuality // ignore: cast_nullable_to_non_nullable
+as int,notificationsEnabled: null == notificationsEnabled ? _self.notificationsEnabled : notificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,analyticsOptIn: null == analyticsOptIn ? _self.analyticsOptIn : analyticsOptIn // ignore: cast_nullable_to_non_nullable
+as bool,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [UserPreferenceOutDto].
+extension UserPreferenceOutDtoPatterns on UserPreferenceOutDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _UserPreferenceOutDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _UserPreferenceOutDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _UserPreferenceOutDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _UserPreferenceOutDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _UserPreferenceOutDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _UserPreferenceOutDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'theme_mode')  String themeMode, @JsonKey(name: 'language_code')  String languageCode, @JsonKey(name: 'default_pdf_quality')  String defaultPdfQuality, @JsonKey(name: 'default_image_quality')  int defaultImageQuality, @JsonKey(name: 'notifications_enabled')  bool notificationsEnabled, @JsonKey(name: 'analytics_opt_in')  bool analyticsOptIn, @JsonKey(name: 'updated_at')  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _UserPreferenceOutDto() when $default != null:
+return $default(_that.themeMode,_that.languageCode,_that.defaultPdfQuality,_that.defaultImageQuality,_that.notificationsEnabled,_that.analyticsOptIn,_that.updatedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'theme_mode')  String themeMode, @JsonKey(name: 'language_code')  String languageCode, @JsonKey(name: 'default_pdf_quality')  String defaultPdfQuality, @JsonKey(name: 'default_image_quality')  int defaultImageQuality, @JsonKey(name: 'notifications_enabled')  bool notificationsEnabled, @JsonKey(name: 'analytics_opt_in')  bool analyticsOptIn, @JsonKey(name: 'updated_at')  DateTime? updatedAt)  $default,) {final _that = this;
+switch (_that) {
+case _UserPreferenceOutDto():
+return $default(_that.themeMode,_that.languageCode,_that.defaultPdfQuality,_that.defaultImageQuality,_that.notificationsEnabled,_that.analyticsOptIn,_that.updatedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'theme_mode')  String themeMode, @JsonKey(name: 'language_code')  String languageCode, @JsonKey(name: 'default_pdf_quality')  String defaultPdfQuality, @JsonKey(name: 'default_image_quality')  int defaultImageQuality, @JsonKey(name: 'notifications_enabled')  bool notificationsEnabled, @JsonKey(name: 'analytics_opt_in')  bool analyticsOptIn, @JsonKey(name: 'updated_at')  DateTime? updatedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _UserPreferenceOutDto() when $default != null:
+return $default(_that.themeMode,_that.languageCode,_that.defaultPdfQuality,_that.defaultImageQuality,_that.notificationsEnabled,_that.analyticsOptIn,_that.updatedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _UserPreferenceOutDto implements UserPreferenceOutDto {
+  const _UserPreferenceOutDto({@JsonKey(name: 'theme_mode') required this.themeMode, @JsonKey(name: 'language_code') required this.languageCode, @JsonKey(name: 'default_pdf_quality') required this.defaultPdfQuality, @JsonKey(name: 'default_image_quality') required this.defaultImageQuality, @JsonKey(name: 'notifications_enabled') required this.notificationsEnabled, @JsonKey(name: 'analytics_opt_in') required this.analyticsOptIn, @JsonKey(name: 'updated_at') this.updatedAt});
+  factory _UserPreferenceOutDto.fromJson(Map<String, dynamic> json) => _$UserPreferenceOutDtoFromJson(json);
+
+@override@JsonKey(name: 'theme_mode') final  String themeMode;
+@override@JsonKey(name: 'language_code') final  String languageCode;
+@override@JsonKey(name: 'default_pdf_quality') final  String defaultPdfQuality;
+@override@JsonKey(name: 'default_image_quality') final  int defaultImageQuality;
+@override@JsonKey(name: 'notifications_enabled') final  bool notificationsEnabled;
+@override@JsonKey(name: 'analytics_opt_in') final  bool analyticsOptIn;
+@override@JsonKey(name: 'updated_at') final  DateTime? updatedAt;
+
+/// Create a copy of UserPreferenceOutDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UserPreferenceOutDtoCopyWith<_UserPreferenceOutDto> get copyWith => __$UserPreferenceOutDtoCopyWithImpl<_UserPreferenceOutDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$UserPreferenceOutDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserPreferenceOutDto&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode)&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.defaultPdfQuality, defaultPdfQuality) || other.defaultPdfQuality == defaultPdfQuality)&&(identical(other.defaultImageQuality, defaultImageQuality) || other.defaultImageQuality == defaultImageQuality)&&(identical(other.notificationsEnabled, notificationsEnabled) || other.notificationsEnabled == notificationsEnabled)&&(identical(other.analyticsOptIn, analyticsOptIn) || other.analyticsOptIn == analyticsOptIn)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,themeMode,languageCode,defaultPdfQuality,defaultImageQuality,notificationsEnabled,analyticsOptIn,updatedAt);
+
+@override
+String toString() {
+  return 'UserPreferenceOutDto(themeMode: $themeMode, languageCode: $languageCode, defaultPdfQuality: $defaultPdfQuality, defaultImageQuality: $defaultImageQuality, notificationsEnabled: $notificationsEnabled, analyticsOptIn: $analyticsOptIn, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$UserPreferenceOutDtoCopyWith<$Res> implements $UserPreferenceOutDtoCopyWith<$Res> {
+  factory _$UserPreferenceOutDtoCopyWith(_UserPreferenceOutDto value, $Res Function(_UserPreferenceOutDto) _then) = __$UserPreferenceOutDtoCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'theme_mode') String themeMode,@JsonKey(name: 'language_code') String languageCode,@JsonKey(name: 'default_pdf_quality') String defaultPdfQuality,@JsonKey(name: 'default_image_quality') int defaultImageQuality,@JsonKey(name: 'notifications_enabled') bool notificationsEnabled,@JsonKey(name: 'analytics_opt_in') bool analyticsOptIn,@JsonKey(name: 'updated_at') DateTime? updatedAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$UserPreferenceOutDtoCopyWithImpl<$Res>
+    implements _$UserPreferenceOutDtoCopyWith<$Res> {
+  __$UserPreferenceOutDtoCopyWithImpl(this._self, this._then);
+
+  final _UserPreferenceOutDto _self;
+  final $Res Function(_UserPreferenceOutDto) _then;
+
+/// Create a copy of UserPreferenceOutDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? themeMode = null,Object? languageCode = null,Object? defaultPdfQuality = null,Object? defaultImageQuality = null,Object? notificationsEnabled = null,Object? analyticsOptIn = null,Object? updatedAt = freezed,}) {
+  return _then(_UserPreferenceOutDto(
+themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
+as String,languageCode: null == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
+as String,defaultPdfQuality: null == defaultPdfQuality ? _self.defaultPdfQuality : defaultPdfQuality // ignore: cast_nullable_to_non_nullable
+as String,defaultImageQuality: null == defaultImageQuality ? _self.defaultImageQuality : defaultImageQuality // ignore: cast_nullable_to_non_nullable
+as int,notificationsEnabled: null == notificationsEnabled ? _self.notificationsEnabled : notificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,analyticsOptIn: null == analyticsOptIn ? _self.analyticsOptIn : analyticsOptIn // ignore: cast_nullable_to_non_nullable
+as bool,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$UpdatePreferencesRequestDto {
+
+@JsonKey(name: 'theme_mode') String? get themeMode;@JsonKey(name: 'language_code') String? get languageCode;@JsonKey(name: 'default_pdf_quality') String? get defaultPdfQuality;@JsonKey(name: 'default_image_quality') int? get defaultImageQuality;@JsonKey(name: 'notifications_enabled') bool? get notificationsEnabled;@JsonKey(name: 'analytics_opt_in') bool? get analyticsOptIn;
+/// Create a copy of UpdatePreferencesRequestDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdatePreferencesRequestDtoCopyWith<UpdatePreferencesRequestDto> get copyWith => _$UpdatePreferencesRequestDtoCopyWithImpl<UpdatePreferencesRequestDto>(this as UpdatePreferencesRequestDto, _$identity);
+
+  /// Serializes this UpdatePreferencesRequestDto to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdatePreferencesRequestDto&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode)&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.defaultPdfQuality, defaultPdfQuality) || other.defaultPdfQuality == defaultPdfQuality)&&(identical(other.defaultImageQuality, defaultImageQuality) || other.defaultImageQuality == defaultImageQuality)&&(identical(other.notificationsEnabled, notificationsEnabled) || other.notificationsEnabled == notificationsEnabled)&&(identical(other.analyticsOptIn, analyticsOptIn) || other.analyticsOptIn == analyticsOptIn));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,themeMode,languageCode,defaultPdfQuality,defaultImageQuality,notificationsEnabled,analyticsOptIn);
+
+@override
+String toString() {
+  return 'UpdatePreferencesRequestDto(themeMode: $themeMode, languageCode: $languageCode, defaultPdfQuality: $defaultPdfQuality, defaultImageQuality: $defaultImageQuality, notificationsEnabled: $notificationsEnabled, analyticsOptIn: $analyticsOptIn)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdatePreferencesRequestDtoCopyWith<$Res>  {
+  factory $UpdatePreferencesRequestDtoCopyWith(UpdatePreferencesRequestDto value, $Res Function(UpdatePreferencesRequestDto) _then) = _$UpdatePreferencesRequestDtoCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'theme_mode') String? themeMode,@JsonKey(name: 'language_code') String? languageCode,@JsonKey(name: 'default_pdf_quality') String? defaultPdfQuality,@JsonKey(name: 'default_image_quality') int? defaultImageQuality,@JsonKey(name: 'notifications_enabled') bool? notificationsEnabled,@JsonKey(name: 'analytics_opt_in') bool? analyticsOptIn
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdatePreferencesRequestDtoCopyWithImpl<$Res>
+    implements $UpdatePreferencesRequestDtoCopyWith<$Res> {
+  _$UpdatePreferencesRequestDtoCopyWithImpl(this._self, this._then);
+
+  final UpdatePreferencesRequestDto _self;
+  final $Res Function(UpdatePreferencesRequestDto) _then;
+
+/// Create a copy of UpdatePreferencesRequestDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? themeMode = freezed,Object? languageCode = freezed,Object? defaultPdfQuality = freezed,Object? defaultImageQuality = freezed,Object? notificationsEnabled = freezed,Object? analyticsOptIn = freezed,}) {
+  return _then(UpdatePreferencesRequestDto(
+themeMode: freezed == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
+as String?,languageCode: freezed == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
+as String?,defaultPdfQuality: freezed == defaultPdfQuality ? _self.defaultPdfQuality : defaultPdfQuality // ignore: cast_nullable_to_non_nullable
+as String?,defaultImageQuality: freezed == defaultImageQuality ? _self.defaultImageQuality : defaultImageQuality // ignore: cast_nullable_to_non_nullable
+as int?,notificationsEnabled: freezed == notificationsEnabled ? _self.notificationsEnabled : notificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool?,analyticsOptIn: freezed == analyticsOptIn ? _self.analyticsOptIn : analyticsOptIn // ignore: cast_nullable_to_non_nullable
+as bool?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [UpdatePreferencesRequestDto].
+extension UpdatePreferencesRequestDtoPatterns on UpdatePreferencesRequestDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _UpdatePreferencesRequestDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _UpdatePreferencesRequestDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _UpdatePreferencesRequestDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _UpdatePreferencesRequestDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _UpdatePreferencesRequestDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _UpdatePreferencesRequestDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'theme_mode')  String? themeMode, @JsonKey(name: 'language_code')  String? languageCode, @JsonKey(name: 'default_pdf_quality')  String? defaultPdfQuality, @JsonKey(name: 'default_image_quality')  int? defaultImageQuality, @JsonKey(name: 'notifications_enabled')  bool? notificationsEnabled, @JsonKey(name: 'analytics_opt_in')  bool? analyticsOptIn)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _UpdatePreferencesRequestDto() when $default != null:
+return $default(_that.themeMode,_that.languageCode,_that.defaultPdfQuality,_that.defaultImageQuality,_that.notificationsEnabled,_that.analyticsOptIn);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'theme_mode')  String? themeMode, @JsonKey(name: 'language_code')  String? languageCode, @JsonKey(name: 'default_pdf_quality')  String? defaultPdfQuality, @JsonKey(name: 'default_image_quality')  int? defaultImageQuality, @JsonKey(name: 'notifications_enabled')  bool? notificationsEnabled, @JsonKey(name: 'analytics_opt_in')  bool? analyticsOptIn)  $default,) {final _that = this;
+switch (_that) {
+case _UpdatePreferencesRequestDto():
+return $default(_that.themeMode,_that.languageCode,_that.defaultPdfQuality,_that.defaultImageQuality,_that.notificationsEnabled,_that.analyticsOptIn);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'theme_mode')  String? themeMode, @JsonKey(name: 'language_code')  String? languageCode, @JsonKey(name: 'default_pdf_quality')  String? defaultPdfQuality, @JsonKey(name: 'default_image_quality')  int? defaultImageQuality, @JsonKey(name: 'notifications_enabled')  bool? notificationsEnabled, @JsonKey(name: 'analytics_opt_in')  bool? analyticsOptIn)?  $default,) {final _that = this;
+switch (_that) {
+case _UpdatePreferencesRequestDto() when $default != null:
+return $default(_that.themeMode,_that.languageCode,_that.defaultPdfQuality,_that.defaultImageQuality,_that.notificationsEnabled,_that.analyticsOptIn);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _UpdatePreferencesRequestDto implements UpdatePreferencesRequestDto {
+  const _UpdatePreferencesRequestDto({@JsonKey(name: 'theme_mode') this.themeMode, @JsonKey(name: 'language_code') this.languageCode, @JsonKey(name: 'default_pdf_quality') this.defaultPdfQuality, @JsonKey(name: 'default_image_quality') this.defaultImageQuality, @JsonKey(name: 'notifications_enabled') this.notificationsEnabled, @JsonKey(name: 'analytics_opt_in') this.analyticsOptIn});
+  factory _UpdatePreferencesRequestDto.fromJson(Map<String, dynamic> json) => _$UpdatePreferencesRequestDtoFromJson(json);
+
+@override@JsonKey(name: 'theme_mode') final  String? themeMode;
+@override@JsonKey(name: 'language_code') final  String? languageCode;
+@override@JsonKey(name: 'default_pdf_quality') final  String? defaultPdfQuality;
+@override@JsonKey(name: 'default_image_quality') final  int? defaultImageQuality;
+@override@JsonKey(name: 'notifications_enabled') final  bool? notificationsEnabled;
+@override@JsonKey(name: 'analytics_opt_in') final  bool? analyticsOptIn;
+
+/// Create a copy of UpdatePreferencesRequestDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UpdatePreferencesRequestDtoCopyWith<_UpdatePreferencesRequestDto> get copyWith => __$UpdatePreferencesRequestDtoCopyWithImpl<_UpdatePreferencesRequestDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$UpdatePreferencesRequestDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdatePreferencesRequestDto&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode)&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.defaultPdfQuality, defaultPdfQuality) || other.defaultPdfQuality == defaultPdfQuality)&&(identical(other.defaultImageQuality, defaultImageQuality) || other.defaultImageQuality == defaultImageQuality)&&(identical(other.notificationsEnabled, notificationsEnabled) || other.notificationsEnabled == notificationsEnabled)&&(identical(other.analyticsOptIn, analyticsOptIn) || other.analyticsOptIn == analyticsOptIn));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,themeMode,languageCode,defaultPdfQuality,defaultImageQuality,notificationsEnabled,analyticsOptIn);
+
+@override
+String toString() {
+  return 'UpdatePreferencesRequestDto(themeMode: $themeMode, languageCode: $languageCode, defaultPdfQuality: $defaultPdfQuality, defaultImageQuality: $defaultImageQuality, notificationsEnabled: $notificationsEnabled, analyticsOptIn: $analyticsOptIn)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$UpdatePreferencesRequestDtoCopyWith<$Res> implements $UpdatePreferencesRequestDtoCopyWith<$Res> {
+  factory _$UpdatePreferencesRequestDtoCopyWith(_UpdatePreferencesRequestDto value, $Res Function(_UpdatePreferencesRequestDto) _then) = __$UpdatePreferencesRequestDtoCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'theme_mode') String? themeMode,@JsonKey(name: 'language_code') String? languageCode,@JsonKey(name: 'default_pdf_quality') String? defaultPdfQuality,@JsonKey(name: 'default_image_quality') int? defaultImageQuality,@JsonKey(name: 'notifications_enabled') bool? notificationsEnabled,@JsonKey(name: 'analytics_opt_in') bool? analyticsOptIn
+});
+
+
+
+
+}
+/// @nodoc
+class __$UpdatePreferencesRequestDtoCopyWithImpl<$Res>
+    implements _$UpdatePreferencesRequestDtoCopyWith<$Res> {
+  __$UpdatePreferencesRequestDtoCopyWithImpl(this._self, this._then);
+
+  final _UpdatePreferencesRequestDto _self;
+  final $Res Function(_UpdatePreferencesRequestDto) _then;
+
+/// Create a copy of UpdatePreferencesRequestDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? themeMode = freezed,Object? languageCode = freezed,Object? defaultPdfQuality = freezed,Object? defaultImageQuality = freezed,Object? notificationsEnabled = freezed,Object? analyticsOptIn = freezed,}) {
+  return _then(_UpdatePreferencesRequestDto(
+themeMode: freezed == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
+as String?,languageCode: freezed == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
+as String?,defaultPdfQuality: freezed == defaultPdfQuality ? _self.defaultPdfQuality : defaultPdfQuality // ignore: cast_nullable_to_non_nullable
+as String?,defaultImageQuality: freezed == defaultImageQuality ? _self.defaultImageQuality : defaultImageQuality // ignore: cast_nullable_to_non_nullable
+as int?,notificationsEnabled: freezed == notificationsEnabled ? _self.notificationsEnabled : notificationsEnabled // ignore: cast_nullable_to_non_nullable
+as bool?,analyticsOptIn: freezed == analyticsOptIn ? _self.analyticsOptIn : analyticsOptIn // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 

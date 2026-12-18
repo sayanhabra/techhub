@@ -11,7 +11,7 @@ import 'package:techhub_app/features/sync/domain/sync_status.dart';
 
 /// Drift/SQLite implementation of [NotesRepository] supporting search,
 /// pin sorting, per-account isolation, tombstones, conflict resolution, and
-/// local-first outgoing sync queue operations.
+/// atomic local-first outgoing sync queue operations.
 class DriftNotesRepository implements NotesRepository {
   DriftNotesRepository({
     required this._db,
@@ -90,7 +90,7 @@ class DriftNotesRepository implements NotesRepository {
     final cleanContent = content.trim();
     final requestedId = id?.trim();
 
-    final saved = await _db.transaction(() async {
+    return _db.transaction(() async {
       final existing = (requestedId != null && requestedId.isNotEmpty)
           ? await (_db.select(_db.localNotes)..where(
                   (t) => t.ownerUserId.equals(owner) & t.id.equals(requestedId),
@@ -119,6 +119,7 @@ class DriftNotesRepository implements NotesRepository {
               syncStatus: Value(syncState.name),
               isDeleted: const Value(false),
               serverId: Value(existing?.serverId),
+              serverVersion: Value(existing?.serverVersion),
               serverUpdatedAt: Value(existing?.serverUpdatedAt),
               conflictServerTitle: const Value(null),
               conflictServerContent: const Value(null),
@@ -130,7 +131,7 @@ class DriftNotesRepository implements NotesRepository {
             mode: InsertMode.insertOrReplace,
           );
 
-      return NoteItem(
+      final saved = NoteItem(
         id: noteId,
         title: cleanTitle,
         content: cleanContent,
@@ -141,12 +142,20 @@ class DriftNotesRepository implements NotesRepository {
         serverId: existing?.serverId,
         serverUpdatedAt: existing?.serverUpdatedAt,
       );
-    });
 
-    if (_isAuthenticatedScope) {
-      await _enqueueNoteOp(owner, saved, isDeleted: false);
-    }
-    return saved;
+      if (_isAuthenticatedScope) {
+        await _enqueueNoteOp(
+          owner,
+          saved,
+          operationType: existing == null
+              ? SyncOperationType.create
+              : SyncOperationType.update,
+          expectedVersion: existing?.serverVersion,
+          isDeleted: false,
+        );
+      }
+      return saved;
+    });
   }
 
   @override
@@ -154,7 +163,7 @@ class DriftNotesRepository implements NotesRepository {
     await _ensureMigrated();
     final owner = _ownerUserId;
     final now = DateTime.now().toUtc();
-    final updated = await _db.transaction(() async {
+    return _db.transaction(() async {
       final existing =
           await (_db.select(_db.localNotes)
                 ..where((t) => t.ownerUserId.equals(owner) & t.id.equals(id)))
@@ -174,7 +183,7 @@ class DriftNotesRepository implements NotesRepository {
           updatedAt: Value(now),
         ),
       );
-      return NoteItem(
+      final updated = NoteItem(
         id: existing.id,
         title: existing.title,
         content: existing.content,
@@ -185,12 +194,17 @@ class DriftNotesRepository implements NotesRepository {
         serverId: existing.serverId,
         serverUpdatedAt: existing.serverUpdatedAt,
       );
+      if (_isAuthenticatedScope) {
+        await _enqueueNoteOp(
+          owner,
+          updated,
+          operationType: SyncOperationType.update,
+          expectedVersion: existing.serverVersion,
+          isDeleted: false,
+        );
+      }
+      return updated;
     });
-
-    if (updated != null && _isAuthenticatedScope) {
-      await _enqueueNoteOp(owner, updated, isDeleted: false);
-    }
-    return updated;
   }
 
   @override
@@ -199,39 +213,47 @@ class DriftNotesRepository implements NotesRepository {
     final owner = _ownerUserId;
     final now = DateTime.now().toUtc();
 
-    final existing =
-        await (_db.select(_db.localNotes)
-              ..where((t) => t.ownerUserId.equals(owner) & t.id.equals(id)))
-            .getSingleOrNull();
-    if (existing == null) return;
+    await _db.transaction(() async {
+      final existing =
+          await (_db.select(_db.localNotes)
+                ..where((t) => t.ownerUserId.equals(owner) & t.id.equals(id)))
+              .getSingleOrNull();
+      if (existing == null) return;
 
-    if (!_isAuthenticatedScope || existing.serverId == null) {
-      await (_db.delete(
+      if (!_isAuthenticatedScope || existing.serverId == null) {
+        await (_db.delete(
+          _db.localNotes,
+        )..where((t) => t.ownerUserId.equals(owner) & t.id.equals(id))).go();
+        await _syncQueue?.cancelEntityOperations(
+          ownerUserId: owner,
+          entityType: SyncEntityType.note,
+          entityId: id,
+        );
+        return;
+      }
+
+      // Preserve tombstone until batch sync confirms deletion on server.
+      await (_db.update(
         _db.localNotes,
-      )..where((t) => t.ownerUserId.equals(owner) & t.id.equals(id))).go();
-      await _syncQueue?.cancelEntityOperations(
-        ownerUserId: owner,
-        entityType: SyncEntityType.note,
-        entityId: id,
+      )..where((t) => t.ownerUserId.equals(owner) & t.id.equals(id))).write(
+        db_schema.LocalNotesCompanion(
+          isDeleted: const Value(true),
+          syncStatus: Value(RecordSyncState.pending.name),
+          conflictServerTitle: const Value(null),
+          conflictServerContent: const Value(null),
+          conflictServerPinned: const Value(null),
+          conflictServerUpdatedAt: const Value(null),
+          updatedAt: Value(now),
+        ),
       );
-      return;
-    }
-
-    // Preserve tombstone until batch sync confirms deletion on server.
-    await (_db.update(
-      _db.localNotes,
-    )..where((t) => t.ownerUserId.equals(owner) & t.id.equals(id))).write(
-      db_schema.LocalNotesCompanion(
-        isDeleted: const Value(true),
-        syncStatus: Value(RecordSyncState.pending.name),
-        conflictServerTitle: const Value(null),
-        conflictServerContent: const Value(null),
-        conflictServerPinned: const Value(null),
-        conflictServerUpdatedAt: const Value(null),
-        updatedAt: Value(now),
-      ),
-    );
-    await _enqueueNoteOp(owner, _mapRow(existing), isDeleted: true);
+      await _enqueueNoteOp(
+        owner,
+        _mapRow(existing),
+        operationType: SyncOperationType.delete,
+        expectedVersion: existing.serverVersion,
+        isDeleted: true,
+      );
+    });
   }
 
   @override
@@ -239,7 +261,7 @@ class DriftNotesRepository implements NotesRepository {
     await _ensureMigrated();
     final owner = _ownerUserId;
     final now = DateTime.now().toUtc();
-    final updated = await _db.transaction(() async {
+    return _db.transaction(() async {
       final existing =
           await (_db.select(_db.localNotes)
                 ..where((t) => t.ownerUserId.equals(owner) & t.id.equals(id)))
@@ -265,7 +287,7 @@ class DriftNotesRepository implements NotesRepository {
           updatedAt: Value(now),
         ),
       );
-      return NoteItem(
+      final updated = NoteItem(
         id: existing.id,
         title: existing.title,
         content: existing.content,
@@ -276,19 +298,24 @@ class DriftNotesRepository implements NotesRepository {
         serverId: existing.serverId,
         serverUpdatedAt: acknowledgedServerTs,
       );
+      if (_isAuthenticatedScope) {
+        await _enqueueNoteOp(
+          owner,
+          updated,
+          operationType: SyncOperationType.update,
+          expectedVersion: existing.serverVersion,
+          isDeleted: false,
+        );
+      }
+      return updated;
     });
-
-    if (updated != null && _isAuthenticatedScope) {
-      await _enqueueNoteOp(owner, updated, isDeleted: false);
-    }
-    return updated;
   }
 
   @override
   Future<NoteItem?> resolveConflictUseServer(String id) async {
     await _ensureMigrated();
     final owner = _ownerUserId;
-    final updated = await _db.transaction(() async {
+    return _db.transaction(() async {
       final existing =
           await (_db.select(_db.localNotes)
                 ..where((t) => t.ownerUserId.equals(owner) & t.id.equals(id)))
@@ -318,6 +345,14 @@ class DriftNotesRepository implements NotesRepository {
         ),
       );
 
+      if (_syncQueue != null && owner != db_schema.guestOwnerUserId) {
+        await _syncQueue.cancelEntityOperations(
+          ownerUserId: owner,
+          entityType: SyncEntityType.note,
+          entityId: id,
+        );
+      }
+
       return NoteItem(
         id: existing.id,
         title: nextTitle,
@@ -330,20 +365,13 @@ class DriftNotesRepository implements NotesRepository {
         serverUpdatedAt: nextUpdatedAt,
       );
     });
-
-    if (_syncQueue != null && owner != db_schema.guestOwnerUserId) {
-      await _syncQueue.cancelEntityOperations(
-        ownerUserId: owner,
-        entityType: SyncEntityType.note,
-        entityId: id,
-      );
-    }
-    return updated;
   }
 
   Future<void> _enqueueNoteOp(
     String owner,
     NoteItem note, {
+    required SyncOperationType operationType,
+    int? expectedVersion,
     required bool isDeleted,
   }) {
     return _syncQueue!.enqueueOperation(
@@ -352,9 +380,7 @@ class DriftNotesRepository implements NotesRepository {
         ownerUserId: owner,
         entityType: SyncEntityType.note,
         entityId: note.id,
-        operationType: isDeleted
-            ? SyncOperationType.delete
-            : SyncOperationType.upsert,
+        operationType: operationType,
         payloadJson: jsonEncode({
           'client_id': note.id,
           'title': note.title,
@@ -363,6 +389,7 @@ class DriftNotesRepository implements NotesRepository {
           'is_pinned': note.isPinned,
           'is_archived': false,
           'is_deleted': isDeleted,
+          'expected_version': ?expectedVersion,
         }),
         createdAt: DateTime.now().toUtc(),
         retryCount: 0,

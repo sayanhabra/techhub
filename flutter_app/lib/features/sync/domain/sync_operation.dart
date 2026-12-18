@@ -5,25 +5,31 @@ import 'package:flutter/foundation.dart';
 enum SyncEntityType {
   favorite,
   note,
-  history;
+  history,
+  preference;
 
   static SyncEntityType fromStorage(String raw) {
     return switch (raw) {
       'favorite' => SyncEntityType.favorite,
       'note' => SyncEntityType.note,
       'history' => SyncEntityType.history,
+      'preference' => SyncEntityType.preference,
       _ => throw ArgumentError.value(raw, 'raw', 'Unknown SyncEntityType'),
     };
   }
 }
 
 enum SyncOperationType {
+  create,
+  update,
   upsert,
   delete,
   clear;
 
   static SyncOperationType fromStorage(String raw) {
     return switch (raw) {
+      'create' => SyncOperationType.create,
+      'update' => SyncOperationType.update,
       'upsert' => SyncOperationType.upsert,
       'delete' => SyncOperationType.delete,
       'clear' => SyncOperationType.clear,
@@ -60,6 +66,7 @@ class SyncOperationRecord {
     required this.operationType,
     required this.payloadJson,
     required this.createdAt,
+    this.lastAttemptAt,
     required this.retryCount,
     this.nextRetryAt,
     this.lastErrorCode,
@@ -73,6 +80,7 @@ class SyncOperationRecord {
   final SyncOperationType operationType;
   final String payloadJson;
   final DateTime createdAt;
+  final DateTime? lastAttemptAt;
   final int retryCount;
   final DateTime? nextRetryAt;
   final String? lastErrorCode;

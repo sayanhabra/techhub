@@ -959,4 +959,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openGuidesAction => 'Browse Guides';
+
+  @override
+  String get saveToDeviceAction => 'Save to Device';
+
+  @override
+  String get savingToDeviceLabel => 'Saving...';
+
+  @override
+  String get shareImageAction => 'Share Image';
+
+  @override
+  String get compressAnotherImageAction => 'Compress Another Image';
+
+  @override
+  String get compressedPreviewLabel => 'Compressed Preview';
+
+  @override
+  String get imageSavedSuccess =>
+      'Compressed image saved to your device gallery.';
+
+  @override
+  String get imageSavePermissionDenied =>
+      'Storage permission is required to save images on this device.';
+
+  @override
+  String get imageSaveNotEnoughSpace =>
+      'Not enough storage space to save this image.';
+
+  @override
+  String get imageSaveFailed =>
+      'Unable to save compressed image. Please try again.';
+
+  @override
+  String get imageShareFailed =>
+      'Unable to share compressed image. Please try again.';
+
+  @override
+  String get imageShareCancelled => 'Sharing cancelled.';
+
+  @override
+  String get guidesFeaturedTitle => 'Featured Guides';
+
+  @override
+  String get guidesAllCategories => 'All Categories';
+
+  @override
+  String guideReadTime(int minutes) {
+    return '$minutes min read';
+  }
+
+  @override
+  String get guideDifficultyBeginner => 'Beginner';
+
+  @override
+  String get guideDifficultyIntermediate => 'Intermediate';
+
+  @override
+  String get guideDifficultyAdvanced => 'Advanced';
+
+  @override
+  String get guidePrerequisitesTitle => 'Prerequisites';
+
+  @override
+  String get guideWarningsTitle => 'Safety Warnings';
+
+  @override
+  String get guideRelatedTitle => 'Related Guides';
+
+  @override
+  String get guideLoadMore => 'Load more guides';
+
+  @override
+  String get guideFeaturedOnlyFilter => 'Featured';
+
+  @override
+  String guideFallbackLanguageBadge(String language) {
+    return 'Showing $language content';
+  }
 }

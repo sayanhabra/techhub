@@ -23,6 +23,7 @@ abstract class FavoriteOutDto with _$FavoriteOutDto {
     @JsonKey(name: 'target_id') required String targetId,
     required String label,
     @JsonKey(name: 'created_at') required DateTime createdAt,
+    @JsonKey(name: 'updated_at') DateTime? updatedAt,
   }) = _FavoriteOutDto;
 
   factory FavoriteOutDto.fromJson(Map<String, dynamic> json) =>
@@ -39,6 +40,7 @@ abstract class NoteUpsertItemDto with _$NoteUpsertItemDto {
     @JsonKey(name: 'is_pinned') @Default(false) bool isPinned,
     @JsonKey(name: 'is_archived') @Default(false) bool isArchived,
     @JsonKey(name: 'is_deleted') @Default(false) bool isDeleted,
+    @JsonKey(name: 'expected_version') int? expectedVersion,
   }) = _NoteUpsertItemDto;
 
   factory NoteUpsertItemDto.fromJson(Map<String, dynamic> json) =>
@@ -72,6 +74,7 @@ abstract class NoteOutDto with _$NoteOutDto {
     @JsonKey(name: 'is_pinned') required bool isPinned,
     @JsonKey(name: 'is_archived') required bool isArchived,
     @JsonKey(name: 'is_deleted') required bool isDeleted,
+    @Default(1) int version,
     @JsonKey(name: 'created_at') required DateTime createdAt,
     @JsonKey(name: 'updated_at') required DateTime updatedAt,
   }) = _NoteOutDto;
@@ -81,8 +84,33 @@ abstract class NoteOutDto with _$NoteOutDto {
 }
 
 @freezed
+abstract class NoteConflictOutDto with _$NoteConflictOutDto {
+  const factory NoteConflictOutDto({
+    @JsonKey(name: 'client_id') required String clientId,
+    @JsonKey(name: 'expected_version') required int expectedVersion,
+    @JsonKey(name: 'server_note') required NoteOutDto serverNote,
+  }) = _NoteConflictOutDto;
+
+  factory NoteConflictOutDto.fromJson(Map<String, dynamic> json) =>
+      _$NoteConflictOutDtoFromJson(json);
+}
+
+@freezed
+abstract class NoteSyncResponseDto with _$NoteSyncResponseDto {
+  const factory NoteSyncResponseDto({
+    required List<NoteOutDto> synced,
+    required List<NoteConflictOutDto> conflicts,
+    @JsonKey(name: 'server_time') required DateTime serverTime,
+  }) = _NoteSyncResponseDto;
+
+  factory NoteSyncResponseDto.fromJson(Map<String, dynamic> json) =>
+      _$NoteSyncResponseDtoFromJson(json);
+}
+
+@freezed
 abstract class ToolHistoryCreateDto with _$ToolHistoryCreateDto {
   const factory ToolHistoryCreateDto({
+    @JsonKey(name: 'client_op_id') String? clientOpId,
     @JsonKey(name: 'tool_slug') required String toolSlug,
     @JsonKey(name: 'action_label') required String actionLabel,
     @JsonKey(name: 'file_count') @Default(1) int fileCount,
@@ -102,6 +130,7 @@ abstract class ToolHistoryCreateDto with _$ToolHistoryCreateDto {
 abstract class ToolHistoryOutDto with _$ToolHistoryOutDto {
   const factory ToolHistoryOutDto({
     required String id,
+    @JsonKey(name: 'client_op_id') String? clientOpId,
     @JsonKey(name: 'tool_slug') required String toolSlug,
     @JsonKey(name: 'action_label') required String actionLabel,
     @JsonKey(name: 'file_count') required int fileCount,
@@ -114,6 +143,37 @@ abstract class ToolHistoryOutDto with _$ToolHistoryOutDto {
 
   factory ToolHistoryOutDto.fromJson(Map<String, dynamic> json) =>
       _$ToolHistoryOutDtoFromJson(json);
+}
+
+@freezed
+abstract class UserPreferenceOutDto with _$UserPreferenceOutDto {
+  const factory UserPreferenceOutDto({
+    @JsonKey(name: 'theme_mode') required String themeMode,
+    @JsonKey(name: 'language_code') required String languageCode,
+    @JsonKey(name: 'default_pdf_quality') required String defaultPdfQuality,
+    @JsonKey(name: 'default_image_quality') required int defaultImageQuality,
+    @JsonKey(name: 'notifications_enabled') required bool notificationsEnabled,
+    @JsonKey(name: 'analytics_opt_in') required bool analyticsOptIn,
+    @JsonKey(name: 'updated_at') DateTime? updatedAt,
+  }) = _UserPreferenceOutDto;
+
+  factory UserPreferenceOutDto.fromJson(Map<String, dynamic> json) =>
+      _$UserPreferenceOutDtoFromJson(json);
+}
+
+@freezed
+abstract class UpdatePreferencesRequestDto with _$UpdatePreferencesRequestDto {
+  const factory UpdatePreferencesRequestDto({
+    @JsonKey(name: 'theme_mode') String? themeMode,
+    @JsonKey(name: 'language_code') String? languageCode,
+    @JsonKey(name: 'default_pdf_quality') String? defaultPdfQuality,
+    @JsonKey(name: 'default_image_quality') int? defaultImageQuality,
+    @JsonKey(name: 'notifications_enabled') bool? notificationsEnabled,
+    @JsonKey(name: 'analytics_opt_in') bool? analyticsOptIn,
+  }) = _UpdatePreferencesRequestDto;
+
+  factory UpdatePreferencesRequestDto.fromJson(Map<String, dynamic> json) =>
+      _$UpdatePreferencesRequestDtoFromJson(json);
 }
 
 @freezed

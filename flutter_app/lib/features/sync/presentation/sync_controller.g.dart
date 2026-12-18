@@ -190,7 +190,7 @@ final class SyncEngineProvider
   }
 }
 
-String _$syncEngineHash() => r'888467c1d1a2bf796728e3ee66aaf383d5ae9745';
+String _$syncEngineHash() => r'b9eac1954b3d8df9332f0085234db1e35fb5725c';
 
 @ProviderFor(SyncController)
 final syncControllerProvider = SyncControllerProvider._();
@@ -224,7 +224,7 @@ final class SyncControllerProvider
   }
 }
 
-String _$syncControllerHash() => r'34fffe4cd13dc7c814d5758b47aa95e496eb2ad3';
+String _$syncControllerHash() => r'956c5b3682ab19fea68312a70f33ff087b0cf165';
 
 abstract class _$SyncController extends $Notifier<SyncState> {
   SyncState build();

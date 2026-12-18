@@ -1,4 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Scoped storage (MediaStore) needs no storage permission on Android 11+;
+         kept only for Android 9/10 legacy MediaStore compatibility. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
     <application
         android:label="techhub_app"
         android:name="${applicationName}"

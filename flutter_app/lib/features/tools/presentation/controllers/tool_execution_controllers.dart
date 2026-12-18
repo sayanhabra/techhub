@@ -8,6 +8,7 @@ import 'package:techhub_app/features/tools/data/executors/gst_calculator_executo
 import 'package:techhub_app/features/tools/data/executors/image_compress_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/upi_qr_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/wifi_qr_executor.dart';
+import 'package:techhub_app/features/tools/data/image_export_service.dart';
 import 'package:techhub_app/features/tools/domain/tool_capability.dart';
 import 'package:techhub_app/features/tools/domain/tool_execution_result.dart';
 import 'package:techhub_app/features/tools/domain/tool_input.dart';
@@ -395,6 +396,7 @@ class ImageCompressController extends _$ImageCompressController {
   }) async {
     final previousOutputPath = _lastOutputPath;
     state = state.copyWith(isRunning: true, errorCode: null);
+    ref.read(imageExportControllerProvider.notifier).reset();
 
     final executor = ref.read(imageCompressExecutorProvider);
     final result = await executor.execute(
@@ -444,10 +446,83 @@ class ImageCompressController extends _$ImageCompressController {
     final previousOutputPath = _lastOutputPath;
     _lastOutputPath = null;
     state = const ToolRunState<ImageCompressOutput>();
+    ref.read(imageExportControllerProvider.notifier).reset();
     if (previousOutputPath != null) {
       await ref
           .read(imageCompressExecutorProvider)
           .deleteTempOutput(previousOutputPath);
     }
+  }
+}
+
+@freezed
+abstract class ImageExportState with _$ImageExportState {
+  const factory ImageExportState({
+    @Default(false) bool isSaving,
+    @Default(false) bool isSharing,
+    String? savedFileName,
+  }) = _ImageExportState;
+}
+
+@riverpod
+class ImageExportController extends _$ImageExportController {
+  @override
+  ImageExportState build() => const ImageExportState();
+
+  /// Saves the compressed image at [output] to device gallery once per tap.
+  Future<ImageSaveResult?> saveToDevice(ImageCompressOutput output) async {
+    if (state.isSaving) return null;
+    state = state.copyWith(isSaving: true);
+    try {
+      final result = await ref
+          .read(imageExportServiceProvider)
+          .saveCompressedImage(
+            filePath: output.outputFilePath,
+            suggestedFileName: output.outputFileName,
+          );
+      if (!ref.mounted) return result;
+      switch (result) {
+        case ImageSaveSuccess(:final savedFileName):
+          state = state.copyWith(isSaving: false, savedFileName: savedFileName);
+        case ImageSaveFailure():
+          state = state.copyWith(isSaving: false);
+      }
+      return result;
+    } catch (error) {
+      if (ref.mounted) {
+        state = state.copyWith(isSaving: false);
+      }
+      return ImageSaveFailure(
+        type: ImageSaveErrorType.saveFailed,
+        detail: error.toString(),
+      );
+    }
+  }
+
+  /// Shares the actual compressed image file via the OS share sheet.
+  Future<ImageShareResult?> shareCompressed(
+    ImageCompressOutput output, {
+    String? text,
+  }) async {
+    if (state.isSharing) return null;
+    state = state.copyWith(isSharing: true);
+    try {
+      final result = await ref
+          .read(imageExportServiceProvider)
+          .shareCompressedImage(filePath: output.outputFilePath, text: text);
+      if (ref.mounted) {
+        state = state.copyWith(isSharing: false);
+      }
+      return result;
+    } catch (error) {
+      if (ref.mounted) {
+        state = state.copyWith(isSharing: false);
+      }
+      return ImageShareFailure(detail: error.toString());
+    }
+  }
+
+  void reset() {
+    state = const ImageExportState();
   }
 }

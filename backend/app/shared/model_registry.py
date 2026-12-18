@@ -3,7 +3,7 @@
 from app.modules.ai.models import AICreditBalance, AIUsageLog
 from app.modules.auth.models import RefreshToken, User
 from app.modules.catalog.models import Category, FeatureFlag, Tool
-from app.modules.guides.models import RecoveryGuide
+from app.modules.guides.models import GuideBookmark, GuideProgress, RecoveryGuide
 from app.modules.media.models import MediaCategory, MediaItem
 from app.modules.notifications.models import DeviceToken, NotificationLog, NotificationRead
 from app.modules.offers.models import Offer
@@ -16,6 +16,8 @@ __all__ = [
     "Category",
     "DeviceToken",
     "FeatureFlag",
+    "GuideBookmark",
+    "GuideProgress",
     "MediaCategory",
     "MediaItem",
     "Note",

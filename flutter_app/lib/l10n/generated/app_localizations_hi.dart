@@ -958,4 +958,82 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get openGuidesAction => 'गाइड्स देखें';
+
+  @override
+  String get saveToDeviceAction => 'डिवाइस में सहेजें';
+
+  @override
+  String get savingToDeviceLabel => 'सहेजा जा रहा है...';
+
+  @override
+  String get shareImageAction => 'छवि शेयर करें';
+
+  @override
+  String get compressAnotherImageAction => 'दूसरी छवि कंप्रेस करें';
+
+  @override
+  String get compressedPreviewLabel => 'कंप्रेस्ड प्रीव्यू';
+
+  @override
+  String get imageSavedSuccess =>
+      'कंप्रेस की गई छवि आपकी डिवाइस गैलरी में सहेजी गई।';
+
+  @override
+  String get imageSavePermissionDenied =>
+      'इस डिवाइस पर छवियां सहेजने के लिए स्टोरेज अनुमति आवश्यक है।';
+
+  @override
+  String get imageSaveNotEnoughSpace =>
+      'छवि सहेजने के लिए पर्याप्त स्टोरेज स्थान नहीं है।';
+
+  @override
+  String get imageSaveFailed =>
+      'कंप्रेस की गई छवि सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।';
+
+  @override
+  String get imageShareFailed =>
+      'कंप्रेस की गई छवि शेयर नहीं की जा सकी। कृपया पुनः प्रयास करें।';
+
+  @override
+  String get imageShareCancelled => 'शेयर करना रद्द किया गया।';
+
+  @override
+  String get guidesFeaturedTitle => 'प्रमुख गाइड';
+
+  @override
+  String get guidesAllCategories => 'सभी श्रेणियाँ';
+
+  @override
+  String guideReadTime(int minutes) {
+    return '$minutes मिनट पढ़ें';
+  }
+
+  @override
+  String get guideDifficultyBeginner => 'शुरुआती';
+
+  @override
+  String get guideDifficultyIntermediate => 'मध्यम';
+
+  @override
+  String get guideDifficultyAdvanced => 'उन्नत';
+
+  @override
+  String get guidePrerequisitesTitle => 'पूर्वापेक्षाएँ';
+
+  @override
+  String get guideWarningsTitle => 'सुरक्षा चेतावनी';
+
+  @override
+  String get guideRelatedTitle => 'संबंधित गाइड';
+
+  @override
+  String get guideLoadMore => 'और गाइड लोड करें';
+
+  @override
+  String get guideFeaturedOnlyFilter => 'प्रमुख';
+
+  @override
+  String guideFallbackLanguageBadge(String language) {
+    return '$language सामग्री दिखाई जा रही है';
+  }
 }

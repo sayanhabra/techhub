@@ -1,5 +1,6 @@
 """User profile and preference schemas."""
 
+from datetime import datetime
 from typing import Literal
 
 from pydantic import Field
@@ -18,6 +19,7 @@ class UserPreferenceOut(APIModel):
     default_image_quality: int
     notifications_enabled: bool
     analytics_opt_in: bool
+    updated_at: datetime
 
 
 class UpdatePreferencesRequest(APIModel):
