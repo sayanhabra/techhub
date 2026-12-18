@@ -42,7 +42,13 @@ class _TechHubPrimaryButtonState extends State<TechHubPrimaryButton> {
                 ),
               ),
               const SizedBox(width: AppSpacing.xs),
-              Text(widget.label),
+              Flexible(
+                child: Text(
+                  widget.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ],
           )
         : widget.icon != null
@@ -51,10 +57,16 @@ class _TechHubPrimaryButtonState extends State<TechHubPrimaryButton> {
             children: [
               Icon(widget.icon, size: 18),
               const SizedBox(width: AppSpacing.xs),
-              Text(widget.label),
+              Flexible(
+                child: Text(
+                  widget.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ],
           )
-        : Text(widget.label);
+        : Text(widget.label, maxLines: 1, overflow: TextOverflow.ellipsis);
 
     final button = FilledButton(
       onPressed: isEnabled ? widget.onPressed : null,

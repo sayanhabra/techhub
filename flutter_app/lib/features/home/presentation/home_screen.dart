@@ -13,6 +13,8 @@ import 'package:techhub_app/features/catalog/domain/catalog_tool.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/explore_catalog_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/utils/catalog_visual_mapper.dart';
+import 'package:techhub_app/features/favorites/presentation/controllers/favorites_controller.dart';
+import 'package:techhub_app/features/history/presentation/controllers/history_controller.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
 /// TechHub+ Home dashboard powered by `/api/v1/catalog/bootstrap`.
@@ -146,6 +148,7 @@ class _HomeCatalogSections extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final bootstrapAsync = ref.watch(catalogBootstrapControllerProvider);
 
     return bootstrapAsync.when(
@@ -187,6 +190,8 @@ class _HomeCatalogSections extends ConsumerWidget {
         final featuredTools = bootstrap.featuredTools;
         final popularTools = bootstrap.popularOrderedTools;
         final categories = bootstrap.categories;
+        final recentHistory =
+            ref.watch(recentToolsListProvider).asData?.value ?? const [];
         final screenWidth = MediaQuery.sizeOf(context).width;
         final crossAxisCount = screenWidth >= 900
             ? 3
@@ -274,14 +279,150 @@ class _HomeCatalogSections extends ConsumerWidget {
               const SizedBox(height: AppSpacing.sectionGap),
             ],
 
-            // Honest Recently Used Empty State (real history arrives in Phase 7/8)
-            TechHubSectionHeader(title: l10n.recentlyUsed),
+            // Device-local Recently Used tools backed by Drift SQLite
+            TechHubSectionHeader(
+              title: l10n.recentlyUsed,
+              actionLabel: recentHistory.isEmpty
+                  ? l10n.viewExecutionHistory
+                  : l10n.clearHistoryAction,
+              onActionTap: recentHistory.isEmpty
+                  ? () => context.push(AppRoutes.executionHistory)
+                  : () => ref
+                        .read(historyControllerProvider.notifier)
+                        .clearRecentTools(),
+            ),
             const SizedBox(height: AppSpacing.sm),
+            if (recentHistory.isEmpty)
+              TechHubCard(
+                child: TechHubEmptyState(
+                  icon: Icons.history_rounded,
+                  title: l10n.noRecentToolsTitle,
+                  subtitle: l10n.noRecentToolsSubtitle,
+                ),
+              )
+            else
+              TechHubCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    for (var i = 0; i < recentHistory.length && i < 5; i++) ...[
+                      ListTile(
+                        leading: CircleAvatar(
+                          backgroundColor: AppColors.primary.withValues(
+                            alpha: 0.10,
+                          ),
+                          child: const Icon(
+                            Icons.history_rounded,
+                            color: AppColors.primary,
+                            size: 20,
+                          ),
+                        ),
+                        title: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                recentHistory[i].toolName,
+                                style: theme.textTheme.titleSmall,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            if (recentHistory[i].executionCount > 1) ...[
+                              const SizedBox(width: AppSpacing.xs),
+                              Text(
+                                l10n.usedCountLabel(
+                                  recentHistory[i].executionCount,
+                                ),
+                                style: theme.textTheme.labelSmall,
+                              ),
+                            ],
+                          ],
+                        ),
+                        subtitle: Text(
+                          recentHistory[i].categoryName != null &&
+                                  recentHistory[i].lastSummary.isNotEmpty
+                              ? '${recentHistory[i].categoryName} • ${recentHistory[i].lastSummary}'
+                              : recentHistory[i].lastSummary,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => context.push(
+                          AppRoutes.toolDetailPath(recentHistory[i].slug),
+                        ),
+                      ),
+                      if (i < recentHistory.length - 1 && i < 4)
+                        const Divider(height: 1),
+                    ],
+                    const Divider(height: 1),
+                    ListTile(
+                      dense: true,
+                      leading: const Icon(
+                        Icons.receipt_long_outlined,
+                        size: 18,
+                      ),
+                      title: Text(
+                        l10n.viewExecutionHistory,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                      ),
+                      onTap: () => context.push(AppRoutes.executionHistory),
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: AppSpacing.sectionGap),
+            TechHubSectionHeader(
+              title: l10n.guidesTitle,
+              actionLabel: l10n.openGuidesAction,
+              onActionTap: () => context.push(AppRoutes.guides),
+            ),
+            const SizedBox(height: AppSpacing.xs),
             TechHubCard(
-              child: TechHubEmptyState(
-                icon: Icons.history_rounded,
-                title: l10n.noRecentToolsTitle,
-                subtitle: l10n.noRecentToolsSubtitle,
+              onTap: () => context.push(AppRoutes.guides),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.secondary.withValues(
+                        alpha: 0.14,
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      Icons.menu_book_rounded,
+                      color: theme.colorScheme.secondary,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.guidesTitle,
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.guidesSubtitle,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  const Icon(Icons.chevron_right_rounded),
+                ],
               ),
             ),
           ],
@@ -291,7 +432,7 @@ class _HomeCatalogSections extends ConsumerWidget {
   }
 }
 
-class _HomeToolCardItem extends StatelessWidget {
+class _HomeToolCardItem extends ConsumerWidget {
   const _HomeToolCardItem({
     required this.tool,
     required this.bootstrap,
@@ -303,12 +444,13 @@ class _HomeToolCardItem extends StatelessWidget {
   final String heroTag;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final category = bootstrap.categoryById(tool.categoryId);
     final accentColor = category != null
         ? CatalogVisualMapper.parseAccentColor(category.accentHex)
         : Theme.of(context).colorScheme.primary;
+    final isFavorite = ref.watch(favoriteSlugsProvider).contains(tool.slug);
 
     return TechHubToolCard(
       heroTag: heroTag,
@@ -322,6 +464,25 @@ class _HomeToolCardItem extends StatelessWidget {
       ),
       isOfflineCapable: tool.isOfflineCapable,
       premiumLabel: tool.isPremium ? l10n.premiumLabel : null,
+      isFavorite: isFavorite,
+      favoriteTooltip: isFavorite
+          ? l10n.removeFavorite
+          : l10n.addFavoriteTooltip,
+      onFavoriteToggle: () async {
+        final added = await ref
+            .read(favoritesControllerProvider.notifier)
+            .toggleCatalogTool(tool, category: category);
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                added ? l10n.addedToFavorites : l10n.removedFromFavorites,
+              ),
+            ),
+          );
+      },
       onTap: () =>
           context.push(AppRoutes.toolDetailPath(tool.slug), extra: heroTag),
     );

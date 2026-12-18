@@ -518,4 +518,444 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get favoritesSyncDeferredNotice =>
       'आपके TechHub+ अकाउंट के साथ पसंदीदा टूल्स सिंक आगामी चरण में उपलब्ध होगा।';
+
+  @override
+  String get calculateAction => 'गणना करें';
+
+  @override
+  String get generateQrAction => 'QR कोड बनाएं';
+
+  @override
+  String get compressImageAction => 'इमेज कंप्रेस करें';
+
+  @override
+  String get resetAction => 'रीसेट';
+
+  @override
+  String get copyAction => 'कॉपी';
+
+  @override
+  String get shareAction => 'शेयर';
+
+  @override
+  String get copiedToClipboard => 'क्लिपबोर्ड पर कॉपी किया गया।';
+
+  @override
+  String get clearHistoryAction => 'साफ़ करें';
+
+  @override
+  String get resultLabel => 'परिणाम';
+
+  @override
+  String get localExecutionReadyBadge => 'ऑफ़लाइन चलता है';
+
+  @override
+  String get validationInvalidAmount => 'एक मान्य धनात्मक राशि दर्ज करें।';
+
+  @override
+  String get validationInvalidTaxRate => '0 से 100 के बीच GST दर दर्ज करें।';
+
+  @override
+  String get validationInvalidUpiId =>
+      'मान्य UPI ID दर्ज करें (जैसे name@bank)।';
+
+  @override
+  String get validationInvalidPayeeName => 'प्राप्तकर्ता का नाम दर्ज करें।';
+
+  @override
+  String get validationInvalidNote => 'नोट 80 अक्षरों से अधिक नहीं होना चाहिए।';
+
+  @override
+  String get validationInvalidWifiSsid =>
+      'मान्य Wi-Fi नाम (SSID) दर्ज करें (1–32 बाइट्स)।';
+
+  @override
+  String get validationMissingWifiPassword =>
+      'सुरक्षित Wi-Fi के लिए पासवर्ड आवश्यक है।';
+
+  @override
+  String get validationWeakWifiPassword =>
+      'पासवर्ड सुरक्षा लंबाई नियमों को पूरा नहीं करता।';
+
+  @override
+  String get validationInvalidNoteInput =>
+      'सहेजने से पहले शीर्षक या नोट सामग्री लिखें।';
+
+  @override
+  String get validationMissingFile => 'कृपया पहले एक इमेज फ़ाइल चुनें।';
+
+  @override
+  String get validationInvalidFileType =>
+      'केवल JPG, PNG और WebP इमेज समर्थित हैं।';
+
+  @override
+  String get validationFileTooLarge => 'फ़ाइल 25 MB लोकल सीमा से अधिक है।';
+
+  @override
+  String get validationUnreadableImage => 'चयनित इमेज को पढ़ा नहीं जा सका।';
+
+  @override
+  String get validationGenericExecutionError =>
+      'लोकल प्रक्रिया पूरी नहीं हो सकी।';
+
+  @override
+  String get gstAmountLabel => 'राशि (₹)';
+
+  @override
+  String get gstRateLabel => 'GST दर (%)';
+
+  @override
+  String get gstExclusiveMode => 'GST जोड़ें (+)';
+
+  @override
+  String get gstInclusiveMode => 'GST निकालें';
+
+  @override
+  String get gstBasePriceLabel => 'मूल राशि';
+
+  @override
+  String get gstTotalTaxLabel => 'कुल GST';
+
+  @override
+  String get gstCgstLabel => 'CGST';
+
+  @override
+  String get gstSgstLabel => 'SGST';
+
+  @override
+  String get gstTotalPriceLabel => 'कुल राशि';
+
+  @override
+  String get upiIdLabel => 'UPI ID (VPA)';
+
+  @override
+  String get upiIdHint => 'merchant@upi';
+
+  @override
+  String get upiPayeeNameLabel => 'प्राप्तकर्ता का नाम';
+
+  @override
+  String get upiPayeeNameHint => 'दुकान या व्यक्ति का नाम';
+
+  @override
+  String get upiOptionalAmountLabel => 'राशि ₹ में (वैकल्पिक)';
+
+  @override
+  String get upiOptionalNoteLabel => 'नोट (वैकल्पिक)';
+
+  @override
+  String get upiUriLabel => 'UPI लिंक';
+
+  @override
+  String get wifiSsidLabel => 'नेटवर्क नाम (SSID)';
+
+  @override
+  String get wifiSsidHint => 'HomeWiFi';
+
+  @override
+  String get wifiSecurityLabel => 'सुरक्षा';
+
+  @override
+  String get wifiPasswordLabel => 'Wi-Fi पासवर्ड';
+
+  @override
+  String get wifiHiddenNetwork => 'छिपा हुआ नेटवर्क';
+
+  @override
+  String get wifiPayloadLabel => 'Wi-Fi QR डेटा';
+
+  @override
+  String get noteTitleLabel => 'नोट शीर्षक';
+
+  @override
+  String get noteTitleHint => 'शीर्षक दर्ज करें';
+
+  @override
+  String get noteContentLabel => 'नोट सामग्री';
+
+  @override
+  String get noteContentHint => 'अपना ऑफ़लाइन नोट लिखें...';
+
+  @override
+  String get saveNoteAction => 'नोट सहेजें';
+
+  @override
+  String get notesEmptyTitle => 'अभी कोई लोकल नोट नहीं है';
+
+  @override
+  String get notesEmptySubtitle =>
+      'यहाँ सहेजे गए नोट्स केवल आपके डिवाइस पर रहते हैं।';
+
+  @override
+  String get notesLocalOnlyNotice =>
+      'इस डिवाइस के SQLite डेटाबेस में सहेजा गया। क्लाउड सिंक अगले चरण में जुड़ेगा।';
+
+  @override
+  String get deleteNoteTooltip => 'नोट हटाएं';
+
+  @override
+  String get pickImageAction => 'इमेज चुनें';
+
+  @override
+  String get selectedFileLabel => 'चयनित फ़ाइल';
+
+  @override
+  String get compressionQualityLabel => 'कम्प्रेशन क्वालिटी';
+
+  @override
+  String get originalSizeLabel => 'मूल आकार';
+
+  @override
+  String get compressedSizeLabel => 'नया आकार';
+
+  @override
+  String get spaceSavedLabel => 'बचत';
+
+  @override
+  String get imageDimensionLabel => 'आयाम';
+
+  @override
+  String get imageTempNotice =>
+      'आपकी मूल फ़ोटो को बदले बिना अस्थायी स्टोरेज में कंप्रेस्ड कॉपी बनाता है।';
+
+  @override
+  String get addFavoriteTooltip => 'पसंदीदा में जोड़ें';
+
+  @override
+  String get favoriteUnavailableBadge => 'कैटलॉग में अनुपलब्ध';
+
+  @override
+  String get favoriteUnavailableHint =>
+      'यह टूल नवीनतम कैटलॉग में नहीं है। सहेजी गई ऑफ़लाइन जानकारी दिखाई जा रही है।';
+
+  @override
+  String get executionHistoryTitle => 'उपयोग इतिहास';
+
+  @override
+  String get viewExecutionHistory => 'इतिहास लॉग';
+
+  @override
+  String get executionHistoryEmptyTitle => 'अभी कोई इतिहास लॉग नहीं है';
+
+  @override
+  String get executionHistoryEmptySubtitle =>
+      'टूल चलाने का सुरक्षित सारांश यहाँ दिखाई देगा।';
+
+  @override
+  String get executionStatusSuccess => 'सफल';
+
+  @override
+  String get executionStatusFailure => 'विफल';
+
+  @override
+  String usedCountLabel(int count) {
+    return '$count बार उपयोग';
+  }
+
+  @override
+  String get searchNotesHint => 'नोट्स खोजें...';
+
+  @override
+  String get notesNoSearchResultsTitle => 'कोई मेल खाने वाला नोट नहीं मिला';
+
+  @override
+  String get notesNoSearchResultsSubtitle => 'कोई अलग खोज शब्द आज़माएं।';
+
+  @override
+  String get pinNoteTooltip => 'नोट पिन करें';
+
+  @override
+  String get unpinNoteTooltip => 'अनपिन करें';
+
+  @override
+  String get pinnedBadgeLabel => 'पिन किया गया';
+
+  @override
+  String get deleteNoteConfirmTitle => 'नोट हटाएं?';
+
+  @override
+  String get deleteNoteConfirmMessage =>
+      'क्या आप वाकई इस लोकल नोट को हटाना चाहते हैं? इसे वापस नहीं लाया जा सकता।';
+
+  @override
+  String get deleteAction => 'हटाएं';
+
+  @override
+  String get clearHistoryConfirmTitle => 'लोकल इतिहास साफ़ करें?';
+
+  @override
+  String get clearHistoryConfirmMessage =>
+      'इससे इस डिवाइस पर हाल में उपयोग किए गए टूल और लॉग साफ़ हो जाएंगे।';
+
+  @override
+  String get updatedLabel => 'अपडेटेड';
+
+  @override
+  String get syncSectionTitle => 'क्लाउड सिंक';
+
+  @override
+  String get syncStatusLocalOnly => 'केवल डिवाइस पर सहेजा गया';
+
+  @override
+  String get syncStatusLocalOnlySubtitle =>
+      'पसंदीदा, नोट्स और सुरक्षित उपयोग जानकारी सिंक करने के लिए साइन इन करें।';
+
+  @override
+  String get syncStatusAuthRequired => 'प्रमाणीकरण आवश्यक है';
+
+  @override
+  String get syncStatusAuthRequiredSubtitle =>
+      'सत्र समाप्त हो गया। साइन इन करने तक बदलाव डिवाइस पर सुरक्षित हैं।';
+
+  @override
+  String get syncStatusPending => 'सिंक बाकी है';
+
+  @override
+  String get syncStatusSynchronizing => 'सिंक हो रहा है...';
+
+  @override
+  String get syncStatusSynced => 'सिंक पूर्ण';
+
+  @override
+  String get syncStatusFailed => 'सिंक विफल रहा';
+
+  @override
+  String syncPendingCount(int count) {
+    return '$count लंबित';
+  }
+
+  @override
+  String syncLastSyncedAt(String timestamp) {
+    return 'अंतिम सिंक: $timestamp';
+  }
+
+  @override
+  String get syncOfflineNotice =>
+      'ऑफ़लाइन मोड — बदलाव इस डिवाइस पर कतार में सुरक्षित हैं।';
+
+  @override
+  String get syncNowAction => 'अभी सिंक करें';
+
+  @override
+  String get syncRetryAction => 'पुनः प्रयास करें';
+
+  @override
+  String get syncConflictTitle => 'सिंक विवाद मिला';
+
+  @override
+  String syncConflictCountNotice(int count) {
+    return '$count नोट विवाद आपकी समीक्षा चाहते हैं।';
+  }
+
+  @override
+  String get syncConflictNoteWarning =>
+      'सर्वर पर इस नोट का नया संस्करण मौजूद है। कौन सा रखना है चुनें।';
+
+  @override
+  String syncConflictServerPreview(String preview) {
+    return 'सर्वर संस्करण: $preview';
+  }
+
+  @override
+  String get keepLocalVersionAction => 'मेरा रखें';
+
+  @override
+  String get useServerVersionAction => 'सर्वर वाला लें';
+
+  @override
+  String get guidesTitle => 'रिकवरी गाइड्स';
+
+  @override
+  String get guidesSubtitle =>
+      'आधिकारिक बैकअप और अकाउंट रिकवरी के चरण-दर-चरण निर्देश।';
+
+  @override
+  String get allPlatforms => 'सभी';
+
+  @override
+  String get platformWhatsapp => 'WhatsApp';
+
+  @override
+  String get platformInstagram => 'Instagram';
+
+  @override
+  String get platformSnapchat => 'Snapchat';
+
+  @override
+  String get platformAndroid => 'Android';
+
+  @override
+  String get savedBookmarksFilter => 'सहेजे गए';
+
+  @override
+  String get searchGuidesHint => 'रिकवरी गाइड्स खोजें...';
+
+  @override
+  String guideStepsCount(int count) {
+    return '$count चरण';
+  }
+
+  @override
+  String androidSdkRequirement(int sdk) {
+    return 'Android API $sdk+';
+  }
+
+  @override
+  String get guideBookmarkAdd => 'बुकमार्क करें';
+
+  @override
+  String get guideBookmarkRemove => 'बुकमार्क हटाएं';
+
+  @override
+  String get guideBookmarkedNotice => 'बुकमार्क में सहेजा गया';
+
+  @override
+  String get guideUnbookmarkedNotice => 'बुकमार्क से हटाया गया';
+
+  @override
+  String get guideCachedOfflineBanner => 'ऑफ़लाइन कैश्ड गाइड दिखाए जा रहे हैं।';
+
+  @override
+  String get guideOfflineCopyBadge => 'ऑफ़लाइन कॉपी';
+
+  @override
+  String get guideDisclaimerTitle => 'महत्वपूर्ण अस्वीकरण';
+
+  @override
+  String guideProgressLabel(int completed, int total) {
+    return '$total में से $completed चरण पूर्ण';
+  }
+
+  @override
+  String guideSettingsActionLabel(String action) {
+    return 'Android सेटिंग्स: $action';
+  }
+
+  @override
+  String get guideNotFoundTitle => 'गाइड नहीं मिली';
+
+  @override
+  String get guideNotFoundSubtitle =>
+      'यह रिकवरी गाइड हटाई गई या अप्रकाशित हो सकती है।';
+
+  @override
+  String get guidesEmptyTitle => 'कोई रिकवरी गाइड उपलब्ध नहीं है';
+
+  @override
+  String get guidesEmptySubtitle =>
+      'गाइड्स लोड करने के लिए इंटरनेट से जुड़कर रीफ़्रेश करें।';
+
+  @override
+  String get guidesNoBookmarksTitle => 'अभी कोई सहेजी गई गाइड नहीं है';
+
+  @override
+  String get guidesNoBookmarksSubtitle =>
+      'किसी भी गाइड को यहाँ सहेजने के लिए बुकमार्क आइकन पर टैप करें।';
+
+  @override
+  String get guideServerContentNote =>
+      'गाइड के निर्देश सर्वर की प्रकाशित भाषा में दिखाए जाते हैं।';
+
+  @override
+  String get openGuidesAction => 'गाइड्स देखें';
 }

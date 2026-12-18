@@ -13,6 +13,10 @@ import 'package:techhub_app/features/catalog/presentation/screens/tool_detail_sc
 import 'package:techhub_app/features/design_preview/design_system_preview_screen.dart';
 import 'package:techhub_app/features/explore/presentation/explore_screen.dart';
 import 'package:techhub_app/features/favorites/presentation/favorites_screen.dart';
+import 'package:techhub_app/features/guides/domain/entities/guide_entity.dart';
+import 'package:techhub_app/features/guides/presentation/screens/guide_detail_screen.dart';
+import 'package:techhub_app/features/guides/presentation/screens/guides_screen.dart';
+import 'package:techhub_app/features/history/presentation/screens/execution_history_screen.dart';
 import 'package:techhub_app/features/home/presentation/home_screen.dart';
 import 'package:techhub_app/features/profile/presentation/profile_screen.dart';
 import 'package:techhub_app/features/profile/presentation/profile_subpages.dart';
@@ -177,6 +181,12 @@ GoRouter createAppRouter({
                     builder: (context, state) => const AppSettingsScreen(),
                   ),
                   GoRoute(
+                    path: AppRoutes.historySegment,
+                    name: 'executionHistory',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const ExecutionHistoryScreen(),
+                  ),
+                  GoRoute(
                     path: AppRoutes.privacySegment,
                     name: 'privacyPolicy',
                     parentNavigatorKey: rootKey,
@@ -210,6 +220,30 @@ GoRouter createAppRouter({
           slug: state.pathParameters['slug'] ?? '',
           heroTag: state.extra as String?,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.guides,
+        name: 'guides',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const GuidesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.guideCategoryPattern,
+        name: 'guideCategory',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) {
+          final rawPlatform = state.pathParameters['platform'] ?? '';
+          return GuidesScreen(
+            initialPlatform: GuidePlatform.fromApi(rawPlatform),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.guideDetailPattern,
+        name: 'guideDetail',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) =>
+            GuideDetailScreen(slug: state.pathParameters['slug'] ?? ''),
       ),
       GoRoute(
         path: AppRoutes.designSystem,

@@ -10,6 +10,7 @@ import 'package:techhub_app/features/catalog/domain/catalog_tool.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/explore_catalog_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/utils/catalog_visual_mapper.dart';
+import 'package:techhub_app/features/favorites/presentation/controllers/favorites_controller.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
 /// Explore screen connected to live FastAPI catalog categories and tools,
@@ -310,20 +311,21 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   }
 }
 
-class _ExploreToolCardItem extends StatelessWidget {
+class _ExploreToolCardItem extends ConsumerWidget {
   const _ExploreToolCardItem({required this.tool, required this.bootstrap});
 
   final CatalogTool tool;
   final CatalogBootstrap? bootstrap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final category = bootstrap?.categoryById(tool.categoryId);
     final accentColor = category != null
         ? CatalogVisualMapper.parseAccentColor(category.accentHex)
         : Theme.of(context).colorScheme.primary;
     final heroTag = 'explore-tool-${tool.slug}';
+    final isFavorite = ref.watch(favoriteSlugsProvider).contains(tool.slug);
 
     return TechHubToolCard(
       heroTag: heroTag,
@@ -337,6 +339,25 @@ class _ExploreToolCardItem extends StatelessWidget {
       ),
       isOfflineCapable: tool.isOfflineCapable,
       premiumLabel: tool.isPremium ? l10n.premiumLabel : null,
+      isFavorite: isFavorite,
+      favoriteTooltip: isFavorite
+          ? l10n.removeFavorite
+          : l10n.addFavoriteTooltip,
+      onFavoriteToggle: () async {
+        final added = await ref
+            .read(favoritesControllerProvider.notifier)
+            .toggleCatalogTool(tool, category: category);
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                added ? l10n.addedToFavorites : l10n.removedFromFavorites,
+              ),
+            ),
+          );
+      },
       onTap: () =>
           context.push(AppRoutes.toolDetailPath(tool.slug), extra: heroTag),
     );

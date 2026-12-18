@@ -1,0 +1,278 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'tool_execution_controllers.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$ToolRunState<TOutput extends ToolOutput> {
+
+ bool get isRunning; TOutput? get output; ToolValidationCode? get errorCode;
+/// Create a copy of ToolRunState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ToolRunStateCopyWith<TOutput, ToolRunState<TOutput>> get copyWith => _$ToolRunStateCopyWithImpl<TOutput, ToolRunState<TOutput>>(this as ToolRunState<TOutput>, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToolRunState<TOutput>&&(identical(other.isRunning, isRunning) || other.isRunning == isRunning)&&const DeepCollectionEquality().equals(other.output, output)&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,isRunning,const DeepCollectionEquality().hash(output),errorCode);
+
+@override
+String toString() {
+  return 'ToolRunState<$TOutput>(isRunning: $isRunning, output: $output, errorCode: $errorCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ToolRunStateCopyWith<TOutput extends ToolOutput,$Res>  {
+  factory $ToolRunStateCopyWith(ToolRunState<TOutput> value, $Res Function(ToolRunState<TOutput>) _then) = _$ToolRunStateCopyWithImpl;
+@useResult
+$Res call({
+ bool isRunning, TOutput? output, ToolValidationCode? errorCode
+});
+
+
+
+
+}
+/// @nodoc
+class _$ToolRunStateCopyWithImpl<TOutput extends ToolOutput,$Res>
+    implements $ToolRunStateCopyWith<TOutput, $Res> {
+  _$ToolRunStateCopyWithImpl(this._self, this._then);
+
+  final ToolRunState<TOutput> _self;
+  final $Res Function(ToolRunState<TOutput>) _then;
+
+/// Create a copy of ToolRunState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? isRunning = null,Object? output = freezed,Object? errorCode = freezed,}) {
+  return _then(ToolRunState(
+isRunning: null == isRunning ? _self.isRunning : isRunning // ignore: cast_nullable_to_non_nullable
+as bool,output: freezed == output ? _self.output : output // ignore: cast_nullable_to_non_nullable
+as TOutput?,errorCode: freezed == errorCode ? _self.errorCode : errorCode // ignore: cast_nullable_to_non_nullable
+as ToolValidationCode?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ToolRunState].
+extension ToolRunStatePatterns<TOutput extends ToolOutput> on ToolRunState<TOutput> {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ToolRunState<TOutput> value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ToolRunState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ToolRunState<TOutput> value)  $default,){
+final _that = this;
+switch (_that) {
+case _ToolRunState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ToolRunState<TOutput> value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ToolRunState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isRunning,  TOutput? output,  ToolValidationCode? errorCode)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ToolRunState() when $default != null:
+return $default(_that.isRunning,_that.output,_that.errorCode);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isRunning,  TOutput? output,  ToolValidationCode? errorCode)  $default,) {final _that = this;
+switch (_that) {
+case _ToolRunState():
+return $default(_that.isRunning,_that.output,_that.errorCode);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isRunning,  TOutput? output,  ToolValidationCode? errorCode)?  $default,) {final _that = this;
+switch (_that) {
+case _ToolRunState() when $default != null:
+return $default(_that.isRunning,_that.output,_that.errorCode);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _ToolRunState<TOutput extends ToolOutput> implements ToolRunState<TOutput> {
+  const _ToolRunState({this.isRunning = false, this.output, this.errorCode});
+  
+
+@override@JsonKey() final  bool isRunning;
+@override final  TOutput? output;
+@override final  ToolValidationCode? errorCode;
+
+/// Create a copy of ToolRunState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ToolRunStateCopyWith<TOutput, _ToolRunState<TOutput>> get copyWith => __$ToolRunStateCopyWithImpl<TOutput, _ToolRunState<TOutput>>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToolRunState<TOutput>&&(identical(other.isRunning, isRunning) || other.isRunning == isRunning)&&const DeepCollectionEquality().equals(other.output, output)&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,isRunning,const DeepCollectionEquality().hash(output),errorCode);
+
+@override
+String toString() {
+  return 'ToolRunState<$TOutput>(isRunning: $isRunning, output: $output, errorCode: $errorCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ToolRunStateCopyWith<TOutput extends ToolOutput,$Res> implements $ToolRunStateCopyWith<TOutput, $Res> {
+  factory _$ToolRunStateCopyWith(_ToolRunState<TOutput> value, $Res Function(_ToolRunState<TOutput>) _then) = __$ToolRunStateCopyWithImpl;
+@override @useResult
+$Res call({
+ bool isRunning, TOutput? output, ToolValidationCode? errorCode
+});
+
+
+
+
+}
+/// @nodoc
+class __$ToolRunStateCopyWithImpl<TOutput extends ToolOutput,$Res>
+    implements _$ToolRunStateCopyWith<TOutput, $Res> {
+  __$ToolRunStateCopyWithImpl(this._self, this._then);
+
+  final _ToolRunState<TOutput> _self;
+  final $Res Function(_ToolRunState<TOutput>) _then;
+
+/// Create a copy of ToolRunState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? isRunning = null,Object? output = freezed,Object? errorCode = freezed,}) {
+  return _then(_ToolRunState<TOutput>(
+isRunning: null == isRunning ? _self.isRunning : isRunning // ignore: cast_nullable_to_non_nullable
+as bool,output: freezed == output ? _self.output : output // ignore: cast_nullable_to_non_nullable
+as TOutput?,errorCode: freezed == errorCode ? _self.errorCode : errorCode // ignore: cast_nullable_to_non_nullable
+as ToolValidationCode?,
+  ));
+}
+
+
+}
+
+// dart format on

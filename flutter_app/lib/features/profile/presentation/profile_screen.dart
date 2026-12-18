@@ -9,6 +9,7 @@ import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/theme/theme_controller.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:techhub_app/features/sync/presentation/sync_status_widget.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
 /// Profile screen featuring authentication entry, persisted preferences, and app links.
@@ -181,6 +182,12 @@ class ProfileScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.sectionGap),
 
+            // Cloud Sync Status & Manual Sync Control
+            TechHubSectionHeader(title: l10n.syncSectionTitle),
+            const SizedBox(height: AppSpacing.xs),
+            const SyncStatusCard(),
+            const SizedBox(height: AppSpacing.sectionGap),
+
             // Theme Selection (persisted)
             TechHubSectionHeader(title: l10n.theme),
             const SizedBox(height: AppSpacing.xs),
@@ -240,6 +247,18 @@ class ProfileScreen extends ConsumerWidget {
                     icon: Icons.tune_rounded,
                     title: l10n.appSettings,
                     onTap: () => context.push(AppRoutes.appSettings),
+                  ),
+                  const Divider(),
+                  _ProfileNavTile(
+                    icon: Icons.history_rounded,
+                    title: l10n.executionHistoryTitle,
+                    onTap: () => context.push(AppRoutes.executionHistory),
+                  ),
+                  const Divider(),
+                  _ProfileNavTile(
+                    icon: Icons.menu_book_rounded,
+                    title: l10n.guidesTitle,
+                    onTap: () => context.push(AppRoutes.guides),
                   ),
                   const Divider(),
                   _ProfileNavTile(

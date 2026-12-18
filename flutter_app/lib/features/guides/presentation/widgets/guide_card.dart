@@ -1,0 +1,141 @@
+import 'package:flutter/material.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
+import 'package:techhub_app/core/constants/app_spacing.dart';
+import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/widgets/widgets.dart';
+import 'package:techhub_app/features/guides/domain/entities/guide_entity.dart';
+import 'package:techhub_app/features/guides/presentation/widgets/guide_visuals.dart';
+import 'package:techhub_app/l10n/generated/app_localizations.dart';
+
+/// Summary card for a recovery/backup guide with bookmark action and metadata badges.
+class GuideCard extends StatelessWidget {
+  const GuideCard({
+    super.key,
+    required this.guide,
+    required this.isBookmarked,
+    required this.onTap,
+    required this.onBookmarkToggle,
+  });
+
+  final GuideEntity guide;
+  final bool isBookmarked;
+  final VoidCallback onTap;
+  final VoidCallback onBookmarkToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = context.techHubColors;
+    final accent = GuideVisuals.platformColor(guide.platform);
+
+    return TechHubCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Hero(
+            tag: 'guide-${guide.slug}',
+            child: Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: accent.withValues(alpha: 0.14),
+                borderRadius: AppRadii.button,
+              ),
+              child: Icon(
+                GuideVisuals.platformIcon(guide.platform),
+                color: accent,
+                size: 24,
+              ),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  guide.title,
+                  style: theme.textTheme.titleMedium,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                Text(
+                  guide.summary,
+                  style: theme.textTheme.bodyMedium,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  spacing: AppSpacing.xs,
+                  runSpacing: AppSpacing.xxs,
+                  children: [
+                    _GuideBadge(
+                      label: GuideVisuals.platformLabel(guide.platform, l10n),
+                      color: accent,
+                    ),
+                    _GuideBadge(
+                      label: l10n.guideStepsCount(guide.steps.length),
+                      color: theme.colorScheme.primary,
+                    ),
+                    if (guide.cachedAt != null)
+                      _GuideBadge(
+                        label: l10n.guideOfflineCopyBadge,
+                        color: colors.success,
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: isBookmarked
+                ? l10n.guideBookmarkRemove
+                : l10n.guideBookmarkAdd,
+            onPressed: onBookmarkToggle,
+            icon: Icon(
+              isBookmarked
+                  ? Icons.bookmark_rounded
+                  : Icons.bookmark_border_rounded,
+              color: isBookmarked
+                  ? theme.colorScheme.primary
+                  : colors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GuideBadge extends StatelessWidget {
+  const _GuideBadge({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs,
+        vertical: AppSpacing.xxs,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: AppRadii.chip,
+      ),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
+      ),
+    );
+  }
+}

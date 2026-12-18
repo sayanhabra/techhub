@@ -51,7 +51,7 @@
   "toolCategories": "Tool Categories",
   "recentlyUsed": "Recently Used",
   "noRecentToolsTitle": "No recent tools yet",
-  "noRecentToolsSubtitle": "Tools you run will appear here once utility engines arrive in Phase 7.",
+  "noRecentToolsSubtitle": "Tools you run successfully will appear here.",
   "premiumPromoTitle": "TechHub+ Pro (Coming Soon)",
   "premiumPromoSubtitle": "AI tools, cloud sync, and ad-free pro packs will launch after core utilities.",
   "learnMore": "Learn More",
@@ -174,5 +174,204 @@
   "executionModeLabel": "Execution Mode",
   "featuredTagLabel": "Featured",
   "clientSearchNotice": "Connected to live catalog; search filters fetched tools by name and description.",
-  "favoritesSyncDeferredNotice": "Favorite syncing with your TechHub+ account will arrive in a future phase."
+  "favoritesSyncDeferredNotice": "Favorite syncing with your TechHub+ account will arrive in a future phase.",
+  "calculateAction": "Calculate",
+  "generateQrAction": "Generate QR Code",
+  "compressImageAction": "Compress Image",
+  "resetAction": "Reset",
+  "copyAction": "Copy",
+  "shareAction": "Share",
+  "copiedToClipboard": "Copied to clipboard.",
+  "clearHistoryAction": "Clear",
+  "resultLabel": "Result",
+  "localExecutionReadyBadge": "Works Offline",
+  "validationInvalidAmount": "Enter a valid positive amount.",
+  "validationInvalidTaxRate": "Enter a tax percentage between 0 and 100.",
+  "validationInvalidUpiId": "Enter a valid UPI ID (e.g. name@bank).",
+  "validationInvalidPayeeName": "Enter the recipient name.",
+  "validationInvalidNote": "Note must be 80 characters or fewer.",
+  "validationInvalidWifiSsid": "Enter a valid Wi-Fi network name (1–32 bytes).",
+  "validationMissingWifiPassword": "Password is required for secured Wi-Fi.",
+  "validationWeakWifiPassword": "Password does not meet security length rules.",
+  "validationInvalidNoteInput": "Enter a note title or body before saving.",
+  "validationMissingFile": "Select a valid image file first.",
+  "validationInvalidFileType": "Only JPG, PNG, and WebP images are supported.",
+  "validationFileTooLarge": "Image exceeds the 25 MB local limit.",
+  "validationUnreadableImage": "Selected image could not be decoded.",
+  "validationGenericExecutionError": "Unable to complete operation locally.",
+  "gstAmountLabel": "Amount (₹)",
+  "gstRateLabel": "GST Rate (%)",
+  "gstExclusiveMode": "Add GST (+)",
+  "gstInclusiveMode": "Extract GST",
+  "gstBasePriceLabel": "Base Amount",
+  "gstTotalTaxLabel": "Total GST",
+  "gstCgstLabel": "CGST",
+  "gstSgstLabel": "SGST",
+  "gstTotalPriceLabel": "Total Amount",
+  "upiIdLabel": "UPI ID (VPA)",
+  "upiIdHint": "merchant@upi",
+  "upiPayeeNameLabel": "Payee Name",
+  "upiPayeeNameHint": "Merchant or personal name",
+  "upiOptionalAmountLabel": "Amount in ₹ (Optional)",
+  "upiOptionalNoteLabel": "Note (Optional)",
+  "upiUriLabel": "UPI Link",
+  "wifiSsidLabel": "Network Name (SSID)",
+  "wifiSsidHint": "HomeWiFi",
+  "wifiSecurityLabel": "Security",
+  "wifiPasswordLabel": "Wi-Fi Password",
+  "wifiHiddenNetwork": "Hidden network",
+  "wifiPayloadLabel": "Wi-Fi QR Data",
+  "noteTitleLabel": "Note Title",
+  "noteTitleHint": "Enter title",
+  "noteContentLabel": "Note Content",
+  "noteContentHint": "Write your offline note...",
+  "saveNoteAction": "Save Note",
+  "notesEmptyTitle": "No local notes yet",
+  "notesEmptySubtitle": "Notes saved here stay privately on your device.",
+  "notesLocalOnlyNotice": "Stored locally in SQLite on this device. Cloud sync arrives in a future phase.",
+  "deleteNoteTooltip": "Delete note",
+  "pickImageAction": "Choose Image",
+  "selectedFileLabel": "Selected File",
+  "compressionQualityLabel": "Compression Quality",
+  "originalSizeLabel": "Original Size",
+  "compressedSizeLabel": "Compressed Size",
+  "spaceSavedLabel": "Saved",
+  "imageDimensionLabel": "Dimensions",
+  "imageTempNotice": "Creates a compressed copy in temporary storage without modifying your original photo.",
+  "addFavoriteTooltip": "Add to favorites",
+  "favoriteUnavailableBadge": "Unavailable in catalog",
+  "favoriteUnavailableHint": "This tool is not in the latest catalog. Saved offline info is shown.",
+  "executionHistoryTitle": "Execution History",
+  "viewExecutionHistory": "History Log",
+  "executionHistoryEmptyTitle": "No execution logs yet",
+  "executionHistoryEmptySubtitle": "Safe metadata from tool runs will appear here.",
+  "executionStatusSuccess": "Success",
+  "executionStatusFailure": "Failed",
+  "usedCountLabel": "{count}× used",
+  "@usedCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchNotesHint": "Search notes...",
+  "notesNoSearchResultsTitle": "No matching notes",
+  "notesNoSearchResultsSubtitle": "Try a different search keyword.",
+  "pinNoteTooltip": "Pin note",
+  "unpinNoteTooltip": "Unpin note",
+  "pinnedBadgeLabel": "Pinned",
+  "deleteNoteConfirmTitle": "Delete note?",
+  "deleteNoteConfirmMessage": "Are you sure you want to delete this local note? This cannot be undone.",
+  "deleteAction": "Delete",
+  "clearHistoryConfirmTitle": "Clear local history?",
+  "clearHistoryConfirmMessage": "This clears recently used tools and safe execution logs on this device.",
+  "updatedLabel": "Updated",
+  "syncSectionTitle": "Cloud Synchronization",
+  "syncStatusLocalOnly": "Local only",
+  "syncStatusLocalOnlySubtitle": "Sign in to sync favorites, notes, and safe usage metadata.",
+  "syncStatusAuthRequired": "Authentication required",
+  "syncStatusAuthRequiredSubtitle": "Session expired. Pending changes are saved safely until you sign in.",
+  "syncStatusPending": "Pending synchronization",
+  "syncStatusSynchronizing": "Synchronizing...",
+  "syncStatusSynced": "Synced",
+  "syncStatusFailed": "Sync failed",
+  "syncPendingCount": "{count} pending",
+  "@syncPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncLastSyncedAt": "Last synced: {timestamp}",
+  "@syncLastSyncedAt": {
+    "placeholders": {
+      "timestamp": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOfflineNotice": "Offline mode — changes stay queued on this device.",
+  "syncNowAction": "Sync Now",
+  "syncRetryAction": "Retry Sync",
+  "syncConflictTitle": "Sync conflict detected",
+  "syncConflictCountNotice": "{count} note conflict(s) require your review.",
+  "@syncConflictCountNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncConflictNoteWarning": "A newer note version exists on the server. Choose which copy to keep.",
+  "syncConflictServerPreview": "Server version: {preview}",
+  "@syncConflictServerPreview": {
+    "placeholders": {
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "keepLocalVersionAction": "Keep Mine",
+  "useServerVersionAction": "Use Server",
+  "guidesTitle": "Recovery Guides",
+  "guidesSubtitle": "Step-by-step official backup and account recovery help.",
+  "allPlatforms": "All",
+  "platformWhatsapp": "WhatsApp",
+  "platformInstagram": "Instagram",
+  "platformSnapchat": "Snapchat",
+  "platformAndroid": "Android",
+  "savedBookmarksFilter": "Saved",
+  "searchGuidesHint": "Search recovery guides...",
+  "guideStepsCount": "{count} steps",
+  "@guideStepsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "androidSdkRequirement": "Android API {sdk}+",
+  "@androidSdkRequirement": {
+    "placeholders": {
+      "sdk": {
+        "type": "int"
+      }
+    }
+  },
+  "guideBookmarkAdd": "Bookmark guide",
+  "guideBookmarkRemove": "Remove bookmark",
+  "guideBookmarkedNotice": "Saved to bookmarks",
+  "guideUnbookmarkedNotice": "Removed from bookmarks",
+  "guideCachedOfflineBanner": "Showing cached guides (offline mode).",
+  "guideOfflineCopyBadge": "Offline copy",
+  "guideDisclaimerTitle": "Important Disclaimer",
+  "guideProgressLabel": "{completed} of {total} steps completed",
+  "@guideProgressLabel": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guideSettingsActionLabel": "Android Settings: {action}",
+  "@guideSettingsActionLabel": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNotFoundTitle": "Guide not found",
+  "guideNotFoundSubtitle": "This recovery guide may have been removed or unpublished.",
+  "guidesEmptyTitle": "No recovery guides available",
+  "guidesEmptySubtitle": "Connect to the internet and pull down to load guides.",
+  "guidesNoBookmarksTitle": "No saved guides yet",
+  "guidesNoBookmarksSubtitle": "Tap the bookmark icon on any guide to keep it handy.",
+  "guideServerContentNote": "Guide instructions are shown in the server's published language.",
+  "openGuidesAction": "Browse Guides"
 }

@@ -1,0 +1,55 @@
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:techhub_app/features/notes/presentation/controllers/notes_providers.dart';
+import 'package:techhub_app/features/tools/data/executors/digital_notes_executor.dart';
+import 'package:techhub_app/features/tools/data/executors/gst_calculator_executor.dart';
+import 'package:techhub_app/features/tools/data/executors/image_compress_executor.dart';
+import 'package:techhub_app/features/tools/data/executors/upi_qr_executor.dart';
+import 'package:techhub_app/features/tools/data/executors/wifi_qr_executor.dart';
+import 'package:techhub_app/features/tools/data/local_notes_store.dart';
+import 'package:techhub_app/features/tools/data/tool_registry.dart';
+
+part 'tools_providers.g.dart';
+
+@Riverpod(keepAlive: true)
+LocalNotesStore localNotesStore(Ref ref) {
+  return DriftLocalNotesStore(ref.watch(notesRepositoryProvider));
+}
+
+@Riverpod(keepAlive: true)
+GstCalculatorExecutor gstCalculatorExecutor(Ref ref) {
+  return const GstCalculatorExecutor();
+}
+
+@Riverpod(keepAlive: true)
+UpiQrExecutor upiQrExecutor(Ref ref) {
+  return const UpiQrExecutor();
+}
+
+@Riverpod(keepAlive: true)
+WifiQrExecutor wifiQrExecutor(Ref ref) {
+  return const WifiQrExecutor();
+}
+
+@Riverpod(keepAlive: true)
+DigitalNotesExecutor digitalNotesExecutor(Ref ref) {
+  return DigitalNotesExecutor(
+    ref.watch(localNotesStoreProvider),
+    notesRepository: ref.watch(notesRepositoryProvider),
+  );
+}
+
+@Riverpod(keepAlive: true)
+ImageCompressExecutor imageCompressExecutor(Ref ref) {
+  return ImageCompressExecutor();
+}
+
+@Riverpod(keepAlive: true)
+ToolRegistry toolRegistry(Ref ref) {
+  return ToolRegistry([
+    ref.watch(gstCalculatorExecutorProvider),
+    ref.watch(upiQrExecutorProvider),
+    ref.watch(wifiQrExecutorProvider),
+    ref.watch(digitalNotesExecutorProvider),
+    ref.watch(imageCompressExecutorProvider),
+  ]);
+}

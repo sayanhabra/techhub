@@ -391,7 +391,7 @@ abstract class AppLocalizations {
   /// No description provided for @noRecentToolsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Tools you run will appear here once utility engines arrive in Phase 7.'**
+  /// **'Tools you run successfully will appear here.'**
   String get noRecentToolsSubtitle;
 
   /// No description provided for @premiumPromoTitle.
@@ -1047,6 +1047,804 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favorite syncing with your TechHub+ account will arrive in a future phase.'**
   String get favoritesSyncDeferredNotice;
+
+  /// No description provided for @calculateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate'**
+  String get calculateAction;
+
+  /// No description provided for @generateQrAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate QR Code'**
+  String get generateQrAction;
+
+  /// No description provided for @compressImageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress Image'**
+  String get compressImageAction;
+
+  /// No description provided for @resetAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get resetAction;
+
+  /// No description provided for @copyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyAction;
+
+  /// No description provided for @shareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareAction;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard.'**
+  String get copiedToClipboard;
+
+  /// No description provided for @clearHistoryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearHistoryAction;
+
+  /// No description provided for @resultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get resultLabel;
+
+  /// No description provided for @localExecutionReadyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Works Offline'**
+  String get localExecutionReadyBadge;
+
+  /// No description provided for @validationInvalidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid positive amount.'**
+  String get validationInvalidAmount;
+
+  /// No description provided for @validationInvalidTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a tax percentage between 0 and 100.'**
+  String get validationInvalidTaxRate;
+
+  /// No description provided for @validationInvalidUpiId.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid UPI ID (e.g. name@bank).'**
+  String get validationInvalidUpiId;
+
+  /// No description provided for @validationInvalidPayeeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the recipient name.'**
+  String get validationInvalidPayeeName;
+
+  /// No description provided for @validationInvalidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note must be 80 characters or fewer.'**
+  String get validationInvalidNote;
+
+  /// No description provided for @validationInvalidWifiSsid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Wi-Fi network name (1–32 bytes).'**
+  String get validationInvalidWifiSsid;
+
+  /// No description provided for @validationMissingWifiPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required for secured Wi-Fi.'**
+  String get validationMissingWifiPassword;
+
+  /// No description provided for @validationWeakWifiPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password does not meet security length rules.'**
+  String get validationWeakWifiPassword;
+
+  /// No description provided for @validationInvalidNoteInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a note title or body before saving.'**
+  String get validationInvalidNoteInput;
+
+  /// No description provided for @validationMissingFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a valid image file first.'**
+  String get validationMissingFile;
+
+  /// No description provided for @validationInvalidFileType.
+  ///
+  /// In en, this message translates to:
+  /// **'Only JPG, PNG, and WebP images are supported.'**
+  String get validationInvalidFileType;
+
+  /// No description provided for @validationFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Image exceeds the 25 MB local limit.'**
+  String get validationFileTooLarge;
+
+  /// No description provided for @validationUnreadableImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected image could not be decoded.'**
+  String get validationUnreadableImage;
+
+  /// No description provided for @validationGenericExecutionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to complete operation locally.'**
+  String get validationGenericExecutionError;
+
+  /// No description provided for @gstAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (₹)'**
+  String get gstAmountLabel;
+
+  /// No description provided for @gstRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'GST Rate (%)'**
+  String get gstRateLabel;
+
+  /// No description provided for @gstExclusiveMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Add GST (+)'**
+  String get gstExclusiveMode;
+
+  /// No description provided for @gstInclusiveMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract GST'**
+  String get gstInclusiveMode;
+
+  /// No description provided for @gstBasePriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Base Amount'**
+  String get gstBasePriceLabel;
+
+  /// No description provided for @gstTotalTaxLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total GST'**
+  String get gstTotalTaxLabel;
+
+  /// No description provided for @gstCgstLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CGST'**
+  String get gstCgstLabel;
+
+  /// No description provided for @gstSgstLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SGST'**
+  String get gstSgstLabel;
+
+  /// No description provided for @gstTotalPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount'**
+  String get gstTotalPriceLabel;
+
+  /// No description provided for @upiIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID (VPA)'**
+  String get upiIdLabel;
+
+  /// No description provided for @upiIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'merchant@upi'**
+  String get upiIdHint;
+
+  /// No description provided for @upiPayeeNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payee Name'**
+  String get upiPayeeNameLabel;
+
+  /// No description provided for @upiPayeeNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant or personal name'**
+  String get upiPayeeNameHint;
+
+  /// No description provided for @upiOptionalAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount in ₹ (Optional)'**
+  String get upiOptionalAmountLabel;
+
+  /// No description provided for @upiOptionalNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (Optional)'**
+  String get upiOptionalNoteLabel;
+
+  /// No description provided for @upiUriLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI Link'**
+  String get upiUriLabel;
+
+  /// No description provided for @wifiSsidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Network Name (SSID)'**
+  String get wifiSsidLabel;
+
+  /// No description provided for @wifiSsidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'HomeWiFi'**
+  String get wifiSsidHint;
+
+  /// No description provided for @wifiSecurityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get wifiSecurityLabel;
+
+  /// No description provided for @wifiPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi Password'**
+  String get wifiPasswordLabel;
+
+  /// No description provided for @wifiHiddenNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden network'**
+  String get wifiHiddenNetwork;
+
+  /// No description provided for @wifiPayloadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi QR Data'**
+  String get wifiPayloadLabel;
+
+  /// No description provided for @noteTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note Title'**
+  String get noteTitleLabel;
+
+  /// No description provided for @noteTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter title'**
+  String get noteTitleHint;
+
+  /// No description provided for @noteContentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note Content'**
+  String get noteContentLabel;
+
+  /// No description provided for @noteContentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your offline note...'**
+  String get noteContentHint;
+
+  /// No description provided for @saveNoteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Note'**
+  String get saveNoteAction;
+
+  /// No description provided for @notesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No local notes yet'**
+  String get notesEmptyTitle;
+
+  /// No description provided for @notesEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes saved here stay privately on your device.'**
+  String get notesEmptySubtitle;
+
+  /// No description provided for @notesLocalOnlyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored locally in SQLite on this device. Cloud sync arrives in a future phase.'**
+  String get notesLocalOnlyNotice;
+
+  /// No description provided for @deleteNoteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get deleteNoteTooltip;
+
+  /// No description provided for @pickImageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Image'**
+  String get pickImageAction;
+
+  /// No description provided for @selectedFileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected File'**
+  String get selectedFileLabel;
+
+  /// No description provided for @compressionQualityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression Quality'**
+  String get compressionQualityLabel;
+
+  /// No description provided for @originalSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Original Size'**
+  String get originalSizeLabel;
+
+  /// No description provided for @compressedSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressed Size'**
+  String get compressedSizeLabel;
+
+  /// No description provided for @spaceSavedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get spaceSavedLabel;
+
+  /// No description provided for @imageDimensionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dimensions'**
+  String get imageDimensionLabel;
+
+  /// No description provided for @imageTempNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Creates a compressed copy in temporary storage without modifying your original photo.'**
+  String get imageTempNotice;
+
+  /// No description provided for @addFavoriteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addFavoriteTooltip;
+
+  /// No description provided for @favoriteUnavailableBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable in catalog'**
+  String get favoriteUnavailableBadge;
+
+  /// No description provided for @favoriteUnavailableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This tool is not in the latest catalog. Saved offline info is shown.'**
+  String get favoriteUnavailableHint;
+
+  /// No description provided for @executionHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Execution History'**
+  String get executionHistoryTitle;
+
+  /// No description provided for @viewExecutionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History Log'**
+  String get viewExecutionHistory;
+
+  /// No description provided for @executionHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No execution logs yet'**
+  String get executionHistoryEmptyTitle;
+
+  /// No description provided for @executionHistoryEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe metadata from tool runs will appear here.'**
+  String get executionHistoryEmptySubtitle;
+
+  /// No description provided for @executionStatusSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get executionStatusSuccess;
+
+  /// No description provided for @executionStatusFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get executionStatusFailure;
+
+  /// No description provided for @usedCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}× used'**
+  String usedCountLabel(int count);
+
+  /// No description provided for @searchNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes...'**
+  String get searchNotesHint;
+
+  /// No description provided for @notesNoSearchResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching notes'**
+  String get notesNoSearchResultsTitle;
+
+  /// No description provided for @notesNoSearchResultsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search keyword.'**
+  String get notesNoSearchResultsSubtitle;
+
+  /// No description provided for @pinNoteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin note'**
+  String get pinNoteTooltip;
+
+  /// No description provided for @unpinNoteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin note'**
+  String get unpinNoteTooltip;
+
+  /// No description provided for @pinnedBadgeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get pinnedBadgeLabel;
+
+  /// No description provided for @deleteNoteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note?'**
+  String get deleteNoteConfirmTitle;
+
+  /// No description provided for @deleteNoteConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this local note? This cannot be undone.'**
+  String get deleteNoteConfirmMessage;
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAction;
+
+  /// No description provided for @clearHistoryConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear local history?'**
+  String get clearHistoryConfirmTitle;
+
+  /// No description provided for @clearHistoryConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This clears recently used tools and safe execution logs on this device.'**
+  String get clearHistoryConfirmMessage;
+
+  /// No description provided for @updatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get updatedLabel;
+
+  /// No description provided for @syncSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Synchronization'**
+  String get syncSectionTitle;
+
+  /// No description provided for @syncStatusLocalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Local only'**
+  String get syncStatusLocalOnly;
+
+  /// No description provided for @syncStatusLocalOnlySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync favorites, notes, and safe usage metadata.'**
+  String get syncStatusLocalOnlySubtitle;
+
+  /// No description provided for @syncStatusAuthRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication required'**
+  String get syncStatusAuthRequired;
+
+  /// No description provided for @syncStatusAuthRequiredSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired. Pending changes are saved safely until you sign in.'**
+  String get syncStatusAuthRequiredSubtitle;
+
+  /// No description provided for @syncStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending synchronization'**
+  String get syncStatusPending;
+
+  /// No description provided for @syncStatusSynchronizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Synchronizing...'**
+  String get syncStatusSynchronizing;
+
+  /// No description provided for @syncStatusSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get syncStatusSynced;
+
+  /// No description provided for @syncStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed'**
+  String get syncStatusFailed;
+
+  /// No description provided for @syncPendingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pending'**
+  String syncPendingCount(int count);
+
+  /// No description provided for @syncLastSyncedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced: {timestamp}'**
+  String syncLastSyncedAt(String timestamp);
+
+  /// No description provided for @syncOfflineNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline mode — changes stay queued on this device.'**
+  String get syncOfflineNotice;
+
+  /// No description provided for @syncNowAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync Now'**
+  String get syncNowAction;
+
+  /// No description provided for @syncRetryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry Sync'**
+  String get syncRetryAction;
+
+  /// No description provided for @syncConflictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync conflict detected'**
+  String get syncConflictTitle;
+
+  /// No description provided for @syncConflictCountNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} note conflict(s) require your review.'**
+  String syncConflictCountNotice(int count);
+
+  /// No description provided for @syncConflictNoteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer note version exists on the server. Choose which copy to keep.'**
+  String get syncConflictNoteWarning;
+
+  /// No description provided for @syncConflictServerPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Server version: {preview}'**
+  String syncConflictServerPreview(String preview);
+
+  /// No description provided for @keepLocalVersionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Mine'**
+  String get keepLocalVersionAction;
+
+  /// No description provided for @useServerVersionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Server'**
+  String get useServerVersionAction;
+
+  /// No description provided for @guidesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery Guides'**
+  String get guidesTitle;
+
+  /// No description provided for @guidesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step-by-step official backup and account recovery help.'**
+  String get guidesSubtitle;
+
+  /// No description provided for @allPlatforms.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allPlatforms;
+
+  /// No description provided for @platformWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get platformWhatsapp;
+
+  /// No description provided for @platformInstagram.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram'**
+  String get platformInstagram;
+
+  /// No description provided for @platformSnapchat.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapchat'**
+  String get platformSnapchat;
+
+  /// No description provided for @platformAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android'**
+  String get platformAndroid;
+
+  /// No description provided for @savedBookmarksFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedBookmarksFilter;
+
+  /// No description provided for @searchGuidesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search recovery guides...'**
+  String get searchGuidesHint;
+
+  /// No description provided for @guideStepsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} steps'**
+  String guideStepsCount(int count);
+
+  /// No description provided for @androidSdkRequirement.
+  ///
+  /// In en, this message translates to:
+  /// **'Android API {sdk}+'**
+  String androidSdkRequirement(int sdk);
+
+  /// No description provided for @guideBookmarkAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark guide'**
+  String get guideBookmarkAdd;
+
+  /// No description provided for @guideBookmarkRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get guideBookmarkRemove;
+
+  /// No description provided for @guideBookmarkedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to bookmarks'**
+  String get guideBookmarkedNotice;
+
+  /// No description provided for @guideUnbookmarkedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from bookmarks'**
+  String get guideUnbookmarkedNotice;
+
+  /// No description provided for @guideCachedOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing cached guides (offline mode).'**
+  String get guideCachedOfflineBanner;
+
+  /// No description provided for @guideOfflineCopyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline copy'**
+  String get guideOfflineCopyBadge;
+
+  /// No description provided for @guideDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Important Disclaimer'**
+  String get guideDisclaimerTitle;
+
+  /// No description provided for @guideProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} steps completed'**
+  String guideProgressLabel(int completed, int total);
+
+  /// No description provided for @guideSettingsActionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Android Settings: {action}'**
+  String guideSettingsActionLabel(String action);
+
+  /// No description provided for @guideNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide not found'**
+  String get guideNotFoundTitle;
+
+  /// No description provided for @guideNotFoundSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This recovery guide may have been removed or unpublished.'**
+  String get guideNotFoundSubtitle;
+
+  /// No description provided for @guidesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No recovery guides available'**
+  String get guidesEmptyTitle;
+
+  /// No description provided for @guidesEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet and pull down to load guides.'**
+  String get guidesEmptySubtitle;
+
+  /// No description provided for @guidesNoBookmarksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved guides yet'**
+  String get guidesNoBookmarksTitle;
+
+  /// No description provided for @guidesNoBookmarksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark icon on any guide to keep it handy.'**
+  String get guidesNoBookmarksSubtitle;
+
+  /// No description provided for @guideServerContentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide instructions are shown in the server\'s published language.'**
+  String get guideServerContentNote;
+
+  /// No description provided for @openGuidesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse Guides'**
+  String get openGuidesAction;
 }
 
 class _AppLocalizationsDelegate

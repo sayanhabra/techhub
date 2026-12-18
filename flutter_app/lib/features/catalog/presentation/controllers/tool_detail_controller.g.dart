@@ -8,12 +8,18 @@ part of 'tool_detail_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Loads a specific tool by [slug] from the live backend catalog contract.
+/// Loads a specific tool by [slug].
+///
+/// Reuses already-loaded bootstrap catalog data so opened offline tools
+/// keep working without network connectivity, falling back to the API for cold deep links.
 
 @ProviderFor(toolDetail)
 final toolDetailProvider = ToolDetailFamily._();
 
-/// Loads a specific tool by [slug] from the live backend catalog contract.
+/// Loads a specific tool by [slug].
+///
+/// Reuses already-loaded bootstrap catalog data so opened offline tools
+/// keep working without network connectivity, falling back to the API for cold deep links.
 
 final class ToolDetailProvider
     extends
@@ -23,7 +29,10 @@ final class ToolDetailProvider
           FutureOr<CatalogTool?>
         >
     with $FutureModifier<CatalogTool?>, $FutureProvider<CatalogTool?> {
-  /// Loads a specific tool by [slug] from the live backend catalog contract.
+  /// Loads a specific tool by [slug].
+  ///
+  /// Reuses already-loaded bootstrap catalog data so opened offline tools
+  /// keep working without network connectivity, falling back to the API for cold deep links.
   ToolDetailProvider._({
     required ToolDetailFamily super.from,
     required String super.argument,
@@ -68,9 +77,12 @@ final class ToolDetailProvider
   }
 }
 
-String _$toolDetailHash() => r'cd1386520fd2e23a02116f674aeb94067ae8a0db';
+String _$toolDetailHash() => r'eb59b8f11d8b7baab9aa7df7422a25a3c97ecaa8';
 
-/// Loads a specific tool by [slug] from the live backend catalog contract.
+/// Loads a specific tool by [slug].
+///
+/// Reuses already-loaded bootstrap catalog data so opened offline tools
+/// keep working without network connectivity, falling back to the API for cold deep links.
 
 final class ToolDetailFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<CatalogTool?>, String> {
@@ -83,7 +95,10 @@ final class ToolDetailFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Loads a specific tool by [slug] from the live backend catalog contract.
+  /// Loads a specific tool by [slug].
+  ///
+  /// Reuses already-loaded bootstrap catalog data so opened offline tools
+  /// keep working without network connectivity, falling back to the API for cold deep links.
 
   ToolDetailProvider call(String slug) =>
       ToolDetailProvider._(argument: slug, from: this);

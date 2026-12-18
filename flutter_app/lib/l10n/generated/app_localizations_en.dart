@@ -160,7 +160,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noRecentToolsSubtitle =>
-      'Tools you run will appear here once utility engines arrive in Phase 7.';
+      'Tools you run successfully will appear here.';
 
   @override
   String get premiumPromoTitle => 'TechHub+ Pro (Coming Soon)';
@@ -517,4 +517,446 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get favoritesSyncDeferredNotice =>
       'Favorite syncing with your TechHub+ account will arrive in a future phase.';
+
+  @override
+  String get calculateAction => 'Calculate';
+
+  @override
+  String get generateQrAction => 'Generate QR Code';
+
+  @override
+  String get compressImageAction => 'Compress Image';
+
+  @override
+  String get resetAction => 'Reset';
+
+  @override
+  String get copyAction => 'Copy';
+
+  @override
+  String get shareAction => 'Share';
+
+  @override
+  String get copiedToClipboard => 'Copied to clipboard.';
+
+  @override
+  String get clearHistoryAction => 'Clear';
+
+  @override
+  String get resultLabel => 'Result';
+
+  @override
+  String get localExecutionReadyBadge => 'Works Offline';
+
+  @override
+  String get validationInvalidAmount => 'Enter a valid positive amount.';
+
+  @override
+  String get validationInvalidTaxRate =>
+      'Enter a tax percentage between 0 and 100.';
+
+  @override
+  String get validationInvalidUpiId => 'Enter a valid UPI ID (e.g. name@bank).';
+
+  @override
+  String get validationInvalidPayeeName => 'Enter the recipient name.';
+
+  @override
+  String get validationInvalidNote => 'Note must be 80 characters or fewer.';
+
+  @override
+  String get validationInvalidWifiSsid =>
+      'Enter a valid Wi-Fi network name (1–32 bytes).';
+
+  @override
+  String get validationMissingWifiPassword =>
+      'Password is required for secured Wi-Fi.';
+
+  @override
+  String get validationWeakWifiPassword =>
+      'Password does not meet security length rules.';
+
+  @override
+  String get validationInvalidNoteInput =>
+      'Enter a note title or body before saving.';
+
+  @override
+  String get validationMissingFile => 'Select a valid image file first.';
+
+  @override
+  String get validationInvalidFileType =>
+      'Only JPG, PNG, and WebP images are supported.';
+
+  @override
+  String get validationFileTooLarge => 'Image exceeds the 25 MB local limit.';
+
+  @override
+  String get validationUnreadableImage =>
+      'Selected image could not be decoded.';
+
+  @override
+  String get validationGenericExecutionError =>
+      'Unable to complete operation locally.';
+
+  @override
+  String get gstAmountLabel => 'Amount (₹)';
+
+  @override
+  String get gstRateLabel => 'GST Rate (%)';
+
+  @override
+  String get gstExclusiveMode => 'Add GST (+)';
+
+  @override
+  String get gstInclusiveMode => 'Extract GST';
+
+  @override
+  String get gstBasePriceLabel => 'Base Amount';
+
+  @override
+  String get gstTotalTaxLabel => 'Total GST';
+
+  @override
+  String get gstCgstLabel => 'CGST';
+
+  @override
+  String get gstSgstLabel => 'SGST';
+
+  @override
+  String get gstTotalPriceLabel => 'Total Amount';
+
+  @override
+  String get upiIdLabel => 'UPI ID (VPA)';
+
+  @override
+  String get upiIdHint => 'merchant@upi';
+
+  @override
+  String get upiPayeeNameLabel => 'Payee Name';
+
+  @override
+  String get upiPayeeNameHint => 'Merchant or personal name';
+
+  @override
+  String get upiOptionalAmountLabel => 'Amount in ₹ (Optional)';
+
+  @override
+  String get upiOptionalNoteLabel => 'Note (Optional)';
+
+  @override
+  String get upiUriLabel => 'UPI Link';
+
+  @override
+  String get wifiSsidLabel => 'Network Name (SSID)';
+
+  @override
+  String get wifiSsidHint => 'HomeWiFi';
+
+  @override
+  String get wifiSecurityLabel => 'Security';
+
+  @override
+  String get wifiPasswordLabel => 'Wi-Fi Password';
+
+  @override
+  String get wifiHiddenNetwork => 'Hidden network';
+
+  @override
+  String get wifiPayloadLabel => 'Wi-Fi QR Data';
+
+  @override
+  String get noteTitleLabel => 'Note Title';
+
+  @override
+  String get noteTitleHint => 'Enter title';
+
+  @override
+  String get noteContentLabel => 'Note Content';
+
+  @override
+  String get noteContentHint => 'Write your offline note...';
+
+  @override
+  String get saveNoteAction => 'Save Note';
+
+  @override
+  String get notesEmptyTitle => 'No local notes yet';
+
+  @override
+  String get notesEmptySubtitle =>
+      'Notes saved here stay privately on your device.';
+
+  @override
+  String get notesLocalOnlyNotice =>
+      'Stored locally in SQLite on this device. Cloud sync arrives in a future phase.';
+
+  @override
+  String get deleteNoteTooltip => 'Delete note';
+
+  @override
+  String get pickImageAction => 'Choose Image';
+
+  @override
+  String get selectedFileLabel => 'Selected File';
+
+  @override
+  String get compressionQualityLabel => 'Compression Quality';
+
+  @override
+  String get originalSizeLabel => 'Original Size';
+
+  @override
+  String get compressedSizeLabel => 'Compressed Size';
+
+  @override
+  String get spaceSavedLabel => 'Saved';
+
+  @override
+  String get imageDimensionLabel => 'Dimensions';
+
+  @override
+  String get imageTempNotice =>
+      'Creates a compressed copy in temporary storage without modifying your original photo.';
+
+  @override
+  String get addFavoriteTooltip => 'Add to favorites';
+
+  @override
+  String get favoriteUnavailableBadge => 'Unavailable in catalog';
+
+  @override
+  String get favoriteUnavailableHint =>
+      'This tool is not in the latest catalog. Saved offline info is shown.';
+
+  @override
+  String get executionHistoryTitle => 'Execution History';
+
+  @override
+  String get viewExecutionHistory => 'History Log';
+
+  @override
+  String get executionHistoryEmptyTitle => 'No execution logs yet';
+
+  @override
+  String get executionHistoryEmptySubtitle =>
+      'Safe metadata from tool runs will appear here.';
+
+  @override
+  String get executionStatusSuccess => 'Success';
+
+  @override
+  String get executionStatusFailure => 'Failed';
+
+  @override
+  String usedCountLabel(int count) {
+    return '$count× used';
+  }
+
+  @override
+  String get searchNotesHint => 'Search notes...';
+
+  @override
+  String get notesNoSearchResultsTitle => 'No matching notes';
+
+  @override
+  String get notesNoSearchResultsSubtitle => 'Try a different search keyword.';
+
+  @override
+  String get pinNoteTooltip => 'Pin note';
+
+  @override
+  String get unpinNoteTooltip => 'Unpin note';
+
+  @override
+  String get pinnedBadgeLabel => 'Pinned';
+
+  @override
+  String get deleteNoteConfirmTitle => 'Delete note?';
+
+  @override
+  String get deleteNoteConfirmMessage =>
+      'Are you sure you want to delete this local note? This cannot be undone.';
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String get clearHistoryConfirmTitle => 'Clear local history?';
+
+  @override
+  String get clearHistoryConfirmMessage =>
+      'This clears recently used tools and safe execution logs on this device.';
+
+  @override
+  String get updatedLabel => 'Updated';
+
+  @override
+  String get syncSectionTitle => 'Cloud Synchronization';
+
+  @override
+  String get syncStatusLocalOnly => 'Local only';
+
+  @override
+  String get syncStatusLocalOnlySubtitle =>
+      'Sign in to sync favorites, notes, and safe usage metadata.';
+
+  @override
+  String get syncStatusAuthRequired => 'Authentication required';
+
+  @override
+  String get syncStatusAuthRequiredSubtitle =>
+      'Session expired. Pending changes are saved safely until you sign in.';
+
+  @override
+  String get syncStatusPending => 'Pending synchronization';
+
+  @override
+  String get syncStatusSynchronizing => 'Synchronizing...';
+
+  @override
+  String get syncStatusSynced => 'Synced';
+
+  @override
+  String get syncStatusFailed => 'Sync failed';
+
+  @override
+  String syncPendingCount(int count) {
+    return '$count pending';
+  }
+
+  @override
+  String syncLastSyncedAt(String timestamp) {
+    return 'Last synced: $timestamp';
+  }
+
+  @override
+  String get syncOfflineNotice =>
+      'Offline mode — changes stay queued on this device.';
+
+  @override
+  String get syncNowAction => 'Sync Now';
+
+  @override
+  String get syncRetryAction => 'Retry Sync';
+
+  @override
+  String get syncConflictTitle => 'Sync conflict detected';
+
+  @override
+  String syncConflictCountNotice(int count) {
+    return '$count note conflict(s) require your review.';
+  }
+
+  @override
+  String get syncConflictNoteWarning =>
+      'A newer note version exists on the server. Choose which copy to keep.';
+
+  @override
+  String syncConflictServerPreview(String preview) {
+    return 'Server version: $preview';
+  }
+
+  @override
+  String get keepLocalVersionAction => 'Keep Mine';
+
+  @override
+  String get useServerVersionAction => 'Use Server';
+
+  @override
+  String get guidesTitle => 'Recovery Guides';
+
+  @override
+  String get guidesSubtitle =>
+      'Step-by-step official backup and account recovery help.';
+
+  @override
+  String get allPlatforms => 'All';
+
+  @override
+  String get platformWhatsapp => 'WhatsApp';
+
+  @override
+  String get platformInstagram => 'Instagram';
+
+  @override
+  String get platformSnapchat => 'Snapchat';
+
+  @override
+  String get platformAndroid => 'Android';
+
+  @override
+  String get savedBookmarksFilter => 'Saved';
+
+  @override
+  String get searchGuidesHint => 'Search recovery guides...';
+
+  @override
+  String guideStepsCount(int count) {
+    return '$count steps';
+  }
+
+  @override
+  String androidSdkRequirement(int sdk) {
+    return 'Android API $sdk+';
+  }
+
+  @override
+  String get guideBookmarkAdd => 'Bookmark guide';
+
+  @override
+  String get guideBookmarkRemove => 'Remove bookmark';
+
+  @override
+  String get guideBookmarkedNotice => 'Saved to bookmarks';
+
+  @override
+  String get guideUnbookmarkedNotice => 'Removed from bookmarks';
+
+  @override
+  String get guideCachedOfflineBanner =>
+      'Showing cached guides (offline mode).';
+
+  @override
+  String get guideOfflineCopyBadge => 'Offline copy';
+
+  @override
+  String get guideDisclaimerTitle => 'Important Disclaimer';
+
+  @override
+  String guideProgressLabel(int completed, int total) {
+    return '$completed of $total steps completed';
+  }
+
+  @override
+  String guideSettingsActionLabel(String action) {
+    return 'Android Settings: $action';
+  }
+
+  @override
+  String get guideNotFoundTitle => 'Guide not found';
+
+  @override
+  String get guideNotFoundSubtitle =>
+      'This recovery guide may have been removed or unpublished.';
+
+  @override
+  String get guidesEmptyTitle => 'No recovery guides available';
+
+  @override
+  String get guidesEmptySubtitle =>
+      'Connect to the internet and pull down to load guides.';
+
+  @override
+  String get guidesNoBookmarksTitle => 'No saved guides yet';
+
+  @override
+  String get guidesNoBookmarksSubtitle =>
+      'Tap the bookmark icon on any guide to keep it handy.';
+
+  @override
+  String get guideServerContentNote =>
+      'Guide instructions are shown in the server\'s published language.';
+
+  @override
+  String get openGuidesAction => 'Browse Guides';
 }

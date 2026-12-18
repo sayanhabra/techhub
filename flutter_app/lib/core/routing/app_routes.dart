@@ -13,19 +13,29 @@ abstract final class AppRoutes {
   // Nested / secondary routes
   static const String accountSegment = 'account';
   static const String settingsSegment = 'settings';
+  static const String historySegment = 'history';
   static const String privacySegment = 'privacy';
   static const String termsSegment = 'terms';
   static const String aboutSegment = 'about';
 
   static const String accountDetails = '/profile/account';
   static const String appSettings = '/profile/settings';
+  static const String executionHistory = '/profile/history';
   static const String privacyPolicy = '/profile/privacy';
   static const String termsAndConditions = '/profile/terms';
   static const String aboutTechHub = '/profile/about';
 
   // Deep-link utility & preview routes
   static const String toolDetailPattern = '/tools/:slug';
+  static const String guides = '/guides';
+  static const String guideCategoryPattern = '/guides/category/:platform';
+  static const String guideDetailPattern = '/guides/:slug';
   static const String designSystem = '/design-system';
 
   static String toolDetailPath(String slug) => '/tools/$slug';
+
+  static String guideCategoryPath(String platform) =>
+      '/guides/category/$platform';
+
+  static String guideDetailPath(String slug) => '/guides/$slug';
 }

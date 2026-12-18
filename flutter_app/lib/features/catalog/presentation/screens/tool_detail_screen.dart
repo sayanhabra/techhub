@@ -10,10 +10,17 @@ import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/tool_detail_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/utils/catalog_visual_mapper.dart';
+import 'package:techhub_app/features/favorites/presentation/controllers/favorites_controller.dart';
+import 'package:techhub_app/features/tools/data/tool_registry.dart';
+import 'package:techhub_app/features/tools/domain/tool_capability.dart';
+import 'package:techhub_app/features/tools/presentation/controllers/tools_providers.dart';
+import 'package:techhub_app/features/tools/presentation/widgets/tool_workspace_dispatcher.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
-/// Displays real backend tool metadata for `/tools/:slug` with loading,
-/// error, retry, and not-found handling. Tool execution is out of scope for Phase 6.
+/// Tool detail & local execution route (`/tools/:slug`).
+///
+/// Renders the local interactive workspace when [ToolRegistry] verifies an
+/// approved offline/hybrid executor, or an honest unsupported state otherwise.
 class ToolDetailScreen extends ConsumerWidget {
   const ToolDetailScreen({super.key, required this.slug, this.heroTag});
 
@@ -30,10 +37,47 @@ class ToolDetailScreen extends ConsumerWidget {
         .watch(catalogBootstrapControllerProvider)
         .asData
         ?.value;
+    final registry = ref.watch(toolRegistryProvider);
+    final activeTool = toolAsync.asData?.value;
+    final isFavorite =
+        activeTool != null &&
+        ref.watch(favoriteSlugsProvider).contains(activeTool.slug);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(toolAsync.asData?.value?.name ?? l10n.toolDetailsTitle),
+        title: Text(activeTool?.name ?? l10n.toolDetailsTitle),
+        actions: [
+          if (activeTool != null)
+            IconButton(
+              tooltip: isFavorite
+                  ? l10n.removeFavorite
+                  : l10n.addFavoriteTooltip,
+              onPressed: () async {
+                final category = bootstrap?.categoryById(activeTool.categoryId);
+                final added = await ref
+                    .read(favoritesControllerProvider.notifier)
+                    .toggleCatalogTool(activeTool, category: category);
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        added
+                            ? l10n.addedToFavorites
+                            : l10n.removedFromFavorites,
+                      ),
+                    ),
+                  );
+              },
+              icon: Icon(
+                isFavorite
+                    ? Icons.favorite_rounded
+                    : Icons.favorite_border_rounded,
+                color: isFavorite ? theme.colorScheme.error : null,
+              ),
+            ),
+        ],
       ),
       body: SafeArea(
         child: toolAsync.when(
@@ -88,6 +132,11 @@ class ToolDetailScreen extends ConsumerWidget {
               tool.executionMode,
               l10n,
             );
+            final capability = registry.capabilityFor(tool);
+            final workspace = ToolWorkspaceDispatcher.buildWorkspace(
+              tool: tool,
+              registry: registry,
+            );
 
             return ListView(
               padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
@@ -118,6 +167,13 @@ class ToolDetailScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(tool.name, style: theme.textTheme.titleLarge),
+                            if (tool.shortDescription.isNotEmpty) ...[
+                              const SizedBox(height: AppSpacing.xxs),
+                              Text(
+                                tool.shortDescription,
+                                style: theme.textTheme.bodyMedium,
+                              ),
+                            ],
                             const SizedBox(height: AppSpacing.xs),
                             Wrap(
                               spacing: AppSpacing.xs,
@@ -126,6 +182,11 @@ class ToolDetailScreen extends ConsumerWidget {
                                 if (category != null)
                                   Chip(label: Text(category.name)),
                                 Chip(label: Text(executionLabel)),
+                                if (capability == ToolCapabilityKind.local ||
+                                    capability == ToolCapabilityKind.hybrid)
+                                  Chip(
+                                    label: Text(l10n.localExecutionReadyBadge),
+                                  ),
                                 if (tool.isFeatured)
                                   Chip(label: Text(l10n.featuredTagLabel)),
                                 if (tool.isPremium)
@@ -139,46 +200,41 @@ class ToolDetailScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
-
-                if (tool.shortDescription.isNotEmpty) ...[
+                if (workspace != null)
+                  workspace
+                else ...[
                   TechHubCard(
-                    child: Text(
-                      tool.shortDescription,
-                      style: theme.textTheme.bodyLarge,
+                    child: Column(
+                      children: [
+                        _MetadataRow(
+                          label: l10n.executionModeLabel,
+                          value: executionLabel,
+                        ),
+                        const Divider(),
+                        _MetadataRow(
+                          label: l10n.minAppVersionLabel,
+                          value: tool.minAppVersion,
+                        ),
+                        for (final entry in tool.configJson.entries) ...[
+                          const Divider(),
+                          _MetadataRow(
+                            label: entry.key,
+                            value: '${entry.value}',
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
+                  TechHubCard(
+                    backgroundColor: colors.surfaceVariant,
+                    child: TechHubEmptyState(
+                      icon: Icons.construction_rounded,
+                      title: l10n.previewNoticeTitle,
+                      subtitle: l10n.previewNoticeSubtitle,
+                    ),
+                  ),
                 ],
-
-                TechHubCard(
-                  child: Column(
-                    children: [
-                      _MetadataRow(
-                        label: l10n.executionModeLabel,
-                        value: executionLabel,
-                      ),
-                      const Divider(),
-                      _MetadataRow(
-                        label: l10n.minAppVersionLabel,
-                        value: tool.minAppVersion,
-                      ),
-                      for (final entry in tool.configJson.entries) ...[
-                        const Divider(),
-                        _MetadataRow(label: entry.key, value: '${entry.value}'),
-                      ],
-                    ],
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-
-                TechHubCard(
-                  backgroundColor: colors.surfaceVariant,
-                  child: TechHubEmptyState(
-                    icon: Icons.construction_rounded,
-                    title: l10n.previewNoticeTitle,
-                    subtitle: l10n.previewNoticeSubtitle,
-                  ),
-                ),
               ],
             );
           },

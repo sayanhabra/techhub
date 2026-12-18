@@ -401,3 +401,85 @@ final class CatalogRepositoryContractProvider
 
 String _$catalogRepositoryContractHash() =>
     r'45fa7f19d6852bc6f7fd88f299b76bced449d1dd';
+
+@ProviderFor(syncApi)
+final syncApiProvider = SyncApiProvider._();
+
+final class SyncApiProvider
+    extends $FunctionalProvider<SyncApi, SyncApi, SyncApi>
+    with $Provider<SyncApi> {
+  SyncApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'syncApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$syncApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<SyncApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SyncApi create(Ref ref) {
+    return syncApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SyncApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SyncApi>(value),
+    );
+  }
+}
+
+String _$syncApiHash() => r'270828276879ada88dbc2ec8f36ce728b622b668';
+
+@ProviderFor(guidesApi)
+final guidesApiProvider = GuidesApiProvider._();
+
+final class GuidesApiProvider
+    extends $FunctionalProvider<GuidesApi, GuidesApi, GuidesApi>
+    with $Provider<GuidesApi> {
+  GuidesApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'guidesApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$guidesApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<GuidesApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  GuidesApi create(Ref ref) {
+    return guidesApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GuidesApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GuidesApi>(value),
+    );
+  }
+}
+
+String _$guidesApiHash() => r'816e47e77b7e978cd8089a89af7b1a05f65e13f5';
