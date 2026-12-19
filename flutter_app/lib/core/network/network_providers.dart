@@ -8,6 +8,7 @@ import 'package:techhub_app/features/auth/data/auth_repository_impl.dart';
 import 'package:techhub_app/features/auth/domain/auth_repository.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/catalog/data/catalog_api.dart';
+import 'package:techhub_app/features/catalog/data/catalog_local_cache.dart';
 import 'package:techhub_app/features/catalog/data/catalog_repository.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_repository.dart';
 import 'package:techhub_app/features/guides/data/datasources/guides_api.dart';
@@ -71,7 +72,10 @@ CatalogApi catalogApi(Ref ref) {
 
 @Riverpod(keepAlive: true)
 CatalogRepository catalogRepository(Ref ref) {
-  return CatalogRepository(ref.watch(catalogApiProvider));
+  return CatalogRepository(
+    ref.watch(catalogApiProvider),
+    localCache: ref.watch(catalogLocalCacheProvider),
+  );
 }
 
 @Riverpod(keepAlive: true)

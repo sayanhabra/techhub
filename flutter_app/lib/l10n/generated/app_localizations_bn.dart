@@ -1034,4 +1034,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String guideFallbackLanguageBadge(String language) {
     return '$language ভাষার বিষয়বস্তু দেখানো হচ্ছে';
   }
+
+  @override
+  String get catalogColdStartHint =>
+      'TechHub+ সার্ভারে সংযোগ করা হচ্ছে। প্রথমবার চালু হতে ৯০ সেকেন্ড পর্যন্ত সময় লাগতে পারে।';
+
+  @override
+  String get catalogRefreshingCachedBanner =>
+      'আপডেট পরীক্ষা করার সময় সংরক্ষিত ক্যাটালগ দেখানো হচ্ছে...';
+
+  @override
+  String get catalogCachedOfflineBanner => 'সংরক্ষিত ক্যাটালগ দেখানো হচ্ছে';
 }

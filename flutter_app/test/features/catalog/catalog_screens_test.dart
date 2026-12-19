@@ -15,6 +15,8 @@ import 'package:techhub_app/core/network/network_providers.dart';
 import 'package:techhub_app/core/providers/shared_preferences_provider.dart';
 import 'package:techhub_app/core/routing/app_router.dart';
 import 'package:techhub_app/core/theme/theme_controller.dart';
+import 'package:techhub_app/features/catalog/data/catalog_local_cache.dart';
+import 'package:techhub_app/features/catalog/data/catalog_models.dart';
 import 'package:techhub_app/features/catalog/presentation/screens/tool_detail_screen.dart';
 import 'package:techhub_app/features/home/presentation/home_screen.dart';
 
@@ -375,5 +377,68 @@ void main() {
         Brightness.light,
       );
     });
+
+    testWidgets(
+      'HomeScreen shows cached catalog immediately during offline failure with Retry recovery',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(412, 892);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        SharedPreferences.setMockInitialValues({
+          LocaleController.storageKey: 'en',
+          ThemeController.storageKey: ThemeMode.light.name,
+        });
+        final prefs = await SharedPreferences.getInstance();
+        await CatalogLocalCache(
+          prefs,
+        ).saveBootstrap(CatalogBootstrapDto.fromJson(_sampleCatalog()));
+
+        var offline = true;
+        final adapter = MockHttpClientAdapter((options, _) async {
+          if (offline) {
+            return _json({
+              'error': {
+                'code': 'INTERNAL_SERVER_ERROR',
+                'message': 'Server offline',
+                'details': null,
+              },
+            }, 500);
+          }
+          return _json(_sampleCatalog(), 200);
+        });
+
+        await tester.pumpWidget(
+          ProviderScope(
+            key: UniqueKey(),
+            overrides: [
+              sharedPreferencesProvider.overrideWithValue(prefs),
+              initialLocationProvider.overrideWithValue('/home'),
+              appConfigProvider.overrideWithValue(
+                const AppConfig(
+                  environment: AppEnvironment.prod,
+                  apiBaseUrl: 'https://techhub-api-dev.onrender.com/api/v1',
+                ),
+              ),
+              tokenStorageProvider.overrideWithValue(InMemoryTokenStorage()),
+              httpClientAdapterOverrideProvider.overrideWithValue(adapter),
+            ],
+            child: const TechHubApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Merge PDF'), findsOneWidget);
+        expect(find.text('Showing saved catalog'), findsOneWidget);
+        expect(find.text('Retry'), findsOneWidget);
+
+        offline = false;
+        await tester.tap(find.text('Retry'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Showing saved catalog'), findsNothing);
+        expect(find.text('Merge PDF'), findsOneWidget);
+      },
+    );
   });
 }

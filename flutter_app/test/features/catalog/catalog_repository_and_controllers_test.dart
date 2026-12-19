@@ -4,12 +4,16 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:techhub_app/core/config/app_config.dart';
 import 'package:techhub_app/core/network/api_endpoints.dart';
 import 'package:techhub_app/core/network/api_exceptions.dart';
 import 'package:techhub_app/core/network/network_providers.dart';
+import 'package:techhub_app/core/providers/shared_preferences_provider.dart';
 import 'package:techhub_app/features/auth/domain/auth_state.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:techhub_app/features/catalog/data/catalog_local_cache.dart';
+import 'package:techhub_app/features/catalog/data/catalog_models.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_tool.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/explore_catalog_controller.dart';
@@ -272,7 +276,13 @@ void main() {
         );
         addTearDown(sub.close);
 
-        await Future<void>.delayed(const Duration(milliseconds: 20));
+        for (
+          var i = 0;
+          i < 40 && container.read(exploreCatalogControllerProvider).isLoading;
+          i++
+        ) {
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+        }
         expect(requestedCategories, [null]);
         expect(
           container.read(exploreCatalogControllerProvider).filteredTools,
@@ -412,6 +422,140 @@ void main() {
           () => container.read(toolDetailProvider('merge-pdf').future),
           throwsA(isA<ApiException>()),
         );
+      },
+    );
+
+    test(
+      'deduplicates simultaneous catalog bootstrap requests across repository and controller',
+      () async {
+        var bootstrapCalls = 0;
+        final completer = Completer<ResponseBody>();
+        final adapter = MockHttpClientAdapter((options, _) {
+          if (options.path == ApiEndpoints.catalogBootstrap) {
+            bootstrapCalls++;
+            return completer.future;
+          }
+          return Future.value(_json({}, 404));
+        });
+
+        final container = _createContainer(adapter: adapter);
+        addTearDown(container.dispose);
+
+        final repo = container.read(catalogRepositoryContractProvider);
+        final repoFutures = Future.wait([
+          repo.fetchBootstrap(),
+          repo.fetchBootstrap(),
+          repo.fetchBootstrap(),
+        ]);
+
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        expect(bootstrapCalls, 1);
+
+        completer.complete(_json(_bootstrapPayload(), 200));
+        final results = await repoFutures;
+        expect(results, hasLength(3));
+        expect(results.first.tools, hasLength(2));
+
+        // Now test controller build() + concurrent refresh()/retry() deduplication
+        bootstrapCalls = 0;
+        final controllerCompleter = Completer<ResponseBody>();
+        final dedupAdapter = MockHttpClientAdapter((options, _) {
+          if (options.path == ApiEndpoints.catalogBootstrap) {
+            bootstrapCalls++;
+            return controllerCompleter.future;
+          }
+          return Future.value(_json({}, 404));
+        });
+        final c2 = _createContainer(adapter: dedupAdapter);
+        addTearDown(c2.dispose);
+        final sub = c2.listen(catalogBootstrapControllerProvider, (_, _) {});
+        addTearDown(sub.close);
+
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final refreshFuture = c2
+            .read(catalogBootstrapControllerProvider.notifier)
+            .refresh();
+        final retryFuture = c2
+            .read(catalogBootstrapControllerProvider.notifier)
+            .retry();
+
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        expect(bootstrapCalls, 1);
+        controllerCompleter.complete(_json(_bootstrapPayload(), 200));
+        await Future.wait([
+          c2.read(catalogBootstrapControllerProvider.future),
+          refreshFuture,
+          retryFuture,
+        ]);
+        expect(bootstrapCalls, 1);
+      },
+    );
+
+    test(
+      'displays previously cached real catalog while network retries/fails offline without swallowing errors',
+      () async {
+        TestWidgetsFlutterBinding.ensureInitialized();
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+        final cache = CatalogLocalCache(prefs);
+        await cache.saveBootstrap(
+          CatalogBootstrapDto.fromJson(_bootstrapPayload()),
+        );
+
+        var failNetwork = true;
+        final adapter = MockHttpClientAdapter((options, _) async {
+          if (failNetwork) {
+            throw DioException(
+              requestOptions: options,
+              type: DioExceptionType.connectionError,
+            );
+          }
+          return _json(_bootstrapPayload(), 200);
+        });
+
+        final container = ProviderContainer(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            appConfigProvider.overrideWithValue(
+              const AppConfig(
+                environment: AppEnvironment.prod,
+                apiBaseUrl: 'https://techhub-api-dev.onrender.com/api/v1',
+                enableHttpLogging: false,
+              ),
+            ),
+            tokenStorageProvider.overrideWithValue(InMemoryTokenStorage()),
+            httpClientAdapterOverrideProvider.overrideWithValue(adapter),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        final bootstrap = await container.read(
+          catalogBootstrapControllerProvider.future,
+        );
+        expect(bootstrap.tools, hasLength(2));
+
+        // Wait for background refresh attempt to fail across retries
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        // Still wait up to full background completion via explicit refresh check
+        await container
+            .read(catalogBootstrapControllerProvider.notifier)
+            .refresh();
+
+        final status = container.read(catalogBootstrapSyncStatusProvider);
+        expect(status.isShowingCachedData, isTrue);
+        expect(status.refreshError, isA<ApiException>());
+        expect(status.refreshError?.type, ApiExceptionType.noInternet);
+
+        // Once network recovers, retry clears offline error banner
+        failNetwork = false;
+        await container
+            .read(catalogBootstrapControllerProvider.notifier)
+            .retry();
+        final clearedStatus = container.read(
+          catalogBootstrapSyncStatusProvider,
+        );
+        expect(clearedStatus.isShowingCachedData, isFalse);
+        expect(clearedStatus.refreshError, isNull);
       },
     );
   });

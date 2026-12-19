@@ -149,13 +149,26 @@ class _HomeCatalogSections extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = context.techHubColors;
     final bootstrapAsync = ref.watch(catalogBootstrapControllerProvider);
+    final syncStatus = ref.watch(catalogBootstrapSyncStatusProvider);
 
     return bootstrapAsync.when(
       loading: () => TechHubCard(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
-          child: TechHubLoadingIndicator(label: l10n.loading),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TechHubLoadingIndicator(label: l10n.loading),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                l10n.catalogColdStartHint,
+                style: theme.textTheme.bodySmall,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
         ),
       ),
       error: (error, _) {
@@ -202,6 +215,63 @@ class _HomeCatalogSections extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (syncStatus.isShowingCachedData &&
+                (syncStatus.isRefreshing ||
+                    syncStatus.refreshError != null)) ...[
+              TechHubCard(
+                backgroundColor: colors.surfaceVariant,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.md,
+                  vertical: AppSpacing.sm,
+                ),
+                child: Row(
+                  children: [
+                    if (syncStatus.isRefreshing)
+                      const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    else
+                      Icon(
+                        Icons.cloud_off_rounded,
+                        size: 18,
+                        color: theme.colorScheme.error,
+                      ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            syncStatus.isRefreshing
+                                ? l10n.catalogRefreshingCachedBanner
+                                : l10n.catalogCachedOfflineBanner,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          if (!syncStatus.isRefreshing &&
+                              syncStatus.refreshError != null)
+                            Text(
+                              syncStatus.refreshError!.message,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                        ],
+                      ),
+                    ),
+                    if (!syncStatus.isRefreshing)
+                      TextButton(
+                        onPressed: () => ref
+                            .read(catalogBootstrapControllerProvider.notifier)
+                            .retry(),
+                        child: Text(l10n.retry),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+            ],
             if (featuredTools.isNotEmpty) ...[
               TechHubSectionHeader(
                 title: l10n.featuredTools,

@@ -21,13 +21,19 @@ class AppConfig {
   const AppConfig({
     required this.environment,
     required this.apiBaseUrl,
-    this.connectTimeout = const Duration(seconds: 15),
+    this.connectTimeout = const Duration(seconds: 20),
     this.receiveTimeout = const Duration(seconds: 30),
     this.sendTimeout = const Duration(seconds: 30),
+    this.firstRequestConnectTimeout = const Duration(seconds: 30),
+    this.firstRequestReceiveTimeout = const Duration(seconds: 90),
     this.enableHttpLogging = false,
   });
 
-  /// Default base URL for the Android emulator reaching a local FastAPI host.
+  /// Default hosted development API base URL on Render.
+  static const String defaultDevApiBaseUrl =
+      'https://techhub-api-dev.onrender.com/api/v1';
+
+  /// Local Android emulator base URL for reaching a local FastAPI host.
   static const String defaultEmulatorApiBaseUrl = 'http://10.0.2.2:8000/api/v1';
 
   /// Default base URL when running directly on a local desktop/iOS host.
@@ -39,6 +45,8 @@ class AppConfig {
   final Duration connectTimeout;
   final Duration receiveTimeout;
   final Duration sendTimeout;
+  final Duration firstRequestConnectTimeout;
+  final Duration firstRequestReceiveTimeout;
   final bool enableHttpLogging;
 
   /// Root host URL without `/api/v1`, used for root endpoints like `/health/live`.
@@ -83,7 +91,7 @@ class AppConfig {
 
     final resolvedUrl = configuredUrl.isNotEmpty
         ? _stripTrailingSlash(configuredUrl)
-        : defaultEmulatorApiBaseUrl;
+        : defaultDevApiBaseUrl;
 
     return AppConfig(
       environment: env,

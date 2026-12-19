@@ -1037,4 +1037,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String guideFallbackLanguageBadge(String language) {
     return 'Showing $language content';
   }
+
+  @override
+  String get catalogColdStartHint =>
+      'Connecting to TechHub+ services. Initial startup may take up to 90 seconds.';
+
+  @override
+  String get catalogRefreshingCachedBanner =>
+      'Showing saved catalog while checking for updates...';
+
+  @override
+  String get catalogCachedOfflineBanner => 'Showing saved catalog';
 }

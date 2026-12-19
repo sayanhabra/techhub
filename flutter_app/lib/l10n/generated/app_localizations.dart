@@ -1983,6 +1983,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Showing {language} content'**
   String guideFallbackLanguageBadge(String language);
+
+  /// No description provided for @catalogColdStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to TechHub+ services. Initial startup may take up to 90 seconds.'**
+  String get catalogColdStartHint;
+
+  /// No description provided for @catalogRefreshingCachedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved catalog while checking for updates...'**
+  String get catalogRefreshingCachedBanner;
+
+  /// No description provided for @catalogCachedOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved catalog'**
+  String get catalogCachedOfflineBanner;
 }
 
 class _AppLocalizationsDelegate

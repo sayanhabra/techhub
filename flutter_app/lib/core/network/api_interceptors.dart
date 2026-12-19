@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:techhub_app/core/network/api_endpoints.dart';
 import 'package:techhub_app/core/network/api_exceptions.dart';
 import 'package:techhub_app/core/network/auth_models.dart';
+import 'package:techhub_app/core/network/dio_logger.dart';
 import 'package:techhub_app/core/storage/secure_token_storage.dart';
 
 /// Handles Bearer token injection, single-flight token refresh on `401`,
@@ -174,41 +175,15 @@ class ErrorMappingInterceptor extends Interceptor {
   }
 }
 
-/// Development-only logger that prints path, status, and request ID while
-/// strictly redacting authorization headers and token values.
-class SafeLoggingInterceptor extends Interceptor {
-  SafeLoggingInterceptor({void Function(String line)? logSink})
-    : _logSink = logSink ?? debugPrint;
-
-  final void Function(String line) _logSink;
-
-  @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    _logSink('[API] --> ${options.method} ${options.path}');
-    handler.next(options);
-  }
-
-  @override
-  void onResponse(
-    Response<dynamic> response,
-    ResponseInterceptorHandler handler,
-  ) {
-    final requestId = response.headers.value('x-request-id') ?? '-';
-    _logSink(
-      '[API] <-- ${response.statusCode} ${response.requestOptions.method} '
-      '${response.requestOptions.path} (request_id=$requestId)',
-    );
-    handler.next(response);
-  }
-
-  @override
-  void onError(DioException err, ErrorInterceptorHandler handler) {
-    final status = err.response?.statusCode ?? 'NETWORK';
-    final requestId = err.response?.headers.value('x-request-id') ?? '-';
-    _logSink(
-      '[API] <-- ERROR $status ${err.requestOptions.method} '
-      '${err.requestOptions.path} (request_id=$requestId)',
-    );
-    handler.next(err);
-  }
+/// Backwards-compatible alias/subclass for [DioLogger].
+class SafeLoggingInterceptor extends DioLogger {
+  SafeLoggingInterceptor({
+    super.logSink,
+    super.requestHeader,
+    super.requestBody,
+    super.responseHeader,
+    super.responseBody,
+    super.error,
+    super.maxBodyCharacters,
+  });
 }

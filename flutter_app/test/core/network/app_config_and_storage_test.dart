@@ -9,15 +9,17 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('AppConfig', () {
-    test('uses Android emulator localhost URL by default in dev', () {
+    test('uses Render dev API URL and timeouts by default in dev', () {
       final config = AppConfig.fromEnvironment(environmentOverride: 'dev');
 
       expect(config.environment, AppEnvironment.dev);
-      expect(config.apiBaseUrl, 'http://10.0.2.2:8000/api/v1');
-      expect(config.rootBaseUrl, 'http://10.0.2.2:8000');
-      expect(config.connectTimeout, const Duration(seconds: 15));
+      expect(config.apiBaseUrl, 'https://techhub-api-dev.onrender.com/api/v1');
+      expect(config.rootBaseUrl, 'https://techhub-api-dev.onrender.com');
+      expect(config.connectTimeout, const Duration(seconds: 20));
       expect(config.receiveTimeout, const Duration(seconds: 30));
       expect(config.sendTimeout, const Duration(seconds: 30));
+      expect(config.firstRequestConnectTimeout, const Duration(seconds: 30));
+      expect(config.firstRequestReceiveTimeout, const Duration(seconds: 90));
     });
 
     test('supports physical device LAN override and strips trailing slash', () {
@@ -57,6 +59,12 @@ void main() {
       expect(config.environment, AppEnvironment.prod);
       expect(config.apiBaseUrl, 'https://api.techhub.example/api/v1');
       expect(config.enableHttpLogging, isFalse);
+      expect(config.connectTimeout, const Duration(seconds: 20));
+      expect(config.receiveTimeout, const Duration(seconds: 30));
+      expect(config.sendTimeout, const Duration(seconds: 30));
+      expect(config.firstRequestReceiveTimeout, const Duration(seconds: 90));
+      expect(config.apiBaseUrl, isNot(contains('10.0.2.2')));
+      expect(config.apiBaseUrl, isNot(contains('127.0.0.1')));
     });
   });
 

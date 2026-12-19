@@ -313,5 +313,8 @@
   "guideRelatedTitle": "संबंधित गाइड",
   "guideLoadMore": "और गाइड लोड करें",
   "guideFeaturedOnlyFilter": "प्रमुख",
-  "guideFallbackLanguageBadge": "{language} सामग्री दिखाई जा रही है"
+  "guideFallbackLanguageBadge": "{language} सामग्री दिखाई जा रही है",
+  "catalogColdStartHint": "TechHub+ सेवा से कनेक्ट हो रहा है। पहली बार शुरू होने में 90 सेकंड तक लग सकते हैं।",
+  "catalogRefreshingCachedBanner": "अपडेट जांचते समय सहेजा गया कैटलॉग दिखाया जा रहा है...",
+  "catalogCachedOfflineBanner": "सहेजा गया कैटलॉग दिखाया जा रहा है"
 }

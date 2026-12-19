@@ -410,5 +410,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "catalogColdStartHint": "Connecting to TechHub+ services. Initial startup may take up to 90 seconds.",
+  "catalogRefreshingCachedBanner": "Showing saved catalog while checking for updates...",
+  "catalogCachedOfflineBanner": "Showing saved catalog"
 }
