@@ -4,3 +4,11 @@ Thumbs.db
 .idea/
 *.log
 *.zip
+
+# Release signing keystores and local properties (never commit)
+**/key.properties
+*.jks
+*.keystore
+*.p12
+*.pk8
+*.pem

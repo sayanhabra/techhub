@@ -43,3 +43,12 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Android release signing secrets & keystores (never commit)
+/android/key.properties
+**/key.properties
+*.jks
+*.keystore
+*.p12
+*.pk8
+*.pem

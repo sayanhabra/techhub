@@ -48,6 +48,32 @@ void main() {
         ),
         throwsStateError,
       );
+
+      expect(
+        () => AppConfig.fromEnvironment(
+          environmentOverride: 'prod',
+          apiBaseUrlOverride: AppConfig.defaultDevApiBaseUrl,
+        ),
+        throwsStateError,
+      );
+
+      expect(
+        () => AppConfig.fromEnvironment(
+          environmentOverride: 'prod',
+          apiBaseUrlOverride: 'https://10.0.2.2:8000/api/v1',
+        ),
+        throwsStateError,
+      );
+    });
+
+    test('supports staging release targeting explicit or dev URL', () {
+      final config = AppConfig.fromEnvironment(
+        environmentOverride: 'staging',
+        apiBaseUrlOverride: AppConfig.defaultDevApiBaseUrl,
+      );
+
+      expect(config.environment, AppEnvironment.staging);
+      expect(config.apiBaseUrl, AppConfig.defaultDevApiBaseUrl);
     });
 
     test('accepts HTTPS URL in production with logging disabled', () {

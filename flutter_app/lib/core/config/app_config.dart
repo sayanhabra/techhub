@@ -79,12 +79,25 @@ class AppConfig {
           'API_BASE_URL must be provided via --dart-define when APP_ENV=prod.',
         );
       }
-      if (!configuredUrl.startsWith('https://')) {
+      final normalizedUrl = _stripTrailingSlash(configuredUrl);
+      if (!normalizedUrl.startsWith('https://')) {
         throw StateError('API_BASE_URL must use HTTPS when APP_ENV=prod.');
+      }
+      final uri = Uri.tryParse(normalizedUrl);
+      final host = uri?.host.toLowerCase() ?? '';
+      if (uri == null || host.isEmpty) {
+        throw StateError('API_BASE_URL must be a valid HTTPS URL.');
+      }
+      final devHost = Uri.parse(defaultDevApiBaseUrl).host.toLowerCase();
+      const localHosts = {'localhost', '127.0.0.1', '10.0.2.2'};
+      if (host == devHost || localHosts.contains(host)) {
+        throw StateError(
+          'API_BASE_URL cannot point to a development or local host when APP_ENV=prod.',
+        );
       }
       return AppConfig(
         environment: env,
-        apiBaseUrl: _stripTrailingSlash(configuredUrl),
+        apiBaseUrl: normalizedUrl,
         enableHttpLogging: false,
       );
     }
