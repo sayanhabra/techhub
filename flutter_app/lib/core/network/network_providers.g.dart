@@ -352,7 +352,7 @@ final class CatalogRepositoryProvider
   }
 }
 
-String _$catalogRepositoryHash() => r'258eecd6d899883768d0b1350948b0d6117e7796';
+String _$catalogRepositoryHash() => r'cd644e8265d4fc83cbb3cb9e94728a9e067f5693';
 
 @ProviderFor(catalogRepositoryContract)
 final catalogRepositoryContractProvider = CatalogRepositoryContractProvider._();

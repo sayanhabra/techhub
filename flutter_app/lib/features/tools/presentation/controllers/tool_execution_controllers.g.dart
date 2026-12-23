@@ -48,7 +48,7 @@ final class GstCalculatorControllerProvider
 }
 
 String _$gstCalculatorControllerHash() =>
-    r'f71145a5b37569c40502ac318928f5c795ecf462';
+    r'cb96a79ac5994600e3905d09c3b6e8c6e382f9c1';
 
 abstract class _$GstCalculatorController
     extends $Notifier<ToolRunState<GstCalculatorOutput>> {
@@ -70,6 +70,60 @@ abstract class _$GstCalculatorController
                 ToolRunState<GstCalculatorOutput>
               >,
               ToolRunState<GstCalculatorOutput>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(GstSessionHistory)
+final gstSessionHistoryProvider = GstSessionHistoryProvider._();
+
+final class GstSessionHistoryProvider
+    extends $NotifierProvider<GstSessionHistory, List<GstCalculatorOutput>> {
+  GstSessionHistoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'gstSessionHistoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$gstSessionHistoryHash();
+
+  @$internal
+  @override
+  GstSessionHistory create() => GstSessionHistory();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<GstCalculatorOutput> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<GstCalculatorOutput>>(value),
+    );
+  }
+}
+
+String _$gstSessionHistoryHash() => r'7fa69d7d73d1d06f1d37021b225e7baaa3357955';
+
+abstract class _$GstSessionHistory
+    extends $Notifier<List<GstCalculatorOutput>> {
+  List<GstCalculatorOutput> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref as $Ref<List<GstCalculatorOutput>, List<GstCalculatorOutput>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<List<GstCalculatorOutput>, List<GstCalculatorOutput>>,
+              List<GstCalculatorOutput>,
               Object?,
               Object?
             >;
@@ -111,7 +165,7 @@ final class UpiQrControllerProvider
   }
 }
 
-String _$upiQrControllerHash() => r'05c04e1da8577f9cd62aec5e0f6fe6942ab1cf60';
+String _$upiQrControllerHash() => r'fc199d88ee77750a3a2c8881982cb61cf865ad57';
 
 abstract class _$UpiQrController
     extends $Notifier<ToolRunState<QrPayloadOutput>> {
@@ -242,7 +296,7 @@ final class DigitalNotesControllerProvider
 }
 
 String _$digitalNotesControllerHash() =>
-    r'3ecf6201ac704fdd3a85d378bccce300a88753ff';
+    r'64eed265cb18d1e1c6536b70097cdfb35429b683';
 
 abstract class _$DigitalNotesController
     extends $Notifier<ToolRunState<DigitalNotesOutput>> {
@@ -310,7 +364,7 @@ final class ImageCompressControllerProvider
 }
 
 String _$imageCompressControllerHash() =>
-    r'e374cd9d656704e4db7b9030e8a15d64c768b085';
+    r'c58abfb8e6ac8924b246b71be0b8f3a611816a95';
 
 abstract class _$ImageCompressController
     extends $Notifier<ToolRunState<ImageCompressOutput>> {
@@ -332,6 +386,59 @@ abstract class _$ImageCompressController
                 ToolRunState<ImageCompressOutput>
               >,
               ToolRunState<ImageCompressOutput>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(ImageBatchController)
+final imageBatchControllerProvider = ImageBatchControllerProvider._();
+
+final class ImageBatchControllerProvider
+    extends $NotifierProvider<ImageBatchController, ImageBatchState> {
+  ImageBatchControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'imageBatchControllerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$imageBatchControllerHash();
+
+  @$internal
+  @override
+  ImageBatchController create() => ImageBatchController();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ImageBatchState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ImageBatchState>(value),
+    );
+  }
+}
+
+String _$imageBatchControllerHash() =>
+    r'83b4d98c951767aa32feb405f97573697252712e';
+
+abstract class _$ImageBatchController extends $Notifier<ImageBatchState> {
+  ImageBatchState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<ImageBatchState, ImageBatchState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<ImageBatchState, ImageBatchState>,
+              ImageBatchState,
               Object?,
               Object?
             >;
@@ -372,7 +479,7 @@ final class ImageExportControllerProvider
 }
 
 String _$imageExportControllerHash() =>
-    r'fd89b9b5aee6bd34fd8f319deaad91844910b6b9';
+    r'f4cf04016a040eaa3c75679f431156c1a6e027b4';
 
 abstract class _$ImageExportController extends $Notifier<ImageExportState> {
   ImageExportState build();

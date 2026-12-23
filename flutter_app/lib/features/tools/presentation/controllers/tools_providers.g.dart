@@ -227,7 +227,7 @@ final class DigitalNotesExecutorProvider
 }
 
 String _$digitalNotesExecutorHash() =>
-    r'abf421474d63501b7786bdabf3e3c40318beac16';
+    r'1bf50d0b80c2a92f2b490b43a4c19f8cf8d71350';
 
 @ProviderFor(imageCompressExecutor)
 final imageCompressExecutorProvider = ImageCompressExecutorProvider._();

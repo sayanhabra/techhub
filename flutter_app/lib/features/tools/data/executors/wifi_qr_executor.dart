@@ -6,6 +6,11 @@ import 'package:techhub_app/features/tools/domain/tool_executor.dart';
 import 'package:techhub_app/features/tools/domain/tool_input.dart';
 
 /// Offline Wi-Fi network QR payload builder mapped to `wifi-qr-generator`.
+///
+/// Uses the ZXing `WIFI:` payload specification:
+/// - `T:WPA;` covers WPA, WPA2, and WPA3-Personal PSK/SAE transition routers.
+/// - `T:WEP;` supports legacy WEP routers with an explicit security warning.
+/// - `T:nopass;` omits the password parameter for open networks.
 class WifiQrExecutor implements ToolExecutor<WifiQrInput, QrPayloadOutput> {
   const WifiQrExecutor();
 
@@ -77,6 +82,9 @@ class WifiQrExecutor implements ToolExecutor<WifiQrInput, QrPayloadOutput> {
         payload: buffer.toString(),
         title: input.ssid.trim(),
         subtitle: authType,
+        securityWarning: input.security == WifiSecurityType.wep
+            ? 'WEP is legacy encryption; prefer WPA/WPA2/WPA3 when supported.'
+            : null,
       ),
       summary: 'Wi-Fi QR generated ($authType)',
       executedAt: DateTime.now().toUtc(),

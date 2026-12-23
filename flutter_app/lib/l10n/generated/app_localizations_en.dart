@@ -1048,4 +1048,270 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogCachedOfflineBanner => 'Showing saved catalog';
+
+  @override
+  String get toolBasicOptionsTitle => 'Basic Options';
+
+  @override
+  String get toolAdvancedOptionsTitle => 'Advanced Options';
+
+  @override
+  String get validationInvalidTransactionRef =>
+      'Reference ID must be 1–35 letters, numbers, dots, underscores, or hyphens.';
+
+  @override
+  String get validationInvalidDimensions =>
+      'Enter valid dimensions between 1 and 10,000 px.';
+
+  @override
+  String get validationInvalidTargetSize =>
+      'Enter a target size between 10 KB and 25,600 KB.';
+
+  @override
+  String get noteUndoTooltip => 'Undo';
+
+  @override
+  String get noteRedoTooltip => 'Redo';
+
+  @override
+  String get notePreviewModeLabel => 'Preview';
+
+  @override
+  String get noteEditModeLabel => 'Edit';
+
+  @override
+  String get noteCategoryLabel => 'Category';
+
+  @override
+  String get noteTagsLabel => 'Tags (comma separated)';
+
+  @override
+  String get noteTagsHint => 'e.g. urgent, receipts, travel';
+
+  @override
+  String get noteSortLabel => 'Sort by';
+
+  @override
+  String get noteSortUpdated => 'Recently Updated';
+
+  @override
+  String get noteSortCreated => 'Recently Created';
+
+  @override
+  String get noteSortTitle => 'Title (A–Z)';
+
+  @override
+  String get noteFilterAll => 'All';
+
+  @override
+  String get noteFilterPinned => 'Pinned Only';
+
+  @override
+  String get noteFilterFavorites => 'Favorites';
+
+  @override
+  String get favoriteNoteTooltip => 'Mark as favorite';
+
+  @override
+  String get unfavoriteNoteTooltip => 'Remove from favorites';
+
+  @override
+  String get notesAutosaveSaving => 'Autosaving...';
+
+  @override
+  String get notesAutosaveSaved => 'Saved locally';
+
+  @override
+  String get notesAutosaveUnsaved => 'Unsaved changes';
+
+  @override
+  String get notesAllCategories => 'All categories';
+
+  @override
+  String get gstReverseMode => 'Reverse GST';
+
+  @override
+  String get gstSupplyTypeLabel => 'Tax Split';
+
+  @override
+  String get gstIntraStateLabel => 'CGST + SGST (Intra-State)';
+
+  @override
+  String get gstInterStateLabel => 'IGST (Inter-State)';
+
+  @override
+  String get gstIgstLabel => 'IGST';
+
+  @override
+  String get gstEnteredAmountLabel => 'Original Amount';
+
+  @override
+  String get gstRoundingModeLabel => 'Rounding';
+
+  @override
+  String get gstRoundingHalfUp => 'Standard';
+
+  @override
+  String get gstRoundingCeil => 'Round Up';
+
+  @override
+  String get gstRoundingFloor => 'Round Down';
+
+  @override
+  String get gstRoundingNearestRupee => 'Nearest ₹';
+
+  @override
+  String get gstPrecisionLabel => 'Decimal Places';
+
+  @override
+  String get gstRoundingDiffLabel => 'Rounding Adjustment';
+
+  @override
+  String get gstFormulaLabel => 'Calculation Breakdown';
+
+  @override
+  String get gstHistoryTitle => 'Recent Calculations';
+
+  @override
+  String get upiRefLabel => 'Transaction Reference (Optional)';
+
+  @override
+  String get upiRefHint => 'e.g. INV-2026-01';
+
+  @override
+  String get upiDisclaimerNotice =>
+      'Generates an offline payment QR only. TechHub+ does not process or verify payments.';
+
+  @override
+  String get qrSavePngAction => 'Save QR PNG';
+
+  @override
+  String get qrSharePngAction => 'Share QR';
+
+  @override
+  String get qrSavedSuccess => 'QR code saved to your device gallery.';
+
+  @override
+  String get qrErrorCorrectionLabel => 'Error Correction';
+
+  @override
+  String get qrDimensionLabel => 'Export Size';
+
+  @override
+  String get qrMarginLabel => 'Margin';
+
+  @override
+  String get qrColorsLabel => 'High-Contrast Colors';
+
+  @override
+  String get wifiWpaLabel => 'WPA / WPA2 / WPA3-PSK';
+
+  @override
+  String get wifiPrivacyNotice =>
+      'Wi-Fi passwords stay in memory only and are never recorded in history logs.';
+
+  @override
+  String get wifiWepWarning =>
+      'WEP is a legacy protocol. Prefer WPA/WPA2/WPA3 when supported by your router.';
+
+  @override
+  String get wifiWpa3SupportNote =>
+      'Uses standard T:WPA format compatible with WPA2 and WPA3-Personal devices.';
+
+  @override
+  String get pickImagesAction => 'Choose Images';
+
+  @override
+  String selectedImagesCountLabel(int count) {
+    return '$count image(s) selected';
+  }
+
+  @override
+  String get imagePresetLabel => 'Compression Preset';
+
+  @override
+  String get imagePresetLowSize => 'Low Size';
+
+  @override
+  String get imagePresetBalanced => 'Balanced';
+
+  @override
+  String get imagePresetHighQuality => 'High Quality';
+
+  @override
+  String get imagePresetCustom => 'Custom';
+
+  @override
+  String get imageOutputFormatLabel => 'Output Format';
+
+  @override
+  String get imageFormatOriginal => 'Keep Original';
+
+  @override
+  String get imageResizeModeLabel => 'Resize Mode';
+
+  @override
+  String get imageResizeOriginal => 'Original';
+
+  @override
+  String get imageResizePercent => 'Scale %';
+
+  @override
+  String get imageResizeCustom => 'Custom W×H';
+
+  @override
+  String get imageScalePercentLabel => 'Scale Percentage';
+
+  @override
+  String get imageWidthLabel => 'Width (px)';
+
+  @override
+  String get imageHeightLabel => 'Height (px)';
+
+  @override
+  String get imageAspectRatioLock => 'Lock aspect ratio';
+
+  @override
+  String get imageTargetSizeLabel => 'Target Size';
+
+  @override
+  String get imageTargetAuto => 'Auto';
+
+  @override
+  String get imageTargetCustomKbLabel => 'Target KB';
+
+  @override
+  String get imageStripMetadataLabel => 'Remove EXIF metadata (Privacy)';
+
+  @override
+  String get imageStripMetadataSubtitle =>
+      'Strips camera, lens, and GPS metadata where supported.';
+
+  @override
+  String get imageOriginalPreviewLabel => 'Before';
+
+  @override
+  String get imageAfterPreviewLabel => 'After';
+
+  @override
+  String imageSaveAllAction(int count) {
+    return 'Save All ($count)';
+  }
+
+  @override
+  String imageBatchProgressLabel(int done, int total) {
+    return 'Compressing $done of $total...';
+  }
+
+  @override
+  String get imageCancelBatchAction => 'Cancel';
+
+  @override
+  String imageBatchSavedSummary(int saved, int failed) {
+    return 'Saved $saved image(s) ($failed failed).';
+  }
+
+  @override
+  String get imageTransparencyNotice =>
+      'Transparency is preserved in PNG and WebP; JPG flattens transparent pixels onto white.';
 }

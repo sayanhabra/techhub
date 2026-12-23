@@ -11,6 +11,7 @@ class UpiQrExecutor implements ToolExecutor<UpiQrInput, QrPayloadOutput> {
   static final RegExp _upiPattern = RegExp(
     r'^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z0-9]{2,64}$',
   );
+  static final RegExp _refPattern = RegExp(r'^[a-zA-Z0-9._\-]{1,35}$');
 
   @override
   String get slug => toolSlug;
@@ -40,6 +41,11 @@ class UpiQrExecutor implements ToolExecutor<UpiQrInput, QrPayloadOutput> {
     if (note != null && note.length > 80) {
       return ToolValidationCode.invalidTransactionNote;
     }
+
+    final ref = input.transactionRef?.trim();
+    if (ref != null && ref.isNotEmpty && !_refPattern.hasMatch(ref)) {
+      return ToolValidationCode.invalidTransactionRef;
+    }
     return null;
   }
 
@@ -54,6 +60,7 @@ class UpiQrExecutor implements ToolExecutor<UpiQrInput, QrPayloadOutput> {
     final upiId = input.payeeUpiId.trim();
     final payeeName = input.payeeName.trim();
     final note = input.note?.trim();
+    final tr = input.transactionRef?.trim();
 
     final params = <String, String>{
       'pa': upiId,
@@ -61,6 +68,7 @@ class UpiQrExecutor implements ToolExecutor<UpiQrInput, QrPayloadOutput> {
       'cu': 'INR',
       if (input.amount != null) 'am': input.amount!.toStringAsFixed(2),
       if (note != null && note.isNotEmpty) 'tn': note,
+      if (tr != null && tr.isNotEmpty) 'tr': tr,
     };
 
     final uri = Uri(scheme: 'upi', host: 'pay', queryParameters: params);
@@ -74,6 +82,7 @@ class UpiQrExecutor implements ToolExecutor<UpiQrInput, QrPayloadOutput> {
         payload: uri.toString(),
         title: payeeName,
         subtitle: '$upiId$amountPart',
+        transactionRef: (tr != null && tr.isNotEmpty) ? tr : null,
       ),
       summary: 'UPI QR generated',
       executedAt: DateTime.now().toUtc(),

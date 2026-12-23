@@ -9,6 +9,53 @@ part of 'notes_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
+@ProviderFor(noteMetadataStore)
+final noteMetadataStoreProvider = NoteMetadataStoreProvider._();
+
+final class NoteMetadataStoreProvider
+    extends
+        $FunctionalProvider<
+          NoteMetadataStore,
+          NoteMetadataStore,
+          NoteMetadataStore
+        >
+    with $Provider<NoteMetadataStore> {
+  NoteMetadataStoreProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'noteMetadataStoreProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$noteMetadataStoreHash();
+
+  @$internal
+  @override
+  $ProviderElement<NoteMetadataStore> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  NoteMetadataStore create(Ref ref) {
+    return noteMetadataStore(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NoteMetadataStore value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NoteMetadataStore>(value),
+    );
+  }
+}
+
+String _$noteMetadataStoreHash() => r'9e32e9b9cf0aa32a8c77bfc34c9e2df897b64329';
+
 @ProviderFor(notesRepository)
 final notesRepositoryProvider = NotesRepositoryProvider._();
 

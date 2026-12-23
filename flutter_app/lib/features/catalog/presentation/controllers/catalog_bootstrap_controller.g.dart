@@ -39,7 +39,7 @@ final class CatalogBootstrapControllerProvider
 }
 
 String _$catalogBootstrapControllerHash() =>
-    r'cbf90acd3563652df63ac5ca8de49a4a5c544c89';
+    r'001e01bf951a0ed61b90c70f562857442b6d3101';
 
 /// Loads and caches `/api/v1/catalog/bootstrap` (categories, tools, feature flags).
 

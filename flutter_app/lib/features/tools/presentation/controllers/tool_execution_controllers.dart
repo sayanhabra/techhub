@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:techhub_app/features/history/presentation/controllers/history_controller.dart';
+import 'package:techhub_app/features/notes/domain/note_metadata.dart';
 import 'package:techhub_app/features/sync/domain/sync_status.dart';
 import 'package:techhub_app/features/sync/presentation/sync_controller.dart';
 import 'package:techhub_app/features/tools/data/executors/digital_notes_executor.dart';
@@ -37,6 +38,11 @@ class GstCalculatorController extends _$GstCalculatorController {
     required double amount,
     required double ratePercent,
     required GstCalculationMode mode,
+    String? amountText,
+    String? rateText,
+    GstSupplyType supplyType = GstSupplyType.intraState,
+    GstRoundingMode roundingMode = GstRoundingMode.halfUp,
+    int decimalPlaces = 2,
     required String toolName,
   }) async {
     state = state.copyWith(isRunning: true, errorCode: null);
@@ -47,6 +53,11 @@ class GstCalculatorController extends _$GstCalculatorController {
             amount: amount,
             ratePercent: ratePercent,
             mode: mode,
+            amountText: amountText,
+            rateText: rateText,
+            supplyType: supplyType,
+            roundingMode: roundingMode,
+            decimalPlaces: decimalPlaces,
           ),
         );
     if (!ref.mounted) return;
@@ -57,6 +68,7 @@ class GstCalculatorController extends _$GstCalculatorController {
         :final durationMs,
       ):
         state = ToolRunState(output: output);
+        ref.read(gstSessionHistoryProvider.notifier).add(output);
         await ref
             .read(historyControllerProvider.notifier)
             .recordSuccess(
@@ -83,6 +95,20 @@ class GstCalculatorController extends _$GstCalculatorController {
 }
 
 @riverpod
+class GstSessionHistory extends _$GstSessionHistory {
+  @override
+  List<GstCalculatorOutput> build() => const [];
+
+  void add(GstCalculatorOutput entry) {
+    state = [entry, ...state].take(10).toList(growable: false);
+  }
+
+  void clear() {
+    state = const [];
+  }
+}
+
+@riverpod
 class UpiQrController extends _$UpiQrController {
   @override
   ToolRunState<QrPayloadOutput> build() =>
@@ -93,6 +119,7 @@ class UpiQrController extends _$UpiQrController {
     required String payeeName,
     double? amount,
     String? note,
+    String? transactionRef,
     required String toolName,
   }) async {
     state = state.copyWith(isRunning: true, errorCode: null);
@@ -104,6 +131,7 @@ class UpiQrController extends _$UpiQrController {
             payeeName: payeeName,
             amount: amount,
             note: note,
+            transactionRef: transactionRef,
           ),
         );
     if (!ref.mounted) return;
@@ -199,8 +227,14 @@ class WifiQrController extends _$WifiQrController {
 @riverpod
 class DigitalNotesController extends _$DigitalNotesController {
   String _searchQuery = '';
+  NoteSortOrder _sortOrder = NoteSortOrder.updatedDesc;
+  NoteFilterMode _filterMode = NoteFilterMode.all;
+  String? _categoryFilter;
 
   String get searchQuery => _searchQuery;
+  NoteSortOrder get sortOrder => _sortOrder;
+  NoteFilterMode get filterMode => _filterMode;
+  String? get categoryFilter => _categoryFilter;
 
   @override
   ToolRunState<DigitalNotesOutput> build() {
@@ -220,6 +254,23 @@ class DigitalNotesController extends _$DigitalNotesController {
     await loadNotes();
   }
 
+  Future<void> setSortOrder(NoteSortOrder sortOrder) async {
+    _sortOrder = sortOrder;
+    await loadNotes();
+  }
+
+  Future<void> setFilterMode(NoteFilterMode filterMode) async {
+    _filterMode = filterMode;
+    await loadNotes();
+  }
+
+  Future<void> setCategoryFilter(String? category) async {
+    _categoryFilter = (category == null || category.trim().isEmpty)
+        ? null
+        : category.trim();
+    await loadNotes();
+  }
+
   Future<void> loadNotes() async {
     final result = await ref
         .read(digitalNotesExecutorProvider)
@@ -227,6 +278,9 @@ class DigitalNotesController extends _$DigitalNotesController {
           DigitalNotesInput(
             action: DigitalNoteAction.list,
             query: _searchQuery,
+            sortOrder: _sortOrder,
+            filterMode: _filterMode,
+            categoryFilter: _categoryFilter,
           ),
         );
     if (!ref.mounted) return;
@@ -238,11 +292,16 @@ class DigitalNotesController extends _$DigitalNotesController {
     }
   }
 
-  Future<bool> saveNote({
+  /// Persists a note and returns the saved [LocalNote] (useful for tracking IDs after autosave).
+  Future<LocalNote?> saveNoteAndReturn({
     String? id,
     required String title,
     required String content,
     bool? isPinned,
+    bool? isFavorite,
+    String? category,
+    List<String>? tags,
+    bool recordHistory = true,
     required String toolName,
   }) async {
     state = state.copyWith(isRunning: true, errorCode: null);
@@ -255,33 +314,68 @@ class DigitalNotesController extends _$DigitalNotesController {
             title: title,
             content: content,
             isPinned: isPinned,
+            isFavorite: isFavorite,
+            category: category,
+            tags: tags,
             query: _searchQuery,
+            sortOrder: _sortOrder,
+            filterMode: _filterMode,
+            categoryFilter: _categoryFilter,
           ),
         );
-    if (!ref.mounted) return false;
+    if (!ref.mounted) return null;
     switch (result) {
       case ToolExecutionSuccess(:final output, :final durationMs):
         state = ToolRunState(output: output);
-        await ref
-            .read(historyControllerProvider.notifier)
-            .recordSuccess(
-              slug: DigitalNotesExecutor.toolSlug,
-              toolName: toolName,
-              summary: 'Local note saved',
-              durationMs: durationMs,
-            );
-        return true;
+        if (recordHistory) {
+          await ref
+              .read(historyControllerProvider.notifier)
+              .recordSuccess(
+                slug: DigitalNotesExecutor.toolSlug,
+                toolName: toolName,
+                summary: 'Local note saved',
+                durationMs: durationMs,
+              );
+        }
+        return output.activeNote;
       case ToolExecutionFailure(:final code):
         state = state.copyWith(isRunning: false, errorCode: code);
-        await ref
-            .read(historyControllerProvider.notifier)
-            .recordFailure(
-              slug: DigitalNotesExecutor.toolSlug,
-              toolName: toolName,
-              errorCode: code,
-            );
-        return false;
+        if (recordHistory) {
+          await ref
+              .read(historyControllerProvider.notifier)
+              .recordFailure(
+                slug: DigitalNotesExecutor.toolSlug,
+                toolName: toolName,
+                errorCode: code,
+              );
+        }
+        return null;
     }
+  }
+
+  Future<bool> saveNote({
+    String? id,
+    required String title,
+    required String content,
+    bool? isPinned,
+    bool? isFavorite,
+    String? category,
+    List<String>? tags,
+    bool recordHistory = true,
+    required String toolName,
+  }) async {
+    final saved = await saveNoteAndReturn(
+      id: id,
+      title: title,
+      content: content,
+      isPinned: isPinned,
+      isFavorite: isFavorite,
+      category: category,
+      tags: tags,
+      recordHistory: recordHistory,
+      toolName: toolName,
+    );
+    return saved != null;
   }
 
   Future<void> togglePin(String id) async {
@@ -293,6 +387,32 @@ class DigitalNotesController extends _$DigitalNotesController {
             action: DigitalNoteAction.togglePin,
             id: id,
             query: _searchQuery,
+            sortOrder: _sortOrder,
+            filterMode: _filterMode,
+            categoryFilter: _categoryFilter,
+          ),
+        );
+    if (!ref.mounted) return;
+    switch (result) {
+      case ToolExecutionSuccess(:final output):
+        state = ToolRunState(output: output);
+      case ToolExecutionFailure(:final code):
+        state = state.copyWith(isRunning: false, errorCode: code);
+    }
+  }
+
+  Future<void> toggleFavorite(String id) async {
+    state = state.copyWith(isRunning: true, errorCode: null);
+    final result = await ref
+        .read(digitalNotesExecutorProvider)
+        .execute(
+          DigitalNotesInput(
+            action: DigitalNoteAction.toggleFavorite,
+            id: id,
+            query: _searchQuery,
+            sortOrder: _sortOrder,
+            filterMode: _filterMode,
+            categoryFilter: _categoryFilter,
           ),
         );
     if (!ref.mounted) return;
@@ -313,6 +433,9 @@ class DigitalNotesController extends _$DigitalNotesController {
             action: DigitalNoteAction.delete,
             id: id,
             query: _searchQuery,
+            sortOrder: _sortOrder,
+            filterMode: _filterMode,
+            categoryFilter: _categoryFilter,
           ),
         );
     if (!ref.mounted) return;
@@ -333,6 +456,9 @@ class DigitalNotesController extends _$DigitalNotesController {
             action: DigitalNoteAction.resolveKeepLocal,
             id: id,
             query: _searchQuery,
+            sortOrder: _sortOrder,
+            filterMode: _filterMode,
+            categoryFilter: _categoryFilter,
           ),
         );
     if (!ref.mounted) return;
@@ -353,6 +479,9 @@ class DigitalNotesController extends _$DigitalNotesController {
             action: DigitalNoteAction.resolveUseServer,
             id: id,
             query: _searchQuery,
+            sortOrder: _sortOrder,
+            filterMode: _filterMode,
+            categoryFilter: _categoryFilter,
           ),
         );
     if (!ref.mounted) return;
@@ -392,8 +521,18 @@ class ImageCompressController extends _$ImageCompressController {
     required String fileName,
     required int quality,
     int? maxWidth,
+    ImageCompressionPreset preset = ImageCompressionPreset.custom,
+    ImageOutputFormat outputFormat = ImageOutputFormat.keepOriginal,
+    ImageResizeMode? resizeMode,
+    int scalePercent = 100,
+    int? targetWidth,
+    int? targetHeight,
+    bool maintainAspectRatio = true,
+    int? targetSizeKb,
+    bool stripMetadata = true,
     required String toolName,
   }) async {
+    if (state.isRunning) return;
     final previousOutputPath = _lastOutputPath;
     state = state.copyWith(isRunning: true, errorCode: null);
     ref.read(imageExportControllerProvider.notifier).reset();
@@ -405,6 +544,15 @@ class ImageCompressController extends _$ImageCompressController {
         fileName: fileName,
         quality: quality,
         maxWidth: maxWidth,
+        preset: preset,
+        outputFormat: outputFormat,
+        resizeMode: resizeMode,
+        scalePercent: scalePercent,
+        targetWidth: targetWidth,
+        targetHeight: targetHeight,
+        maintainAspectRatio: maintainAspectRatio,
+        targetSizeKb: targetSizeKb,
+        stripMetadata: stripMetadata,
       ),
     );
     if (!ref.mounted) return;
@@ -455,6 +603,150 @@ class ImageCompressController extends _$ImageCompressController {
   }
 }
 
+/// Per-item input/output entry for batch image compression.
+@immutable
+class ImageBatchItemResult {
+  const ImageBatchItemResult({
+    required this.sourcePath,
+    required this.sourceName,
+    this.output,
+    this.errorCode,
+  });
+
+  final String sourcePath;
+  final String sourceName;
+  final ImageCompressOutput? output;
+  final ToolValidationCode? errorCode;
+
+  bool get isSuccess => output != null && errorCode == null;
+}
+
+@freezed
+abstract class ImageBatchState with _$ImageBatchState {
+  const factory ImageBatchState({
+    @Default(false) bool isRunning,
+    @Default(false) bool isCancelled,
+    @Default(0) int completedCount,
+    @Default(0) int totalCount,
+    @Default([]) List<ImageBatchItemResult> results,
+  }) = _ImageBatchState;
+}
+
+@Riverpod(keepAlive: true)
+class ImageBatchController extends _$ImageBatchController {
+  final List<String> _tempPaths = [];
+  bool _cancelRequested = false;
+
+  @override
+  ImageBatchState build() {
+    final executor = ref.read(imageCompressExecutorProvider);
+    ref.onDispose(() {
+      for (final path in List<String>.from(_tempPaths)) {
+        executor.deleteTempOutput(path);
+      }
+      _tempPaths.clear();
+    });
+    return const ImageBatchState();
+  }
+
+  Future<void> compressBatch({
+    required List<ImageCompressInput> items,
+    required String toolName,
+  }) async {
+    if (state.isRunning || items.isEmpty) return;
+
+    final executor = ref.read(imageCompressExecutorProvider);
+    await _cleanupTempFiles(executor);
+
+    _cancelRequested = false;
+    state = ImageBatchState(
+      isRunning: true,
+      completedCount: 0,
+      totalCount: items.length,
+    );
+
+    final collected = <ImageBatchItemResult>[];
+    var totalOriginal = 0;
+    var totalCompressed = 0;
+    var successCount = 0;
+
+    for (var i = 0; i < items.length; i++) {
+      if (_cancelRequested || !ref.mounted) {
+        if (ref.mounted) {
+          state = state.copyWith(isRunning: false, isCancelled: true);
+        }
+        return;
+      }
+
+      final item = items[i];
+      final res = await executor.execute(item);
+      if (!ref.mounted) return;
+
+      switch (res) {
+        case ToolExecutionSuccess(:final output):
+          _tempPaths.add(output.outputFilePath);
+          totalOriginal += output.originalBytes;
+          totalCompressed += output.compressedBytes;
+          successCount++;
+          collected.add(
+            ImageBatchItemResult(
+              sourcePath: item.filePath,
+              sourceName: item.fileName,
+              output: output,
+            ),
+          );
+        case ToolExecutionFailure(:final code):
+          collected.add(
+            ImageBatchItemResult(
+              sourcePath: item.filePath,
+              sourceName: item.fileName,
+              errorCode: code,
+            ),
+          );
+      }
+
+      state = state.copyWith(
+        completedCount: i + 1,
+        results: List<ImageBatchItemResult>.unmodifiable(collected),
+      );
+    }
+
+    if (!ref.mounted) return;
+    state = state.copyWith(isRunning: false);
+
+    if (successCount > 0) {
+      final origKb = (totalOriginal / 1024).toStringAsFixed(0);
+      final compKb = (totalCompressed / 1024).toStringAsFixed(0);
+      await ref
+          .read(historyControllerProvider.notifier)
+          .recordSuccess(
+            slug: ImageCompressExecutor.toolSlug,
+            toolName: toolName,
+            summary:
+                'Batch $successCount/${items.length} • ${origKb}KB → ${compKb}KB',
+          );
+    }
+  }
+
+  void cancel() {
+    if (!state.isRunning) return;
+    _cancelRequested = true;
+  }
+
+  Future<void> reset() async {
+    _cancelRequested = true;
+    await _cleanupTempFiles(ref.read(imageCompressExecutorProvider));
+    state = const ImageBatchState();
+  }
+
+  Future<void> _cleanupTempFiles(ImageCompressExecutor executor) async {
+    for (final path in List<String>.from(_tempPaths)) {
+      await executor.deleteTempOutput(path);
+    }
+    _tempPaths.clear();
+  }
+}
+
 @freezed
 abstract class ImageExportState with _$ImageExportState {
   const factory ImageExportState({
@@ -497,6 +789,32 @@ class ImageExportController extends _$ImageExportController {
         detail: error.toString(),
       );
     }
+  }
+
+  /// Saves all successful compressed outputs in a batch, returning saved & failed counts.
+  Future<({int saved, int failed})> saveBatchToDevice(
+    List<ImageCompressOutput> outputs,
+  ) async {
+    if (state.isSaving || outputs.isEmpty) return (saved: 0, failed: 0);
+    state = state.copyWith(isSaving: true);
+    var saved = 0;
+    var failed = 0;
+    final service = ref.read(imageExportServiceProvider);
+    for (final out in outputs) {
+      final result = await service.saveCompressedImage(
+        filePath: out.outputFilePath,
+        suggestedFileName: out.outputFileName,
+      );
+      if (result is ImageSaveSuccess) {
+        saved++;
+      } else {
+        failed++;
+      }
+    }
+    if (ref.mounted) {
+      state = state.copyWith(isSaving: false);
+    }
+    return (saved: saved, failed: failed);
   }
 
   /// Shares the actual compressed image file via the OS share sheet.

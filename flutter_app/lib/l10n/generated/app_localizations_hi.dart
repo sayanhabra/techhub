@@ -1047,4 +1047,269 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get catalogCachedOfflineBanner => 'सहेजा गया कैटलॉग दिखाया जा रहा है';
+
+  @override
+  String get toolBasicOptionsTitle => 'बुनियादी विकल्प';
+
+  @override
+  String get toolAdvancedOptionsTitle => 'उन्नत विकल्प';
+
+  @override
+  String get validationInvalidTransactionRef =>
+      'संदर्भ आईडी 1–35 अक्षरों, अंकों, डॉट, अंडरस्कोर या हाइफ़न की होनी चाहिए।';
+
+  @override
+  String get validationInvalidDimensions =>
+      '1 से 10,000 px के बीच मान्य आयाम दर्ज करें।';
+
+  @override
+  String get validationInvalidTargetSize =>
+      '10 KB से 25,600 KB के बीच लक्ष्य फ़ाइल आकार दर्ज करें।';
+
+  @override
+  String get noteUndoTooltip => 'पूर्ववत करें';
+
+  @override
+  String get noteRedoTooltip => 'फिर से करें';
+
+  @override
+  String get notePreviewModeLabel => 'प्रीव्यू';
+
+  @override
+  String get noteEditModeLabel => 'संपादित करें';
+
+  @override
+  String get noteCategoryLabel => 'श्रेणी';
+
+  @override
+  String get noteTagsLabel => 'टैग (कॉमा से अलग)';
+
+  @override
+  String get noteTagsHint => 'उदा. ज़रूरी, रसीद, यात्रा';
+
+  @override
+  String get noteSortLabel => 'क्रमबद्ध करें';
+
+  @override
+  String get noteSortUpdated => 'हाल ही में अपडेट';
+
+  @override
+  String get noteSortCreated => 'बनाने की तिथि';
+
+  @override
+  String get noteSortTitle => 'शीर्षक (A–Z)';
+
+  @override
+  String get noteFilterAll => 'सभी';
+
+  @override
+  String get noteFilterPinned => 'केवल पिन किए गए';
+
+  @override
+  String get noteFilterFavorites => 'पसंदीदा';
+
+  @override
+  String get favoriteNoteTooltip => 'पसंदीदा में जोड़ें';
+
+  @override
+  String get unfavoriteNoteTooltip => 'पसंदीदा से हटाएं';
+
+  @override
+  String get notesAutosaveSaving => 'स्वतः सहेजा जा रहा है...';
+
+  @override
+  String get notesAutosaveSaved => 'डिवाइस पर सहेजा गया';
+
+  @override
+  String get notesAutosaveUnsaved => 'बिना सहेजे बदलाव';
+
+  @override
+  String get notesAllCategories => 'सभी श्रेणियाँ';
+
+  @override
+  String get gstReverseMode => 'रिवर्स GST';
+
+  @override
+  String get gstSupplyTypeLabel => 'कर विभाजन';
+
+  @override
+  String get gstIntraStateLabel => 'CGST + SGST (राज्य के भीतर)';
+
+  @override
+  String get gstInterStateLabel => 'IGST (अंतर-राज्य)';
+
+  @override
+  String get gstIgstLabel => 'IGST';
+
+  @override
+  String get gstEnteredAmountLabel => 'मूल राशि';
+
+  @override
+  String get gstRoundingModeLabel => 'राउंडिंग';
+
+  @override
+  String get gstRoundingHalfUp => 'मानक';
+
+  @override
+  String get gstRoundingCeil => 'ऊपर राउंड';
+
+  @override
+  String get gstRoundingFloor => 'नीचे राउंड';
+
+  @override
+  String get gstRoundingNearestRupee => 'निकटतम ₹';
+
+  @override
+  String get gstPrecisionLabel => 'दशमलव स्थान';
+
+  @override
+  String get gstRoundingDiffLabel => 'राउंडिंग अंतर';
+
+  @override
+  String get gstFormulaLabel => 'गणना विवरण';
+
+  @override
+  String get gstHistoryTitle => 'हाल की गणनाएँ';
+
+  @override
+  String get upiRefLabel => 'लेनदेन संदर्भ (वैकल्पिक)';
+
+  @override
+  String get upiRefHint => 'उदा. INV-2026-01';
+
+  @override
+  String get upiDisclaimerNotice =>
+      'यह केवल ऑफ़लाइन भुगतान QR बनाता है। TechHub+ भुगतान शुरू या सत्यापित नहीं करता।';
+
+  @override
+  String get qrSavePngAction => 'QR PNG सहेजें';
+
+  @override
+  String get qrSharePngAction => 'QR शेयर करें';
+
+  @override
+  String get qrSavedSuccess => 'QR कोड आपकी डिवाइस गैलरी में सहेजा गया।';
+
+  @override
+  String get qrErrorCorrectionLabel => 'त्रुटि सुधार';
+
+  @override
+  String get qrDimensionLabel => 'निर्यात आकार';
+
+  @override
+  String get qrMarginLabel => 'मार्जिन';
+
+  @override
+  String get qrColorsLabel => 'हाई-कंट्रास्ट रंग';
+
+  @override
+  String get wifiWpaLabel => 'WPA / WPA2 / WPA3-PSK';
+
+  @override
+  String get wifiPrivacyNotice =>
+      'Wi-Fi पासवर्ड केवल मेमोरी में रहते हैं और इतिहास में कभी सहेजे नहीं जाते।';
+
+  @override
+  String get wifiWepWarning =>
+      'WEP एक पुराना प्रोटोकॉल है। यदि राउटर समर्थन करता है तो WPA/WPA2/WPA3 उपयोग करें।';
+
+  @override
+  String get wifiWpa3SupportNote =>
+      'WPA2 और WPA3-Personal उपकरणों के अनुकूल मानक T:WPA प्रारूप का उपयोग करता है।';
+
+  @override
+  String get pickImagesAction => 'कई छवियाँ चुनें';
+
+  @override
+  String selectedImagesCountLabel(int count) {
+    return '$count छवि(याँ) चयनित';
+  }
+
+  @override
+  String get imagePresetLabel => 'कम्प्रेशन प्रीसेट';
+
+  @override
+  String get imagePresetLowSize => 'कम आकार';
+
+  @override
+  String get imagePresetBalanced => 'संतुलित';
+
+  @override
+  String get imagePresetHighQuality => 'उच्च गुणवत्ता';
+
+  @override
+  String get imagePresetCustom => 'कस्टम';
+
+  @override
+  String get imageOutputFormatLabel => 'आउटपुट फ़ॉर्मैट';
+
+  @override
+  String get imageFormatOriginal => 'मूल रखें';
+
+  @override
+  String get imageResizeModeLabel => 'आयाम मोड';
+
+  @override
+  String get imageResizeOriginal => 'मूल आकार';
+
+  @override
+  String get imageResizePercent => 'स्केल %';
+
+  @override
+  String get imageResizeCustom => 'कस्टम W×H';
+
+  @override
+  String get imageScalePercentLabel => 'स्केल प्रतिशत';
+
+  @override
+  String get imageWidthLabel => 'चौड़ाई (px)';
+
+  @override
+  String get imageHeightLabel => 'ऊंचाई (px)';
+
+  @override
+  String get imageAspectRatioLock => 'अनुपात लॉक करें';
+
+  @override
+  String get imageTargetSizeLabel => 'लक्ष्य आकार';
+
+  @override
+  String get imageTargetAuto => 'ऑटो';
+
+  @override
+  String get imageTargetCustomKbLabel => 'लक्ष्य KB';
+
+  @override
+  String get imageStripMetadataLabel => 'EXIF मेटाडेटा हटाएं (गोपनीयता)';
+
+  @override
+  String get imageStripMetadataSubtitle => 'कैमरा और स्थान जानकारी हटाता है।';
+
+  @override
+  String get imageOriginalPreviewLabel => 'पहले';
+
+  @override
+  String get imageAfterPreviewLabel => 'बाद में';
+
+  @override
+  String imageSaveAllAction(int count) {
+    return 'सभी सहेजें ($count)';
+  }
+
+  @override
+  String imageBatchProgressLabel(int done, int total) {
+    return '$total में से $done कंप्रेस हो रहे हैं...';
+  }
+
+  @override
+  String get imageCancelBatchAction => 'रद्द करें';
+
+  @override
+  String imageBatchSavedSummary(int saved, int failed) {
+    return '$saved छवि(याँ) सहेजी गईं ($failed विफल)।';
+  }
+
+  @override
+  String get imageTransparencyNotice =>
+      'PNG और WebP पारदर्शिता सुरक्षित रखते हैं; JPG पारदर्शी भाग को सफेद कर देता है।';
 }

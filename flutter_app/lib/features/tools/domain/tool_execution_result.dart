@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:techhub_app/features/notes/domain/note_metadata.dart';
 import 'package:techhub_app/features/sync/domain/sync_status.dart';
 import 'package:techhub_app/features/tools/domain/tool_capability.dart';
 import 'package:techhub_app/features/tools/domain/tool_input.dart';
@@ -19,6 +20,13 @@ class GstCalculatorOutput extends ToolOutput {
     required this.totalAmount,
     required this.ratePercent,
     required this.mode,
+    this.originalAmount,
+    this.igstAmount = 0,
+    this.supplyType = GstSupplyType.intraState,
+    this.roundingMode = GstRoundingMode.halfUp,
+    this.decimalPlaces = 2,
+    this.roundingDifference = 0,
+    this.formulaSteps = '',
   });
 
   final double baseAmount;
@@ -28,6 +36,17 @@ class GstCalculatorOutput extends ToolOutput {
   final double totalAmount;
   final double ratePercent;
   final GstCalculationMode mode;
+  final double? originalAmount;
+  final double igstAmount;
+  final GstSupplyType supplyType;
+  final GstRoundingMode roundingMode;
+  final int decimalPlaces;
+  final double roundingDifference;
+  final String formulaSteps;
+
+  double get enteredAmount =>
+      originalAmount ??
+      (mode == GstCalculationMode.exclusive ? baseAmount : totalAmount);
 }
 
 @immutable
@@ -36,11 +55,15 @@ class QrPayloadOutput extends ToolOutput {
     required this.payload,
     required this.title,
     required this.subtitle,
+    this.transactionRef,
+    this.securityWarning,
   });
 
   final String payload;
   final String title;
   final String subtitle;
+  final String? transactionRef;
+  final String? securityWarning;
 }
 
 @immutable
@@ -50,6 +73,9 @@ class LocalNote {
     required this.title,
     required this.content,
     this.isPinned = false,
+    this.isFavorite = false,
+    this.category = NoteCategories.general,
+    this.tags = const [],
     this.createdAt,
     required this.updatedAt,
     this.syncStatus = RecordSyncState.localOnly,
@@ -61,6 +87,9 @@ class LocalNote {
   final String title;
   final String content;
   final bool isPinned;
+  final bool isFavorite;
+  final String category;
+  final List<String> tags;
   final DateTime? createdAt;
   final DateTime updatedAt;
   final RecordSyncState syncStatus;
@@ -74,20 +103,33 @@ class LocalNote {
     'title': title,
     'content': content,
     'is_pinned': isPinned,
+    'is_favorite': isFavorite,
+    'category': category,
+    'tags': tags,
     if (createdAt != null) 'created_at': createdAt!.toUtc().toIso8601String(),
     'updated_at': updatedAt.toUtc().toIso8601String(),
   };
 
-  factory LocalNote.fromJson(Map<String, dynamic> json) => LocalNote(
-    id: json['id'] as String,
-    title: json['title'] as String? ?? '',
-    content: json['content'] as String? ?? '',
-    isPinned: json['is_pinned'] as bool? ?? false,
-    createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
-    updatedAt:
-        DateTime.tryParse(json['updated_at'] as String? ?? '') ??
-        DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
-  );
+  factory LocalNote.fromJson(Map<String, dynamic> json) {
+    final rawTags = json['tags'];
+    final tags = rawTags is List
+        ? rawTags.whereType<String>().toList(growable: false)
+        : const <String>[];
+    final rawCat = (json['category'] as String? ?? '').trim();
+    return LocalNote(
+      id: json['id'] as String,
+      title: json['title'] as String? ?? '',
+      content: json['content'] as String? ?? '',
+      isPinned: json['is_pinned'] as bool? ?? false,
+      isFavorite: json['is_favorite'] as bool? ?? false,
+      category: rawCat.isEmpty ? NoteCategories.general : rawCat,
+      tags: tags,
+      createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
+      updatedAt:
+          DateTime.tryParse(json['updated_at'] as String? ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+    );
+  }
 }
 
 @immutable
@@ -108,6 +150,15 @@ class ImageCompressOutput extends ToolOutput {
     required this.width,
     required this.height,
     required this.formatLabel,
+    this.originalWidth,
+    this.originalHeight,
+    this.originalFormatLabel,
+    this.hasAlpha = false,
+    this.alphaPreserved = true,
+    this.metadataStripped = true,
+    this.targetSizeKb,
+    this.targetSizeReached = true,
+    this.note,
   });
 
   final String outputFilePath;
@@ -117,11 +168,22 @@ class ImageCompressOutput extends ToolOutput {
   final int width;
   final int height;
   final String formatLabel;
+  final int? originalWidth;
+  final int? originalHeight;
+  final String? originalFormatLabel;
+  final bool hasAlpha;
+  final bool alphaPreserved;
+  final bool metadataStripped;
+  final int? targetSizeKb;
+  final bool targetSizeReached;
+  final String? note;
 
   double get savingsPercent {
     if (originalBytes <= 0) return 0;
     return ((originalBytes - compressedBytes) / originalBytes) * 100;
   }
+
+  int get savedBytes => originalBytes - compressedBytes;
 }
 
 /// Typed execution envelope returned by every local [ToolExecutor].

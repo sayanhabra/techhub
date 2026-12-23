@@ -2001,6 +2001,504 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Showing saved catalog'**
   String get catalogCachedOfflineBanner;
+
+  /// No description provided for @toolBasicOptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Options'**
+  String get toolBasicOptionsTitle;
+
+  /// No description provided for @toolAdvancedOptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Options'**
+  String get toolAdvancedOptionsTitle;
+
+  /// No description provided for @validationInvalidTransactionRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference ID must be 1–35 letters, numbers, dots, underscores, or hyphens.'**
+  String get validationInvalidTransactionRef;
+
+  /// No description provided for @validationInvalidDimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter valid dimensions between 1 and 10,000 px.'**
+  String get validationInvalidDimensions;
+
+  /// No description provided for @validationInvalidTargetSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a target size between 10 KB and 25,600 KB.'**
+  String get validationInvalidTargetSize;
+
+  /// No description provided for @noteUndoTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get noteUndoTooltip;
+
+  /// No description provided for @noteRedoTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get noteRedoTooltip;
+
+  /// No description provided for @notePreviewModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get notePreviewModeLabel;
+
+  /// No description provided for @noteEditModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get noteEditModeLabel;
+
+  /// No description provided for @noteCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get noteCategoryLabel;
+
+  /// No description provided for @noteTagsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags (comma separated)'**
+  String get noteTagsLabel;
+
+  /// No description provided for @noteTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. urgent, receipts, travel'**
+  String get noteTagsHint;
+
+  /// No description provided for @noteSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get noteSortLabel;
+
+  /// No description provided for @noteSortUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Updated'**
+  String get noteSortUpdated;
+
+  /// No description provided for @noteSortCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Created'**
+  String get noteSortCreated;
+
+  /// No description provided for @noteSortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (A–Z)'**
+  String get noteSortTitle;
+
+  /// No description provided for @noteFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get noteFilterAll;
+
+  /// No description provided for @noteFilterPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned Only'**
+  String get noteFilterPinned;
+
+  /// No description provided for @noteFilterFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get noteFilterFavorites;
+
+  /// No description provided for @favoriteNoteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as favorite'**
+  String get favoriteNoteTooltip;
+
+  /// No description provided for @unfavoriteNoteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get unfavoriteNoteTooltip;
+
+  /// No description provided for @notesAutosaveSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Autosaving...'**
+  String get notesAutosaveSaving;
+
+  /// No description provided for @notesAutosaveSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved locally'**
+  String get notesAutosaveSaved;
+
+  /// No description provided for @notesAutosaveUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get notesAutosaveUnsaved;
+
+  /// No description provided for @notesAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get notesAllCategories;
+
+  /// No description provided for @gstReverseMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse GST'**
+  String get gstReverseMode;
+
+  /// No description provided for @gstSupplyTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Split'**
+  String get gstSupplyTypeLabel;
+
+  /// No description provided for @gstIntraStateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CGST + SGST (Intra-State)'**
+  String get gstIntraStateLabel;
+
+  /// No description provided for @gstInterStateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'IGST (Inter-State)'**
+  String get gstInterStateLabel;
+
+  /// No description provided for @gstIgstLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'IGST'**
+  String get gstIgstLabel;
+
+  /// No description provided for @gstEnteredAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Original Amount'**
+  String get gstEnteredAmountLabel;
+
+  /// No description provided for @gstRoundingModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding'**
+  String get gstRoundingModeLabel;
+
+  /// No description provided for @gstRoundingHalfUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get gstRoundingHalfUp;
+
+  /// No description provided for @gstRoundingCeil.
+  ///
+  /// In en, this message translates to:
+  /// **'Round Up'**
+  String get gstRoundingCeil;
+
+  /// No description provided for @gstRoundingFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Round Down'**
+  String get gstRoundingFloor;
+
+  /// No description provided for @gstRoundingNearestRupee.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest ₹'**
+  String get gstRoundingNearestRupee;
+
+  /// No description provided for @gstPrecisionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal Places'**
+  String get gstPrecisionLabel;
+
+  /// No description provided for @gstRoundingDiffLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding Adjustment'**
+  String get gstRoundingDiffLabel;
+
+  /// No description provided for @gstFormulaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation Breakdown'**
+  String get gstFormulaLabel;
+
+  /// No description provided for @gstHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Calculations'**
+  String get gstHistoryTitle;
+
+  /// No description provided for @upiRefLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Reference (Optional)'**
+  String get upiRefLabel;
+
+  /// No description provided for @upiRefHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. INV-2026-01'**
+  String get upiRefHint;
+
+  /// No description provided for @upiDisclaimerNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Generates an offline payment QR only. TechHub+ does not process or verify payments.'**
+  String get upiDisclaimerNotice;
+
+  /// No description provided for @qrSavePngAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save QR PNG'**
+  String get qrSavePngAction;
+
+  /// No description provided for @qrSharePngAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share QR'**
+  String get qrSharePngAction;
+
+  /// No description provided for @qrSavedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code saved to your device gallery.'**
+  String get qrSavedSuccess;
+
+  /// No description provided for @qrErrorCorrectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Correction'**
+  String get qrErrorCorrectionLabel;
+
+  /// No description provided for @qrDimensionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Size'**
+  String get qrDimensionLabel;
+
+  /// No description provided for @qrMarginLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Margin'**
+  String get qrMarginLabel;
+
+  /// No description provided for @qrColorsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'High-Contrast Colors'**
+  String get qrColorsLabel;
+
+  /// No description provided for @wifiWpaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'WPA / WPA2 / WPA3-PSK'**
+  String get wifiWpaLabel;
+
+  /// No description provided for @wifiPrivacyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi passwords stay in memory only and are never recorded in history logs.'**
+  String get wifiPrivacyNotice;
+
+  /// No description provided for @wifiWepWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'WEP is a legacy protocol. Prefer WPA/WPA2/WPA3 when supported by your router.'**
+  String get wifiWepWarning;
+
+  /// No description provided for @wifiWpa3SupportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses standard T:WPA format compatible with WPA2 and WPA3-Personal devices.'**
+  String get wifiWpa3SupportNote;
+
+  /// No description provided for @pickImagesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Images'**
+  String get pickImagesAction;
+
+  /// No description provided for @selectedImagesCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} image(s) selected'**
+  String selectedImagesCountLabel(int count);
+
+  /// No description provided for @imagePresetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression Preset'**
+  String get imagePresetLabel;
+
+  /// No description provided for @imagePresetLowSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Size'**
+  String get imagePresetLowSize;
+
+  /// No description provided for @imagePresetBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get imagePresetBalanced;
+
+  /// No description provided for @imagePresetHighQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'High Quality'**
+  String get imagePresetHighQuality;
+
+  /// No description provided for @imagePresetCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get imagePresetCustom;
+
+  /// No description provided for @imageOutputFormatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Output Format'**
+  String get imageOutputFormatLabel;
+
+  /// No description provided for @imageFormatOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Original'**
+  String get imageFormatOriginal;
+
+  /// No description provided for @imageResizeModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize Mode'**
+  String get imageResizeModeLabel;
+
+  /// No description provided for @imageResizeOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get imageResizeOriginal;
+
+  /// No description provided for @imageResizePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale %'**
+  String get imageResizePercent;
+
+  /// No description provided for @imageResizeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom W×H'**
+  String get imageResizeCustom;
+
+  /// No description provided for @imageScalePercentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale Percentage'**
+  String get imageScalePercentLabel;
+
+  /// No description provided for @imageWidthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Width (px)'**
+  String get imageWidthLabel;
+
+  /// No description provided for @imageHeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (px)'**
+  String get imageHeightLabel;
+
+  /// No description provided for @imageAspectRatioLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock aspect ratio'**
+  String get imageAspectRatioLock;
+
+  /// No description provided for @imageTargetSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Size'**
+  String get imageTargetSizeLabel;
+
+  /// No description provided for @imageTargetAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get imageTargetAuto;
+
+  /// No description provided for @imageTargetCustomKbLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target KB'**
+  String get imageTargetCustomKbLabel;
+
+  /// No description provided for @imageStripMetadataLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove EXIF metadata (Privacy)'**
+  String get imageStripMetadataLabel;
+
+  /// No description provided for @imageStripMetadataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strips camera, lens, and GPS metadata where supported.'**
+  String get imageStripMetadataSubtitle;
+
+  /// No description provided for @imageOriginalPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get imageOriginalPreviewLabel;
+
+  /// No description provided for @imageAfterPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get imageAfterPreviewLabel;
+
+  /// No description provided for @imageSaveAllAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save All ({count})'**
+  String imageSaveAllAction(int count);
+
+  /// No description provided for @imageBatchProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing {done} of {total}...'**
+  String imageBatchProgressLabel(int done, int total);
+
+  /// No description provided for @imageCancelBatchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get imageCancelBatchAction;
+
+  /// No description provided for @imageBatchSavedSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved} image(s) ({failed} failed).'**
+  String imageBatchSavedSummary(int saved, int failed);
+
+  /// No description provided for @imageTransparencyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Transparency is preserved in PNG and WebP; JPG flattens transparent pixels onto white.'**
+  String get imageTransparencyNotice;
 }
 
 class _AppLocalizationsDelegate

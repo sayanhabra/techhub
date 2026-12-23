@@ -36,6 +36,7 @@ DigitalNotesExecutor digitalNotesExecutor(Ref ref) {
   return DigitalNotesExecutor(
     ref.watch(localNotesStoreProvider),
     notesRepository: ref.watch(notesRepositoryProvider),
+    metadataStore: ref.watch(noteMetadataStoreProvider),
   );
 }
 

@@ -340,7 +340,7 @@ final class GuidesControllerProvider
   }
 }
 
-String _$guidesControllerHash() => r'65d241d5c247e8599e809089ea6db1ec0bd53baf';
+String _$guidesControllerHash() => r'6a35f3824f8dca42df23349866a50f16267d360c';
 
 final class GuidesControllerFamily extends $Family
     with

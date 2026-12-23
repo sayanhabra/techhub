@@ -413,5 +413,122 @@
   },
   "catalogColdStartHint": "Connecting to TechHub+ services. Initial startup may take up to 90 seconds.",
   "catalogRefreshingCachedBanner": "Showing saved catalog while checking for updates...",
-  "catalogCachedOfflineBanner": "Showing saved catalog"
+  "catalogCachedOfflineBanner": "Showing saved catalog",
+  "toolBasicOptionsTitle": "Basic Options",
+  "toolAdvancedOptionsTitle": "Advanced Options",
+  "validationInvalidTransactionRef": "Reference ID must be 1–35 letters, numbers, dots, underscores, or hyphens.",
+  "validationInvalidDimensions": "Enter valid dimensions between 1 and 10,000 px.",
+  "validationInvalidTargetSize": "Enter a target size between 10 KB and 25,600 KB.",
+  "noteUndoTooltip": "Undo",
+  "noteRedoTooltip": "Redo",
+  "notePreviewModeLabel": "Preview",
+  "noteEditModeLabel": "Edit",
+  "noteCategoryLabel": "Category",
+  "noteTagsLabel": "Tags (comma separated)",
+  "noteTagsHint": "e.g. urgent, receipts, travel",
+  "noteSortLabel": "Sort by",
+  "noteSortUpdated": "Recently Updated",
+  "noteSortCreated": "Recently Created",
+  "noteSortTitle": "Title (A–Z)",
+  "noteFilterAll": "All",
+  "noteFilterPinned": "Pinned Only",
+  "noteFilterFavorites": "Favorites",
+  "favoriteNoteTooltip": "Mark as favorite",
+  "unfavoriteNoteTooltip": "Remove from favorites",
+  "notesAutosaveSaving": "Autosaving...",
+  "notesAutosaveSaved": "Saved locally",
+  "notesAutosaveUnsaved": "Unsaved changes",
+  "notesAllCategories": "All categories",
+  "gstReverseMode": "Reverse GST",
+  "gstSupplyTypeLabel": "Tax Split",
+  "gstIntraStateLabel": "CGST + SGST (Intra-State)",
+  "gstInterStateLabel": "IGST (Inter-State)",
+  "gstIgstLabel": "IGST",
+  "gstEnteredAmountLabel": "Original Amount",
+  "gstRoundingModeLabel": "Rounding",
+  "gstRoundingHalfUp": "Standard",
+  "gstRoundingCeil": "Round Up",
+  "gstRoundingFloor": "Round Down",
+  "gstRoundingNearestRupee": "Nearest ₹",
+  "gstPrecisionLabel": "Decimal Places",
+  "gstRoundingDiffLabel": "Rounding Adjustment",
+  "gstFormulaLabel": "Calculation Breakdown",
+  "gstHistoryTitle": "Recent Calculations",
+  "upiRefLabel": "Transaction Reference (Optional)",
+  "upiRefHint": "e.g. INV-2026-01",
+  "upiDisclaimerNotice": "Generates an offline payment QR only. TechHub+ does not process or verify payments.",
+  "qrSavePngAction": "Save QR PNG",
+  "qrSharePngAction": "Share QR",
+  "qrSavedSuccess": "QR code saved to your device gallery.",
+  "qrErrorCorrectionLabel": "Error Correction",
+  "qrDimensionLabel": "Export Size",
+  "qrMarginLabel": "Margin",
+  "qrColorsLabel": "High-Contrast Colors",
+  "wifiWpaLabel": "WPA / WPA2 / WPA3-PSK",
+  "wifiPrivacyNotice": "Wi-Fi passwords stay in memory only and are never recorded in history logs.",
+  "wifiWepWarning": "WEP is a legacy protocol. Prefer WPA/WPA2/WPA3 when supported by your router.",
+  "wifiWpa3SupportNote": "Uses standard T:WPA format compatible with WPA2 and WPA3-Personal devices.",
+  "pickImagesAction": "Choose Images",
+  "selectedImagesCountLabel": "{count} image(s) selected",
+  "@selectedImagesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "imagePresetLabel": "Compression Preset",
+  "imagePresetLowSize": "Low Size",
+  "imagePresetBalanced": "Balanced",
+  "imagePresetHighQuality": "High Quality",
+  "imagePresetCustom": "Custom",
+  "imageOutputFormatLabel": "Output Format",
+  "imageFormatOriginal": "Keep Original",
+  "imageResizeModeLabel": "Resize Mode",
+  "imageResizeOriginal": "Original",
+  "imageResizePercent": "Scale %",
+  "imageResizeCustom": "Custom W×H",
+  "imageScalePercentLabel": "Scale Percentage",
+  "imageWidthLabel": "Width (px)",
+  "imageHeightLabel": "Height (px)",
+  "imageAspectRatioLock": "Lock aspect ratio",
+  "imageTargetSizeLabel": "Target Size",
+  "imageTargetAuto": "Auto",
+  "imageTargetCustomKbLabel": "Target KB",
+  "imageStripMetadataLabel": "Remove EXIF metadata (Privacy)",
+  "imageStripMetadataSubtitle": "Strips camera, lens, and GPS metadata where supported.",
+  "imageOriginalPreviewLabel": "Before",
+  "imageAfterPreviewLabel": "After",
+  "imageSaveAllAction": "Save All ({count})",
+  "@imageSaveAllAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "imageBatchProgressLabel": "Compressing {done} of {total}...",
+  "@imageBatchProgressLabel": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "imageCancelBatchAction": "Cancel",
+  "imageBatchSavedSummary": "Saved {saved} image(s) ({failed} failed).",
+  "@imageBatchSavedSummary": {
+    "placeholders": {
+      "saved": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "imageTransparencyNotice": "Transparency is preserved in PNG and WebP; JPG flattens transparent pixels onto white."
 }

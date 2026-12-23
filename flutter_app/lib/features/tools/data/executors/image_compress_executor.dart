@@ -11,11 +11,34 @@ import 'package:techhub_app/features/tools/domain/tool_input.dart';
 
 typedef TempDirectoryProvider = Future<Directory> Function();
 
+/// Lightweight metadata extracted from a user-selected image file before compression.
+class InspectedImageInfo {
+  const InspectedImageInfo({
+    required this.filePath,
+    required this.fileName,
+    required this.originalBytes,
+    required this.width,
+    required this.height,
+    required this.formatLabel,
+    required this.hasAlpha,
+  });
+
+  final String filePath;
+  final String fileName;
+  final int originalBytes;
+  final int width;
+  final int height;
+  final String formatLabel;
+  final bool hasAlpha;
+}
+
 /// On-device image compression executor mapped to `image-compress`.
 ///
-/// Validates extension, file size (<= 25 MB), and binary magic header before
-/// decoding, compresses in a background [Isolate], and writes to temporary
-/// storage without modifying the user's original file.
+/// Validates extension, file size (<= 25 MB), dimensions, target size, and
+/// binary magic header before decoding in a background [Isolate]. Supports
+/// JPEG, PNG, and WebP output, transparency preservation, resizing by
+/// percentage/custom dimensions, target-KB binary search (where lossy
+/// encoders support it), EXIF metadata stripping, and safe temporary output.
 class ImageCompressExecutor
     implements ToolExecutor<ImageCompressInput, ImageCompressOutput> {
   ImageCompressExecutor({TempDirectoryProvider? tempDirectoryProvider})
@@ -23,6 +46,7 @@ class ImageCompressExecutor
 
   static const String toolSlug = 'image-compress';
   static const int maxFileSizeBytes = 25 * 1024 * 1024;
+  static const int maxDimensionPx = 10000;
   static const Set<String> allowedExtensions = {'jpg', 'jpeg', 'png', 'webp'};
 
   final TempDirectoryProvider _tempDirectoryProvider;
@@ -32,6 +56,75 @@ class ImageCompressExecutor
 
   @override
   ToolCapabilityKind get capabilityKind => ToolCapabilityKind.local;
+
+  /// Resolves recommended quality (`10..95`) for a given preset & format.
+  static int recommendedQualityForPreset({
+    required ImageCompressionPreset preset,
+    required ImageOutputFormat outputFormat,
+    required String sourceExtension,
+    int customQuality = 75,
+  }) {
+    final effectiveFormat = _resolveFormat(outputFormat, sourceExtension);
+    return switch (preset) {
+      ImageCompressionPreset.lowSize => switch (effectiveFormat) {
+        'WEBP' => 55,
+        'PNG' => 40,
+        _ => 50,
+      },
+      ImageCompressionPreset.balanced => switch (effectiveFormat) {
+        'WEBP' => 75,
+        'PNG' => 70,
+        _ => 75,
+      },
+      ImageCompressionPreset.highQuality => switch (effectiveFormat) {
+        'WEBP' => 88,
+        'PNG' => 90,
+        _ => 88,
+      },
+      ImageCompressionPreset.custom => customQuality.clamp(10, 95),
+    };
+  }
+
+  /// Inspects dimensions, detected format, and alpha channel in a background Isolate.
+  Future<InspectedImageInfo?> inspectImageFile({
+    required String filePath,
+    required String fileName,
+  }) async {
+    if (filePath.trim().isEmpty || fileName.trim().isEmpty) return null;
+    final ext = _extractExtension(fileName);
+    if (!allowedExtensions.contains(ext)) return null;
+    final file = File(filePath);
+    if (!await file.exists()) return null;
+    final length = await file.length();
+    if (length <= 0 || length > maxFileSizeBytes) return null;
+
+    try {
+      final bytes = await file.readAsBytes();
+      final detected = _detectImageFormatFromMagic(bytes);
+      if (detected == null) return null;
+      final info = await Isolate.run(() {
+        final decoded = img.decodeImage(bytes);
+        if (decoded == null) return null;
+        return (
+          width: decoded.width,
+          height: decoded.height,
+          hasAlpha: decoded.hasAlpha,
+        );
+      });
+      if (info == null) return null;
+      return InspectedImageInfo(
+        filePath: filePath,
+        fileName: fileName,
+        originalBytes: length,
+        width: info.width,
+        height: info.height,
+        formatLabel: detected,
+        hasAlpha: info.hasAlpha,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
 
   @override
   ToolValidationCode? validate(ImageCompressInput input) {
@@ -47,6 +140,33 @@ class ImageCompressExecutor
     if (input.quality < 10 || input.quality > 95) {
       return ToolValidationCode.invalidQuality;
     }
+
+    if (input.scalePercent < 10 || input.scalePercent > 100) {
+      return ToolValidationCode.invalidDimensions;
+    }
+
+    if (input.resizeMode == ImageResizeMode.customDimensions) {
+      final w = input.targetWidth;
+      final h = input.targetHeight;
+      if ((w == null && h == null) ||
+          (w != null && (w < 1 || w > maxDimensionPx)) ||
+          (h != null && (h < 1 || h > maxDimensionPx))) {
+        return ToolValidationCode.invalidDimensions;
+      }
+    }
+
+    if (input.resizeMode == ImageResizeMode.maxWidth &&
+        (input.maxWidth == null ||
+            input.maxWidth! < 1 ||
+            input.maxWidth! > maxDimensionPx)) {
+      return ToolValidationCode.invalidDimensions;
+    }
+
+    final targetKb = input.targetSizeKb;
+    if (targetKb != null && (targetKb < 10 || targetKb > 25600)) {
+      return ToolValidationCode.invalidTargetSize;
+    }
+
     return null;
   }
 
@@ -84,25 +204,45 @@ class ImageCompressExecutor
       );
     }
 
-    if (!_hasValidImageMagicHeader(sourceBytes)) {
+    final detectedSourceFormat = _detectImageFormatFromMagic(sourceBytes);
+    if (detectedSourceFormat == null) {
       return const ToolExecutionFailure(
         code: ToolValidationCode.invalidFileType,
       );
     }
 
     final ext = _extractExtension(input.fileName);
-    final isPng = ext == 'png';
-    final quality = input.quality;
-    final maxWidth = input.maxWidth;
+    final effectiveFormat = _resolveFormat(input.outputFormat, ext);
+    final effectiveQuality = input.preset == ImageCompressionPreset.custom
+        ? input.quality
+        : recommendedQualityForPreset(
+            preset: input.preset,
+            outputFormat: input.outputFormat,
+            sourceExtension: ext,
+            customQuality: input.quality,
+          );
+
+    final effectiveResizeMode =
+        input.resizeMode ??
+        ((input.maxWidth != null && input.maxWidth! > 0)
+            ? ImageResizeMode.maxWidth
+            : ImageResizeMode.original);
 
     final _CompressedPayload? compressed;
     try {
       compressed = await Isolate.run(
         () => _compressInIsolate(
           sourceBytes: sourceBytes,
-          quality: quality,
-          maxWidth: maxWidth,
-          encodeAsPng: isPng,
+          quality: effectiveQuality,
+          resizeMode: effectiveResizeMode,
+          maxWidth: input.maxWidth,
+          scalePercent: input.scalePercent,
+          targetWidth: input.targetWidth,
+          targetHeight: input.targetHeight,
+          maintainAspectRatio: input.maintainAspectRatio,
+          targetFormat: effectiveFormat,
+          targetSizeKb: input.targetSizeKb,
+          stripMetadata: input.stripMetadata,
         ),
       );
     } catch (_) {
@@ -127,7 +267,11 @@ class ImageCompressExecutor
       }
 
       final baseName = _sanitizeBaseName(input.fileName);
-      final outExt = compressed.format == 'PNG' ? 'png' : 'jpg';
+      final outExt = switch (compressed.format) {
+        'PNG' => 'png',
+        'WEBP' => 'webp',
+        _ => 'jpg',
+      };
       final outFileName =
           '${baseName}_compressed_${DateTime.now().microsecondsSinceEpoch}.$outExt';
       final outFile = File(
@@ -145,6 +289,15 @@ class ImageCompressExecutor
           width: compressed.width,
           height: compressed.height,
           formatLabel: compressed.format,
+          originalWidth: compressed.originalWidth,
+          originalHeight: compressed.originalHeight,
+          originalFormatLabel: detectedSourceFormat,
+          hasAlpha: compressed.hasAlpha,
+          alphaPreserved: compressed.alphaPreserved,
+          metadataStripped: input.stripMetadata,
+          targetSizeKb: input.targetSizeKb,
+          targetSizeReached: compressed.targetSizeReached,
+          note: compressed.note,
         ),
         summary:
             '${_formatKb(originalBytesLen)} → ${_formatKb(compressed.bytes.length)}',
@@ -171,6 +324,19 @@ class ImageCompressExecutor
     }
   }
 
+  static String _resolveFormat(ImageOutputFormat format, String sourceExt) {
+    return switch (format) {
+      ImageOutputFormat.jpg => 'JPG',
+      ImageOutputFormat.png => 'PNG',
+      ImageOutputFormat.webp => 'WEBP',
+      ImageOutputFormat.keepOriginal => switch (sourceExt) {
+        'png' => 'PNG',
+        'webp' => 'WEBP',
+        _ => 'JPG',
+      },
+    };
+  }
+
   static String _extractExtension(String fileName) {
     final dot = fileName.lastIndexOf('.');
     if (dot < 0 || dot == fileName.length - 1) return '';
@@ -184,18 +350,18 @@ class ImageCompressExecutor
     return sanitized.isEmpty ? 'image' : sanitized;
   }
 
-  static bool _hasValidImageMagicHeader(Uint8List bytes) {
-    if (bytes.length < 12) return false;
+  static String? _detectImageFormatFromMagic(Uint8List bytes) {
+    if (bytes.length < 12) return null;
     // JPEG: FF D8 FF
     if (bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF) {
-      return true;
+      return 'JPG';
     }
-    // PNG: 89 50 4E 47 0D 0A 1A 0A
+    // PNG: 89 50 4E 47
     if (bytes[0] == 0x89 &&
         bytes[1] == 0x50 &&
         bytes[2] == 0x4E &&
         bytes[3] == 0x47) {
-      return true;
+      return 'PNG';
     }
     // WebP: "RIFF" .... "WEBP"
     if (bytes[0] == 0x52 &&
@@ -206,9 +372,9 @@ class ImageCompressExecutor
         bytes[9] == 0x45 &&
         bytes[10] == 0x42 &&
         bytes[11] == 0x50) {
-      return true;
+      return 'WEBP';
     }
-    return false;
+    return null;
   }
 
   static String _formatKb(int bytes) {
@@ -225,45 +391,196 @@ class _CompressedPayload {
     required this.bytes,
     required this.width,
     required this.height,
+    required this.originalWidth,
+    required this.originalHeight,
     required this.format,
+    required this.hasAlpha,
+    required this.alphaPreserved,
+    required this.targetSizeReached,
+    this.note,
   });
 
   final Uint8List bytes;
   final int width;
   final int height;
+  final int originalWidth;
+  final int originalHeight;
   final String format;
+  final bool hasAlpha;
+  final bool alphaPreserved;
+  final bool targetSizeReached;
+  final String? note;
 }
 
 _CompressedPayload? _compressInIsolate({
   required Uint8List sourceBytes,
   required int quality,
+  required ImageResizeMode resizeMode,
   required int? maxWidth,
-  required bool encodeAsPng,
+  required int scalePercent,
+  required int? targetWidth,
+  required int? targetHeight,
+  required bool maintainAspectRatio,
+  required String targetFormat,
+  required int? targetSizeKb,
+  required bool stripMetadata,
 }) {
-  final decoded = img.decodeImage(sourceBytes);
-  if (decoded == null) return null;
+  final decodedRaw = img.decodeImage(sourceBytes);
+  if (decodedRaw == null) return null;
+  final decoded = img.bakeOrientation(decodedRaw);
+
+  final originalWidth = decoded.width;
+  final originalHeight = decoded.height;
+  final hasAlpha = decoded.hasAlpha;
 
   var processed = decoded;
-  if (maxWidth != null && maxWidth > 0 && decoded.width > maxWidth) {
-    processed = img.copyResize(decoded, width: maxWidth);
+  switch (resizeMode) {
+    case ImageResizeMode.original:
+      break;
+    case ImageResizeMode.maxWidth:
+      if (maxWidth != null && maxWidth > 0 && decoded.width > maxWidth) {
+        processed = img.copyResize(decoded, width: maxWidth);
+      }
+    case ImageResizeMode.percentage:
+      if (scalePercent < 100) {
+        final nextW = (decoded.width * scalePercent / 100).round().clamp(
+          1,
+          decoded.width,
+        );
+        final nextH = (decoded.height * scalePercent / 100).round().clamp(
+          1,
+          decoded.height,
+        );
+        processed = img.copyResize(decoded, width: nextW, height: nextH);
+      }
+    case ImageResizeMode.customDimensions:
+      final reqW = targetWidth;
+      final reqH = targetHeight;
+      if (maintainAspectRatio) {
+        if (reqW != null && reqH != null) {
+          final ratioW = reqW / decoded.width;
+          final ratioH = reqH / decoded.height;
+          final scale = ratioW < ratioH ? ratioW : ratioH;
+          final fitW = (decoded.width * scale).round().clamp(1, reqW);
+          final fitH = (decoded.height * scale).round().clamp(1, reqH);
+          processed = img.copyResize(decoded, width: fitW, height: fitH);
+        } else if (reqW != null) {
+          processed = img.copyResize(decoded, width: reqW);
+        } else if (reqH != null) {
+          processed = img.copyResize(decoded, height: reqH);
+        }
+      } else {
+        processed = img.copyResize(
+          decoded,
+          width: reqW ?? decoded.width,
+          height: reqH ?? decoded.height,
+        );
+      }
   }
 
-  final Uint8List encodedBytes;
-  final String format;
-  if (encodeAsPng) {
-    encodedBytes = Uint8List.fromList(img.encodePng(processed, level: 6));
-    format = 'PNG';
-  } else {
-    encodedBytes = Uint8List.fromList(
-      img.encodeJpg(processed, quality: quality),
+  final notes = <String>[];
+  var alphaPreserved = true;
+
+  if (targetFormat == 'JPG' && hasAlpha) {
+    // JPEG does not support alpha transparency; flatten transparently over white cleanly.
+    final flattened = img.Image(
+      width: processed.width,
+      height: processed.height,
     );
-    format = 'JPG';
+    img.fill(flattened, color: img.ColorRgb8(255, 255, 255));
+    img.compositeImage(flattened, processed);
+    processed = flattened;
+    alphaPreserved = false;
+    notes.add(
+      'Transparency was flattened onto a white background because JPG does not support alpha.',
+    );
+  }
+
+  if (stripMetadata) {
+    processed.exif = img.ExifData();
+  }
+
+  Uint8List encodeAtQuality(int q) {
+    switch (targetFormat) {
+      case 'PNG':
+        // Map quality 10..95 inversely onto PNG deflate level 9..2.
+        final level = ((100 - q) / 10).round().clamp(2, 9);
+        return Uint8List.fromList(img.encodePng(processed, level: level));
+      case 'WEBP':
+        return Uint8List.fromList(
+          img.encodeWebP(
+            processed,
+            lossless: q >= 95,
+            quality: q,
+            method: 4,
+            alphaQuality: q,
+          ),
+        );
+      default:
+        return Uint8List.fromList(img.encodeJpg(processed, quality: q));
+    }
+  }
+
+  var encodedBytes = encodeAtQuality(quality);
+  var targetReached = true;
+
+  if (targetSizeKb != null) {
+    final targetBytes = targetSizeKb * 1024;
+    if (targetFormat == 'PNG') {
+      final smallestPng = encodeAtQuality(10);
+      if (smallestPng.length <= encodedBytes.length) {
+        encodedBytes = smallestPng;
+      }
+      if (encodedBytes.length > targetBytes) {
+        targetReached = false;
+        notes.add(
+          'PNG uses lossless compression; exact $targetSizeKb KB limit could not be met. Convert to JPG or WebP for smaller files.',
+        );
+      }
+    } else if (encodedBytes.length > targetBytes) {
+      // Binary search quality in [10..quality] to satisfy targetBytes cleanly.
+      var low = 10;
+      var high = quality - 1;
+      Uint8List? bestFit;
+
+      while (low <= high) {
+        final mid = (low + high) ~/ 2;
+        final candidate = encodeAtQuality(mid);
+        if (candidate.length <= targetBytes) {
+          bestFit = candidate;
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+
+      if (bestFit != null) {
+        encodedBytes = bestFit;
+      } else {
+        final minCandidate = encodeAtQuality(10);
+        if (minCandidate.length < encodedBytes.length) {
+          encodedBytes = minCandidate;
+        }
+        targetReached = encodedBytes.length <= targetBytes;
+        if (!targetReached) {
+          notes.add(
+            'Returned smallest practical size at minimum quality; exact $targetSizeKb KB target requires smaller dimensions.',
+          );
+        }
+      }
+    }
   }
 
   return _CompressedPayload(
     bytes: encodedBytes,
     width: processed.width,
     height: processed.height,
-    format: format,
+    originalWidth: originalWidth,
+    originalHeight: originalHeight,
+    format: targetFormat,
+    hasAlpha: hasAlpha,
+    alphaPreserved: alphaPreserved,
+    targetSizeReached: targetReached,
+    note: notes.isEmpty ? null : notes.join(' '),
   );
 }
