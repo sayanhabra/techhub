@@ -57,6 +57,10 @@ dependencies:
   connectivity_plus: ^7.3.2
   gal: ^3.0.2
   flutter_svg: ^2.6.0
+  pdf: ^3.14.0
+  pdfrx: ^2.4.8
+  ffi: ^2.2.0
+  pdfium_dart: ^0.2.5
 
 dev_dependencies:
   flutter_test:

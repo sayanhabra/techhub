@@ -1,0 +1,389 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:techhub_app/features/history/presentation/controllers/history_controller.dart';
+import 'package:techhub_app/features/pdf_tools/compress_pdf/data/compress_pdf_executor.dart';
+import 'package:techhub_app/features/pdf_tools/compress_pdf/data/compress_pdf_service.dart';
+import 'package:techhub_app/features/pdf_tools/compress_pdf/domain/models/compress_pdf_config.dart';
+import 'package:techhub_app/features/pdf_tools/compress_pdf/domain/models/compress_pdf_result_model.dart';
+import 'package:techhub_app/features/pdf_tools/compress_pdf/domain/models/compression_preset.dart';
+import 'package:techhub_app/features/pdf_tools/core/enums/pdf_processing_status.dart';
+import 'package:techhub_app/features/pdf_tools/core/exceptions/pdf_processing_exception.dart';
+import 'package:techhub_app/features/pdf_tools/core/models/pdf_document_model.dart';
+import 'package:techhub_app/features/pdf_tools/core/models/pdf_processing_progress.dart';
+import 'package:techhub_app/features/pdf_tools/core/services/pdf_processing_service.dart';
+import 'package:techhub_app/features/pdf_tools/providers/pdf_providers.dart';
+import 'package:techhub_app/features/pdf_tools/utils/pdf_size_utils.dart';
+
+typedef ShareCompressedPdfFn =
+    Future<ShareResult> Function(String filePath, {String? text});
+
+final compressPdfShareProvider = Provider<ShareCompressedPdfFn>((ref) {
+  return (filePath, {String? text}) {
+    return SharePlus.instance.share(
+      ShareParams(files: [XFile(filePath)], text: text),
+    );
+  };
+});
+
+final compressPdfServiceProvider = Provider<CompressPdfService>((ref) {
+  return CompressPdfService(
+    pdfRepository: ref.watch(pdfRepositoryProvider),
+    pdfFileService: ref.watch(pdfFileServiceProvider),
+  );
+});
+
+enum CompressPdfShareOutcome { success, cancelled, failed }
+
+@immutable
+class CompressPdfState {
+  const CompressPdfState({
+    this.document,
+    this.config = const CompressPdfConfig(),
+    this.isPicking = false,
+    this.isCompressing = false,
+    this.isFinalizingWrite = false,
+    this.isSharing = false,
+    this.needsPassword = false,
+    this.progress,
+    this.result,
+    this.discardNotice,
+    this.error,
+  });
+
+  final PdfDocumentModel? document;
+  final CompressPdfConfig config;
+  final bool isPicking;
+  final bool isCompressing;
+  final bool isFinalizingWrite;
+  final bool isSharing;
+  final bool needsPassword;
+  final PdfProcessingProgress? progress;
+  final CompressPdfResultModel? result;
+  final String? discardNotice;
+  final PdfProcessingException? error;
+
+  bool get canCompress =>
+      document != null &&
+      document!.pageCount > 0 &&
+      !isPicking &&
+      !isCompressing;
+
+  bool get hasResult => result != null;
+
+  CompressPdfState copyWith({
+    PdfDocumentModel? document,
+    bool clearDocument = false,
+    CompressPdfConfig? config,
+    bool? isPicking,
+    bool? isCompressing,
+    bool? isFinalizingWrite,
+    bool? isSharing,
+    bool? needsPassword,
+    PdfProcessingProgress? progress,
+    bool clearProgress = false,
+    CompressPdfResultModel? result,
+    bool clearResult = false,
+    String? discardNotice,
+    bool clearDiscardNotice = false,
+    PdfProcessingException? error,
+    bool clearError = false,
+  }) {
+    return CompressPdfState(
+      document: clearDocument ? null : (document ?? this.document),
+      config: config ?? this.config,
+      isPicking: isPicking ?? this.isPicking,
+      isCompressing: isCompressing ?? this.isCompressing,
+      isFinalizingWrite: isFinalizingWrite ?? this.isFinalizingWrite,
+      isSharing: isSharing ?? this.isSharing,
+      needsPassword: needsPassword ?? this.needsPassword,
+      progress: clearProgress ? null : (progress ?? this.progress),
+      result: clearResult ? null : (result ?? this.result),
+      discardNotice: clearDiscardNotice
+          ? null
+          : (discardNotice ?? this.discardNotice),
+      error: clearError ? null : (error ?? this.error),
+    );
+  }
+}
+
+/// Manages source PDF validation, password unlock, compression presets/advanced
+/// settings, progress/cancel, size comparison, output discard, share, and History.
+class CompressPdfController extends Notifier<CompressPdfState> {
+  String? _pendingPasswordPath;
+  String? _unlockedPassword;
+  StreamSubscription<PdfProcessingProgress>? _progressSub;
+  PdfOperationTask? _activeTask;
+
+  @override
+  CompressPdfState build() {
+    ref.onDispose(() {
+      _progressSub?.cancel();
+      _activeTask?.cancel();
+      _unlockedPassword = null;
+      _pendingPasswordPath = null;
+    });
+    return const CompressPdfState();
+  }
+
+  String? get unlockedPassword => _unlockedPassword;
+
+  Future<void> pickPdf() async {
+    if (state.isPicking || state.isCompressing) return;
+    state = state.copyWith(
+      isPicking: true,
+      clearError: true,
+      clearDiscardNotice: true,
+    );
+    try {
+      final picked = await ref
+          .read(pdfRepositoryProvider)
+          .pickPdfFiles(allowMultiple: false);
+      if (!ref.mounted) return;
+      if (picked.isEmpty) {
+        state = state.copyWith(isPicking: false);
+        return;
+      }
+      await loadPdfFromPath(picked.first.path);
+    } catch (error, stackTrace) {
+      if (!ref.mounted) return;
+      state = state.copyWith(
+        isPicking: false,
+        error: PdfProcessingException.fromError(error, stackTrace: stackTrace),
+      );
+    }
+  }
+
+  Future<void> loadPdfFromPath(String filePath, {String? password}) async {
+    state = state.copyWith(
+      isPicking: true,
+      clearError: true,
+      clearDiscardNotice: true,
+    );
+    try {
+      final inspected = await ref
+          .read(pdfRepositoryProvider)
+          .inspectDocument(
+            filePath,
+            password: password,
+            includePageDetails: false,
+          );
+      if (!ref.mounted) return;
+      if (inspected.pageCount <= 0) {
+        throw PdfProcessingException.corruptedPdf(
+          'Selected PDF contains zero pages.',
+        );
+      }
+
+      _pendingPasswordPath = null;
+      _unlockedPassword = password;
+
+      state = state.copyWith(
+        isPicking: false,
+        needsPassword: false,
+        document: inspected,
+        clearResult: true,
+        clearProgress: true,
+      );
+    } catch (error, stackTrace) {
+      if (!ref.mounted) return;
+      final mapped = PdfProcessingException.fromError(
+        error,
+        stackTrace: stackTrace,
+        hasSuppliedPassword: password != null && password.isNotEmpty,
+      );
+      final needsPwd =
+          mapped.code == PdfErrorCode.passwordRequired ||
+          mapped.code == PdfErrorCode.incorrectPassword;
+      if (needsPwd) {
+        _pendingPasswordPath = filePath;
+      }
+      state = state.copyWith(
+        isPicking: false,
+        needsPassword: needsPwd,
+        error: mapped,
+      );
+    }
+  }
+
+  Future<void> unlockWithPassword(String password) async {
+    final path = _pendingPasswordPath;
+    if (path == null || path.trim().isEmpty) return;
+    await loadPdfFromPath(path, password: password);
+  }
+
+  void selectPreset(CompressionPreset preset) {
+    if (state.isCompressing) return;
+    state = state.copyWith(
+      config: CompressPdfConfig.fromPreset(
+        preset,
+        colorMode: state.config.colorMode,
+        preserveMetadata: state.config.preserveMetadata,
+        outputFileName: state.config.outputFileName,
+      ),
+      clearError: true,
+    );
+  }
+
+  void updateConfig(CompressPdfConfig next) {
+    if (state.isCompressing) return;
+    state = state.copyWith(config: next, clearError: true);
+  }
+
+  Future<void> compressPdf({required String toolName}) async {
+    final doc = state.document;
+    if (doc == null || !state.canCompress) return;
+
+    await _progressSub?.cancel();
+    final service = ref.read(compressPdfServiceProvider);
+    final bundle = service.startCompression(
+      pdfPath: doc.filePath,
+      pdfFileName: doc.fileName,
+      config: state.config,
+      password: _unlockedPassword,
+      onFinalizingChanged: (finalizing) {
+        if (ref.mounted) {
+          state = state.copyWith(isFinalizingWrite: finalizing);
+        }
+      },
+    );
+    _activeTask = bundle.task;
+
+    state = state.copyWith(
+      isCompressing: true,
+      isFinalizingWrite: false,
+      progress: PdfProcessingProgress(
+        operationId: bundle.task.operationId,
+        progress: 0.05,
+        totalSteps: doc.pageCount,
+        completedSteps: 0,
+        status: PdfProcessingStatus.validating,
+        statusMessage: 'Validating PDF...',
+      ),
+      clearResult: true,
+      clearDiscardNotice: true,
+      clearError: true,
+    );
+
+    _progressSub = bundle.task.progressStream.listen((p) {
+      if (ref.mounted) {
+        state = state.copyWith(progress: p);
+      }
+    });
+
+    final res = await bundle.task.result;
+    await _progressSub?.cancel();
+    _progressSub = null;
+    _activeTask = null;
+
+    if (!ref.mounted) return;
+    if (res.isSuccess) {
+      final rawOut = await bundle.getCompressionResult();
+      if (!ref.mounted) return;
+      final out = rawOut?.copyWith(durationMs: res.durationMs);
+      state = state.copyWith(
+        isCompressing: false,
+        isFinalizingWrite: false,
+        result: out,
+        clearError: true,
+      );
+
+      // Record History strictly when genuine file-size reduction succeeded.
+      if (out != null && !out.isLargerOrUnchanged) {
+        await ref
+            .read(historyControllerProvider.notifier)
+            .recordSuccess(
+              slug: CompressPdfExecutor.toolSlug,
+              toolName: toolName,
+              summary:
+                  '${out.sourceFileName} • ${PdfSizeUtils.formatBytes(out.originalSizeBytes)} → ${PdfSizeUtils.formatBytes(out.compressedSizeBytes)} (${out.reductionPercentage.toStringAsFixed(1)}% saved, ${out.preset.title})',
+              durationMs: res.durationMs,
+            );
+      }
+    } else {
+      state = state.copyWith(
+        isCompressing: false,
+        isFinalizingWrite: false,
+        error: PdfProcessingException(
+          code: res.errorCode ?? PdfErrorCode.processingFailed,
+          userMessage: res.errorMessage ?? 'Unable to compress this PDF.',
+        ),
+      );
+    }
+  }
+
+  void cancelCompression() {
+    if (!state.isCompressing || state.isFinalizingWrite) return;
+    _activeTask?.cancel();
+  }
+
+  /// Deletes a larger-or-unchanged output PDF and retains the original source.
+  Future<void> discardLargerOutput() async {
+    final res = state.result;
+    if (res == null) return;
+    await ref
+        .read(compressPdfServiceProvider)
+        .discardOutputFile(res.outputFilePath);
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      clearResult: true,
+      discardNotice:
+          'Larger output (${res.outputFileName}) was discarded. Your original PDF remains unchanged.',
+    );
+  }
+
+  Future<CompressPdfShareOutcome> shareCompressedPdf() async {
+    final out = state.result;
+    if (out == null || state.isSharing) return CompressPdfShareOutcome.failed;
+
+    if (!await File(out.outputFilePath).exists()) {
+      state = state.copyWith(
+        error: PdfProcessingException.fileNotFound(
+          'Compressed PDF file is no longer available.',
+        ),
+      );
+      return CompressPdfShareOutcome.failed;
+    }
+
+    state = state.copyWith(isSharing: true);
+    try {
+      final shareRes = await ref.read(compressPdfShareProvider)(
+        out.outputFilePath,
+        text: out.outputFileName,
+      );
+      if (ref.mounted) {
+        state = state.copyWith(isSharing: false);
+      }
+      return switch (shareRes.status) {
+        ShareResultStatus.success => CompressPdfShareOutcome.success,
+        ShareResultStatus.dismissed => CompressPdfShareOutcome.cancelled,
+        ShareResultStatus.unavailable => CompressPdfShareOutcome.failed,
+      };
+    } catch (_) {
+      if (ref.mounted) {
+        state = state.copyWith(isSharing: false);
+      }
+      return CompressPdfShareOutcome.failed;
+    }
+  }
+
+  void clearPdf() {
+    if (state.isCompressing) return;
+    _unlockedPassword = null;
+    _pendingPasswordPath = null;
+    state = const CompressPdfState();
+  }
+
+  void clearError() {
+    if (state.error == null) return;
+    state = state.copyWith(clearError: true);
+  }
+}
+
+final compressPdfControllerProvider =
+    NotifierProvider<CompressPdfController, CompressPdfState>(
+      CompressPdfController.new,
+    );

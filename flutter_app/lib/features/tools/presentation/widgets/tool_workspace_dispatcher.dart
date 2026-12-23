@@ -1,5 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_tool.dart';
+import 'package:techhub_app/features/pdf_tools/compress_pdf/data/compress_pdf_executor.dart';
+import 'package:techhub_app/features/pdf_tools/compress_pdf/presentation/screens/compress_pdf_workspace.dart';
+import 'package:techhub_app/features/pdf_tools/images_to_pdf/data/images_to_pdf_executor.dart';
+import 'package:techhub_app/features/pdf_tools/images_to_pdf/presentation/screens/images_to_pdf_workspace.dart';
+import 'package:techhub_app/features/pdf_tools/merge_pdf/data/merge_pdf_executor.dart';
+import 'package:techhub_app/features/pdf_tools/merge_pdf/presentation/screens/merge_pdf_workspace.dart';
+import 'package:techhub_app/features/pdf_tools/pdf_to_images/data/pdf_to_images_executor.dart';
+import 'package:techhub_app/features/pdf_tools/pdf_to_images/presentation/screens/pdf_to_images_workspace.dart';
+import 'package:techhub_app/features/pdf_tools/split_pdf/data/split_pdf_executor.dart';
+import 'package:techhub_app/features/pdf_tools/split_pdf/presentation/screens/split_pdf_workspace.dart';
 import 'package:techhub_app/features/tools/data/executors/digital_notes_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/gst_calculator_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/image_compress_executor.dart';
@@ -36,6 +46,11 @@ abstract final class ToolWorkspaceDispatcher {
       ImageCompressExecutor.toolSlug => ImageCompressWorkspace(
         toolName: tool.name,
       ),
+      ImagesToPdfExecutor.toolSlug => ImagesToPdfWorkspace(toolName: tool.name),
+      PdfToImagesExecutor.toolSlug => PdfToImagesWorkspace(toolName: tool.name),
+      MergePdfExecutor.toolSlug => MergePdfWorkspace(toolName: tool.name),
+      SplitPdfExecutor.toolSlug => SplitPdfWorkspace(toolName: tool.name),
+      CompressPdfExecutor.toolSlug => CompressPdfWorkspace(toolName: tool.name),
       _ => null,
     };
   }

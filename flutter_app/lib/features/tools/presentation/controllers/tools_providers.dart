@@ -1,5 +1,10 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:techhub_app/features/notes/presentation/controllers/notes_providers.dart';
+import 'package:techhub_app/features/pdf_tools/compress_pdf/data/compress_pdf_executor.dart';
+import 'package:techhub_app/features/pdf_tools/images_to_pdf/data/images_to_pdf_executor.dart';
+import 'package:techhub_app/features/pdf_tools/merge_pdf/data/merge_pdf_executor.dart';
+import 'package:techhub_app/features/pdf_tools/pdf_to_images/data/pdf_to_images_executor.dart';
+import 'package:techhub_app/features/pdf_tools/split_pdf/data/split_pdf_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/digital_notes_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/gst_calculator_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/image_compress_executor.dart';
@@ -58,5 +63,10 @@ ToolRegistry toolRegistry(Ref ref) {
     ref.watch(wifiQrExecutorProvider),
     ref.watch(digitalNotesExecutorProvider),
     ref.watch(imageCompressExecutorProvider),
+    const ImagesToPdfExecutor(),
+    const PdfToImagesExecutor(),
+    const MergePdfExecutor(),
+    const SplitPdfExecutor(),
+    const CompressPdfExecutor(),
   ]);
 }
