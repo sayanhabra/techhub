@@ -8,6 +8,8 @@ import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/sync/domain/sync_status.dart';
 import 'package:techhub_app/features/sync/presentation/sync_controller.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Displays localized synchronization status (`Local only`, `Pending`,
 /// `Synchronizing`, `Synced`, `Failed`, `Authentication required`) with an
@@ -32,25 +34,29 @@ class SyncStatusCard extends ConsumerWidget {
     final syncState = ref.watch(syncControllerProvider);
 
     final (
-      IconData icon,
+      String? svgIcon,
+      IconData? fallbackIcon,
       Color color,
       String title,
       String? subtitle,
     ) = switch (syncState.status) {
       SyncOverallStatus.localOnly => (
+        null,
         Icons.devices_outlined,
         colors.textSecondary,
         l10n.syncStatusLocalOnly,
         l10n.syncStatusLocalOnlySubtitle,
       ),
       SyncOverallStatus.authRequired => (
-        Icons.lock_outline_rounded,
+        AppIcons.lock,
+        null,
         colors.accent,
         l10n.syncStatusAuthRequired,
         l10n.syncStatusAuthRequiredSubtitle,
       ),
       SyncOverallStatus.synchronizing => (
-        Icons.sync_rounded,
+        AppIcons.refresh,
+        null,
         theme.colorScheme.primary,
         l10n.syncStatusSynchronizing,
         syncState.pendingCount > 0
@@ -58,9 +64,8 @@ class SyncStatusCard extends ConsumerWidget {
             : null,
       ),
       SyncOverallStatus.pending => (
-        syncState.isOnline
-            ? Icons.cloud_upload_outlined
-            : Icons.cloud_off_rounded,
+        syncState.isOnline ? AppIcons.upload : AppIcons.offline,
+        null,
         colors.accent,
         l10n.syncStatusPending,
         syncState.isOnline
@@ -70,7 +75,8 @@ class SyncStatusCard extends ConsumerWidget {
             : l10n.syncOfflineNotice,
       ),
       SyncOverallStatus.synced => (
-        Icons.cloud_done_outlined,
+        AppIcons.success,
+        null,
         colors.success,
         l10n.syncStatusSynced,
         syncState.lastSyncedAt != null
@@ -78,7 +84,8 @@ class SyncStatusCard extends ConsumerWidget {
             : null,
       ),
       SyncOverallStatus.failed => (
-        Icons.sync_problem_rounded,
+        syncState.conflictCount > 0 ? AppIcons.warning : AppIcons.error,
+        null,
         theme.colorScheme.error,
         syncState.conflictCount > 0
             ? l10n.syncConflictTitle
@@ -90,6 +97,20 @@ class SyncStatusCard extends ConsumerWidget {
       ),
     };
 
+    Widget buildStatusIcon() {
+      if (syncState.status == SyncOverallStatus.synchronizing) {
+        return SizedBox(
+          width: 18,
+          height: 18,
+          child: CircularProgressIndicator(strokeWidth: 2, color: color),
+        );
+      }
+      if (svgIcon != null) {
+        return TechHubIcon(svgIcon, size: compact ? 18 : 20, color: color);
+      }
+      return Icon(fallbackIcon, size: compact ? 18 : 20, color: color);
+    }
+
     if (compact) {
       return TechHubCard(
         backgroundColor: colors.surfaceVariant,
@@ -99,14 +120,7 @@ class SyncStatusCard extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            if (syncState.status == SyncOverallStatus.synchronizing)
-              const SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            else
-              Icon(icon, size: 18, color: color),
+            buildStatusIcon(),
             const SizedBox(width: AppSpacing.xs),
             Expanded(
               child: Column(
@@ -153,16 +167,7 @@ class SyncStatusCard extends ConsumerWidget {
             children: [
               CircleAvatar(
                 backgroundColor: color.withValues(alpha: 0.12),
-                child: syncState.status == SyncOverallStatus.synchronizing
-                    ? SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: color,
-                        ),
-                      )
-                    : Icon(icon, color: color, size: 20),
+                child: buildStatusIcon(),
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
@@ -193,7 +198,7 @@ class SyncStatusCard extends ConsumerWidget {
             if (syncState.status == SyncOverallStatus.authRequired)
               TechHubSecondaryButton(
                 label: l10n.signIn,
-                icon: Icons.login_rounded,
+                svgIcon: AppIcons.secureLogin,
                 isExpanded: true,
                 onPressed: () => context.push(
                   Uri(
@@ -207,7 +212,9 @@ class SyncStatusCard extends ConsumerWidget {
                 label: syncState.status == SyncOverallStatus.failed
                     ? l10n.syncRetryAction
                     : l10n.syncNowAction,
-                icon: Icons.sync_rounded,
+                svgIcon: syncState.status == SyncOverallStatus.failed
+                    ? AppIcons.retry
+                    : AppIcons.refresh,
                 isExpanded: true,
                 onPressed: syncState.status == SyncOverallStatus.synchronizing
                     ? null

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/features/guides/domain/entities/guide_entity.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
 
 /// Visual tokens and localized labels for recovery guide platforms and difficulty.
 abstract final class GuideVisuals {
@@ -17,6 +18,72 @@ abstract final class GuideVisuals {
       GuidePlatform.files => 'Files',
       GuidePlatform.backup => 'Backup',
       GuidePlatform.privacy => 'Privacy',
+    };
+  }
+
+  /// Resolves a [GuidePlatform] to a verified [AppIcons] SVG asset, returning
+  /// `null` where no dedicated custom icon exists (e.g. Android robot/social).
+  static String? platformSvgAsset(
+    GuidePlatform platform, {
+    bool filled = false,
+  }) {
+    return switch (platform) {
+      GuidePlatform.whatsapp =>
+        filled ? AppIcons.whatsappRecoveryFilled : AppIcons.whatsappRecovery,
+      GuidePlatform.googleDrive =>
+        filled
+            ? AppIcons.googleDriveRecoveryFilled
+            : AppIcons.googleDriveRecovery,
+      GuidePlatform.photos =>
+        filled ? AppIcons.photoRecoveryFilled : AppIcons.photoRecovery,
+      GuidePlatform.files =>
+        filled ? AppIcons.fileRecoveryFilled : AppIcons.fileRecovery,
+      GuidePlatform.account =>
+        filled ? AppIcons.accountRecoveryFilled : AppIcons.accountRecovery,
+      GuidePlatform.backup =>
+        filled ? AppIcons.backupRestoreFilled : AppIcons.backupRestore,
+      GuidePlatform.privacy =>
+        filled ? AppIcons.privacyFilled : AppIcons.privacy,
+      GuidePlatform.instagram ||
+      GuidePlatform.snapchat ||
+      GuidePlatform.android => null,
+    };
+  }
+
+  /// Resolves a seeded or dynamic guide category slug to a verified [AppIcons]
+  /// SVG asset for FilterChips and category cards.
+  static String? categorySvgAsset(String slug, {bool filled = false}) {
+    return switch (slug.trim().toLowerCase()) {
+      'whatsapp-recovery' =>
+        filled ? AppIcons.whatsappRecoveryFilled : AppIcons.whatsappRecovery,
+      'google-drive-recovery' =>
+        filled
+            ? AppIcons.googleDriveRecoveryFilled
+            : AppIcons.googleDriveRecovery,
+      'photos-gallery-recovery' =>
+        filled ? AppIcons.photoRecoveryFilled : AppIcons.photoRecovery,
+      'android-data-recovery' =>
+        filled ? AppIcons.fileRecoveryFilled : AppIcons.fileRecovery,
+      'account-recovery' =>
+        filled ? AppIcons.accountRecoveryFilled : AppIcons.accountRecovery,
+      'file-management' =>
+        filled ? AppIcons.fileManagerFilled : AppIcons.fileManager,
+      'device-backup' =>
+        filled ? AppIcons.backupRestoreFilled : AppIcons.backupRestore,
+      'privacy-security' => filled ? AppIcons.privacyFilled : AppIcons.privacy,
+      _ => null,
+    };
+  }
+
+  static String? platformIllustration(GuidePlatform platform) {
+    return switch (platform) {
+      GuidePlatform.whatsapp => AppIllustrations.whatsappRecovery,
+      GuidePlatform.googleDrive => AppIllustrations.googleDriveRecovery,
+      GuidePlatform.photos => AppIllustrations.photoRecovery,
+      GuidePlatform.files => AppIllustrations.fileRecovery,
+      GuidePlatform.account => AppIllustrations.accountRecovery,
+      GuidePlatform.backup => AppIllustrations.backupRestore,
+      _ => AppIllustrations.featureRecovery,
     };
   }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:techhub_app/core/constants/app_durations.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Primary filled CTA button with subtle press feedback and loading state.
 class TechHubPrimaryButton extends StatefulWidget {
@@ -9,6 +10,7 @@ class TechHubPrimaryButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.svgIcon,
     this.isLoading = false,
     this.isExpanded = false,
   });
@@ -16,6 +18,7 @@ class TechHubPrimaryButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final String? svgIcon;
   final bool isLoading;
   final bool isExpanded;
 
@@ -29,6 +32,7 @@ class _TechHubPrimaryButtonState extends State<TechHubPrimaryButton> {
   @override
   Widget build(BuildContext context) {
     final isEnabled = widget.onPressed != null && !widget.isLoading;
+    final hasLeadingIcon = widget.svgIcon != null || widget.icon != null;
     final child = widget.isLoading
         ? Row(
             mainAxisSize: MainAxisSize.min,
@@ -51,11 +55,14 @@ class _TechHubPrimaryButtonState extends State<TechHubPrimaryButton> {
               ),
             ],
           )
-        : widget.icon != null
+        : hasLeadingIcon
         ? Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(widget.icon, size: 18),
+              if (widget.svgIcon != null)
+                TechHubIcon(widget.svgIcon!, size: 18)
+              else
+                Icon(widget.icon, size: 18),
               const SizedBox(width: AppSpacing.xs),
               Flexible(
                 child: Text(

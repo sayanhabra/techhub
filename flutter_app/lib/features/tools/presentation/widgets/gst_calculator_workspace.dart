@@ -7,6 +7,7 @@ import 'package:techhub_app/features/tools/domain/tool_input.dart';
 import 'package:techhub_app/features/tools/presentation/controllers/tool_execution_controllers.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/tool_common_widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
 
 /// Interactive UI for the offline `gst-calculator` tool.
 class GstCalculatorWorkspace extends ConsumerStatefulWidget {
@@ -110,6 +111,7 @@ class _GstCalculatorWorkspaceState
                 label: l10n.gstRateLabel,
                 hintText: '18',
                 prefixIcon: Icons.percent_rounded,
+                prefixSvgIcon: AppIcons.percentageCalculator,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
@@ -137,6 +139,7 @@ class _GstCalculatorWorkspaceState
               ToolActionButtons(
                 primaryLabel: l10n.calculateAction,
                 primaryIcon: Icons.calculate_outlined,
+                primarySvgIcon: AppIcons.gstCalculator,
                 isLoading: runState.isRunning,
                 onPrimaryPressed: runState.isRunning ? null : _submit,
                 onResetPressed: _reset,

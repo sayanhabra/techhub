@@ -10,6 +10,8 @@ import 'package:techhub_app/features/guides/presentation/controllers/guides_cont
 import 'package:techhub_app/features/guides/presentation/widgets/guide_card.dart';
 import 'package:techhub_app/features/guides/presentation/widgets/guide_visuals.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Recovery Guides directory & category view supporting offline Drift caching,
 /// dynamic categories, featured spotlight, debounced search, pagination, and bookmarks.
@@ -92,6 +94,15 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                     child: Row(
                       children: [
                         FilterChip(
+                          avatar: TechHubIcon(
+                            guidesState.selectedPlatform == null &&
+                                    guidesState.selectedCategorySlug == null &&
+                                    !guidesState.featuredOnly &&
+                                    !guidesState.bookmarkedOnly
+                                ? AppIcons.filterFilled
+                                : AppIcons.filter,
+                            size: 16,
+                          ),
                           label: Text(l10n.allPlatforms),
                           selected:
                               guidesState.selectedPlatform == null &&
@@ -105,21 +116,30 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                         if (categories.length > 1 &&
                             widget.initialPlatform == null)
                           for (final category in categories) ...[
-                            FilterChip(
-                              label: Text(
-                                '${category.name} (${category.guideCount})',
-                              ),
-                              selected:
-                                  guidesState.selectedCategorySlug ==
-                                  category.slug,
-                              onSelected: (_) => ref
-                                  .read(provider.notifier)
-                                  .selectCategory(
+                            Builder(
+                              builder: (_) {
+                                final isSelected =
                                     guidesState.selectedCategorySlug ==
-                                            category.slug
-                                        ? null
-                                        : category.slug,
+                                    category.slug;
+                                final catSvg = GuideVisuals.categorySvgAsset(
+                                  category.slug,
+                                  filled: isSelected,
+                                );
+                                return FilterChip(
+                                  avatar: catSvg != null
+                                      ? TechHubIcon(catSvg, size: 16)
+                                      : null,
+                                  label: Text(
+                                    '${category.name} (${category.guideCount})',
                                   ),
+                                  selected: isSelected,
+                                  onSelected: (_) => ref
+                                      .read(provider.notifier)
+                                      .selectCategory(
+                                        isSelected ? null : category.slug,
+                                      ),
+                                );
+                              },
                             ),
                             const SizedBox(width: AppSpacing.xs),
                           ]
@@ -134,25 +154,38 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                             GuidePlatform.backup,
                             GuidePlatform.privacy,
                           ]) ...[
-                            FilterChip(
-                              avatar: Icon(
-                                GuideVisuals.platformIcon(platform),
-                                size: 16,
-                              ),
-                              label: Text(
-                                GuideVisuals.platformLabel(platform, l10n),
-                              ),
-                              selected:
-                                  guidesState.selectedPlatform == platform,
-                              onSelected: (_) => ref
-                                  .read(provider.notifier)
-                                  .selectPlatform(platform),
+                            Builder(
+                              builder: (_) {
+                                final isSelected =
+                                    guidesState.selectedPlatform == platform;
+                                final platSvg = GuideVisuals.platformSvgAsset(
+                                  platform,
+                                  filled: isSelected,
+                                );
+                                return FilterChip(
+                                  avatar: platSvg != null
+                                      ? TechHubIcon(platSvg, size: 16)
+                                      : Icon(
+                                          GuideVisuals.platformIcon(platform),
+                                          size: 16,
+                                        ),
+                                  label: Text(
+                                    GuideVisuals.platformLabel(platform, l10n),
+                                  ),
+                                  selected: isSelected,
+                                  onSelected: (_) => ref
+                                      .read(provider.notifier)
+                                      .selectPlatform(platform),
+                                );
+                              },
                             ),
                             const SizedBox(width: AppSpacing.xs),
                           ],
                         FilterChip(
-                          avatar: const Icon(
-                            Icons.star_outline_rounded,
+                          avatar: TechHubIcon(
+                            guidesState.featuredOnly
+                                ? AppIcons.premiumFilled
+                                : AppIcons.premium,
                             size: 16,
                           ),
                           label: Text(l10n.guideFeaturedOnlyFilter),
@@ -184,8 +217,8 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                       ),
                       child: Row(
                         children: [
-                          Icon(
-                            Icons.offline_pin_outlined,
+                          TechHubIcon(
+                            AppIcons.offline,
                             size: 18,
                             color: colors.accent,
                           ),
@@ -238,11 +271,23 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                                 children: [
                                   Row(
                                     children: [
-                                      Icon(
-                                        GuideVisuals.platformIcon(g.platform),
-                                        color: accent,
-                                        size: 20,
-                                      ),
+                                      if (GuideVisuals.platformSvgAsset(
+                                            g.platform,
+                                          ) !=
+                                          null)
+                                        TechHubIcon(
+                                          GuideVisuals.platformSvgAsset(
+                                            g.platform,
+                                          )!,
+                                          color: accent,
+                                          size: 20,
+                                        )
+                                      else
+                                        Icon(
+                                          GuideVisuals.platformIcon(g.platform),
+                                          color: accent,
+                                          size: 20,
+                                        ),
                                       const SizedBox(width: AppSpacing.xs),
                                       Expanded(
                                         child: Text(
@@ -298,9 +343,11 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                     TechHubCard(
                       child: TechHubEmptyState(
                         icon: Icons.cloud_off_rounded,
+                        svgIcon: AppIcons.offline,
                         title: l10n.catalogLoadErrorTitle,
                         subtitle: guidesState.error!.message,
                         actionLabel: l10n.retry,
+                        actionSvgIcon: AppIcons.refresh,
                         onAction: () => ref.read(provider.notifier).refresh(),
                       ),
                     )
@@ -313,6 +360,7 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                         title: l10n.guidesNoBookmarksTitle,
                         subtitle: l10n.guidesNoBookmarksSubtitle,
                         actionLabel: l10n.clearFilters,
+                        actionSvgIcon: AppIcons.close,
                         onAction: () {
                           _searchController.clear();
                           ref.read(provider.notifier).clearFilters();
@@ -323,9 +371,16 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                     TechHubCard(
                       child: TechHubEmptyState(
                         icon: Icons.search_off_rounded,
+                        svgIcon: AppIcons.search,
+                        illustration: guidesState.selectedPlatform != null
+                            ? GuideVisuals.platformIllustration(
+                                guidesState.selectedPlatform!,
+                              )
+                            : AppIllustrations.featureRecovery,
                         title: l10n.noResultsTitle,
                         subtitle: l10n.emptySearchSubtitle,
                         actionLabel: l10n.clearFilters,
+                        actionSvgIcon: AppIcons.close,
                         onAction: () {
                           _searchController.clear();
                           ref.read(provider.notifier).clearFilters();
@@ -336,9 +391,11 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                     TechHubCard(
                       child: TechHubEmptyState(
                         icon: Icons.menu_book_outlined,
+                        illustration: AppIllustrations.featureRecovery,
                         title: l10n.guidesEmptyTitle,
                         subtitle: l10n.guidesEmptySubtitle,
                         actionLabel: l10n.retry,
+                        actionSvgIcon: AppIcons.refresh,
                         onAction: () => ref.read(provider.notifier).refresh(),
                       ),
                     )
@@ -381,6 +438,9 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                       label: guidesState.isLoadingMore
                           ? l10n.loading
                           : l10n.guideLoadMore,
+                      svgIcon: guidesState.isLoadingMore
+                          ? null
+                          : AppIcons.refresh,
                       isExpanded: true,
                       onPressed: guidesState.isLoadingMore
                           ? null

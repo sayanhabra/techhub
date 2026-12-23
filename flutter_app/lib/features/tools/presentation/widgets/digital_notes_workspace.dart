@@ -9,6 +9,8 @@ import 'package:techhub_app/features/tools/domain/tool_execution_result.dart';
 import 'package:techhub_app/features/tools/presentation/controllers/tool_execution_controllers.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/tool_common_widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Offline-first Digital Notes workspace mapped to `digital-notes`,
 /// backed by Drift SQLite with search, pinning, edit, and delete confirmation.
@@ -119,8 +121,8 @@ class _DigitalNotesWorkspaceState extends ConsumerState<DigitalNotesWorkspace> {
           ),
           child: Row(
             children: [
-              Icon(
-                Icons.storage_rounded,
+              TechHubIcon(
+                AppIcons.digitalNotes,
                 size: 18,
                 color: theme.colorScheme.primary,
               ),
@@ -153,6 +155,7 @@ class _DigitalNotesWorkspaceState extends ConsumerState<DigitalNotesWorkspace> {
                 label: l10n.noteTitleLabel,
                 hintText: l10n.noteTitleHint,
                 prefixIcon: Icons.title_rounded,
+                prefixSvgIcon: AppIcons.edit,
                 textInputAction: TextInputAction.next,
               ),
               const SizedBox(height: AppSpacing.md),
@@ -173,6 +176,7 @@ class _DigitalNotesWorkspaceState extends ConsumerState<DigitalNotesWorkspace> {
               ToolActionButtons(
                 primaryLabel: l10n.saveNoteAction,
                 primaryIcon: Icons.save_outlined,
+                primarySvgIcon: AppIcons.save,
                 isLoading: runState.isRunning,
                 onPrimaryPressed: runState.isRunning ? null : _save,
                 onResetPressed: _resetForm,
@@ -201,6 +205,8 @@ class _DigitalNotesWorkspaceState extends ConsumerState<DigitalNotesWorkspace> {
               icon: hasSearchQuery
                   ? Icons.search_off_rounded
                   : Icons.sticky_note_2_outlined,
+              svgIcon: hasSearchQuery ? AppIcons.search : AppIcons.digitalNotes,
+              illustration: AppIllustrations.digitalNotes,
               title: hasSearchQuery
                   ? l10n.notesNoSearchResultsTitle
                   : l10n.notesEmptyTitle,
@@ -272,7 +278,7 @@ class _DigitalNotesWorkspaceState extends ConsumerState<DigitalNotesWorkspace> {
                           context,
                           '${notes[i].title}\n${notes[i].content}',
                         ),
-                        icon: const Icon(Icons.copy_rounded, size: 18),
+                        icon: const TechHubIcon(AppIcons.copy, size: 18),
                       ),
                       IconButton(
                         tooltip: l10n.shareAction,
@@ -281,7 +287,7 @@ class _DigitalNotesWorkspaceState extends ConsumerState<DigitalNotesWorkspace> {
                             text: '${notes[i].title}\n\n${notes[i].content}',
                           ),
                         ),
-                        icon: const Icon(Icons.share_outlined, size: 18),
+                        icon: const TechHubIcon(AppIcons.share, size: 18),
                       ),
                       IconButton(
                         tooltip: l10n.deleteNoteTooltip,
@@ -313,11 +319,23 @@ class _DigitalNotesWorkspaceState extends ConsumerState<DigitalNotesWorkspace> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            l10n.syncConflictNoteWarning,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
+                          Row(
+                            children: [
+                              TechHubIcon(
+                                AppIcons.warning,
+                                size: 16,
+                                color: colors.accent,
+                              ),
+                              const SizedBox(width: AppSpacing.xs),
+                              Expanded(
+                                child: Text(
+                                  l10n.syncConflictNoteWarning,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                           if (notes[i].conflictServerTitle != null) ...[
                             const SizedBox(height: AppSpacing.xxs),

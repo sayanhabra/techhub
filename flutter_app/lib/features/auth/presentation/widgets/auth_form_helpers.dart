@@ -5,6 +5,8 @@ import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/auth/domain/auth_state.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Shared form validators synchronized with backend Pydantic constraints.
 abstract final class AuthFormValidators {
@@ -127,6 +129,7 @@ class _AuthPasswordFieldState extends State<AuthPasswordField> {
       label: widget.label,
       hintText: widget.hintText,
       prefixIcon: Icons.lock_outline_rounded,
+      prefixSvgIcon: AppIcons.lock,
       obscureText: _obscure,
       enabled: widget.enabled,
       textInputAction: widget.textInputAction,
@@ -169,7 +172,7 @@ class AuthErrorBanner extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.error_outline_rounded, color: errorColor, size: 20),
+            TechHubIcon(AppIcons.error, color: errorColor, size: 20),
             const SizedBox(width: AppSpacing.xs),
             Expanded(
               child: Text(
@@ -209,19 +212,12 @@ class AuthBrandHeader extends StatelessWidget {
             Container(
               width: 48,
               height: 48,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [theme.colorScheme.primary, colors.primaryLight],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                color: colors.surfaceVariant,
                 borderRadius: AppRadii.button,
               ),
-              child: Icon(
-                Icons.handyman_rounded,
-                color: theme.colorScheme.onPrimary,
-                size: 24,
-              ),
+              child: const TechHubBrandMark(size: 34),
             ),
             const SizedBox(width: AppSpacing.sm),
             Text(l10n.appName, style: theme.textTheme.titleLarge),

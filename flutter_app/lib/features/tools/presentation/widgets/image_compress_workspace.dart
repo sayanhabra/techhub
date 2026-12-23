@@ -12,6 +12,8 @@ import 'package:techhub_app/features/tools/domain/tool_execution_result.dart';
 import 'package:techhub_app/features/tools/presentation/controllers/tool_execution_controllers.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/tool_common_widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 typedef ImageFilePickResult = ({String path, String name});
 typedef PickImageFileCallback = Future<ImageFilePickResult?> Function();
@@ -196,8 +198,8 @@ class _ImageCompressWorkspaceState
           ),
           child: Row(
             children: [
-              Icon(
-                Icons.shield_outlined,
+              TechHubIcon(
+                AppIcons.privacy,
                 size: 18,
                 color: theme.colorScheme.primary,
               ),
@@ -223,6 +225,7 @@ class _ImageCompressWorkspaceState
               TechHubSecondaryButton(
                 label: l10n.pickImageAction,
                 icon: Icons.photo_library_outlined,
+                svgIcon: AppIcons.images,
                 isExpanded: true,
                 onPressed: runState.isRunning ? null : _pickFile,
               ),
@@ -258,6 +261,7 @@ class _ImageCompressWorkspaceState
               ToolActionButtons(
                 primaryLabel: l10n.compressImageAction,
                 primaryIcon: Icons.compress_rounded,
+                primarySvgIcon: AppIcons.imageCompressor,
                 isLoading: runState.isRunning,
                 onPrimaryPressed: runState.isRunning ? null : _compress,
                 onResetPressed: _reset,
@@ -358,6 +362,7 @@ class _ImageCompressWorkspaceState
                       ? l10n.savingToDeviceLabel
                       : l10n.saveToDeviceAction,
                   icon: Icons.download_rounded,
+                  svgIcon: AppIcons.download,
                   isLoading: exportState.isSaving,
                   isExpanded: true,
                   onPressed: exportState.isSaving
@@ -368,6 +373,7 @@ class _ImageCompressWorkspaceState
                 TechHubSecondaryButton(
                   label: l10n.shareImageAction,
                   icon: Icons.share_outlined,
+                  svgIcon: AppIcons.share,
                   isExpanded: true,
                   onPressed: exportState.isSharing
                       ? null
@@ -379,7 +385,7 @@ class _ImageCompressWorkspaceState
                     onPressed: (runState.isRunning || exportState.isSaving)
                         ? null
                         : _reset,
-                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    icon: const TechHubIcon(AppIcons.refresh, size: 18),
                     label: Text(l10n.compressAnotherImageAction),
                   ),
                 ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Responsive persistent navigation shell using [NavigationBar] on phones
 /// and [NavigationRail] on wide / tablet viewports.
@@ -31,23 +33,23 @@ class TechHubBottomNavShell extends StatelessWidget {
               labelType: NavigationRailLabelType.all,
               destinations: [
                 NavigationRailDestination(
-                  icon: const Icon(Icons.home_outlined),
-                  selectedIcon: const Icon(Icons.home_rounded),
+                  icon: const TechHubIcon(AppIcons.home),
+                  selectedIcon: const TechHubIcon(AppIcons.homeFilled),
                   label: Text(l10n.home),
                 ),
                 NavigationRailDestination(
-                  icon: const Icon(Icons.explore_outlined),
-                  selectedIcon: const Icon(Icons.explore_rounded),
+                  icon: const TechHubIcon(AppIcons.explore),
+                  selectedIcon: const TechHubIcon(AppIcons.exploreFilled),
                   label: Text(l10n.explore),
                 ),
                 NavigationRailDestination(
-                  icon: const Icon(Icons.favorite_outline_rounded),
-                  selectedIcon: const Icon(Icons.favorite_rounded),
+                  icon: const TechHubIcon(AppIcons.favorites),
+                  selectedIcon: const TechHubIcon(AppIcons.favoritesFilled),
                   label: Text(l10n.favorites),
                 ),
                 NavigationRailDestination(
-                  icon: const Icon(Icons.person_outline_rounded),
-                  selectedIcon: const Icon(Icons.person_rounded),
+                  icon: const TechHubIcon(AppIcons.profile),
+                  selectedIcon: const TechHubIcon(AppIcons.profileFilled),
                   label: Text(l10n.profile),
                 ),
               ],
@@ -66,23 +68,23 @@ class TechHubBottomNavShell extends StatelessWidget {
         onDestinationSelected: _onDestinationSelected,
         destinations: [
           NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home_rounded),
+            icon: const TechHubIcon(AppIcons.home),
+            selectedIcon: const TechHubIcon(AppIcons.homeFilled),
             label: l10n.home,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.explore_outlined),
-            selectedIcon: const Icon(Icons.explore_rounded),
+            icon: const TechHubIcon(AppIcons.explore),
+            selectedIcon: const TechHubIcon(AppIcons.exploreFilled),
             label: l10n.explore,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.favorite_outline_rounded),
-            selectedIcon: const Icon(Icons.favorite_rounded),
+            icon: const TechHubIcon(AppIcons.favorites),
+            selectedIcon: const TechHubIcon(AppIcons.favoritesFilled),
             label: l10n.favorites,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.person_outline_rounded),
-            selectedIcon: const Icon(Icons.person_rounded),
+            icon: const TechHubIcon(AppIcons.profile),
+            selectedIcon: const TechHubIcon(AppIcons.profileFilled),
             label: l10n.profile,
           ),
         ],

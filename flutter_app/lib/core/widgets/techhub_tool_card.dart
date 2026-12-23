@@ -3,6 +3,8 @@ import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/techhub_card.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Reusable utility card with Hero icon, availability badge, and favorite toggle.
 class TechHubToolCard extends StatelessWidget {
@@ -16,6 +18,7 @@ class TechHubToolCard extends StatelessWidget {
     required this.availabilityLabel,
     required this.isOfflineCapable,
     required this.onTap,
+    this.svgIcon,
     this.isFavorite = false,
     this.onFavoriteToggle,
     this.favoriteTooltip,
@@ -26,6 +29,7 @@ class TechHubToolCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final IconData icon;
+  final String? svgIcon;
   final Color accentColor;
   final String availabilityLabel;
   final bool isOfflineCapable;
@@ -52,11 +56,14 @@ class TechHubToolCard extends StatelessWidget {
             child: Container(
               width: 48,
               height: 48,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: accentColor.withValues(alpha: 0.14),
                 borderRadius: AppRadii.button,
               ),
-              child: Icon(icon, color: accentColor, size: 24),
+              child: svgIcon != null
+                  ? TechHubIcon(svgIcon!, color: accentColor, size: 24)
+                  : Icon(icon, color: accentColor, size: 24),
             ),
           ),
           const SizedBox(width: AppSpacing.md),
@@ -85,15 +92,15 @@ class TechHubToolCard extends StatelessWidget {
                     _StatusBadge(
                       label: availabilityLabel,
                       color: badgeColor,
-                      icon: isOfflineCapable
-                          ? Icons.offline_bolt_outlined
-                          : Icons.cloud_outlined,
+                      svgIcon: isOfflineCapable
+                          ? AppIcons.offline
+                          : AppIcons.online,
                     ),
                     if (premiumLabel != null)
                       _StatusBadge(
                         label: premiumLabel!,
                         color: colors.accent,
-                        icon: Icons.workspace_premium_outlined,
+                        svgIcon: AppIcons.premium,
                       ),
                   ],
                 ),
@@ -123,12 +130,12 @@ class _StatusBadge extends StatelessWidget {
   const _StatusBadge({
     required this.label,
     required this.color,
-    required this.icon,
+    required this.svgIcon,
   });
 
   final String label;
   final Color color;
-  final IconData icon;
+  final String svgIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -148,7 +155,7 @@ class _StatusBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: color),
+          TechHubIcon(svgIcon, size: 13, color: color),
           const SizedBox(width: AppSpacing.xxs),
           Flexible(
             child: Text(

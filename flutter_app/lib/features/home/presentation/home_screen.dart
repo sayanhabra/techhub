@@ -16,6 +16,8 @@ import 'package:techhub_app/features/catalog/presentation/utils/catalog_visual_m
 import 'package:techhub_app/features/favorites/presentation/controllers/favorites_controller.dart';
 import 'package:techhub_app/features/history/presentation/controllers/history_controller.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// TechHub+ Home dashboard powered by `/api/v1/catalog/bootstrap`.
 class HomeScreen extends ConsumerWidget {
@@ -58,20 +60,12 @@ class HomeScreen extends ConsumerWidget {
                         Container(
                           width: 40,
                           height: 40,
+                          alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                theme.colorScheme.primary,
-                                colors.primaryLight,
-                              ],
-                            ),
+                            color: colors.surfaceVariant,
                             borderRadius: AppRadii.button,
                           ),
-                          child: Icon(
-                            Icons.handyman_rounded,
-                            color: theme.colorScheme.onPrimary,
-                            size: 22,
-                          ),
+                          child: const TechHubBrandMark(size: 28),
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
@@ -96,7 +90,7 @@ class HomeScreen extends ConsumerWidget {
                         IconButton(
                           tooltip: l10n.profile,
                           onPressed: () => context.go(AppRoutes.profile),
-                          icon: const Icon(Icons.account_circle_outlined),
+                          icon: const TechHubIcon(AppIcons.user),
                         ),
                       ],
                     ),
@@ -178,9 +172,11 @@ class _HomeCatalogSections extends ConsumerWidget {
         return TechHubCard(
           child: TechHubEmptyState(
             icon: Icons.cloud_off_rounded,
+            svgIcon: AppIcons.offline,
             title: l10n.catalogLoadErrorTitle,
             subtitle: message,
             actionLabel: l10n.retry,
+            actionSvgIcon: AppIcons.refresh,
             onAction: () =>
                 ref.read(catalogBootstrapControllerProvider.notifier).retry(),
           ),
@@ -191,9 +187,11 @@ class _HomeCatalogSections extends ConsumerWidget {
           return TechHubCard(
             child: TechHubEmptyState(
               icon: Icons.apps_outage_rounded,
+              illustration: AppIllustrations.featureProductivity,
               title: l10n.noToolsAvailableTitle,
               subtitle: l10n.noToolsAvailableSubtitle,
               actionLabel: l10n.retry,
+              actionSvgIcon: AppIcons.refresh,
               onAction: () =>
                   ref.read(catalogBootstrapControllerProvider.notifier).retry(),
             ),
@@ -233,8 +231,8 @@ class _HomeCatalogSections extends ConsumerWidget {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     else
-                      Icon(
-                        Icons.cloud_off_rounded,
+                      TechHubIcon(
+                        AppIcons.offline,
                         size: 18,
                         color: theme.colorScheme.error,
                       ),
@@ -334,6 +332,15 @@ class _HomeCatalogSections extends ConsumerWidget {
                     title: cat.name,
                     countLabel: l10n.toolsCount(count),
                     icon: CatalogVisualMapper.iconFromName(cat.iconName),
+                    svgIcon: CatalogVisualMapper.svgAssetForCategory(
+                      slug: cat.slug,
+                      iconName: cat.iconName,
+                    ),
+                    selectedSvgIcon: CatalogVisualMapper.svgAssetForCategory(
+                      slug: cat.slug,
+                      iconName: cat.iconName,
+                      filled: true,
+                    ),
                     accentColor: CatalogVisualMapper.parseAccentColor(
                       cat.accentHex,
                     ),
@@ -366,6 +373,7 @@ class _HomeCatalogSections extends ConsumerWidget {
               TechHubCard(
                 child: TechHubEmptyState(
                   icon: Icons.history_rounded,
+                  svgIcon: AppIcons.history,
                   title: l10n.noRecentToolsTitle,
                   subtitle: l10n.noRecentToolsSubtitle,
                 ),
@@ -381,8 +389,8 @@ class _HomeCatalogSections extends ConsumerWidget {
                           backgroundColor: AppColors.primary.withValues(
                             alpha: 0.10,
                           ),
-                          child: const Icon(
-                            Icons.history_rounded,
+                          child: const TechHubIcon(
+                            AppIcons.history,
                             color: AppColors.primary,
                             size: 20,
                           ),
@@ -428,10 +436,7 @@ class _HomeCatalogSections extends ConsumerWidget {
                     const Divider(height: 1),
                     ListTile(
                       dense: true,
-                      leading: const Icon(
-                        Icons.receipt_long_outlined,
-                        size: 18,
-                      ),
+                      leading: const TechHubIcon(AppIcons.history, size: 18),
                       title: Text(
                         l10n.viewExecutionHistory,
                         style: theme.textTheme.bodyMedium?.copyWith(
@@ -462,15 +467,17 @@ class _HomeCatalogSections extends ConsumerWidget {
                   Container(
                     width: 44,
                     height: 44,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: theme.colorScheme.secondary.withValues(
                         alpha: 0.14,
                       ),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(
-                      Icons.menu_book_rounded,
+                    child: TechHubIcon(
+                      AppIcons.backupRestore,
                       color: theme.colorScheme.secondary,
+                      size: 24,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.md),
@@ -527,6 +534,10 @@ class _HomeToolCardItem extends ConsumerWidget {
       title: tool.name,
       subtitle: tool.shortDescription,
       icon: CatalogVisualMapper.iconFromName(tool.iconName),
+      svgIcon: CatalogVisualMapper.svgAssetForTool(
+        slug: tool.slug,
+        iconName: tool.iconName,
+      ),
       accentColor: accentColor,
       availabilityLabel: CatalogVisualMapper.executionModeLabel(
         tool.executionMode,

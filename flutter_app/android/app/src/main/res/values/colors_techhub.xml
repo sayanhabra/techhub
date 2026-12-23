@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="techhub_splash_light">#F5F7FC</color>
+    <color name="techhub_splash_dark">#101522</color>
+    <color name="techhub_notification_accent">#243B80</color>
+</resources>

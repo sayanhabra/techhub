@@ -7,6 +7,7 @@ import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/auth/presentation/widgets/auth_form_helpers.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
 
 /// Email & password login screen integrated with FastAPI `/api/v1/auth/login`.
 class LoginScreen extends ConsumerStatefulWidget {
@@ -93,6 +94,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             label: l10n.emailLabel,
                             hintText: l10n.emailHint,
                             prefixIcon: Icons.email_outlined,
+                            prefixSvgIcon: AppIcons.email,
                             keyboardType: TextInputType.emailAddress,
                             textInputAction: TextInputAction.next,
                             enabled: !authState.isLoading,
@@ -116,6 +118,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           TechHubPrimaryButton(
                             label: l10n.signIn,
                             icon: Icons.login_rounded,
+                            svgIcon: AppIcons.secureLogin,
                             isLoading: authState.isLoading,
                             isExpanded: true,
                             onPressed: authState.isLoading ? null : _submit,

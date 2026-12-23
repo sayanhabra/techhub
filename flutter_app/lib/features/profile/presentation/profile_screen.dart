@@ -11,6 +11,8 @@ import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/sync/presentation/sync_status_widget.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Profile screen featuring authentication entry, persisted preferences, and app links.
 class ProfileScreen extends ConsumerWidget {
@@ -77,10 +79,10 @@ class ProfileScreen extends ConsumerWidget {
                       CircleAvatar(
                         radius: 28,
                         backgroundColor: colors.surfaceVariant,
-                        child: Icon(
+                        child: TechHubIcon(
                           authState.isAuthenticated
-                              ? Icons.verified_user_outlined
-                              : Icons.person_outline_rounded,
+                              ? AppIcons.accountSecurity
+                              : AppIcons.user,
                           size: 28,
                           color: theme.colorScheme.primary,
                         ),
@@ -127,6 +129,7 @@ class ProfileScreen extends ConsumerWidget {
                         Expanded(
                           child: TechHubPrimaryButton(
                             label: l10n.signIn,
+                            svgIcon: AppIcons.secureLogin,
                             onPressed: () => context.push(
                               Uri(
                                 path: AppRoutes.login,
@@ -141,6 +144,7 @@ class ProfileScreen extends ConsumerWidget {
                         Expanded(
                           child: TechHubSecondaryButton(
                             label: l10n.createAccount,
+                            svgIcon: AppIcons.user,
                             onPressed: () => context.push(
                               Uri(
                                 path: AppRoutes.register,
@@ -165,14 +169,14 @@ class ProfileScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   _ProfileNavTile(
-                    icon: Icons.manage_accounts_outlined,
+                    svgIcon: AppIcons.accountSecurity,
                     title: l10n.accountDetailsTitle,
                     onTap: () => context.push(AppRoutes.accountDetails),
                   ),
                   if (authState.isAuthenticated) ...[
                     const Divider(),
                     _ProfileNavTile(
-                      icon: Icons.logout_rounded,
+                      svgIcon: AppIcons.logout,
                       title: l10n.logout,
                       onTap: () => _confirmLogout(context, ref),
                     ),
@@ -244,19 +248,19 @@ class ProfileScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   _ProfileNavTile(
-                    icon: Icons.tune_rounded,
+                    svgIcon: AppIcons.settings,
                     title: l10n.appSettings,
                     onTap: () => context.push(AppRoutes.appSettings),
                   ),
                   const Divider(),
                   _ProfileNavTile(
-                    icon: Icons.history_rounded,
+                    svgIcon: AppIcons.history,
                     title: l10n.executionHistoryTitle,
                     onTap: () => context.push(AppRoutes.executionHistory),
                   ),
                   const Divider(),
                   _ProfileNavTile(
-                    icon: Icons.menu_book_rounded,
+                    svgIcon: AppIcons.backupRestore,
                     title: l10n.guidesTitle,
                     onTap: () => context.push(AppRoutes.guides),
                   ),
@@ -268,7 +272,7 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                   const Divider(),
                   _ProfileNavTile(
-                    icon: Icons.privacy_tip_outlined,
+                    svgIcon: AppIcons.privacy,
                     title: l10n.privacyPolicy,
                     onTap: () => context.push(AppRoutes.privacyPolicy),
                   ),
@@ -280,7 +284,7 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                   const Divider(),
                   _ProfileNavTile(
-                    icon: Icons.info_outline_rounded,
+                    svgIcon: AppIcons.information,
                     title: l10n.aboutTechHub,
                     onTap: () => context.push(AppRoutes.aboutTechHub),
                   ),
@@ -296,19 +300,21 @@ class ProfileScreen extends ConsumerWidget {
 
 class _ProfileNavTile extends StatelessWidget {
   const _ProfileNavTile({
-    required this.icon,
+    this.icon,
+    this.svgIcon,
     required this.title,
     required this.onTap,
   });
 
-  final IconData icon;
+  final IconData? icon;
+  final String? svgIcon;
   final String title;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon),
+      leading: svgIcon != null ? TechHubIcon(svgIcon!, size: 24) : Icon(icon),
       title: Text(title),
       trailing: const Icon(Icons.chevron_right_rounded),
       onTap: onTap,

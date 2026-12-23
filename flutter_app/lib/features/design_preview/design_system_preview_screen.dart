@@ -8,6 +8,8 @@ import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/theme/theme_controller.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Phase 2 Design System preview screen demonstrating tokens, themes, l10n, and shared widgets.
 class DesignSystemPreviewScreen extends ConsumerStatefulWidget {
@@ -72,22 +74,12 @@ class _DesignSystemPreviewScreenState
                   Container(
                     width: 52,
                     height: 52,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          theme.colorScheme.primary,
-                          colors.primaryLight,
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      color: colors.surfaceVariant,
                       borderRadius: AppRadii.button,
                     ),
-                    child: Icon(
-                      Icons.handyman_rounded,
-                      color: theme.colorScheme.onPrimary,
-                      size: 28,
-                    ),
+                    child: const TechHubBrandMark(size: 38),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
@@ -233,6 +225,7 @@ class _DesignSystemPreviewScreenState
             TechHubPrimaryButton(
               label: _isSubmitting ? l10n.loading : l10n.primaryButtonLabel,
               icon: Icons.bolt_rounded,
+              svgIcon: AppIcons.offline,
               isLoading: _isSubmitting,
               isExpanded: true,
               onPressed: _simulateAction,
@@ -241,6 +234,7 @@ class _DesignSystemPreviewScreenState
             TechHubSecondaryButton(
               label: l10n.secondaryButtonLabel,
               icon: Icons.tune_rounded,
+              svgIcon: AppIcons.settings,
               isExpanded: true,
               onPressed: () {},
             ),
@@ -254,6 +248,66 @@ class _DesignSystemPreviewScreenState
               label: l10n.inputLabel,
               hintText: l10n.inputHint,
               prefixIcon: Icons.search_rounded,
+              prefixSvgIcon: AppIcons.search,
+            ),
+            const SizedBox(height: AppSpacing.sectionGap),
+
+            // Custom SVG Icons (Outline, Filled, Disabled) & Illustrations
+            TechHubCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'TechHub+ SVG Icon States',
+                    style: textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Wrap(
+                    spacing: AppSpacing.md,
+                    runSpacing: AppSpacing.sm,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      const TechHubIcon(AppIcons.home, size: 24),
+                      TechHubIcon(
+                        AppIcons.homeFilled,
+                        size: 24,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const TechHubIcon(AppIcons.homeDisabled, size: 24),
+                      const TechHubIcon(AppIcons.pdfTools, size: 24),
+                      TechHubIcon(
+                        AppIcons.pdfToolsFilled,
+                        size: 24,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const TechHubIcon(AppIcons.pdfToolsDisabled, size: 24),
+                      const TechHubIcon(AppIcons.aiAssistant, size: 24),
+                      TechHubIcon(
+                        AppIcons.aiAssistantFilled,
+                        size: 24,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const TechHubIcon(AppIcons.aiAssistantDisabled, size: 24),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  const Wrap(
+                    spacing: AppSpacing.md,
+                    runSpacing: AppSpacing.sm,
+                    children: [
+                      TechHubIllustration(
+                        AppIllustrations.featurePdf,
+                        size: 56,
+                      ),
+                      TechHubIllustration(AppIllustrations.featureAi, size: 56),
+                      TechHubIllustration(
+                        AppIllustrations.featureRecovery,
+                        size: 56,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: AppSpacing.sectionGap),
 
@@ -268,9 +322,10 @@ class _DesignSystemPreviewScreenState
               onTap: () {},
               child: Row(
                 children: [
-                  Icon(
-                    Icons.picture_as_pdf_rounded,
+                  TechHubIcon(
+                    AppIcons.pdfTools,
                     color: theme.colorScheme.primary,
+                    size: 24,
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
@@ -297,9 +352,11 @@ class _DesignSystemPreviewScreenState
             const SizedBox(height: AppSpacing.md),
             TechHubCard(
               child: TechHubEmptyState(
+                svgIcon: AppIcons.history,
                 title: l10n.emptyStateTitle,
                 subtitle: l10n.emptyStateSubtitle,
                 actionLabel: l10n.retry,
+                actionSvgIcon: AppIcons.refresh,
                 onAction: () {},
               ),
             ),

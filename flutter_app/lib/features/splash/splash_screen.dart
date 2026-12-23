@@ -4,6 +4,8 @@ import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Branded initialization screen shown while core local dependencies load.
 class SplashScreen extends StatelessWidget {
@@ -26,21 +28,14 @@ class SplashScreen extends StatelessWidget {
                 Container(
                   width: 80,
                   height: 80,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [theme.colorScheme.primary, colors.primaryLight],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: colors.surfaceVariant,
                     borderRadius: const BorderRadius.all(
                       Radius.circular(AppRadii.xl),
                     ),
                   ),
-                  child: Icon(
-                    Icons.handyman_rounded,
-                    size: 40,
-                    color: theme.colorScheme.onPrimary,
-                  ),
+                  child: const TechHubBrandMark(size: 56),
                 ),
                 const SizedBox(height: AppSpacing.md),
                 Text(l10n.appName, style: theme.textTheme.headlineSmall),
@@ -78,9 +73,11 @@ class BootstrapErrorScreen extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 420),
             child: TechHubEmptyState(
               icon: Icons.error_outline_rounded,
+              svgIcon: AppIcons.error,
               title: l10n.initializationErrorTitle,
               subtitle: l10n.initializationErrorSubtitle,
               actionLabel: l10n.retry,
+              actionSvgIcon: AppIcons.refresh,
               onAction: onRetry,
             ),
           ),

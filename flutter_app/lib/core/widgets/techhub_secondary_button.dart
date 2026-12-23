@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:techhub_app/core/constants/app_durations.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Secondary outlined action button with accessible touch target and subtle press feedback.
 class TechHubSecondaryButton extends StatefulWidget {
@@ -9,12 +10,14 @@ class TechHubSecondaryButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.svgIcon,
     this.isExpanded = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final String? svgIcon;
   final bool isExpanded;
 
   @override
@@ -27,13 +30,17 @@ class _TechHubSecondaryButtonState extends State<TechHubSecondaryButton> {
   @override
   Widget build(BuildContext context) {
     final isEnabled = widget.onPressed != null;
+    final hasLeadingIcon = widget.svgIcon != null || widget.icon != null;
     final button = OutlinedButton(
       onPressed: widget.onPressed,
-      child: widget.icon != null
+      child: hasLeadingIcon
           ? Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(widget.icon, size: 18),
+                if (widget.svgIcon != null)
+                  TechHubIcon(widget.svgIcon!, size: 18)
+                else
+                  Icon(widget.icon, size: 18),
                 const SizedBox(width: AppSpacing.xs),
                 Flexible(
                   child: Text(

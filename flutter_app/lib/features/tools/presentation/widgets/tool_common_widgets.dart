@@ -11,6 +11,8 @@ import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/tools/domain/tool_capability.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Maps typed [ToolValidationCode] failures into localized user-facing messages.
 abstract final class ToolValidationMessageMapper {
@@ -74,7 +76,7 @@ class ToolInlineError extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.error_outline_rounded, color: errorColor, size: 20),
+            TechHubIcon(AppIcons.error, color: errorColor, size: 20),
             const SizedBox(width: AppSpacing.xs),
             Expanded(
               child: Text(
@@ -97,6 +99,8 @@ class ToolActionButtons extends StatelessWidget {
     required this.onPrimaryPressed,
     required this.onResetPressed,
     this.primaryIcon,
+    this.primarySvgIcon,
+    this.resetSvgIcon = AppIcons.refresh,
     this.isLoading = false,
   });
 
@@ -104,6 +108,8 @@ class ToolActionButtons extends StatelessWidget {
   final VoidCallback? onPrimaryPressed;
   final VoidCallback? onResetPressed;
   final IconData? primaryIcon;
+  final String? primarySvgIcon;
+  final String? resetSvgIcon;
   final bool isLoading;
 
   @override
@@ -112,12 +118,14 @@ class ToolActionButtons extends StatelessWidget {
     final primaryButton = TechHubPrimaryButton(
       label: primaryLabel,
       icon: primaryIcon,
+      svgIcon: primarySvgIcon,
       isLoading: isLoading,
       isExpanded: true,
       onPressed: onPrimaryPressed,
     );
     final resetButton = TechHubSecondaryButton(
       label: l10n.resetAction,
+      svgIcon: resetSvgIcon,
       isExpanded: true,
       onPressed: isLoading ? null : onResetPressed,
     );
@@ -233,13 +241,13 @@ class ToolResultCard extends StatelessWidget {
               if (onCopy != null)
                 TextButton.icon(
                   onPressed: onCopy,
-                  icon: const Icon(Icons.copy_rounded, size: 18),
+                  icon: const TechHubIcon(AppIcons.copy, size: 18),
                   label: Text(l10n.copyAction),
                 ),
               if (onShare != null)
                 TextButton.icon(
                   onPressed: onShare,
-                  icon: const Icon(Icons.share_outlined, size: 18),
+                  icon: const TechHubIcon(AppIcons.share, size: 18),
                   label: Text(l10n.shareAction),
                 ),
             ],

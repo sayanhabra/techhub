@@ -5,9 +5,12 @@ import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
+import 'package:techhub_app/features/catalog/presentation/utils/catalog_visual_mapper.dart';
 import 'package:techhub_app/features/history/domain/tool_execution_log.dart';
 import 'package:techhub_app/features/history/presentation/controllers/history_controller.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Displays safe metadata-only local tool execution logs and clear controls.
 class ExecutionHistoryScreen extends ConsumerWidget {
@@ -59,9 +62,14 @@ class ExecutionHistoryScreen extends ConsumerWidget {
         title: Text(l10n.executionHistoryTitle),
         actions: [
           if ((logsAsync.asData?.value ?? const []).isNotEmpty)
-            TextButton(
+            TextButton.icon(
               onPressed: () => _confirmClear(context, ref, l10n),
-              child: Text(l10n.clearHistoryAction),
+              icon: TechHubIcon(
+                AppIcons.delete,
+                size: 18,
+                color: theme.colorScheme.primary,
+              ),
+              label: Text(l10n.clearHistoryAction),
             ),
         ],
       ),
@@ -74,9 +82,11 @@ class ExecutionHistoryScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
               child: TechHubEmptyState(
                 icon: Icons.error_outline_rounded,
+                svgIcon: AppIcons.error,
                 title: l10n.initializationErrorTitle,
                 subtitle: l10n.initializationErrorSubtitle,
                 actionLabel: l10n.retry,
+                actionSvgIcon: AppIcons.refresh,
                 onAction: () => ref.invalidate(executionLogsListProvider),
               ),
             ),
@@ -91,6 +101,8 @@ class ExecutionHistoryScreen extends ConsumerWidget {
                     child: TechHubCard(
                       child: TechHubEmptyState(
                         icon: Icons.receipt_long_outlined,
+                        svgIcon: AppIcons.history,
+                        illustration: AppIllustrations.featureProductivity,
                         title: l10n.executionHistoryEmptyTitle,
                         subtitle: l10n.executionHistoryEmptySubtitle,
                       ),
@@ -111,6 +123,10 @@ class ExecutionHistoryScreen extends ConsumerWidget {
                 final statusColor = isSuccess
                     ? colors.success
                     : theme.colorScheme.error;
+                final toolSvg = CatalogVisualMapper.svgAssetForTool(
+                  slug: entry.slug,
+                  iconName: '',
+                );
 
                 return TechHubCard(
                   onTap: () =>
@@ -120,11 +136,9 @@ class ExecutionHistoryScreen extends ConsumerWidget {
                     children: [
                       Row(
                         children: [
-                          Icon(
-                            isSuccess
-                                ? Icons.check_circle_outline_rounded
-                                : Icons.error_outline_rounded,
-                            color: statusColor,
+                          TechHubIcon(
+                            toolSvg ?? AppIcons.history,
+                            color: theme.colorScheme.primary,
                             size: 20,
                           ),
                           const SizedBox(width: AppSpacing.xs),
@@ -143,14 +157,25 @@ class ExecutionHistoryScreen extends ConsumerWidget {
                               color: statusColor.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: Text(
-                              isSuccess
-                                  ? l10n.executionStatusSuccess
-                                  : l10n.executionStatusFailure,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: statusColor,
-                                fontWeight: FontWeight.w600,
-                              ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                TechHubIcon(
+                                  isSuccess ? AppIcons.success : AppIcons.error,
+                                  size: 12,
+                                  color: statusColor,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  isSuccess
+                                      ? l10n.executionStatusSuccess
+                                      : l10n.executionStatusFailure,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: statusColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],

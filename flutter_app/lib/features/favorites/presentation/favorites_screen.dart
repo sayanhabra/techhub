@@ -14,6 +14,7 @@ import 'package:techhub_app/features/sync/presentation/sync_controller.dart';
 import 'package:techhub_app/features/sync/presentation/sync_status_widget.dart';
 import 'package:techhub_app/features/tools/presentation/controllers/tools_providers.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
 
 /// Offline-first Favorites screen backed by Drift SQLite storage.
 class FavoritesScreen extends ConsumerWidget {
@@ -40,9 +41,11 @@ class FavoritesScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
               child: TechHubEmptyState(
                 icon: Icons.error_outline_rounded,
+                svgIcon: AppIcons.error,
                 title: l10n.initializationErrorTitle,
                 subtitle: l10n.initializationErrorSubtitle,
                 actionLabel: l10n.retry,
+                actionSvgIcon: AppIcons.refresh,
                 onAction: () => ref.invalidate(favoritesListProvider),
               ),
             ),
@@ -60,12 +63,15 @@ class FavoritesScreen extends ConsumerWidget {
                         children: [
                           TechHubEmptyState(
                             icon: Icons.favorite_outline_rounded,
+                            svgIcon: AppIcons.favorites,
+                            illustration: AppIllustrations.collections,
                             title: l10n.favoritesEmptyTitle,
                             subtitle: l10n.favoritesEmptySubtitle,
                           ),
                           TechHubPrimaryButton(
                             label: l10n.browseTools,
                             icon: Icons.explore_outlined,
+                            svgIcon: AppIcons.explore,
                             onPressed: () => context.go(AppRoutes.explore),
                           ),
                         ],
@@ -170,6 +176,10 @@ class _FavoriteToolTile extends StatelessWidget {
               ? item.shortDescription
               : (item.categoryName ?? item.slug),
           icon: CatalogVisualMapper.iconFromName(item.iconName),
+          svgIcon: CatalogVisualMapper.svgAssetForTool(
+            slug: item.slug,
+            iconName: item.iconName,
+          ),
           accentColor: accentColor,
           availabilityLabel: isUnavailableInLatestCatalog
               ? l10n.favoriteUnavailableBadge

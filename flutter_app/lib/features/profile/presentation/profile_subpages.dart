@@ -7,6 +7,8 @@ import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/theme_controller.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// App settings page exposing persisted theme, language, and UI system preview.
 class AppSettingsScreen extends ConsumerWidget {
@@ -107,7 +109,22 @@ class LegalInfoScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: Theme.of(context).textTheme.titleLarge),
+                  Row(
+                    children: [
+                      TechHubIcon(
+                        isPrivacy ? AppIcons.privacy : AppIcons.information,
+                        size: 22,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(body, style: Theme.of(context).textTheme.bodyLarge),
                 ],
@@ -139,7 +156,22 @@ class AboutScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l10n.appName, style: theme.textTheme.headlineSmall),
+                  Row(
+                    children: [
+                      TechHubIcon(
+                        AppIcons.information,
+                        size: 24,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Expanded(
+                        child: Text(
+                          l10n.appName,
+                          style: theme.textTheme.headlineSmall,
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: AppSpacing.xxs),
                   Text(l10n.appVersionLabel, style: theme.textTheme.bodySmall),
                   const SizedBox(height: AppSpacing.md),

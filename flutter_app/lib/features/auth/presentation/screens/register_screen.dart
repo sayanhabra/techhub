@@ -7,6 +7,7 @@ import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/auth/presentation/widgets/auth_form_helpers.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
 
 /// Registration screen strictly aligned with FastAPI `RegisterRequest`.
 class RegisterScreen extends ConsumerStatefulWidget {
@@ -109,6 +110,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             label: l10n.fullNameLabel,
                             hintText: l10n.fullNameHint,
                             prefixIcon: Icons.person_outline_rounded,
+                            prefixSvgIcon: AppIcons.user,
                             textInputAction: TextInputAction.next,
                             enabled: !authState.isLoading,
                             validator: (v) =>
@@ -120,6 +122,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             label: l10n.emailLabel,
                             hintText: l10n.emailHint,
                             prefixIcon: Icons.email_outlined,
+                            prefixSvgIcon: AppIcons.email,
                             keyboardType: TextInputType.emailAddress,
                             textInputAction: TextInputAction.next,
                             enabled: !authState.isLoading,
@@ -204,6 +207,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           TechHubPrimaryButton(
                             label: l10n.createAccount,
                             icon: Icons.person_add_alt_1_rounded,
+                            svgIcon: AppIcons.user,
                             isLoading: authState.isLoading,
                             isExpanded: true,
                             onPressed: authState.isLoading ? null : _submit,

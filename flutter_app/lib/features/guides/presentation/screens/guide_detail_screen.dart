@@ -13,6 +13,8 @@ import 'package:techhub_app/features/guides/domain/entities/guide_entity.dart';
 import 'package:techhub_app/features/guides/presentation/controllers/guides_controller.dart';
 import 'package:techhub_app/features/guides/presentation/widgets/guide_visuals.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Step-by-step plain-text Recovery Guide reader (`/guides/:slug`) supporting
 /// offline cache display, multilingual fallback badge, prerequisites, warnings,
@@ -100,7 +102,7 @@ class GuideDetailScreen extends ConsumerWidget {
                   subject: activeGuide.title,
                 ),
               ),
-              icon: const Icon(Icons.share_outlined),
+              icon: const TechHubIcon(AppIcons.share),
             ),
           ],
         ],
@@ -118,9 +120,11 @@ class GuideDetailScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
                 child: TechHubEmptyState(
                   icon: Icons.cloud_off_rounded,
+                  svgIcon: AppIcons.offline,
                   title: l10n.catalogLoadErrorTitle,
                   subtitle: message,
                   actionLabel: l10n.retry,
+                  actionSvgIcon: AppIcons.refresh,
                   onAction: () => ref.invalidate(guideDetailProvider(slug)),
                 ),
               ),
@@ -138,11 +142,13 @@ class GuideDetailScreen extends ConsumerWidget {
                       children: [
                         TechHubEmptyState(
                           icon: Icons.menu_book_outlined,
+                          illustration: AppIllustrations.featureRecovery,
                           title: l10n.guideNotFoundTitle,
                           subtitle: l10n.guideNotFoundSubtitle,
                         ),
                         TechHubPrimaryButton(
                           label: l10n.openGuidesAction,
+                          svgIcon: AppIcons.backupRestore,
                           onPressed: () => context.go(AppRoutes.guides),
                         ),
                       ],
@@ -184,14 +190,31 @@ class GuideDetailScreen extends ConsumerWidget {
                                 child: Container(
                                   width: 56,
                                   height: 56,
+                                  alignment: Alignment.center,
                                   decoration: BoxDecoration(
                                     color: accent.withValues(alpha: 0.14),
                                     borderRadius: AppRadii.card,
                                   ),
-                                  child: Icon(
-                                    GuideVisuals.platformIcon(guide.platform),
-                                    size: 28,
-                                    color: accent,
+                                  child: Builder(
+                                    builder: (_) {
+                                      final svg = GuideVisuals.platformSvgAsset(
+                                        guide.platform,
+                                      );
+                                      if (svg != null) {
+                                        return TechHubIcon(
+                                          svg,
+                                          size: 28,
+                                          color: accent,
+                                        );
+                                      }
+                                      return Icon(
+                                        GuideVisuals.platformIcon(
+                                          guide.platform,
+                                        ),
+                                        size: 28,
+                                        color: accent,
+                                      );
+                                    },
                                   ),
                                 ),
                               ),
@@ -257,7 +280,14 @@ class GuideDetailScreen extends ConsumerWidget {
                                 ),
                               ),
                               if (result.isFromCache)
-                                Chip(label: Text(l10n.guideOfflineCopyBadge)),
+                                Chip(
+                                  avatar: TechHubIcon(
+                                    AppIcons.offline,
+                                    size: 16,
+                                    color: colors.success,
+                                  ),
+                                  label: Text(l10n.guideOfflineCopyBadge),
+                                ),
                             ],
                           ),
                           if (showFallbackNote) ...[
@@ -290,8 +320,8 @@ class GuideDetailScreen extends ConsumerWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(
-                            Icons.info_outline_rounded,
+                          TechHubIcon(
+                            AppIcons.information,
                             color: colors.accent,
                             size: 20,
                           ),
@@ -322,6 +352,7 @@ class GuideDetailScreen extends ConsumerWidget {
                     if (guide.prerequisites.isNotEmpty) ...[
                       _BulletSectionCard(
                         icon: Icons.checklist_rtl_rounded,
+                        svgIcon: AppIcons.todoList,
                         color: theme.colorScheme.primary,
                         title: l10n.guidePrerequisitesTitle,
                         items: guide.prerequisites,
@@ -332,6 +363,7 @@ class GuideDetailScreen extends ConsumerWidget {
                     if (guide.warnings.isNotEmpty) ...[
                       _BulletSectionCard(
                         icon: Icons.warning_amber_rounded,
+                        svgIcon: AppIcons.warning,
                         color: theme.colorScheme.error,
                         title: l10n.guideWarningsTitle,
                         items: guide.warnings,
@@ -392,7 +424,10 @@ class GuideDetailScreen extends ConsumerWidget {
                               i++
                             ) ...[
                               ListTile(
-                                leading: const Icon(Icons.menu_book_outlined),
+                                leading: const TechHubIcon(
+                                  AppIcons.backupRestore,
+                                  size: 20,
+                                ),
                                 title: Text(guide.relatedSlugs[i]),
                                 trailing: const Icon(
                                   Icons.chevron_right_rounded,
@@ -424,12 +459,14 @@ class GuideDetailScreen extends ConsumerWidget {
 class _BulletSectionCard extends StatelessWidget {
   const _BulletSectionCard({
     required this.icon,
+    this.svgIcon,
     required this.color,
     required this.title,
     required this.items,
   });
 
   final IconData icon;
+  final String? svgIcon;
   final Color color;
   final String title;
   final List<String> items;
@@ -443,7 +480,10 @@ class _BulletSectionCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 18, color: color),
+              if (svgIcon != null)
+                TechHubIcon(svgIcon!, size: 18, color: color)
+              else
+                Icon(icon, size: 18, color: color),
               const SizedBox(width: AppSpacing.xs),
               Text(
                 title,
@@ -496,8 +536,8 @@ class _GuideStepCard extends StatelessWidget {
                 ? colors.success
                 : theme.colorScheme.primary.withValues(alpha: 0.12),
             child: isCompleted
-                ? Icon(
-                    Icons.check_rounded,
+                ? TechHubIcon(
+                    AppIcons.success,
                     size: 18,
                     color: theme.colorScheme.onPrimary,
                   )
@@ -544,7 +584,7 @@ class _GuideStepCard extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.settings_outlined, size: 14),
+                          const TechHubIcon(AppIcons.settings, size: 14),
                           const SizedBox(width: AppSpacing.xxs),
                           Flexible(
                             child: Text(

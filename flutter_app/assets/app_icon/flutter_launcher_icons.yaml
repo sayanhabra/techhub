@@ -1,0 +1,9 @@
+# Optional: use instead of copying the res/ folders. Run: dart run flutter_launcher_icons -f assets/app_icon/flutter_launcher_icons.yaml
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: false
+  image_path: "assets/app_icon/flutter_launcher_icons_legacy_1024.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#F5F7FC"
+  adaptive_icon_foreground: "assets/app_icon/flutter_launcher_icons_foreground_1024.png"
+  adaptive_icon_monochrome: "assets/app_icon/flutter_launcher_icons_monochrome_1024.png"

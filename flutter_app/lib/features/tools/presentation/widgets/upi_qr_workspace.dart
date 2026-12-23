@@ -5,6 +5,7 @@ import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/tools/presentation/controllers/tool_execution_controllers.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/tool_common_widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
 
 /// Interactive UI for the offline `upi-qr-generator` tool.
 class UpiQrWorkspace extends ConsumerStatefulWidget {
@@ -83,6 +84,7 @@ class _UpiQrWorkspaceState extends ConsumerState<UpiQrWorkspace> {
                 label: l10n.upiIdLabel,
                 hintText: l10n.upiIdHint,
                 prefixIcon: Icons.alternate_email_rounded,
+                prefixSvgIcon: AppIcons.email,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
               ),
@@ -92,6 +94,7 @@ class _UpiQrWorkspaceState extends ConsumerState<UpiQrWorkspace> {
                 label: l10n.upiPayeeNameLabel,
                 hintText: l10n.upiPayeeNameHint,
                 prefixIcon: Icons.person_outline_rounded,
+                prefixSvgIcon: AppIcons.user,
                 textInputAction: TextInputAction.next,
               ),
               const SizedBox(height: AppSpacing.md),
@@ -110,6 +113,7 @@ class _UpiQrWorkspaceState extends ConsumerState<UpiQrWorkspace> {
                 controller: _noteController,
                 label: l10n.upiOptionalNoteLabel,
                 prefixIcon: Icons.note_outlined,
+                prefixSvgIcon: AppIcons.digitalNotes,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
               ),
@@ -117,6 +121,7 @@ class _UpiQrWorkspaceState extends ConsumerState<UpiQrWorkspace> {
               ToolActionButtons(
                 primaryLabel: l10n.generateQrAction,
                 primaryIcon: Icons.qr_code_2_rounded,
+                primarySvgIcon: AppIcons.upiQr,
                 isLoading: runState.isRunning,
                 onPrimaryPressed: runState.isRunning ? null : _submit,
                 onResetPressed: _reset,

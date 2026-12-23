@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Featured promotional banner card rendered on the TechHub+ Home dashboard.
 class TechHubFeaturedBanner extends StatelessWidget {
@@ -74,7 +76,11 @@ class TechHubFeaturedBanner extends StatelessWidget {
               foregroundColor: AppColors.primaryDark,
             ),
             onPressed: onAction,
-            icon: const Icon(Icons.explore_outlined, size: 18),
+            icon: const TechHubIcon(
+              AppIcons.explore,
+              size: 18,
+              color: AppColors.primaryDark,
+            ),
             label: Text(actionLabel),
           ),
         ],

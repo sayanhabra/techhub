@@ -6,6 +6,8 @@ import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/guides/domain/entities/guide_entity.dart';
 import 'package:techhub_app/features/guides/presentation/widgets/guide_visuals.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Summary card for a recovery/safety guide with bookmark action and metadata badges.
 class GuideCard extends StatelessWidget {
@@ -40,14 +42,23 @@ class GuideCard extends StatelessWidget {
             child: Container(
               width: 48,
               height: 48,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: accent.withValues(alpha: 0.14),
                 borderRadius: AppRadii.button,
               ),
-              child: Icon(
-                GuideVisuals.platformIcon(guide.platform),
-                color: accent,
-                size: 24,
+              child: Builder(
+                builder: (_) {
+                  final svg = GuideVisuals.platformSvgAsset(guide.platform);
+                  if (svg != null) {
+                    return TechHubIcon(svg, color: accent, size: 24);
+                  }
+                  return Icon(
+                    GuideVisuals.platformIcon(guide.platform),
+                    color: accent,
+                    size: 24,
+                  );
+                },
               ),
             ),
           ),
@@ -100,6 +111,7 @@ class GuideCard extends StatelessWidget {
                       _GuideBadge(
                         label: l10n.guideOfflineCopyBadge,
                         color: colors.success,
+                        svgIcon: AppIcons.offline,
                       ),
                   ],
                 ),
@@ -127,10 +139,11 @@ class GuideCard extends StatelessWidget {
 }
 
 class _GuideBadge extends StatelessWidget {
-  const _GuideBadge({required this.label, required this.color});
+  const _GuideBadge({required this.label, required this.color, this.svgIcon});
 
   final String label;
   final Color color;
+  final String? svgIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -143,11 +156,24 @@ class _GuideBadge extends StatelessWidget {
         color: color.withValues(alpha: 0.12),
         borderRadius: AppRadii.chip,
       ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (svgIcon != null) ...[
+            TechHubIcon(svgIcon!, size: 12, color: color),
+            const SizedBox(width: AppSpacing.xxs),
+          ],
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: color),
+            ),
+          ),
+        ],
       ),
     );
   }

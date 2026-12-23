@@ -6,6 +6,7 @@ import 'package:techhub_app/features/tools/domain/tool_input.dart';
 import 'package:techhub_app/features/tools/presentation/controllers/tool_execution_controllers.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/tool_common_widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
 
 /// Interactive UI for the offline `wifi-qr-generator` tool.
 class WifiQrWorkspace extends ConsumerStatefulWidget {
@@ -81,6 +82,7 @@ class _WifiQrWorkspaceState extends ConsumerState<WifiQrWorkspace> {
                 label: l10n.wifiSsidLabel,
                 hintText: l10n.wifiSsidHint,
                 prefixIcon: Icons.wifi_rounded,
+                prefixSvgIcon: AppIcons.wifiQr,
                 textInputAction: TextInputAction.next,
               ),
               const SizedBox(height: AppSpacing.md),
@@ -117,6 +119,7 @@ class _WifiQrWorkspaceState extends ConsumerState<WifiQrWorkspace> {
                   controller: _passwordController,
                   label: l10n.wifiPasswordLabel,
                   prefixIcon: Icons.lock_outline_rounded,
+                  prefixSvgIcon: AppIcons.lock,
                   obscureText: _obscurePassword,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _submit(),
@@ -145,6 +148,7 @@ class _WifiQrWorkspaceState extends ConsumerState<WifiQrWorkspace> {
               ToolActionButtons(
                 primaryLabel: l10n.generateQrAction,
                 primaryIcon: Icons.qr_code_2_rounded,
+                primarySvgIcon: AppIcons.wifiQr,
                 isLoading: runState.isRunning,
                 onPrimaryPressed: runState.isRunning ? null : _submit,
                 onResetPressed: _reset,

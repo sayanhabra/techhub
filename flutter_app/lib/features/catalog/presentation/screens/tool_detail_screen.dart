@@ -16,6 +16,8 @@ import 'package:techhub_app/features/tools/domain/tool_capability.dart';
 import 'package:techhub_app/features/tools/presentation/controllers/tools_providers.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/tool_workspace_dispatcher.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Tool detail & local execution route (`/tools/:slug`).
 ///
@@ -92,9 +94,11 @@ class ToolDetailScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
                 child: TechHubEmptyState(
                   icon: Icons.cloud_off_rounded,
+                  svgIcon: AppIcons.offline,
                   title: l10n.catalogLoadErrorTitle,
                   subtitle: message,
                   actionLabel: l10n.retry,
+                  actionSvgIcon: AppIcons.refresh,
                   onAction: () => ref.invalidate(toolDetailProvider(slug)),
                 ),
               ),
@@ -110,11 +114,13 @@ class ToolDetailScreen extends ConsumerWidget {
                     children: [
                       TechHubEmptyState(
                         icon: Icons.build_circle_outlined,
+                        illustration: AppIllustrations.featureProductivity,
                         title: l10n.toolNotFoundTitle,
                         subtitle: l10n.toolNotFoundSubtitle,
                       ),
                       TechHubPrimaryButton(
                         label: l10n.backToHome,
+                        svgIcon: AppIcons.home,
                         onPressed: () => context.go(AppRoutes.home),
                       ),
                     ],
@@ -150,14 +156,30 @@ class ToolDetailScreen extends ConsumerWidget {
                         child: Container(
                           width: 60,
                           height: 60,
+                          alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: accentColor.withValues(alpha: 0.14),
                             borderRadius: AppRadii.card,
                           ),
-                          child: Icon(
-                            CatalogVisualMapper.iconFromName(tool.iconName),
-                            size: 30,
-                            color: accentColor,
+                          child: Builder(
+                            builder: (_) {
+                              final svg = CatalogVisualMapper.svgAssetForTool(
+                                slug: tool.slug,
+                                iconName: tool.iconName,
+                              );
+                              if (svg != null) {
+                                return TechHubIcon(
+                                  svg,
+                                  size: 30,
+                                  color: accentColor,
+                                );
+                              }
+                              return Icon(
+                                CatalogVisualMapper.iconFromName(tool.iconName),
+                                size: 30,
+                                color: accentColor,
+                              );
+                            },
                           ),
                         ),
                       ),
@@ -180,17 +202,63 @@ class ToolDetailScreen extends ConsumerWidget {
                               runSpacing: AppSpacing.xxs,
                               children: [
                                 if (category != null)
-                                  Chip(label: Text(category.name)),
-                                Chip(label: Text(executionLabel)),
+                                  Chip(
+                                    avatar: () {
+                                      final catSvg =
+                                          CatalogVisualMapper.svgAssetForCategory(
+                                            slug: category.slug,
+                                            iconName: category.iconName,
+                                          );
+                                      return catSvg != null
+                                          ? TechHubIcon(
+                                              catSvg,
+                                              size: 16,
+                                              color: accentColor,
+                                            )
+                                          : null;
+                                    }(),
+                                    label: Text(category.name),
+                                  ),
+                                Chip(
+                                  avatar: TechHubIcon(
+                                    tool.isOfflineCapable
+                                        ? AppIcons.offline
+                                        : AppIcons.online,
+                                    size: 16,
+                                    color: tool.isOfflineCapable
+                                        ? colors.success
+                                        : colors.accent,
+                                  ),
+                                  label: Text(executionLabel),
+                                ),
                                 if (capability == ToolCapabilityKind.local ||
                                     capability == ToolCapabilityKind.hybrid)
                                   Chip(
+                                    avatar: TechHubIcon(
+                                      AppIcons.success,
+                                      size: 16,
+                                      color: colors.success,
+                                    ),
                                     label: Text(l10n.localExecutionReadyBadge),
                                   ),
                                 if (tool.isFeatured)
-                                  Chip(label: Text(l10n.featuredTagLabel)),
+                                  Chip(
+                                    avatar: TechHubIcon(
+                                      AppIcons.premiumFilled,
+                                      size: 16,
+                                      color: colors.accent,
+                                    ),
+                                    label: Text(l10n.featuredTagLabel),
+                                  ),
                                 if (tool.isPremium)
-                                  Chip(label: Text(l10n.premiumLabel)),
+                                  Chip(
+                                    avatar: TechHubIcon(
+                                      AppIcons.premium,
+                                      size: 16,
+                                      color: colors.accent,
+                                    ),
+                                    label: Text(l10n.premiumLabel),
+                                  ),
                               ],
                             ),
                           ],
@@ -230,6 +298,10 @@ class ToolDetailScreen extends ConsumerWidget {
                     backgroundColor: colors.surfaceVariant,
                     child: TechHubEmptyState(
                       icon: Icons.construction_rounded,
+                      svgIcon: AppIcons.information,
+                      illustration: CatalogVisualMapper.illustrationForCategory(
+                        category?.slug,
+                      ),
                       title: l10n.previewNoticeTitle,
                       subtitle: l10n.previewNoticeSubtitle,
                     ),

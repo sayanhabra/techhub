@@ -7,6 +7,8 @@ import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/auth/presentation/widgets/auth_form_helpers.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Protected authenticated account screen supporting logout and account deletion.
 class AccountScreen extends ConsumerWidget {
@@ -110,8 +112,8 @@ class AccountScreen extends ConsumerWidget {
                         CircleAvatar(
                           radius: 28,
                           backgroundColor: colors.surfaceVariant,
-                          child: Icon(
-                            Icons.verified_user_outlined,
+                          child: TechHubIcon(
+                            AppIcons.accountSecurity,
                             color: theme.colorScheme.primary,
                             size: 28,
                           ),
@@ -168,6 +170,7 @@ class AccountScreen extends ConsumerWidget {
               TechHubSecondaryButton(
                 label: l10n.logout,
                 icon: Icons.logout_rounded,
+                svgIcon: AppIcons.logout,
                 isExpanded: true,
                 onPressed: authState.isLoading
                     ? null
@@ -182,7 +185,11 @@ class AccountScreen extends ConsumerWidget {
                 onPressed: authState.isLoading
                     ? null
                     : () => _confirmDeleteAccount(context, ref),
-                icon: const Icon(Icons.delete_forever_outlined),
+                icon: TechHubIcon(
+                  AppIcons.deleteAccount,
+                  size: 20,
+                  color: theme.colorScheme.error,
+                ),
                 label: Text(l10n.deleteAccount),
               ),
             ] else

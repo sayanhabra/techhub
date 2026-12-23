@@ -12,6 +12,8 @@ import 'package:techhub_app/features/catalog/presentation/controllers/explore_ca
 import 'package:techhub_app/features/catalog/presentation/utils/catalog_visual_mapper.dart';
 import 'package:techhub_app/features/favorites/presentation/controllers/favorites_controller.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
+import 'package:techhub_app/techhub_icons/app_icons.dart';
+import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Explore screen connected to live FastAPI catalog categories and tools,
 /// supporting category filtering, debounced client-side search, and pull-to-refresh.
@@ -124,8 +126,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.info_outline_rounded,
+                    TechHubIcon(
+                      AppIcons.information,
                       size: 18,
                       color: theme.colorScheme.primary,
                     ),
@@ -164,6 +166,12 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 child: Row(
                   children: [
                     ChoiceChip(
+                      avatar: TechHubIcon(
+                        exploreState.selectedCategorySlug == null
+                            ? AppIcons.filterFilled
+                            : AppIcons.filter,
+                        size: 16,
+                      ),
                       label: Text(l10n.allCategories),
                       selected: exploreState.selectedCategorySlug == null,
                       onSelected: (_) => ref
@@ -172,12 +180,27 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                     ),
                     const SizedBox(width: AppSpacing.xs),
                     for (final cat in categories) ...[
-                      ChoiceChip(
-                        label: Text(cat.name),
-                        selected: exploreState.selectedCategorySlug == cat.slug,
-                        onSelected: (selected) => ref
-                            .read(exploreCatalogControllerProvider.notifier)
-                            .selectCategory(selected ? cat.slug : null),
+                      Builder(
+                        builder: (context) {
+                          final isSelected =
+                              exploreState.selectedCategorySlug == cat.slug;
+                          final chipSvg =
+                              CatalogVisualMapper.svgAssetForCategory(
+                                slug: cat.slug,
+                                iconName: cat.iconName,
+                                filled: isSelected,
+                              );
+                          return ChoiceChip(
+                            avatar: chipSvg != null
+                                ? TechHubIcon(chipSvg, size: 16)
+                                : null,
+                            label: Text(cat.name),
+                            selected: isSelected,
+                            onSelected: (selected) => ref
+                                .read(exploreCatalogControllerProvider.notifier)
+                                .selectCategory(selected ? cat.slug : null),
+                          );
+                        },
                       ),
                       const SizedBox(width: AppSpacing.xs),
                     ],
@@ -207,6 +230,15 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                       title: cat.name,
                       countLabel: l10n.toolsCount(count),
                       icon: CatalogVisualMapper.iconFromName(cat.iconName),
+                      svgIcon: CatalogVisualMapper.svgAssetForCategory(
+                        slug: cat.slug,
+                        iconName: cat.iconName,
+                      ),
+                      selectedSvgIcon: CatalogVisualMapper.svgAssetForCategory(
+                        slug: cat.slug,
+                        iconName: cat.iconName,
+                        filled: true,
+                      ),
                       accentColor: CatalogVisualMapper.parseAccentColor(
                         cat.accentHex,
                       ),
@@ -259,9 +291,11 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 TechHubCard(
                   child: TechHubEmptyState(
                     icon: Icons.cloud_off_rounded,
+                    svgIcon: AppIcons.offline,
                     title: l10n.catalogLoadErrorTitle,
                     subtitle: exploreState.error!.message,
                     actionLabel: l10n.retry,
+                    actionSvgIcon: AppIcons.refresh,
                     onAction: () => ref
                         .read(exploreCatalogControllerProvider.notifier)
                         .refresh(),
@@ -271,9 +305,14 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 TechHubCard(
                   child: TechHubEmptyState(
                     icon: Icons.search_off_rounded,
+                    svgIcon: AppIcons.search,
+                    illustration: CatalogVisualMapper.illustrationForCategory(
+                      exploreState.selectedCategorySlug,
+                    ),
                     title: l10n.noResultsTitle,
                     subtitle: l10n.emptySearchSubtitle,
                     actionLabel: l10n.clearFilters,
+                    actionSvgIcon: AppIcons.close,
                     onAction: () {
                       _searchController.clear();
                       ref
@@ -286,9 +325,11 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 TechHubCard(
                   child: TechHubEmptyState(
                     icon: Icons.apps_outage_rounded,
+                    illustration: AppIllustrations.featureProductivity,
                     title: l10n.noToolsAvailableTitle,
                     subtitle: l10n.noToolsAvailableSubtitle,
                     actionLabel: l10n.retry,
+                    actionSvgIcon: AppIcons.refresh,
                     onAction: () => ref
                         .read(exploreCatalogControllerProvider.notifier)
                         .refresh(),
@@ -332,6 +373,10 @@ class _ExploreToolCardItem extends ConsumerWidget {
       title: tool.name,
       subtitle: tool.shortDescription,
       icon: CatalogVisualMapper.iconFromName(tool.iconName),
+      svgIcon: CatalogVisualMapper.svgAssetForTool(
+        slug: tool.slug,
+        iconName: tool.iconName,
+      ),
       accentColor: accentColor,
       availabilityLabel: CatalogVisualMapper.executionModeLabel(
         tool.executionMode,

@@ -1,0 +1,12 @@
+# Run: dart run flutter_native_splash:create -f assets/splash/flutter_native_splash.yaml
+flutter_native_splash:
+  color: "#F5F7FC"
+  image: assets/splash/splash_mark_light.png
+  color_dark: "#101522"
+  image_dark: assets/splash/splash_mark_dark.png
+  android_12:
+    color: "#F5F7FC"
+    image: assets/splash/android12_splash_icon_light.png
+    color_dark: "#101522"
+    image_dark: assets/splash/android12_splash_icon_dark.png
+  fullscreen: false
