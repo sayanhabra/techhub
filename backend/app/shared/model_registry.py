@@ -3,6 +3,13 @@
 from app.modules.ai.models import AICreditBalance, AIUsageLog
 from app.modules.auth.models import RefreshToken, User
 from app.modules.catalog.models import Category, FeatureFlag, Tool
+from app.modules.daily_vibe.models import (
+    Quote,
+    QuoteCategory,
+    QuoteGenerationJob,
+    QuotePreference,
+    QuoteReport,
+)
 from app.modules.guides.models import GuideBookmark, GuideProgress, RecoveryGuide
 from app.modules.media.models import MediaCategory, MediaItem
 from app.modules.notifications.models import DeviceToken, NotificationLog, NotificationRead
@@ -24,6 +31,11 @@ __all__ = [
     "NotificationLog",
     "NotificationRead",
     "Offer",
+    "Quote",
+    "QuoteCategory",
+    "QuoteGenerationJob",
+    "QuotePreference",
+    "QuoteReport",
     "RecoveryGuide",
     "RefreshToken",
     "Tool",

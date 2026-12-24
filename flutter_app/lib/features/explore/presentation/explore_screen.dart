@@ -10,6 +10,7 @@ import 'package:techhub_app/features/catalog/domain/catalog_tool.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/explore_catalog_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/utils/catalog_visual_mapper.dart';
+import 'package:techhub_app/features/daily_vibe/presentation/widgets/daily_vibe_promo_card.dart';
 import 'package:techhub_app/features/favorites/presentation/controllers/favorites_controller.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 import 'package:techhub_app/techhub_icons/app_icons.dart';
@@ -117,6 +118,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               AppSpacing.xl,
             ),
             children: [
+              const DailyVibePromoCard(),
+              const SizedBox(height: AppSpacing.md),
               // Transparent notice: live catalog + client-side text search
               TechHubCard(
                 backgroundColor: colors.surfaceVariant,

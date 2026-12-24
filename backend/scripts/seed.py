@@ -9,6 +9,7 @@ from app.core.database import async_session_factory
 from app.core.security import hash_password
 from app.modules.auth.models import User
 from app.modules.catalog.models import Category, FeatureFlag, Tool
+from app.modules.daily_vibe.seed_data import seed_daily_vibe
 from app.modules.guides.seed_catalog import seed_multilingual_guides
 from app.modules.users.models import UserPreference
 
@@ -198,6 +199,7 @@ async def run_seed() -> None:
 
         default_flags = [
             ("ai_utilities_enabled", True, "Toggle optional AI Utilities module"),
+            ("daily_vibe_enabled", True, "Toggle DailyVibe quotes and status studio module"),
             ("offers_module_enabled", True, "Toggle Offers & Recharge module"),
             ("ads_enabled", False, "Enable non-intrusive ads via remote config"),
         ]
@@ -209,6 +211,7 @@ async def run_seed() -> None:
                 db.add(FeatureFlag(key=key, is_enabled=enabled, description=desc))
 
         await seed_multilingual_guides(db)
+        await seed_daily_vibe(db)
 
         admin_email = os.getenv("SEED_ADMIN_EMAIL")
         admin_password = os.getenv("SEED_ADMIN_PASSWORD")

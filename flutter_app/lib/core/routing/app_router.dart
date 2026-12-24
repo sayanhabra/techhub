@@ -10,6 +10,14 @@ import 'package:techhub_app/features/auth/presentation/screens/auth_gate_screen.
 import 'package:techhub_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:techhub_app/features/auth/presentation/screens/register_screen.dart';
 import 'package:techhub_app/features/catalog/presentation/screens/tool_detail_screen.dart';
+import 'package:techhub_app/features/daily_vibe/domain/entities/quote_entity.dart';
+import 'package:techhub_app/features/daily_vibe/presentation/screens/daily_vibe_ai_generator_screen.dart';
+import 'package:techhub_app/features/daily_vibe/presentation/screens/daily_vibe_favorites_screen.dart';
+import 'package:techhub_app/features/daily_vibe/presentation/screens/daily_vibe_home_screen.dart';
+import 'package:techhub_app/features/daily_vibe/presentation/screens/daily_vibe_quote_detail_screen.dart';
+import 'package:techhub_app/features/daily_vibe/presentation/screens/daily_vibe_settings_screen.dart';
+import 'package:techhub_app/features/daily_vibe/presentation/screens/daily_vibe_template_gallery_screen.dart';
+import 'package:techhub_app/features/daily_vibe/presentation/screens/quote_designer_screen.dart';
 import 'package:techhub_app/features/design_preview/design_system_preview_screen.dart';
 import 'package:techhub_app/features/explore/presentation/explore_screen.dart';
 import 'package:techhub_app/features/favorites/presentation/favorites_screen.dart';
@@ -227,6 +235,53 @@ GoRouter createAppRouter({
         name: 'qrHistory',
         parentNavigatorKey: rootKey,
         builder: (context, state) => const QrBarcodeHistoryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.dailyVibe,
+        name: 'dailyVibe',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const DailyVibeHomeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.dailyVibeFavorites,
+        name: 'dailyVibeFavorites',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const DailyVibeFavoritesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.dailyVibeDesigner,
+        name: 'dailyVibeDesigner',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => QuoteDesignerScreen(
+          initialQuote: state.extra is Quote ? state.extra as Quote : null,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.dailyVibeSettings,
+        name: 'dailyVibeSettings',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const DailyVibeSettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.dailyVibeAi,
+        name: 'dailyVibeAi',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const DailyVibeAiGeneratorScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.dailyVibeTemplates,
+        name: 'dailyVibeTemplates',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const DailyVibeTemplateGalleryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.dailyVibeQuoteDetailPattern,
+        name: 'dailyVibeQuoteDetail',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => DailyVibeQuoteDetailScreen(
+          quoteId: state.pathParameters['id'] ?? '',
+          initialQuote: state.extra is Quote ? state.extra as Quote : null,
+        ),
       ),
       GoRoute(
         path: AppRoutes.guides,

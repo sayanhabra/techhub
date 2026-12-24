@@ -28,12 +28,22 @@ abstract final class AppRoutes {
   // Deep-link utility & preview routes
   static const String toolDetailPattern = '/tools/:slug';
   static const String qrHistory = '/qr-history';
+  static const String dailyVibe = '/daily-vibe';
+  static const String dailyVibeFavorites = '/daily-vibe/favorites';
+  static const String dailyVibeDesigner = '/daily-vibe/designer';
+  static const String dailyVibeSettings = '/daily-vibe/settings';
+  static const String dailyVibeAi = '/daily-vibe/ai';
+  static const String dailyVibeTemplates = '/daily-vibe/templates';
+  static const String dailyVibeQuoteDetailPattern = '/daily-vibe/quotes/:id';
   static const String guides = '/guides';
   static const String guideCategoryPattern = '/guides/category/:platform';
   static const String guideDetailPattern = '/guides/:slug';
   static const String designSystem = '/design-system';
 
   static String toolDetailPath(String slug) => '/tools/$slug';
+
+  static String dailyVibeQuoteDetailPath(String id) =>
+      '/daily-vibe/quotes/$id';
 
   static String guideCategoryPath(String platform) =>
       '/guides/category/$platform';

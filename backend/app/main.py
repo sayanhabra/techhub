@@ -19,6 +19,7 @@ from app.modules.admin.router import router as admin_router
 from app.modules.ai.router import router as ai_router
 from app.modules.auth.router import router as auth_router
 from app.modules.catalog.router import router as catalog_router
+from app.modules.daily_vibe.router import router as daily_vibe_router
 from app.modules.guides.router import router as guides_router
 from app.modules.health.router import router as health_router
 from app.modules.media.router import router as media_router
@@ -108,6 +109,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api_v1.include_router(catalog_router)
     api_v1.include_router(sync_router)
     api_v1.include_router(guides_router)
+    api_v1.include_router(daily_vibe_router)
     api_v1.include_router(media_router)
     api_v1.include_router(offers_router)
     api_v1.include_router(notifications_router)

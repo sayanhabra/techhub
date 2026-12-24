@@ -61,6 +61,14 @@ abstract final class ApiEndpoints {
   static const String aiCaption = '/ai/caption';
   static const String aiEmailWriter = '/ai/email-writer';
 
+  // DailyVibe (/api/v1/daily-vibe)
+  static const String dailyVibeFeed = '/daily-vibe/feed';
+  static const String dailyVibeRandom = '/daily-vibe/random';
+  static const String dailyVibeCategories = '/daily-vibe/categories';
+  static const String dailyVibeQuoteById = '/daily-vibe/quotes/{id}';
+  static const String dailyVibeGenerate = '/daily-vibe/generate';
+  static const String dailyVibeQuoteReport = '/daily-vibe/quotes/{id}/report';
+
   /// Endpoints that must never trigger access-token refresh or attach Bearer auth.
   static const Set<String> refreshExcludedPaths = {login, register, refresh};
 
