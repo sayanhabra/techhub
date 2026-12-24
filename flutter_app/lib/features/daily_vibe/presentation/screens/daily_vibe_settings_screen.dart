@@ -73,7 +73,9 @@ class DailyVibeSettingsScreen extends ConsumerWidget {
     final prefs = ref.watch(dailyVibePreferencesProvider);
     final prefsCtrl = ref.read(dailyVibePreferencesProvider.notifier);
     final notifState = ref.watch(dailyVibeNotificationControllerProvider);
-    final notifCtrl = ref.read(dailyVibeNotificationControllerProvider.notifier);
+    final notifCtrl = ref.read(
+      dailyVibeNotificationControllerProvider.notifier,
+    );
     final lang = prefs.selectedLanguage;
 
     return Scaffold(
@@ -135,7 +137,9 @@ class DailyVibeSettingsScreen extends ConsumerWidget {
                       ),
                     ),
                     Chip(
-                      label: Text(_statusLabel(notifState.permissionStatus, lang)),
+                      label: Text(
+                        _statusLabel(notifState.permissionStatus, lang),
+                      ),
                       visualDensity: VisualDensity.compact,
                     ),
                   ],

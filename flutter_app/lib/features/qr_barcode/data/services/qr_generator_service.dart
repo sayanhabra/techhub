@@ -46,9 +46,7 @@ class DefaultQrGeneratorService implements QrGeneratorService {
       final bgR = (argb >> 16) & 0xFF;
       final bgG = (argb >> 8) & 0xFF;
       final bgB = argb & 0xFF;
-      return Isolate.run(
-        () => _convertPngToJpeg(pngBytes, bgR, bgG, bgB, 95),
-      );
+      return Isolate.run(() => _convertPngToJpeg(pngBytes, bgR, bgG, bgB, 95));
     }
 
     return renderToPngBytes(payload: payload, customization: customization);

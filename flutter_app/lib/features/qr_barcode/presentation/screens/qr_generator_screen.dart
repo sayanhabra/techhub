@@ -105,10 +105,7 @@ class _QrGeneratorScreenState extends ConsumerState<QrGeneratorScreen> {
         'subject': _val('subject'),
         'body': _val('message'),
       },
-      QrContentType.sms => {
-        'phone': _val('phone'),
-        'message': _val('message'),
-      },
+      QrContentType.sms => {'phone': _val('phone'), 'message': _val('message')},
       QrContentType.geoLocation => {
         'latitude': _val('latitude'),
         'longitude': _val('longitude'),
@@ -315,10 +312,7 @@ class _QrGeneratorScreenState extends ConsumerState<QrGeneratorScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                strings.selectTypeLabel,
-                style: theme.textTheme.titleMedium,
-              ),
+              Text(strings.selectTypeLabel, style: theme.textTheme.titleMedium),
               const SizedBox(height: AppSpacing.sm),
               Wrap(
                 spacing: AppSpacing.xs,
@@ -458,10 +452,7 @@ class _QrGeneratorScreenState extends ConsumerState<QrGeneratorScreen> {
                   ),
                 ),
                 const SizedBox(height: 2),
-                SelectableText(
-                  activePayload,
-                  style: theme.textTheme.bodySmall,
-                ),
+                SelectableText(activePayload, style: theme.textTheme.bodySmall),
                 if (state.selectedType == QrContentType.upiPayment) ...[
                   const SizedBox(height: AppSpacing.sm),
                   QrNoticeBanner(
@@ -503,7 +494,9 @@ class _QrGeneratorScreenState extends ConsumerState<QrGeneratorScreen> {
         ),
         const SizedBox(height: AppSpacing.md),
         QrCustomizationPanel(strings: strings),
-        SizedBox(height: MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg),
+        SizedBox(
+          height: MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg,
+        ),
       ],
     );
   }

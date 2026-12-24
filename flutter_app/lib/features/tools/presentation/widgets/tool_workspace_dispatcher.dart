@@ -67,30 +67,20 @@ abstract final class ToolWorkspaceDispatcher {
       ImageCompressExecutor.toolSlug => ImageCompressorScreen(
         toolName: tool.name,
       ),
-      ImageResizerExecutor.toolSlug => ImageResizerScreen(
-        toolName: tool.name,
-      ),
+      ImageResizerExecutor.toolSlug => ImageResizerScreen(toolName: tool.name),
       ImageConverterExecutor.toolSlug => ImageConverterScreen(
         toolName: tool.name,
       ),
-      ImageCropExecutor.toolSlug => ImageCropScreen(
-        toolName: tool.name,
-      ),
+      ImageCropExecutor.toolSlug => ImageCropScreen(toolName: tool.name),
       BackgroundRemoverExecutor.toolSlug => BackgroundRemoverScreen(
         toolName: tool.name,
       ),
-      ImageEditorExecutor.toolSlug => ImageEditorScreen(
-        toolName: tool.name,
-      ),
+      ImageEditorExecutor.toolSlug => ImageEditorScreen(toolName: tool.name),
       PassportPhotoExecutor.toolSlug => PassportPhotoScreen(
         toolName: tool.name,
       ),
-      QrGeneratorExecutor.toolSlug => QrGeneratorScreen(
-        toolName: tool.name,
-      ),
-      QrScannerExecutor.toolSlug => QrScannerScreen(
-        toolName: tool.name,
-      ),
+      QrGeneratorExecutor.toolSlug => QrGeneratorScreen(toolName: tool.name),
+      QrScannerExecutor.toolSlug => QrScannerScreen(toolName: tool.name),
       BarcodeGeneratorExecutor.toolSlug => BarcodeGeneratorScreen(
         toolName: tool.name,
       ),

@@ -135,8 +135,9 @@ class QrCustomizationEntity {
   }
 
   /// Effective solid reference background used for contrast estimation.
-  Color get contrastReferenceBackground =>
-      effectiveTransparentBackground ? const Color(0xFFFFFFFF) : backgroundColor;
+  Color get contrastReferenceBackground => effectiveTransparentBackground
+      ? const Color(0xFFFFFFFF)
+      : backgroundColor;
 
   double get moduleContrastRatio =>
       computeContrastRatio(foregroundColor, contrastReferenceBackground);
@@ -228,11 +229,8 @@ class QrCustomizationEntity {
       backgroundColor: bg != null ? Color(bg) : const Color(0xFFFFFFFF),
       eyeColor: eye != null ? Color(eye) : null,
       logoPath: json['logo_path'] as String?,
-      logoSizeRatio:
-          ((json['logo_size_ratio'] as num?)?.toDouble() ?? 0.20).clamp(
-            minLogoSizeRatio,
-            maxLogoSizeRatio,
-          ),
+      logoSizeRatio: ((json['logo_size_ratio'] as num?)?.toDouble() ?? 0.20)
+          .clamp(minLogoSizeRatio, maxLogoSizeRatio),
       logoBackgroundPadding: json['logo_background_padding'] as bool? ?? true,
       errorCorrectionLevel: QrErrorCorrectionOption.fromName(
         json['error_correction'] as String?,

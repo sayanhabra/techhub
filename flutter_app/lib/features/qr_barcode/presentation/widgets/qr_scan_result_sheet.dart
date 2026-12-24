@@ -49,9 +49,7 @@ class _QrScanResultSheetState extends ConsumerState<QrScanResultSheet> {
           backgroundColor: isError ? theme.colorScheme.error : null,
           content: Text(
             message,
-            style: isError
-                ? TextStyle(color: theme.colorScheme.onError)
-                : null,
+            style: isError ? TextStyle(color: theme.colorScheme.onError) : null,
           ),
         ),
       );
@@ -144,9 +142,7 @@ class _QrScanResultSheetState extends ConsumerState<QrScanResultSheet> {
                       : s.typeLabel(parsed.contentType),
                 ),
               ),
-              Chip(
-                label: Text(widget.result.detectedFormat),
-              ),
+              Chip(label: Text(widget.result.detectedFormat)),
             ],
           ),
           if (widget.allResults.length > 1) ...[
@@ -336,17 +332,18 @@ class _QrScanResultSheetState extends ConsumerState<QrScanResultSheet> {
                 ),
               if (parsed.mapUri != null)
                 OutlinedButton.icon(
-                  onPressed: () => _launch(
-                    parsed.mapUri!,
-                    fallback: parsed.webUri,
-                  ),
+                  onPressed: () =>
+                      _launch(parsed.mapUri!, fallback: parsed.webUri),
                   icon: const Icon(Icons.map_outlined, size: 18),
                   label: Text(s.openMapAction),
                 ),
               if (parsed.upiUri != null)
                 FilledButton.tonalIcon(
                   onPressed: () => _confirmAndLaunchUpi(parsed.upiUri!),
-                  icon: const Icon(Icons.account_balance_wallet_outlined, size: 18),
+                  icon: const Icon(
+                    Icons.account_balance_wallet_outlined,
+                    size: 18,
+                  ),
                   label: Text(s.openUpiAction),
                 ),
             ],

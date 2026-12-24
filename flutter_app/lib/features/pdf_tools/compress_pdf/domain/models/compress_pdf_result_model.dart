@@ -16,6 +16,9 @@ class CompressPdfResultModel {
     required this.transparentImagesSkipped,
     required this.preset,
     required this.durationMs,
+    this.targetSizeBytes,
+    this.targetAchieved = false,
+    this.targetNotAchievedMessage,
   });
 
   final String outputFilePath;
@@ -29,6 +32,9 @@ class CompressPdfResultModel {
   final int transparentImagesSkipped;
   final CompressionPreset preset;
   final int durationMs;
+  final int? targetSizeBytes;
+  final bool targetAchieved;
+  final String? targetNotAchievedMessage;
 
   int get savingsBytes => originalSizeBytes - compressedSizeBytes;
 
@@ -55,6 +61,9 @@ class CompressPdfResultModel {
       transparentImagesSkipped: transparentImagesSkipped,
       preset: preset,
       durationMs: durationMs ?? this.durationMs,
+      targetSizeBytes: targetSizeBytes,
+      targetAchieved: targetAchieved,
+      targetNotAchievedMessage: targetNotAchievedMessage,
     );
   }
 }

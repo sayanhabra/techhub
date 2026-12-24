@@ -32,10 +32,9 @@ import 'package:techhub_app/features/image_tools/presentation/utils/image_filena
 /// - Rejects animated GIFs/WebPs explicitly rather than silently flattening frames.
 class ImageConverterService {
   const ImageConverterService({
-    required ImageProcessingService processingService,
-    required ImageFileService fileService,
-  }) : _processingService = processingService,
-       _fileService = fileService;
+    required this._processingService,
+    required this._fileService,
+  });
 
   static const String toolSlug = 'image-converter';
   static const String outputSubDirectory = 'converted';

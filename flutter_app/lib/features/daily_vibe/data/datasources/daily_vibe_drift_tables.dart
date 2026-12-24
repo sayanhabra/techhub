@@ -39,10 +39,7 @@ class DailyVibeFavorites extends Table {
   Set<Column<Object>> get primaryKey => {quoteId};
 }
 
-@TableIndex(
-  name: 'idx_dv_recent_viewed_at',
-  columns: {#viewedAt},
-)
+@TableIndex(name: 'idx_dv_recent_viewed_at', columns: {#viewedAt})
 class DailyVibeRecentQuotes extends Table {
   TextColumn get quoteId => text()();
   TextColumn get quoteJson => text()();
@@ -64,13 +61,15 @@ class DailyVibeDesignDrafts extends Table {
 
 class DailyVibePreferencesTable extends Table {
   TextColumn get scopeKey => text().withDefault(const Constant('local'))();
-  TextColumn get preferredLanguage => text().withDefault(const Constant('en'))();
+  TextColumn get preferredLanguage =>
+      text().withDefault(const Constant('en'))();
   TextColumn get selectedCategoriesJson =>
       text().withDefault(const Constant('[]'))();
   BoolColumn get dailyNotificationEnabled =>
       boolean().withDefault(const Constant(false))();
   IntColumn get notificationHour => integer().withDefault(const Constant(8))();
-  IntColumn get notificationMinute => integer().withDefault(const Constant(0))();
+  IntColumn get notificationMinute =>
+      integer().withDefault(const Constant(0))();
   DateTimeColumn get updatedAt => dateTime()();
 
   @override

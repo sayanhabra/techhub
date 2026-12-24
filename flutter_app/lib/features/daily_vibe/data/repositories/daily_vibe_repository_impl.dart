@@ -8,11 +8,7 @@ import 'package:techhub_app/features/daily_vibe/domain/repositories/daily_vibe_r
 
 /// Offline-first repository implementation for DailyVibe.
 class DailyVibeRepositoryImpl implements DailyVibeRepository {
-  const DailyVibeRepositoryImpl({
-    required DailyVibeRemoteDatasource remote,
-    required DailyVibeLocalDatasource local,
-  }) : _remote = remote,
-       _local = local;
+  const DailyVibeRepositoryImpl({required this._remote, required this._local});
 
   final DailyVibeRemoteDatasource _remote;
   final DailyVibeLocalDatasource _local;
@@ -120,9 +116,7 @@ class DailyVibeRepositoryImpl implements DailyVibeRepository {
   }
 
   @override
-  Future<QuoteGenerationResult> requestAiQuote(
-    QuoteGenerationRequest request,
-  ) {
+  Future<QuoteGenerationResult> requestAiQuote(QuoteGenerationRequest request) {
     return _remote.generateQuote(request);
   }
 

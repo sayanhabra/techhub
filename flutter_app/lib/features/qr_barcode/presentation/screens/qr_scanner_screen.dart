@@ -305,17 +305,17 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen>
           const SizedBox(height: AppSpacing.sm),
           Text(
             s.permissionDeniedTitle,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: onDark,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(color: onDark),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             s.permissionDeniedBody,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: onDarkMuted,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: onDarkMuted),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -346,17 +346,17 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen>
           const SizedBox(height: AppSpacing.sm),
           Text(
             s.cameraUnavailableTitle,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: onDark,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(color: onDark),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             s.cameraUnavailableBody,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: onDarkMuted,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: onDarkMuted),
             textAlign: TextAlign.center,
           ),
         ],
@@ -369,9 +369,9 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen>
           const SizedBox(height: AppSpacing.sm),
           Text(
             s.scanHint,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: onDarkMuted,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: onDarkMuted),
             textAlign: TextAlign.center,
           ),
         ],

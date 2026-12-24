@@ -29,10 +29,9 @@ import 'package:techhub_app/features/image_tools/resizer/domain/models/image_res
 /// Always bakes EXIF orientation BEFORE calculating final dimensions.
 class ImageResizerService {
   const ImageResizerService({
-    required ImageProcessingService processingService,
-    required ImageFileService fileService,
-  }) : _processingService = processingService,
-       _fileService = fileService;
+    required this._processingService,
+    required this._fileService,
+  });
 
   static const String toolSlug = 'image-resizer';
   static const String outputSubDirectory = 'resized';

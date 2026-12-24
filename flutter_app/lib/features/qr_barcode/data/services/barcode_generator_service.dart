@@ -121,8 +121,7 @@ class DefaultBarcodeGeneratorService implements BarcodeGeneratorService {
     BarcodeRenderOptions? options,
   }) async {
     final opts =
-        options ??
-        BarcodeRenderOptions(widthPx: widthPx, heightPx: heightPx);
+        options ?? BarcodeRenderOptions(widthPx: widthPx, heightPx: heightPx);
     try {
       final symbology = mapFormat(content.format);
       final totalW = opts.widthPx.toDouble();
@@ -166,19 +165,23 @@ class DefaultBarcodeGeneratorService implements BarcodeGeneratorService {
             bc.BarcodeTextAlign.right => TextAlign.right,
             bc.BarcodeTextAlign.center => TextAlign.center,
           };
-          final painter = TextPainter(
-            text: TextSpan(
-              text: elem.text,
-              style: TextStyle(
-                color: opts.foregroundColor,
-                fontSize: (elem.height * 0.85).clamp(10.0, 34.0),
-                fontFamily: 'monospace',
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            textAlign: align,
-            textDirection: TextDirection.ltr,
-          )..layout(minWidth: elem.width, maxWidth: elem.width.clamp(1.0, innerW));
+          final painter =
+              TextPainter(
+                text: TextSpan(
+                  text: elem.text,
+                  style: TextStyle(
+                    color: opts.foregroundColor,
+                    fontSize: (elem.height * 0.85).clamp(10.0, 34.0),
+                    fontFamily: 'monospace',
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                textAlign: align,
+                textDirection: TextDirection.ltr,
+              )..layout(
+                minWidth: elem.width,
+                maxWidth: elem.width.clamp(1.0, innerW),
+              );
           painter.paint(canvas, Offset(elem.left, elem.top));
           painter.dispose();
         }

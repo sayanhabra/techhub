@@ -109,7 +109,10 @@ abstract final class QrSmartPayloadParser {
   }
 
   static ParsedScanPayload _parsePhone(String raw) {
-    final cleaned = raw.replaceFirst(RegExp(r'^tel:', caseSensitive: false), '');
+    final cleaned = raw.replaceFirst(
+      RegExp(r'^tel:', caseSensitive: false),
+      '',
+    );
     final normalized = cleaned.trim();
     final telUri = normalized.isNotEmpty
         ? Uri(scheme: 'tel', path: normalized)
@@ -126,7 +129,9 @@ abstract final class QrSmartPayloadParser {
 
   static ParsedScanPayload _parseEmail(String raw) {
     final uri = Uri.tryParse(raw);
-    final email = uri?.path ?? raw.replaceFirst(RegExp(r'^mailto:', caseSensitive: false), '');
+    final email =
+        uri?.path ??
+        raw.replaceFirst(RegExp(r'^mailto:', caseSensitive: false), '');
     final subject = uri?.queryParameters['subject'] ?? '';
     final body = uri?.queryParameters['body'] ?? '';
     final mailUri = (uri != null && uri.scheme.toLowerCase() == 'mailto')
@@ -258,9 +263,7 @@ abstract final class QrSmartPayloadParser {
 
     final normalizedWeb = website.isEmpty
         ? null
-        : Uri.tryParse(
-            website.contains('://') ? website : 'https://$website',
-          );
+        : Uri.tryParse(website.contains('://') ? website : 'https://$website');
 
     return ParsedScanPayload(
       contentType: QrContentType.vCard,
@@ -304,7 +307,10 @@ abstract final class QrSmartPayloadParser {
   }
 
   static ParsedScanPayload _parseGeo(String raw) {
-    final stripped = raw.replaceFirst(RegExp(r'^geo:', caseSensitive: false), '');
+    final stripped = raw.replaceFirst(
+      RegExp(r'^geo:', caseSensitive: false),
+      '',
+    );
     final parts = stripped.split('?');
     final coords = parts.first.split(',');
     final lat = coords.isNotEmpty ? coords[0].trim() : '';

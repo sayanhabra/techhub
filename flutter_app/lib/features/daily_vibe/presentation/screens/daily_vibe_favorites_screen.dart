@@ -29,10 +29,7 @@ class _DailyVibeFavoritesScreenState
   }
 
   void _openQuote(Quote quote) {
-    context.push(
-      AppRoutes.dailyVibeQuoteDetailPath(quote.id),
-      extra: quote,
-    );
+    context.push(AppRoutes.dailyVibeQuoteDetailPath(quote.id), extra: quote);
   }
 
   @override
@@ -213,9 +210,7 @@ class _DailyVibeFavoritesScreenState
                                     ),
                                     subtitle: Text(h.quote.categoryName),
                                     trailing: IconButton(
-                                      icon: const Icon(
-                                        Icons.close_rounded,
-                                      ),
+                                      icon: const Icon(Icons.close_rounded),
                                       onPressed: () => ref
                                           .read(
                                             dailyVibeHistoryProvider.notifier,

@@ -6,7 +6,10 @@ import 'package:techhub_app/features/daily_vibe/domain/entities/quote_design_ent
 
 /// Shared color & font helpers for the DailyVibe Quote Canvas.
 abstract final class QuoteCanvasStyleHelper {
-  static Color parseHex(String hex, {Color fallback = const Color(0xFF0F172A)}) {
+  static Color parseHex(
+    String hex, {
+    Color fallback = const Color(0xFF0F172A),
+  }) {
     final cleaned = hex.trim().replaceAll('#', '');
     if (cleaned.length == 6) {
       final value = int.tryParse('FF$cleaned', radix: 16);
@@ -116,7 +119,10 @@ class QuoteCanvasWidget extends StatelessWidget {
           final w = constraints.maxWidth;
           final h = constraints.maxHeight;
           // Scale font cleanly relative to a 320px logical reference width.
-          final scaledFontSize = (design.fontSize * (w / 320)).clamp(10.0, 96.0);
+          final scaledFontSize = (design.fontSize * (w / 320)).clamp(
+            10.0,
+            96.0,
+          );
 
           final hasPhoto =
               design.backgroundMode == QuoteBackgroundMode.gallery &&
@@ -250,7 +256,8 @@ class QuoteCanvasWidget extends StatelessWidget {
                               hasShadow: design.hasTextShadow,
                             ),
                           ),
-                          if (design.showAuthor && design.hasVerifiedAuthor) ...[
+                          if (design.showAuthor &&
+                              design.hasVerifiedAuthor) ...[
                             SizedBox(height: scaledFontSize * 0.65),
                             Text(
                               '— ${design.authorName!.trim()}',

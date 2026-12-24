@@ -143,13 +143,9 @@ final dailyVibeNotificationPreferencesProvider =
 // Categories, Quote Feed, and Daily Quote
 // ---------------------------------------------------------------------------
 
-final dailyVibeCategoriesProvider = FutureProvider<List<QuoteCategory>>((
-  ref,
-) {
+final dailyVibeCategoriesProvider = FutureProvider<List<QuoteCategory>>((ref) {
   final lang = ref.watch(dailyVibeSelectedLanguageProvider);
-  return ref
-      .watch(dailyVibeRepositoryProvider)
-      .fetchCategories(language: lang);
+  return ref.watch(dailyVibeRepositoryProvider).fetchCategories(language: lang);
 });
 
 final dailyVibeFeedProvider = FutureProvider<QuoteFeedPage>((ref) {
@@ -432,7 +428,9 @@ class DailyVibeDesignerController extends Notifier<DailyVibeDesignerState> {
   }
 
   Future<void> _loadDrafts() async {
-    final drafts = await ref.read(dailyVibeRepositoryProvider).getDesignDrafts();
+    final drafts = await ref
+        .read(dailyVibeRepositoryProvider)
+        .getDesignDrafts();
     if (ref.mounted) {
       state = state.copyWith(savedDrafts: drafts);
     }

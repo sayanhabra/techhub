@@ -95,10 +95,7 @@ class BarcodeGeneratorController extends Notifier<BarcodeGeneratorState> {
 
   void selectFormat(BarcodeFormatType format) {
     if (state.format == format) return;
-    state = BarcodeGeneratorState(
-      format: format,
-      options: state.options,
-    );
+    state = BarcodeGeneratorState(format: format, options: state.options);
   }
 
   Future<void> updateInput(String value) async {
@@ -333,10 +330,7 @@ class BarcodeGeneratorController extends Notifier<BarcodeGeneratorState> {
   }
 
   void reset() {
-    state = BarcodeGeneratorState(
-      format: state.format,
-      options: state.options,
-    );
+    state = BarcodeGeneratorState(format: state.format, options: state.options);
   }
 }
 

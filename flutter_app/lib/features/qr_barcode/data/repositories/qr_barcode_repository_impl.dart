@@ -19,16 +19,12 @@ import 'package:techhub_app/features/tools/data/image_export_service.dart';
 /// Concrete implementation of [QrBarcodeRepository] coordinating all shared services.
 class QrBarcodeRepositoryImpl implements QrBarcodeRepository {
   const QrBarcodeRepositoryImpl({
-    required QrContentEncoderService encoderService,
-    required BarcodeValidatorService barcodeValidator,
-    required QrGeneratorService qrGenerator,
-    required QrExportService exportService,
-    required QrScanHistoryDatasource scanHistoryDatasource,
-  }) : _encoderService = encoderService,
-       _barcodeValidator = barcodeValidator,
-       _qrGenerator = qrGenerator,
-       _exportService = exportService,
-       _scanHistoryDatasource = scanHistoryDatasource;
+    required this._encoderService,
+    required this._barcodeValidator,
+    required this._qrGenerator,
+    required this._exportService,
+    required this._scanHistoryDatasource,
+  });
 
   final QrContentEncoderService _encoderService;
   final BarcodeValidatorService _barcodeValidator;

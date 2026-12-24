@@ -23,8 +23,7 @@ import 'package:techhub_app/features/image_tools/presentation/utils/image_filena
 /// - Prevents overlapping or out-of-bounds photos on printable sheets.
 /// - Stores outputs safely inside `<appDocs>/techhub_image_outputs/passport_photo/`.
 class PassportPhotoService {
-  const PassportPhotoService({required ImageFileService fileService})
-    : _fileService = fileService;
+  const PassportPhotoService({required this._fileService});
 
   static const String toolSlug = 'passport-photo';
   static const String outputSubDirectory = 'passport_photo';

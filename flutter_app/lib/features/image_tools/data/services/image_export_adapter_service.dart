@@ -62,10 +62,9 @@ typedef ShareMultiFilesFn =
 /// for gallery saving and single-file sharing, plus validated multi-file sharing.
 class ImageExportAdapterService {
   ImageExportAdapterService({
-    required ImageExportService existingExportService,
+    required this._existingExportService,
     ShareMultiFilesFn? shareMultiFiles,
-  }) : _existingExportService = existingExportService,
-       _shareMultiFiles = shareMultiFiles ?? _defaultShareMultiFiles;
+  }) : _shareMultiFiles = shareMultiFiles ?? _defaultShareMultiFiles;
 
   final ImageExportService _existingExportService;
   final ShareMultiFilesFn _shareMultiFiles;

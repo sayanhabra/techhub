@@ -109,7 +109,9 @@ class QrPreviewCanvas extends StatelessWidget {
                           color: useTransparent
                               ? const Color(0xFFFFFFFF)
                               : customization.backgroundColor,
-                          borderRadius: BorderRadius.circular(logoPad * 0.8 + 4),
+                          borderRadius: BorderRadius.circular(
+                            logoPad * 0.8 + 4,
+                          ),
                         )
                       : null,
                   child: ClipRRect(
@@ -183,10 +185,8 @@ class QrCustomizationPanel extends ConsumerWidget {
   }) async {
     final chosen = await showDialog<Color>(
       context: context,
-      builder: (_) => _QrColorPickerDialog(
-        initialColor: initialColor,
-        strings: strings,
-      ),
+      builder: (_) =>
+          _QrColorPickerDialog(initialColor: initialColor, strings: strings),
     );
     if (chosen != null) {
       onPicked(chosen);
@@ -200,7 +200,9 @@ class QrCustomizationPanel extends ConsumerWidget {
         allowedExtensions: const ['png', 'jpg', 'jpeg', 'webp'],
       );
       if (picked != null) {
-        ref.read(qrGeneratorControllerProvider.notifier).setLogoPath(picked.path);
+        ref
+            .read(qrGeneratorControllerProvider.notifier)
+            .setLogoPath(picked.path);
       }
     } catch (error) {
       if (!context.mounted) return;
@@ -760,9 +762,7 @@ class _ColorSelectorRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Text(label, style: theme.textTheme.bodyMedium),
-            ),
+            Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),
             Text(
               _hex(color),
               style: theme.textTheme.labelSmall?.copyWith(
@@ -989,9 +989,9 @@ class _ChannelSlider extends StatelessWidget {
           width: 18,
           child: Text(
             label,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
           ),
         ),
         Expanded(

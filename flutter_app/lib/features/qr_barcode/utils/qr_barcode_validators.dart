@@ -6,11 +6,15 @@ abstract final class QrBarcodeValidators {
   static final RegExp _phoneRegex = RegExp(r'^\+?[0-9\s\-().]{5,25}$');
   static final RegExp _digitsOnlyRegex = RegExp(r'^[0-9]+$');
   static final RegExp _code39Regex = RegExp(r'^[0-9A-Z\-. $/+%]+$');
-  static final RegExp _codabarRegex = RegExp(r'^[A-Da-d]?[0-9\-$:/.+]+[A-Da-d]?$');
+  static final RegExp _codabarRegex = RegExp(
+    r'^[A-Da-d]?[0-9\-$:/.+]+[A-Da-d]?$',
+  );
 
   static bool isValidEmail(String raw) {
     final trimmed = raw.trim();
-    return trimmed.isNotEmpty && trimmed.length <= 254 && _emailRegex.hasMatch(trimmed);
+    return trimmed.isNotEmpty &&
+        trimmed.length <= 254 &&
+        _emailRegex.hasMatch(trimmed);
   }
 
   static bool isValidPhone(String raw) {

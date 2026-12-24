@@ -24,8 +24,7 @@ import 'package:techhub_app/features/image_tools/presentation/utils/image_filena
 /// 9. Encode final output (PNG/WebP for alpha; JPEG requires opaque background)
 /// 10. Save uniquely to `<appDocs>/techhub_image_outputs/background_removed/`
 class BackgroundCompositorService {
-  const BackgroundCompositorService({required ImageFileService fileService})
-    : _fileService = fileService;
+  const BackgroundCompositorService({required this._fileService});
 
   static const String outputSubDirectory = 'background_removed';
 

@@ -8,10 +8,9 @@ import 'package:techhub_app/features/tools/data/image_export_service.dart';
 /// save and share generated QR/barcode PNG and JPEG images with safe temp cleanup.
 class QrExportService {
   QrExportService({
-    required ImageExportService imageExportService,
+    required this._imageExportService,
     Future<Directory> Function()? tempDirectoryProvider,
-  }) : _imageExportService = imageExportService,
-       _tempDirectoryProvider = tempDirectoryProvider ?? getTemporaryDirectory;
+  }) : _tempDirectoryProvider = tempDirectoryProvider ?? getTemporaryDirectory;
 
   final ImageExportService _imageExportService;
   final Future<Directory> Function() _tempDirectoryProvider;

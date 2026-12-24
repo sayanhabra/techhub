@@ -28,9 +28,7 @@ abstract interface class DailyVibeRepository {
 
   Future<Quote?> fetchQuoteById(String quoteId, {QuoteLanguage? language});
 
-  Future<QuoteGenerationResult> requestAiQuote(
-    QuoteGenerationRequest request,
-  );
+  Future<QuoteGenerationResult> requestAiQuote(QuoteGenerationRequest request);
 
   Future<QuoteReport> reportQuote(QuoteReport report);
 

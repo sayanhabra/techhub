@@ -51,20 +51,20 @@ class QrScannerStrings {
     bn: 'অ্যাপ সেটিংস খুলুন',
     hi: 'ऐप सेटिंग्स खोलें',
   );
-  String get retryAction => _pick(en: 'Retry', bn: 'আবার চেষ্টা করুন', hi: 'पुनः प्रयास');
+  String get retryAction =>
+      _pick(en: 'Retry', bn: 'আবার চেষ্টা করুন', hi: 'पुनः प्रयास');
   String get pickFromGalleryAction => _pick(
     en: 'Scan from Gallery',
     bn: 'গ্যালারি থেকে স্ক্যান',
     hi: 'गैलरी से स्कैन करें',
   );
-  String get flashTooltip => _pick(en: 'Flashlight', bn: 'ফ্ল্যাশলাইট', hi: 'फ़्लैशलाइट');
-  String get switchCameraTooltip => _pick(
-    en: 'Switch Camera',
-    bn: 'ক্যামেরা বদলান',
-    hi: 'कैमरा बदलें',
-  );
+  String get flashTooltip =>
+      _pick(en: 'Flashlight', bn: 'ফ্ল্যাশলাইট', hi: 'फ़्लैशलाइट');
+  String get switchCameraTooltip =>
+      _pick(en: 'Switch Camera', bn: 'ক্যামেরা বদলান', hi: 'कैमरा बदलें');
   String get pauseAction => _pick(en: 'Pause', bn: 'থামান', hi: 'रोकें');
-  String get resumeAction => _pick(en: 'Resume', bn: 'চালু করুন', hi: 'फिर शुरू करें');
+  String get resumeAction =>
+      _pick(en: 'Resume', bn: 'চালু করুন', hi: 'फिर शुरू करें');
   String get analyzingGallery => _pick(
     en: 'Checking selected image for QR codes…',
     bn: 'নির্বাচিত ছবিতে QR কোড খোঁজা হচ্ছে…',
@@ -92,14 +92,23 @@ class QrScannerStrings {
   );
 
   // Result Sheet
-  String get scanResultTitle => _pick(en: 'Scan Result', bn: 'স্ক্যান ফলাফল', hi: 'स्कैन परिणाम');
+  String get scanResultTitle =>
+      _pick(en: 'Scan Result', bn: 'স্ক্যান ফলাফল', hi: 'स्कैन परिणाम');
   String get multipleResultsLabel => _pick(
     en: 'Multiple codes detected — choose one:',
     bn: 'একাধিক কোড পাওয়া গেছে — একটি বেছে নিন:',
     hi: 'कई कोड मिले — एक चुनें:',
   );
-  String get rawContentLabel => _pick(en: 'Raw Scanned Data', bn: 'মূল স্ক্যান ডেটা', hi: 'मूल स्कैन डेटा');
-  String get parsedDetailsLabel => _pick(en: 'Detected Details', bn: 'শনাক্ত করা তথ্য', hi: 'पहचाना गया विवरण');
+  String get rawContentLabel => _pick(
+    en: 'Raw Scanned Data',
+    bn: 'মূল স্ক্যান ডেটা',
+    hi: 'मूल स्कैन डेटा',
+  );
+  String get parsedDetailsLabel => _pick(
+    en: 'Detected Details',
+    bn: 'শনাক্ত করা তথ্য',
+    hi: 'पहचाना गया विवरण',
+  );
   String get linkWarning => _pick(
     en: 'Verify this link before opening. Do not visit unfamiliar or suspicious websites.',
     bn: 'খোলার আগে এই লিংকটি যাচাই করুন। অপরিচিত বা সন্দেহজনক ওয়েবসাইটে যাবেন না।',
@@ -127,18 +136,25 @@ class QrScannerStrings {
   );
   String get copyAction => _pick(en: 'Copy', bn: 'কপি', hi: 'कॉपी');
   String get shareAction => _pick(en: 'Share', bn: 'শেয়ার', hi: 'शेयर');
-  String get openUrlAction => _pick(en: 'Open Link', bn: 'লিংক খুলুন', hi: 'लिंक खोलें');
-  String get dialAction => _pick(en: 'Dial Number', bn: 'কল করুন', hi: 'कॉल करें');
-  String get emailAction => _pick(en: 'Send Email', bn: 'ইমেইল পাঠান', hi: 'ईमेल भेजें');
-  String get smsAction => _pick(en: 'Send SMS', bn: 'SMS পাঠান', hi: 'SMS भेजें');
-  String get openMapAction => _pick(en: 'Open Map', bn: 'ম্যাপ খুলুন', hi: 'मैप खोलें');
-  String get openUpiAction => _pick(en: 'Open UPI App', bn: 'UPI অ্যাপ খুলুন', hi: 'UPI ऐप खोलें');
+  String get openUrlAction =>
+      _pick(en: 'Open Link', bn: 'লিংক খুলুন', hi: 'लिंक खोलें');
+  String get dialAction =>
+      _pick(en: 'Dial Number', bn: 'কল করুন', hi: 'कॉल करें');
+  String get emailAction =>
+      _pick(en: 'Send Email', bn: 'ইমেইল পাঠান', hi: 'ईमेल भेजें');
+  String get smsAction =>
+      _pick(en: 'Send SMS', bn: 'SMS পাঠান', hi: 'SMS भेजें');
+  String get openMapAction =>
+      _pick(en: 'Open Map', bn: 'ম্যাপ খুলুন', hi: 'मैप खोलें');
+  String get openUpiAction =>
+      _pick(en: 'Open UPI App', bn: 'UPI অ্যাপ খুলুন', hi: 'UPI ऐप खोलें');
   String get contactCopyNote => _pick(
     en: 'Direct Contacts import requires a native contacts plugin. Use Copy or Share to save details.',
     bn: 'সরাসরি কন্টাক্টসে যুক্ত করতে নেটিভ প্লাগইন প্রয়োজন। তথ্য সংরক্ষণ করতে কপি বা শেয়ার ব্যবহার করুন।',
     hi: 'सीधे कॉन्टैक्ट्स में जोड़ने के लिए नेटिव प्लगइन आवश्यक है। सहेजने के लिए कॉपी या शेयर का उपयोग करें।',
   );
-  String get continueAction => _pick(en: 'Continue', bn: 'চালিয়ে যান', hi: 'आगे बढ़ें');
+  String get continueAction =>
+      _pick(en: 'Continue', bn: 'চালিয়ে যান', hi: 'आगे बढ़ें');
   String get cancelAction => _pick(en: 'Cancel', bn: 'বাতিল', hi: 'रद्द करें');
   String get actionUnavailable => _pick(
     en: 'No app on this device can handle this action.',
@@ -162,17 +178,45 @@ class QrScannerStrings {
   );
   String get barcodeLabel => _pick(en: 'Barcode', bn: 'বারকোড', hi: 'बारकोड');
   String typeLabel(QrContentType type) => switch (type) {
-    QrContentType.plainText => _pick(en: 'Plain Text', bn: 'টেক্সট', hi: 'टेक्स्ट'),
-    QrContentType.websiteUrl => _pick(en: 'Website URL', bn: 'ওয়েবসাইট', hi: 'वेबसाइट'),
+    QrContentType.plainText => _pick(
+      en: 'Plain Text',
+      bn: 'টেক্সট',
+      hi: 'टेक्स्ट',
+    ),
+    QrContentType.websiteUrl => _pick(
+      en: 'Website URL',
+      bn: 'ওয়েবসাইট',
+      hi: 'वेबसाइट',
+    ),
     QrContentType.wifi => _pick(en: 'Wi-Fi', bn: 'Wi-Fi', hi: 'Wi-Fi'),
     QrContentType.vCard => _pick(en: 'Contact', bn: 'কন্টাক্ট', hi: 'संपर्क'),
     QrContentType.phone => _pick(en: 'Phone', bn: 'ফোন', hi: 'फ़ोन'),
     QrContentType.email => _pick(en: 'Email', bn: 'ইমেইল', hi: 'ईमेल'),
     QrContentType.sms => _pick(en: 'SMS', bn: 'SMS', hi: 'SMS'),
-    QrContentType.geoLocation => _pick(en: 'Location', bn: 'লোকেশন', hi: 'स्थान'),
-    QrContentType.calendarEvent => _pick(en: 'Calendar Event', bn: 'ইভেন্ট', hi: 'इवेंट'),
-    QrContentType.upiPayment => _pick(en: 'UPI Payment', bn: 'UPI পেমেন্ট', hi: 'UPI भुगतान'),
-    QrContentType.businessInfo => _pick(en: 'Business', bn: 'ব্যবসা', hi: 'व्यवसाय'),
-    QrContentType.socialProfile => _pick(en: 'Social Profile', bn: 'সোশ্যাল প্রোফাইল', hi: 'सोशल प्रोफ़ाइल'),
+    QrContentType.geoLocation => _pick(
+      en: 'Location',
+      bn: 'লোকেশন',
+      hi: 'स्थान',
+    ),
+    QrContentType.calendarEvent => _pick(
+      en: 'Calendar Event',
+      bn: 'ইভেন্ট',
+      hi: 'इवेंट',
+    ),
+    QrContentType.upiPayment => _pick(
+      en: 'UPI Payment',
+      bn: 'UPI পেমেন্ট',
+      hi: 'UPI भुगतान',
+    ),
+    QrContentType.businessInfo => _pick(
+      en: 'Business',
+      bn: 'ব্যবসা',
+      hi: 'व्यवसाय',
+    ),
+    QrContentType.socialProfile => _pick(
+      en: 'Social Profile',
+      bn: 'সোশ্যাল প্রোফাইল',
+      hi: 'सोशल प्रोफ़ाइल',
+    ),
   };
 }

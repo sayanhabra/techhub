@@ -93,10 +93,7 @@ class _DailyVibeAiGeneratorScreenState
         .read(dailyVibeAnalyticsServiceProvider)
         .record(
           DailyVibeAnalyticsEvent.aiGenerationRequested,
-          safeAttributes: {
-            'lang': _language.code,
-            'length': _quoteLength,
-          },
+          safeAttributes: {'lang': _language.code, 'length': _quoteLength},
         );
     await ref.read(dailyVibeGenerationProvider.notifier).generate(req);
     final res = ref.read(dailyVibeGenerationProvider).lastResult;
@@ -155,7 +152,9 @@ class _DailyVibeAiGeneratorScreenState
                     onPressed: () => context.push(
                       '${AppRoutes.login}?redirect=${AppRoutes.dailyVibeAi}',
                     ),
-                    child: Text(_pick(en: 'Sign In', bn: 'সাইন ইন', hi: 'साइन इन')),
+                    child: Text(
+                      _pick(en: 'Sign In', bn: 'সাইন ইন', hi: 'साइन इन'),
+                    ),
                   ),
                 ],
               ),
@@ -273,7 +272,10 @@ class _DailyVibeAiGeneratorScreenState
                     children: [
                       for (final entry in [
                         ('short', _pick(en: 'Short', bn: 'ছোট', hi: 'छोटा')),
-                        ('medium', _pick(en: 'Medium', bn: 'মাঝারি', hi: 'मध्यम')),
+                        (
+                          'medium',
+                          _pick(en: 'Medium', bn: 'মাঝারি', hi: 'मध्यम'),
+                        ),
                         ('long', _pick(en: 'Long', bn: 'বড়', hi: 'लंबा')),
                       ])
                         ChoiceChip(
@@ -398,7 +400,9 @@ class _DailyVibeAiGeneratorScreenState
                             ShareParams(text: generatedQuote.text),
                           ),
                           icon: const Icon(Icons.share_rounded, size: 18),
-                          label: Text(_pick(en: 'Share', bn: 'শেয়ার', hi: 'शेयर')),
+                          label: Text(
+                            _pick(en: 'Share', bn: 'শেয়ার', hi: 'शेयर'),
+                          ),
                         ),
                       ],
                     ),

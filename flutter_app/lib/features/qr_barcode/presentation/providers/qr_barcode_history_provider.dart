@@ -110,7 +110,9 @@ class QrBarcodeHistoryController extends Notifier<QrBarcodeHistoryState> {
 
   Future<void> load() async {
     try {
-      final items = await ref.read(qrBarcodeHistoryDatasourceProvider).readAll();
+      final items = await ref
+          .read(qrBarcodeHistoryDatasourceProvider)
+          .readAll();
       if (!ref.mounted) return;
       state = state.copyWith(items: items, isLoading: false, clearError: true);
     } catch (error) {

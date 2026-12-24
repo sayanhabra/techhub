@@ -44,8 +44,7 @@ abstract final class AppRoutes {
 
   static String toolDetailPath(String slug) => '/tools/$slug';
 
-  static String dailyVibeQuoteDetailPath(String id) =>
-      '/daily-vibe/quotes/$id';
+  static String dailyVibeQuoteDetailPath(String id) => '/daily-vibe/quotes/$id';
 
   static String guideCategoryPath(String platform) =>
       '/guides/category/$platform';

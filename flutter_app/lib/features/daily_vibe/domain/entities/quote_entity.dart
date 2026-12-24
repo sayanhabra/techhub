@@ -107,7 +107,8 @@ class Quote {
     if (authorName != null) 'author_name': authorName,
     'source_type': sourceType.apiValue,
     'publication_status': publicationStatus.apiValue,
-    if (publishedAt != null) 'published_at': publishedAt!.toUtc().toIso8601String(),
+    if (publishedAt != null)
+      'published_at': publishedAt!.toUtc().toIso8601String(),
     'created_at': createdAt.toUtc().toIso8601String(),
   };
 

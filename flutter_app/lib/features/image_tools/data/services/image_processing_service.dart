@@ -52,10 +52,9 @@ class _ActiveImageOperation {
 
 class DefaultImageProcessingService implements ImageProcessingService {
   DefaultImageProcessingService({
-    required ImageValidationService validationService,
-    required ImageFileService fileService,
-  }) : _validationService = validationService,
-       _fileService = fileService;
+    required this._validationService,
+    required this._fileService,
+  });
 
   final ImageValidationService _validationService;
   final ImageFileService _fileService;
