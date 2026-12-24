@@ -6,7 +6,6 @@ import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/image_tools/crop/domain/models/image_crop_config.dart';
 import 'package:techhub_app/features/image_tools/crop/presentation/widgets/interactive_crop_canvas.dart';
-import 'package:techhub_app/features/image_tools/domain/enums/image_format.dart';
 import 'package:techhub_app/features/image_tools/passport_photo/domain/models/passport_photo_config.dart';
 import 'package:techhub_app/features/image_tools/passport_photo/domain/models/passport_photo_preset.dart';
 import 'package:techhub_app/features/image_tools/passport_photo/domain/models/passport_photo_state.dart';
@@ -77,8 +76,6 @@ class _PassportPhotoScreenState extends ConsumerState<PassportPhotoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = context.techHubColors;
     final state = ref.watch(passportPhotoControllerProvider);
     final controller = ref.read(passportPhotoControllerProvider.notifier);
 
@@ -114,7 +111,8 @@ class _PassportPhotoScreenState extends ConsumerState<PassportPhotoScreen> {
                   child: ChoiceChip(
                     label: Text('${step.index + 1}. ${step.title}'),
                     selected: state.step == step,
-                    onSelected: state.hasImage || step == PassportStep.selectPhoto
+                    onSelected:
+                        state.hasImage || step == PassportStep.selectPhoto
                         ? (_) => controller.goToStep(step)
                         : null,
                   ),
@@ -206,21 +204,26 @@ class _PassportPhotoScreenState extends ConsumerState<PassportPhotoScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  for (final preset in PassportPhotoPreset.values) ...[
-                    RadioListTile<PassportPhotoPreset>(
-                      contentPadding: EdgeInsets.zero,
-                      value: preset,
-                      groupValue: state.config.preset,
-                      title: Text(preset.label),
-                      subtitle: Text(preset.subtitle),
-                      onChanged: (v) {
-                        if (v == null) return;
-                        controller.selectPreset(v);
-                        _customWController.text = v.width.toString();
-                        _customHController.text = v.height.toString();
-                      },
+                  RadioGroup<PassportPhotoPreset>(
+                    groupValue: state.config.preset,
+                    onChanged: (v) {
+                      if (v == null) return;
+                      controller.selectPreset(v);
+                      _customWController.text = v.width.toString();
+                      _customHController.text = v.height.toString();
+                    },
+                    child: Column(
+                      children: [
+                        for (final preset in PassportPhotoPreset.values)
+                          RadioListTile<PassportPhotoPreset>(
+                            contentPadding: EdgeInsets.zero,
+                            value: preset,
+                            title: Text(preset.label),
+                            subtitle: Text(preset.subtitle),
+                          ),
+                      ],
                     ),
-                  ],
+                  ),
                   if (state.config.preset.isCustom) ...[
                     const SizedBox(height: AppSpacing.sm),
                     Row(
@@ -228,7 +231,8 @@ class _PassportPhotoScreenState extends ConsumerState<PassportPhotoScreen> {
                         Expanded(
                           child: TechHubTextField(
                             controller: _customWController,
-                            label: 'Width (${state.config.effectiveUnit.shortLabel})',
+                            label:
+                                'Width (${state.config.effectiveUnit.shortLabel})',
                             keyboardType: const TextInputType.numberWithOptions(
                               decimal: true,
                             ),
@@ -238,7 +242,8 @@ class _PassportPhotoScreenState extends ConsumerState<PassportPhotoScreen> {
                         Expanded(
                           child: TechHubTextField(
                             controller: _customHController,
-                            label: 'Height (${state.config.effectiveUnit.shortLabel})',
+                            label:
+                                'Height (${state.config.effectiveUnit.shortLabel})',
                             keyboardType: const TextInputType.numberWithOptions(
                               decimal: true,
                             ),
@@ -303,7 +308,10 @@ class _PassportPhotoScreenState extends ConsumerState<PassportPhotoScreen> {
               spacing: AppSpacing.xs,
               children: [
                 ActionChip(
-                  avatar: const Icon(Icons.center_focus_strong_rounded, size: 18),
+                  avatar: const Icon(
+                    Icons.center_focus_strong_rounded,
+                    size: 18,
+                  ),
                   label: const Text('Center portrait'),
                   onPressed: controller.centerPortrait,
                 ),
@@ -417,7 +425,10 @@ class _PassportPhotoScreenState extends ConsumerState<PassportPhotoScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('DPI & export format', style: theme.textTheme.titleMedium),
+                  Text(
+                    'DPI & export format',
+                    style: theme.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: AppSpacing.xs),
                   Wrap(
                     spacing: AppSpacing.xs,
@@ -666,7 +677,10 @@ class _PassportPhotoScreenState extends ConsumerState<PassportPhotoScreen> {
                   ),
                   Slider.adaptive(
                     value: state.config.sheetConfig.requestedCopies
-                        .clamp(1, layout.maxCapacity > 0 ? layout.maxCapacity : 1)
+                        .clamp(
+                          1,
+                          layout.maxCapacity > 0 ? layout.maxCapacity : 1,
+                        )
                         .toDouble(),
                     min: 1,
                     max: (layout.maxCapacity > 0 ? layout.maxCapacity : 1)
@@ -739,7 +753,9 @@ class _PassportPhotoScreenState extends ConsumerState<PassportPhotoScreen> {
           children: [
             ImagePreviewCard(
               filePath: outFile.filePath,
-              badgeText: state.sheetResult != null ? 'Printable sheet' : 'Single photo',
+              badgeText: state.sheetResult != null
+                  ? 'Printable sheet'
+                  : 'Single photo',
               caption:
                   '${outFile.fileName} • ${ImageFileSizeFormatter.formatBytes(activeResult!.outputSizeBytes ?? 0)}',
               height: 260,

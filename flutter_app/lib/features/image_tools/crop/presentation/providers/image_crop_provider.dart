@@ -222,9 +222,7 @@ class ImageCropController extends Notifier<ImageCropState> {
   }
 
   void setStripMetadata(bool strip) {
-    state = state.copyWith(
-      config: state.config.copyWith(stripMetadata: strip),
-    );
+    state = state.copyWith(config: state.config.copyWith(stripMetadata: strip));
   }
 
   void resetTransformations() {
@@ -258,11 +256,7 @@ class ImageCropController extends Notifier<ImageCropState> {
 
     final result = await ref
         .read(imageCropServiceProvider)
-        .applyTransformations(
-          file: file,
-          config: state.config,
-          token: token,
-        );
+        .applyTransformations(file: file, config: state.config, token: token);
 
     _activeToken = null;
     if (!ref.mounted) return;
@@ -307,8 +301,7 @@ class ImageCropController extends Notifier<ImageCropState> {
         .recordSuccess(
           slug: ImageCropService.toolSlug,
           toolName: toolName,
-          summary:
-              '${state.config.rotationDegreesCw}° • $outDims • $outFormat',
+          summary: '${state.config.rotationDegreesCw}° • $outDims • $outFormat',
           durationMs: result.duration.inMilliseconds,
         );
   }

@@ -54,7 +54,8 @@ class ImageFormatSelector extends StatelessWidget {
               ),
           ],
         ),
-        if (showTransparencyWarning && !selectedFormat.supportsTransparency) ...[
+        if (showTransparencyWarning &&
+            !selectedFormat.supportsTransparency) ...[
           const SizedBox(height: AppSpacing.xs),
           Text(
             '${selectedFormat.label} does not support transparency. Transparent pixels will be flattened.',

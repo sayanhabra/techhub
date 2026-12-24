@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/foundation.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_file_model.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_processing_result.dart';
@@ -19,10 +17,7 @@ enum ImageEditorStatus {
 
 @immutable
 class ImageEditSnapshot {
-  const ImageEditSnapshot({
-    required this.action,
-    required this.config,
-  });
+  const ImageEditSnapshot({required this.action, required this.config});
 
   final ImageEditAction action;
   final ImageEditConfig config;

@@ -24,13 +24,15 @@ enum CropAspectRatioPreset {
   }) {
     return switch (this) {
       free => null,
-      original => (originalRatio != null && originalRatio > 0) ? originalRatio : null,
-      custom => (customWidth != null &&
-              customHeight != null &&
-              customWidth > 0 &&
-              customHeight > 0)
-          ? customWidth / customHeight
-          : null,
+      original =>
+        (originalRatio != null && originalRatio > 0) ? originalRatio : null,
+      custom =>
+        (customWidth != null &&
+                customHeight != null &&
+                customWidth > 0 &&
+                customHeight > 0)
+            ? customWidth / customHeight
+            : null,
       _ => fixedRatio,
     };
   }

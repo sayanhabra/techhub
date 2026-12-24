@@ -417,8 +417,7 @@ class ImageProcessingState {
 
   bool get isBusy => status.isBusy;
   bool get canCancel => status.canCancel;
-  List<ImageProcessingResult> get results =>
-      batchResult?.results ?? const [];
+  List<ImageProcessingResult> get results => batchResult?.results ?? const [];
 
   ImageProcessingState copyWith({
     ImageProcessingStatus? status,
@@ -446,14 +445,16 @@ class ImageProcessingState {
 /// Manages active image processing lifecycle, progress updates, results, and cancellation.
 class ImageProcessingController extends Notifier<ImageProcessingState> {
   StreamSubscription<ImageProcessingProgress>? _progressSub;
+  late final ImageToolsRepository _repository;
+  String? _activeOperationId;
 
   @override
   ImageProcessingState build() {
+    _repository = ref.read(imageToolsRepositoryProvider);
     ref.onDispose(() {
       _progressSub?.cancel();
-      final activeId = state.activeOperationId;
-      if (activeId != null) {
-        ref.read(imageToolsRepositoryProvider).cancelOperation(activeId);
+      if (_activeOperationId != null) {
+        _repository.cancelOperation(_activeOperationId!);
       }
     });
     return const ImageProcessingState();
@@ -475,6 +476,7 @@ class ImageProcessingController extends Notifier<ImageProcessingState> {
       processor: processor,
       validationConfig: validationConfig,
     );
+    _activeOperationId = handle.operationId;
 
     state = ImageProcessingState(
       status: ImageProcessingStatus.processing,
@@ -511,9 +513,9 @@ class ImageProcessingController extends Notifier<ImageProcessingState> {
       batchResult: batchResult,
       errorMessage: batchResult.isTotalFailure
           ? (batchResult.wasCancelled
-              ? 'Operation cancelled.'
-              : (batchResult.failedResults.firstOrNull?.errorMessage ??
-                  'Unable to process images.'))
+                ? 'Operation cancelled.'
+                : (batchResult.failedResults.firstOrNull?.errorMessage ??
+                      'Unable to process images.'))
           : null,
     );
 
@@ -601,7 +603,11 @@ class ImageToolsExportController extends Notifier<ImageToolsExportState> {
     required String suggestedFileName,
   }) async {
     if (state.isSaving) return null;
-    state = state.copyWith(isSaving: true, clearMessage: true, clearError: true);
+    state = state.copyWith(
+      isSaving: true,
+      clearMessage: true,
+      clearError: true,
+    );
     final outcome = await ref
         .read(imageExportAdapterServiceProvider)
         .saveToGallery(
@@ -621,7 +627,11 @@ class ImageToolsExportController extends Notifier<ImageToolsExportState> {
     List<({String filePath, String suggestedFileName})> items,
   ) async {
     if (state.isSaving) return null;
-    state = state.copyWith(isSaving: true, clearMessage: true, clearError: true);
+    state = state.copyWith(
+      isSaving: true,
+      clearMessage: true,
+      clearError: true,
+    );
     final outcome = await ref
         .read(imageExportAdapterServiceProvider)
         .saveMultipleToGallery(items);

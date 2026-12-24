@@ -7,7 +7,6 @@ import 'package:techhub_app/features/image_tools/compressor/domain/models/image_
 import 'package:techhub_app/features/image_tools/data/services/image_file_service.dart';
 import 'package:techhub_app/features/image_tools/data/services/image_processing_service.dart';
 import 'package:techhub_app/features/image_tools/domain/enums/image_error_code.dart';
-import 'package:techhub_app/features/image_tools/domain/enums/image_format.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_dimensions_model.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_file_model.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_metadata_model.dart';
@@ -92,9 +91,10 @@ class ImageCompressorService {
         )
         .toList(growable: false);
 
-    final effectiveValidation = (validationConfig ??
-            const ImageValidationConfig())
-        .copyWith(allowAnimated: false);
+    final effectiveValidation =
+        (validationConfig ?? const ImageValidationConfig()).copyWith(
+          allowAnimated: false,
+        );
 
     return _processingService.startBatchOperation(
       files: files,

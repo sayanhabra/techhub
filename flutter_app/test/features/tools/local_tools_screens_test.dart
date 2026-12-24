@@ -23,6 +23,10 @@ import 'package:techhub_app/features/tools/data/image_export_service.dart';
 import 'package:techhub_app/features/tools/presentation/controllers/tool_execution_controllers.dart';
 import 'package:techhub_app/features/tools/presentation/controllers/tools_providers.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/image_compress_workspace.dart';
+import 'package:techhub_app/features/image_tools/compressor/presentation/providers/image_compressor_provider.dart';
+import 'package:techhub_app/features/image_tools/compressor/presentation/screens/image_compressor_screen.dart';
+import 'package:techhub_app/features/image_tools/data/datasources/image_local_datasource.dart';
+import 'package:techhub_app/features/image_tools/presentation/providers/image_tools_providers.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
 import '../../core/network/auth_interceptor_test.dart';
@@ -478,8 +482,12 @@ void main() {
             imageCompressExecutorProvider.overrideWithValue(
               ImageCompressExecutor(tempDirectoryProvider: () async => outDir),
             ),
-            imageFilePickerProvider.overrideWithValue(
-              () async => (path: srcFile.path, name: 'photo.png'),
+            imageLocalDatasourceProvider.overrideWithValue(
+              _StubImageLocalDatasource(
+                path: srcFile.path,
+                name: 'photo.png',
+                tempDirectory: outDir,
+              ),
             ),
           ],
         );
@@ -492,42 +500,42 @@ void main() {
         );
         await _tapVisible(tester, find.text('Image Compressor').first);
 
-        await _tapVisible(tester, find.text('Choose Image'));
+        await _tapVisible(tester, find.text('Pick image'));
         expect(find.text('photo.png'), findsOneWidget);
 
-        await tester.ensureVisible(find.text('Compress Image'));
+        await tester.ensureVisible(find.text('Compress image'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Compress Image'));
+        await tester.tap(find.text('Compress image'));
         await tester.pump();
-        final element = tester.element(find.byType(ImageCompressWorkspace));
+        final element = tester.element(find.byType(ImageCompressorScreen));
         final container = ProviderScope.containerOf(element);
         for (var i = 0; i < 60; i++) {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 50)),
           );
           await tester.pump();
-          if (!container.read(imageCompressControllerProvider).isRunning) {
+          if (!container.read(imageCompressorControllerProvider).isBusy) {
             break;
           }
         }
         expect(
-          container.read(imageCompressControllerProvider).isRunning,
+          container.read(imageCompressorControllerProvider).isBusy,
           isFalse,
-          reason: 'ImageCompressController stayed isRunning=true',
+          reason: 'ImageCompressorController stayed busy',
         );
         await tester.pumpAndSettle();
 
         expect(find.text('160 × 120 (PNG)'), findsOneWidget);
-        expect(find.text('Compressed Preview'), findsOneWidget);
+        expect(find.text('Compressed'), findsOneWidget);
         expect(find.byType(Image), findsOneWidget);
         expect(find.text('Original Size'), findsOneWidget);
         expect(find.text('Compressed Size'), findsOneWidget);
-        expect(find.text('Save to Device'), findsOneWidget);
-        expect(find.text('Share Image'), findsOneWidget);
-        expect(find.text('Compress Another Image'), findsOneWidget);
+        expect(find.text('Save to gallery'), findsOneWidget);
+        expect(find.text('Share'), findsOneWidget);
+        expect(find.text('Compress another image'), findsOneWidget);
         expect(find.byIcon(Icons.copy_rounded), findsNothing);
 
-        await _tapVisible(tester, find.text('Compress Another Image'));
+        await _tapVisible(tester, find.text('Compress another image'));
         expect(find.text('Original Size'), findsNothing);
         expect(offlineHttpAttempts, 0);
       },
@@ -582,8 +590,12 @@ void main() {
             imageCompressExecutorProvider.overrideWithValue(
               ImageCompressExecutor(tempDirectoryProvider: () async => outDir),
             ),
-            imageFilePickerProvider.overrideWithValue(
-              () async => (path: srcFile.path, name: 'camera.jpg'),
+            imageLocalDatasourceProvider.overrideWithValue(
+              _StubImageLocalDatasource(
+                path: srcFile.path,
+                name: 'camera.jpg',
+                tempDirectory: outDir,
+              ),
             ),
             imageExportServiceProvider.overrideWithValue(stubService),
           ],
@@ -595,41 +607,42 @@ void main() {
           scrollable: find.byType(Scrollable).first,
         );
         await _tapVisible(tester, find.text('Image Compressor').first);
-        await _tapVisible(tester, find.text('Choose Image'));
+        await _tapVisible(tester, find.text('Pick image'));
 
-        await tester.ensureVisible(find.text('Compress Image'));
+        await tester.ensureVisible(find.text('Compress image'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Compress Image'));
+        await tester.tap(find.text('Compress image'));
         await tester.pump();
-        final element = tester.element(find.byType(ImageCompressWorkspace));
+        final element = tester.element(find.byType(ImageCompressorScreen));
         final container = ProviderScope.containerOf(element);
         for (var i = 0; i < 60; i++) {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 50)),
           );
           await tester.pump();
-          if (!container.read(imageCompressControllerProvider).isRunning) {
+          if (!container.read(imageCompressorControllerProvider).isBusy) {
             break;
           }
         }
         await tester.pumpAndSettle();
 
         final compressedOutput = container
-            .read(imageCompressControllerProvider)
-            .output!;
-        expect(compressedOutput.outputFilePath, isNot(equals(srcFile.path)));
-        expect(compressedOutput.outputFileName, endsWith('.jpg'));
+            .read(imageCompressorControllerProvider)
+            .singleResult!
+            .outputFile!;
+        expect(compressedOutput.filePath, isNot(equals(srcFile.path)));
+        expect(compressedOutput.fileName, endsWith('.jpg'));
 
         // Start a pending save and tap again to prove duplicate save prevention.
         pendingSave = Completer<ImageSaveResult>();
-        await tester.ensureVisible(find.text('Save to Device'));
+        await tester.ensureVisible(find.text('Save to gallery'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Save to Device'));
+        await tester.tap(find.text('Save to gallery'));
         await tester.pump();
 
         expect(find.text('Saving...'), findsOneWidget);
         expect(savedPaths, hasLength(1));
-        expect(savedPaths.single, compressedOutput.outputFilePath);
+        expect(savedPaths.single, compressedOutput.filePath);
 
         // Second tap while saving is ignored (button disabled + controller guard).
         await tester.tap(find.text('Saving...'), warnIfMissed: false);
@@ -637,7 +650,7 @@ void main() {
         expect(savedPaths, hasLength(1));
 
         pendingSave.complete(
-          ImageSaveSuccess(savedFileName: compressedOutput.outputFileName),
+          ImageSaveSuccess(savedFileName: compressedOutput.fileName),
         );
         pendingSave = null;
         await tester.pumpAndSettle();
@@ -650,7 +663,7 @@ void main() {
         nextSaveResult = const ImageSaveFailure(
           type: ImageSaveErrorType.permissionDenied,
         );
-        await _tapVisible(tester, find.text('Save to Device'));
+        await _tapVisible(tester, find.text('Save to gallery'));
         expect(
           find.text(
             'Storage permission is required to save images on this device.',
@@ -660,8 +673,8 @@ void main() {
 
         // Test share compressed image & cancellation feedback.
         nextShareResult = const ImageShareCancelled();
-        await _tapVisible(tester, find.text('Share Image'));
-        expect(sharedPaths, [compressedOutput.outputFilePath]);
+        await _tapVisible(tester, find.text('Share'));
+        expect(sharedPaths, [compressedOutput.filePath]);
         expect(find.text('Sharing cancelled.'), findsOneWidget);
       },
     );
@@ -738,6 +751,38 @@ void main() {
       },
     );
   });
+}
+
+class _StubImageLocalDatasource implements ImageLocalDatasource {
+  const _StubImageLocalDatasource({
+    required this.path,
+    required this.name,
+    required this.tempDirectory,
+  });
+
+  final String path;
+  final String name;
+  final Directory tempDirectory;
+
+  @override
+  Future<PickedImageSource?> pickSingle({
+    List<String>? allowedExtensions,
+  }) async {
+    return PickedImageSource(path: path, name: name);
+  }
+
+  @override
+  Future<List<PickedImageSource>> pickMultiple({
+    List<String>? allowedExtensions,
+  }) async {
+    return [PickedImageSource(path: path, name: name)];
+  }
+
+  @override
+  Future<Directory> getTemporaryRoot() async => tempDirectory;
+
+  @override
+  Future<Directory> getDocumentsRoot() async => tempDirectory;
 }
 
 class _StubImageExportService implements ImageExportService {

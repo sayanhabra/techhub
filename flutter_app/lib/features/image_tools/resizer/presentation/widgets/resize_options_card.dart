@@ -75,7 +75,9 @@ class ResizeOptionsCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  showDimensionInputs ? 'Dimensions & output' : 'Output options',
+                  showDimensionInputs
+                      ? 'Dimensions & output'
+                      : 'Output options',
                   style: theme.textTheme.titleMedium,
                 ),
               ),
@@ -96,7 +98,8 @@ class ResizeOptionsCard extends StatelessWidget {
               onWidthChanged: onWidthChanged,
               onHeightChanged: onHeightChanged,
               isLocked: isLocked,
-              helperText: selectedImages.length > 1 && config.maintainAspectRatio
+              helperText:
+                  selectedImages.length > 1 && config.maintainAspectRatio
                   ? 'Batch mode: each image fits inside these bounds keeping its own original aspect ratio.'
                   : null,
             ),
@@ -109,7 +112,8 @@ class ResizeOptionsCard extends StatelessWidget {
                 'Maintain aspect ratio',
                 style: theme.textTheme.bodyMedium,
               ),
-              onChanged: isLocked || config.mode == ImageResizeToolMode.percentage
+              onChanged:
+                  isLocked || config.mode == ImageResizeToolMode.percentage
                   ? null
                   : onMaintainAspectRatioChanged,
             ),
@@ -122,9 +126,7 @@ class ResizeOptionsCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: colors.accent.withValues(alpha: 0.1),
                 borderRadius: AppRadii.input,
-                border: Border.all(
-                  color: colors.accent.withValues(alpha: 0.3),
-                ),
+                border: Border.all(color: colors.accent.withValues(alpha: 0.3)),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,

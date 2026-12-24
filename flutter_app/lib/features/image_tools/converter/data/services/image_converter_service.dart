@@ -69,9 +69,10 @@ class ImageConverterService {
         .map((file) => config.toProcessingConfig(inputPath: file.filePath))
         .toList(growable: false);
 
-    final effectiveValidation = (validationConfig ??
-            const ImageValidationConfig())
-        .copyWith(allowAnimated: false);
+    final effectiveValidation =
+        (validationConfig ?? const ImageValidationConfig()).copyWith(
+          allowAnimated: false,
+        );
 
     return _processingService.startBatchOperation(
       files: files,
@@ -134,7 +135,8 @@ class ImageConverterService {
       final bgPreset = ImageBackgroundColorPreset.fromPackedRgb(
         config.options['bg_rgb'] as int?,
       );
-      final stripMetadata = (config.options['strip_metadata'] as bool?) ?? false;
+      final stripMetadata =
+          (config.options['strip_metadata'] as bool?) ?? false;
       final outExt = config.outputFormat.canonicalExtension;
 
       final payload = await Isolate.run(
@@ -268,11 +270,13 @@ class ImageConverterService {
     final base = ImageFilenameUtils.sanitizeBaseName(sourceFileName);
     final ext = targetFormat.canonicalExtension;
     var candidateName = '${base}_converted.$ext';
-    var candidatePath = '${directory.path}${Platform.pathSeparator}$candidateName';
+    var candidatePath =
+        '${directory.path}${Platform.pathSeparator}$candidateName';
     var suffix = 1;
     while (await File(candidatePath).exists()) {
       candidateName = '${base}_converted_$suffix.$ext';
-      candidatePath = '${directory.path}${Platform.pathSeparator}$candidateName';
+      candidatePath =
+          '${directory.path}${Platform.pathSeparator}$candidateName';
       suffix++;
     }
     return candidatePath;
@@ -363,7 +367,9 @@ _ConvertWorkerOutput? _convertWorker({
       );
     case 'bmp':
       encoded = Uint8List.fromList(img.encodeBmp(working));
-      notes.add('BMP is an uncompressed format and typically produces larger files.');
+      notes.add(
+        'BMP is an uncompressed format and typically produces larger files.',
+      );
     default:
       encoded = Uint8List.fromList(img.encodeJpg(working, quality: quality));
   }

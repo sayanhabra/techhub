@@ -31,7 +31,9 @@ class ImageResultCard extends StatelessWidget {
     final isSmaller = savedBytes != null && savedBytes > 0;
 
     return TechHubCard(
-      borderColor: result.isSuccess ? colors.success.withValues(alpha: 0.4) : theme.colorScheme.error.withValues(alpha: 0.4),
+      borderColor: result.isSuccess
+          ? colors.success.withValues(alpha: 0.4)
+          : theme.colorScheme.error.withValues(alpha: 0.4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

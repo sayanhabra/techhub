@@ -80,8 +80,14 @@ class ImageFileModel {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(filePath, fileName, fileSizeBytes, extension, format, metadata);
+  int get hashCode => Object.hash(
+    filePath,
+    fileName,
+    fileSizeBytes,
+    extension,
+    format,
+    metadata,
+  );
 
   @override
   String toString() =>

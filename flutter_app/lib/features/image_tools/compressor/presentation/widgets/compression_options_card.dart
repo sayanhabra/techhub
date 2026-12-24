@@ -138,7 +138,9 @@ class CompressionOptionsCard extends StatelessWidget {
                 ),
               ),
               Text(
-                anySupportsLossy ? '$effectiveSliderQuality%' : 'Lossless / N/A',
+                anySupportsLossy
+                    ? '$effectiveSliderQuality%'
+                    : 'Lossless / N/A',
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: anySupportsLossy
                       ? theme.colorScheme.primary
@@ -228,12 +230,7 @@ class _InlineNotice extends StatelessWidget {
         children: [
           TechHubIcon(icon, size: 16, color: color),
           const SizedBox(width: AppSpacing.xs),
-          Expanded(
-            child: Text(
-              text,
-              style: theme.textTheme.bodySmall,
-            ),
-          ),
+          Expanded(child: Text(text, style: theme.textTheme.bodySmall)),
         ],
       ),
     );

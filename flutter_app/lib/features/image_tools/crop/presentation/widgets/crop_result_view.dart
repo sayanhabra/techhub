@@ -74,7 +74,11 @@ class CropResultView extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  TechHubIcon(AppIcons.success, size: 20, color: colors.success),
+                  TechHubIcon(
+                    AppIcons.success,
+                    size: 20,
+                    color: colors.success,
+                  ),
                   const SizedBox(width: AppSpacing.xs),
                   Expanded(
                     child: Text(

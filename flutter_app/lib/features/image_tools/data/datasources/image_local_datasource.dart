@@ -14,7 +14,11 @@ typedef ImageMultiPickerFn =
 /// Lightweight raw file selection result from the platform picker.
 @immutable
 class PickedImageSource {
-  const PickedImageSource({required this.path, required this.name, this.sizeBytes});
+  const PickedImageSource({
+    required this.path,
+    required this.name,
+    this.sizeBytes,
+  });
 
   final String path;
   final String name;

@@ -7,10 +7,7 @@ import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
 /// Unified offline privacy disclosure banner shared across Image Tools screens.
 class ImagePrivacyBanner extends StatelessWidget {
-  const ImagePrivacyBanner({
-    super.key,
-    required this.message,
-  });
+  const ImagePrivacyBanner({super.key, required this.message});
 
   final String message;
 
@@ -33,12 +30,7 @@ class ImagePrivacyBanner extends StatelessWidget {
             color: theme.colorScheme.primary,
           ),
           const SizedBox(width: AppSpacing.xs),
-          Expanded(
-            child: Text(
-              message,
-              style: theme.textTheme.bodySmall,
-            ),
-          ),
+          Expanded(child: Text(message, style: theme.textTheme.bodySmall)),
         ],
       ),
     );

@@ -25,7 +25,9 @@ abstract final class ImageConversionMatrix {
     required ImageFormat source,
     required ImageFormat target,
   }) {
-    return source.canDecode && target.canEncode && supportedOutputFormats.contains(target);
+    return source.canDecode &&
+        target.canEncode &&
+        supportedOutputFormats.contains(target);
   }
 
   /// Whether converting from [source] to [target] can lose alpha transparency.

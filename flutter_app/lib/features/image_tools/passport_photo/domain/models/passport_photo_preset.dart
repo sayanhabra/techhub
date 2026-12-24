@@ -86,10 +86,7 @@ enum PassportPhotoPreset {
         widthPx: (width * dpi).round(),
         heightPx: (height * dpi).round(),
       ),
-      PhysicalUnit.pixels => (
-        widthPx: width.round(),
-        heightPx: height.round(),
-      ),
+      PhysicalUnit.pixels => (widthPx: width.round(), heightPx: height.round()),
     };
   }
 }

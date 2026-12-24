@@ -98,7 +98,10 @@ class CropControlsPanel extends StatelessWidget {
                     onSelected: isLocked ? null : (_) => onFlipHorizontal(),
                   ),
                   FilterChip(
-                    avatar: const Icon(Icons.flip_camera_android_rounded, size: 18),
+                    avatar: const Icon(
+                      Icons.flip_camera_android_rounded,
+                      size: 18,
+                    ),
                     label: const Text('Flip V'),
                     selected: config.flipVertical,
                     onSelected: isLocked ? null : (_) => onFlipVertical(),

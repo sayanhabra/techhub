@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/foundation.dart';
 import 'package:techhub_app/features/image_tools/background_remover/domain/models/background_removal_model_metadata.dart';
 import 'package:techhub_app/features/image_tools/domain/repositories/image_tools_repository.dart';
@@ -18,16 +16,14 @@ class SegmentationMaskResult {
   final int width;
   final int height;
 
-  bool get isValid => width > 0 && height > 0 && alphaBytes.length == width * height;
+  bool get isValid =>
+      width > 0 && height > 0 && alphaBytes.length == width * height;
 }
 
 /// Availability check result reported by a [BackgroundRemovalEngine].
 @immutable
 class EngineAvailability {
-  const EngineAvailability({
-    required this.isAvailable,
-    this.reason,
-  });
+  const EngineAvailability({required this.isAvailable, this.reason});
 
   final bool isAvailable;
   final String? reason;

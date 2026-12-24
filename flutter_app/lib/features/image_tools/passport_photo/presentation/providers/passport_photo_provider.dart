@@ -131,7 +131,10 @@ class PassportPhotoController extends Notifier<PassportPhotoState> {
   }
 
   void setCustomSize({required double width, required double height}) {
-    final next = state.config.copyWith(customWidth: width, customHeight: height);
+    final next = state.config.copyWith(
+      customWidth: width,
+      customHeight: height,
+    );
     state = state.copyWith(
       config: _recenterCropForConfig(next),
       clearError: true,
@@ -219,11 +222,7 @@ class PassportPhotoController extends Notifier<PassportPhotoState> {
     final source = state.selectedImage;
     if (source == null || state.isBusy) return;
 
-    state = state.copyWith(
-      isBusy: true,
-      clearError: true,
-      clearFeedback: true,
-    );
+    state = state.copyWith(isBusy: true, clearError: true, clearFeedback: true);
 
     final service = ref.read(passportPhotoServiceProvider);
     var singleResult = await service.generateSinglePhoto(
@@ -248,7 +247,8 @@ class PassportPhotoController extends Notifier<PassportPhotoState> {
           orientedImageBytes: outBytes,
           token: token,
         );
-        final mode = state.config.backgroundOption ==
+        final mode =
+            state.config.backgroundOption ==
                 PassportBackgroundOption.transparent
             ? BackgroundReplacementMode.transparent
             : BackgroundReplacementMode.customColor;

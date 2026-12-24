@@ -119,7 +119,11 @@ class ResizeSingleResultCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  TechHubIcon(AppIcons.success, size: 20, color: colors.success),
+                  TechHubIcon(
+                    AppIcons.success,
+                    size: 20,
+                    color: colors.success,
+                  ),
                   const SizedBox(width: AppSpacing.xs),
                   Expanded(
                     child: Text(
@@ -153,10 +157,7 @@ class ResizeSingleResultCard extends StatelessWidget {
                     result.outputSizeBytes!,
                   ),
                 ),
-              _DimRow(
-                label: 'Output format',
-                value: outputFile.format.label,
-              ),
+              _DimRow(label: 'Output format', value: outputFile.format.label),
               _DimRow(
                 label: 'Duration',
                 value: '${result.duration.inMilliseconds} ms',
@@ -321,11 +322,7 @@ class ResizeBatchResultCard extends StatelessWidget {
 }
 
 class _DimRow extends StatelessWidget {
-  const _DimRow({
-    required this.label,
-    required this.value,
-    this.valueColor,
-  });
+  const _DimRow({required this.label, required this.value, this.valueColor});
 
   final String label;
   final String value;

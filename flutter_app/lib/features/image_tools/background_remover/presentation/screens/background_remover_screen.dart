@@ -168,7 +168,9 @@ class BackgroundRemoverScreen extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        if (result != null && result.isSuccess && result.outputFile != null) ...[
+        if (result != null &&
+            result.isSuccess &&
+            result.outputFile != null) ...[
           SegmentedButton<bool>(
             segments: const [
               ButtonSegment<bool>(
@@ -183,7 +185,8 @@ class BackgroundRemoverScreen extends ConsumerWidget {
               ),
             ],
             selected: {state.showOriginalPreview},
-            onSelectionChanged: (sel) => controller.togglePreviewMode(sel.first),
+            onSelectionChanged: (sel) =>
+                controller.togglePreviewMode(sel.first),
           ),
           const SizedBox(height: AppSpacing.sm),
           CheckerboardPreview(

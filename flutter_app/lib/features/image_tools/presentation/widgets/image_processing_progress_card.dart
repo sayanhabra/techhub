@@ -82,9 +82,7 @@ class ImageProcessingProgressCard extends StatelessWidget {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: progress.isCancelling ? null : onCancel,
-                child: Text(
-                  progress.isCancelling ? 'Cancelling...' : 'Cancel',
-                ),
+                child: Text(progress.isCancelling ? 'Cancelling...' : 'Cancel'),
               ),
             ),
           ],

@@ -360,12 +360,14 @@ Uint8List? _singlePassportWorker({
 
   final cropX = (safeL * oriented.width).round().clamp(0, oriented.width - 1);
   final cropY = (safeT * oriented.height).round().clamp(0, oriented.height - 1);
-  final cropW = ((safeR - safeL) * oriented.width)
-      .round()
-      .clamp(1, oriented.width - cropX);
-  final cropH = ((safeB - safeT) * oriented.height)
-      .round()
-      .clamp(1, oriented.height - cropY);
+  final cropW = ((safeR - safeL) * oriented.width).round().clamp(
+    1,
+    oriented.width - cropX,
+  );
+  final cropH = ((safeB - safeT) * oriented.height).round().clamp(
+    1,
+    oriented.height - cropY,
+  );
 
   final cropped = img.copyCrop(
     oriented,

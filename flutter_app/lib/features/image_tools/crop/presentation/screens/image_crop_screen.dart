@@ -71,20 +71,19 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = context.techHubColors;
     final state = ref.watch(imageCropControllerProvider);
     final controller = ref.read(imageCropControllerProvider.notifier);
 
-    ref.listen(
-      imageCropControllerProvider.select((s) => s.feedbackMessage),
-      (prev, next) {
-        if (next != null && next.isNotEmpty && mounted) {
-          final isErr = ref.read(imageCropControllerProvider).feedbackIsError;
-          _showSnack(next, isError: isErr);
-          controller.clearFeedback();
-        }
-      },
-    );
+    ref.listen(imageCropControllerProvider.select((s) => s.feedbackMessage), (
+      prev,
+      next,
+    ) {
+      if (next != null && next.isNotEmpty && mounted) {
+        final isErr = ref.read(imageCropControllerProvider).feedbackIsError;
+        _showSnack(next, isError: isErr);
+        controller.clearFeedback();
+      }
+    });
 
     final selectedImage = state.selectedImage;
     final meta = selectedImage?.metadata;

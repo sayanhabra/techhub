@@ -180,11 +180,7 @@ class CompressionBatchSummaryCard extends StatelessWidget {
 }
 
 class _BatchMetric extends StatelessWidget {
-  const _BatchMetric({
-    required this.label,
-    required this.value,
-    this.color,
-  });
+  const _BatchMetric({required this.label, required this.value, this.color});
 
   final String label;
   final String value;

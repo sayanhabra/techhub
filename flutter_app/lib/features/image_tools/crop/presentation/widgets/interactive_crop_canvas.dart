@@ -119,11 +119,8 @@ class _InteractiveCropCanvasState extends State<InteractiveCropCanvas> {
                 rect: imageRect,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onPanStart: (details) => _onPanStart(
-                    details.localPosition,
-                    fitW,
-                    fitH,
-                  ),
+                  onPanStart: (details) =>
+                      _onPanStart(details.localPosition, fitW, fitH),
                   onPanUpdate: (details) => _onPanUpdate(
                     details.localPosition,
                     fitW,
@@ -190,8 +187,12 @@ class _InteractiveCropCanvasState extends State<InteractiveCropCanvas> {
       _dragMode = _CropDragMode.bottomLeft;
     } else if ((localPos - br).distance <= _cornerHitRadius) {
       _dragMode = _CropDragMode.bottomRight;
-    } else if (Rect.fromLTRB(leftPx, topPx, rightPx, bottomPx)
-        .contains(localPos)) {
+    } else if (Rect.fromLTRB(
+      leftPx,
+      topPx,
+      rightPx,
+      bottomPx,
+    ).contains(localPos)) {
       _dragMode = _CropDragMode.move;
     } else {
       _dragMode = _CropDragMode.none;
@@ -385,17 +386,49 @@ class _CropOverlayPainter extends CustomPainter {
     final clampArmY = arm.clamp(4.0, rect.height / 2.5);
 
     // Top-left
-    canvas.drawLine(rect.topLeft, rect.topLeft + Offset(clampArmX, 0), handlePaint);
-    canvas.drawLine(rect.topLeft, rect.topLeft + Offset(0, clampArmY), handlePaint);
+    canvas.drawLine(
+      rect.topLeft,
+      rect.topLeft + Offset(clampArmX, 0),
+      handlePaint,
+    );
+    canvas.drawLine(
+      rect.topLeft,
+      rect.topLeft + Offset(0, clampArmY),
+      handlePaint,
+    );
     // Top-right
-    canvas.drawLine(rect.topRight, rect.topRight + Offset(-clampArmX, 0), handlePaint);
-    canvas.drawLine(rect.topRight, rect.topRight + Offset(0, clampArmY), handlePaint);
+    canvas.drawLine(
+      rect.topRight,
+      rect.topRight + Offset(-clampArmX, 0),
+      handlePaint,
+    );
+    canvas.drawLine(
+      rect.topRight,
+      rect.topRight + Offset(0, clampArmY),
+      handlePaint,
+    );
     // Bottom-left
-    canvas.drawLine(rect.bottomLeft, rect.bottomLeft + Offset(clampArmX, 0), handlePaint);
-    canvas.drawLine(rect.bottomLeft, rect.bottomLeft + Offset(0, -clampArmY), handlePaint);
+    canvas.drawLine(
+      rect.bottomLeft,
+      rect.bottomLeft + Offset(clampArmX, 0),
+      handlePaint,
+    );
+    canvas.drawLine(
+      rect.bottomLeft,
+      rect.bottomLeft + Offset(0, -clampArmY),
+      handlePaint,
+    );
     // Bottom-right
-    canvas.drawLine(rect.bottomRight, rect.bottomRight + Offset(-clampArmX, 0), handlePaint);
-    canvas.drawLine(rect.bottomRight, rect.bottomRight + Offset(0, -clampArmY), handlePaint);
+    canvas.drawLine(
+      rect.bottomRight,
+      rect.bottomRight + Offset(-clampArmX, 0),
+      handlePaint,
+    );
+    canvas.drawLine(
+      rect.bottomRight,
+      rect.bottomRight + Offset(0, -clampArmY),
+      handlePaint,
+    );
   }
 
   @override

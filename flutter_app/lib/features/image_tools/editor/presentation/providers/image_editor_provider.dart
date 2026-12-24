@@ -233,9 +233,7 @@ class ImageEditorController extends Notifier<ImageEditorState> {
   }
 
   void setStripMetadata(bool strip) {
-    state = state.copyWith(
-      config: state.config.copyWith(stripMetadata: strip),
-    );
+    state = state.copyWith(config: state.config.copyWith(stripMetadata: strip));
   }
 
   void toggleBeforeOriginal(bool showOriginal) {
@@ -313,14 +311,13 @@ class ImageEditorController extends Notifier<ImageEditorState> {
       return;
     }
 
-    state = state.copyWith(
-      status: ImageEditorStatus.completed,
-      result: result,
-    );
+    state = state.copyWith(status: ImageEditorStatus.completed, result: result);
 
     // Record ONLY successfully exported images.
     final dims = result.outputDimensions?.formatted ?? '';
-    final size = ImageFileSizeFormatter.formatBytes(result.outputSizeBytes ?? 0);
+    final size = ImageFileSizeFormatter.formatBytes(
+      result.outputSizeBytes ?? 0,
+    );
     await ref
         .read(historyControllerProvider.notifier)
         .recordSuccess(

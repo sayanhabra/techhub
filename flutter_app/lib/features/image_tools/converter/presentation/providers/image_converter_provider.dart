@@ -5,7 +5,6 @@ import 'package:techhub_app/features/history/presentation/controllers/history_co
 import 'package:techhub_app/features/image_tools/converter/data/services/image_converter_service.dart';
 import 'package:techhub_app/features/image_tools/converter/domain/models/image_background_color.dart';
 import 'package:techhub_app/features/image_tools/converter/domain/models/image_conversion_matrix.dart';
-import 'package:techhub_app/features/image_tools/converter/domain/models/image_converter_config.dart';
 import 'package:techhub_app/features/image_tools/converter/domain/models/image_converter_state.dart';
 import 'package:techhub_app/features/image_tools/domain/enums/image_error_code.dart';
 import 'package:techhub_app/features/image_tools/domain/enums/image_format.dart';
@@ -15,6 +14,7 @@ import 'package:techhub_app/features/image_tools/domain/models/image_operation_h
 import 'package:techhub_app/features/image_tools/domain/models/image_processing_progress.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_processing_result.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_validation_config.dart';
+import 'package:techhub_app/features/image_tools/domain/repositories/image_tools_repository.dart';
 import 'package:techhub_app/features/image_tools/presentation/providers/image_tools_providers.dart';
 import 'package:techhub_app/features/image_tools/presentation/utils/image_file_size_formatter.dart';
 import 'package:techhub_app/features/tools/domain/tool_capability.dart';
@@ -22,17 +22,19 @@ import 'package:techhub_app/features/tools/domain/tool_capability.dart';
 /// Dedicated Riverpod controller for the Phase 11.4 Image Converter.
 class ImageConverterController extends Notifier<ImageConverterState> {
   StreamSubscription<ImageProcessingProgress>? _progressSub;
+  late final ImageToolsRepository _repository;
+  String? _activeOperationId;
 
   static const ImageValidationConfig _selectionValidation =
       ImageValidationConfig(allowAnimated: false);
 
   @override
   ImageConverterState build() {
+    _repository = ref.read(imageToolsRepositoryProvider);
     ref.onDispose(() {
       _progressSub?.cancel();
-      final opId = state.activeOperationId;
-      if (opId != null) {
-        ref.read(imageToolsRepositoryProvider).cancelOperation(opId);
+      if (_activeOperationId != null) {
+        _repository.cancelOperation(_activeOperationId!);
       }
     });
     return const ImageConverterState();
@@ -260,9 +262,7 @@ class ImageConverterController extends Notifier<ImageConverterState> {
 
   void setStripMetadata(bool strip) {
     if (state.isBusy) return;
-    state = state.copyWith(
-      config: state.config.copyWith(stripMetadata: strip),
-    );
+    state = state.copyWith(config: state.config.copyWith(stripMetadata: strip));
   }
 
   void togglePreviewMode(bool showOriginal) {
@@ -320,6 +320,7 @@ class ImageConverterController extends Notifier<ImageConverterState> {
       config: state.config,
       validationConfig: _selectionValidation,
     );
+    _activeOperationId = handle.operationId;
 
     state = state.copyWith(
       status: ImageProcessingStatus.processing,
@@ -376,9 +377,9 @@ class ImageConverterController extends Notifier<ImageConverterState> {
       batchResult: combinedBatch,
       errorMessage: combinedBatch.isTotalFailure
           ? (combinedBatch.wasCancelled
-              ? 'Conversion was cancelled.'
-              : (combinedBatch.failedResults.firstOrNull?.errorMessage ??
-                  'Unable to convert the selected image(s).'))
+                ? 'Conversion was cancelled.'
+                : (combinedBatch.failedResults.firstOrNull?.errorMessage ??
+                      'Unable to convert the selected image(s).'))
           : null,
     );
 

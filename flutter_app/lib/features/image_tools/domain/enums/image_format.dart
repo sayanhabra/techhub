@@ -123,29 +123,23 @@ enum ImageFormat {
 
   bool get isSupportedOutput => canEncode;
 
-  static List<ImageFormat> get supportedInputFormats => List.unmodifiable(
-    values.where((f) => f.canDecode),
-  );
+  static List<ImageFormat> get supportedInputFormats =>
+      List.unmodifiable(values.where((f) => f.canDecode));
 
-  static List<ImageFormat> get supportedOutputFormats => List.unmodifiable(
-    values.where((f) => f.canEncode),
-  );
+  static List<ImageFormat> get supportedOutputFormats =>
+      List.unmodifiable(values.where((f) => f.canEncode));
 
-  static List<ImageFormat> get supportedMetadataFormats => List.unmodifiable(
-    values.where((f) => f.supportsMetadata),
-  );
+  static List<ImageFormat> get supportedMetadataFormats =>
+      List.unmodifiable(values.where((f) => f.supportsMetadata));
 
-  static List<ImageFormat> get animatedFormats => List.unmodifiable(
-    values.where((f) => f.supportsAnimation),
-  );
+  static List<ImageFormat> get animatedFormats =>
+      List.unmodifiable(values.where((f) => f.supportsAnimation));
 
-  static List<ImageFormat> get transparentFormats => List.unmodifiable(
-    values.where((f) => f.supportsTransparency),
-  );
+  static List<ImageFormat> get transparentFormats =>
+      List.unmodifiable(values.where((f) => f.supportsTransparency));
 
-  static List<String> get supportedInputExtensions => List.unmodifiable(
-    supportedInputFormats.expand((f) => f.extensions),
-  );
+  static List<String> get supportedInputExtensions =>
+      List.unmodifiable(supportedInputFormats.expand((f) => f.extensions));
 
   /// Resolves a format from a file extension (without relying on it for validation).
   static ImageFormat fromExtension(String rawExtension) {

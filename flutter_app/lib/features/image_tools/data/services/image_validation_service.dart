@@ -162,8 +162,7 @@ class DefaultImageValidationService implements ImageValidationService {
         detectedFormat: detectedFormat,
         fileSizeBytes: length,
         errorCode: ImageErrorCode.unsupportedFormat,
-        userMessage:
-            '${detectedFormat.label} is not supported for this tool.',
+        userMessage: '${detectedFormat.label} is not supported for this tool.',
       );
     }
 

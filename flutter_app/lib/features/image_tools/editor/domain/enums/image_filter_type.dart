@@ -2,16 +2,10 @@ import 'package:techhub_app/features/image_tools/editor/domain/models/image_adju
 
 /// Real preset filters implemented strictly using [ImageAdjustmentModel] values.
 enum ImageFilterType {
-  original(
-    label: 'Original',
-    adjustments: ImageAdjustmentModel.neutral,
-  ),
+  original(label: 'Original', adjustments: ImageAdjustmentModel.neutral),
   blackAndWhite(
     label: 'Black & White',
-    adjustments: ImageAdjustmentModel(
-      contrast: 0.12,
-      grayscale: true,
-    ),
+    adjustments: ImageAdjustmentModel(contrast: 0.12, grayscale: true),
   ),
   vintage(
     label: 'Vintage',
@@ -68,10 +62,7 @@ enum ImageFilterType {
     ),
   );
 
-  const ImageFilterType({
-    required this.label,
-    required this.adjustments,
-  });
+  const ImageFilterType({required this.label, required this.adjustments});
 
   final String label;
   final ImageAdjustmentModel adjustments;

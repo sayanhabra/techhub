@@ -32,8 +32,7 @@ class ImageProcessingResult {
     outputFile: outputFile,
     originalSizeBytes: originalFile.fileSizeBytes,
     outputSizeBytes: outputFile.fileSizeBytes,
-    originalDimensions:
-        originalDimensions ?? originalFile.metadata?.dimensions,
+    originalDimensions: originalDimensions ?? originalFile.metadata?.dimensions,
     outputDimensions: outputDimensions ?? outputFile.metadata?.dimensions,
     duration: duration,
     isSuccess: true,
@@ -48,8 +47,7 @@ class ImageProcessingResult {
   }) => ImageProcessingResult(
     originalFile: originalFile,
     originalSizeBytes: originalFile.fileSizeBytes,
-    originalDimensions:
-        originalDimensions ?? originalFile.metadata?.dimensions,
+    originalDimensions: originalDimensions ?? originalFile.metadata?.dimensions,
     duration: duration,
     isSuccess: false,
     errorCode: exception.code,

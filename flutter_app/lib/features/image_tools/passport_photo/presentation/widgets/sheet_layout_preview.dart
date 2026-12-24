@@ -72,10 +72,7 @@ class _SheetPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = Colors.white,
-    );
+    canvas.drawRect(Offset.zero & size, Paint()..color = Colors.white);
     canvas.drawRect(
       Offset.zero & size,
       Paint()
@@ -95,8 +92,12 @@ class _SheetPainter extends CustomPainter {
     for (var i = 0; i < layout.placedCount; i++) {
       final r = i ~/ layout.columns;
       final c = i % layout.columns;
-      final left = (layout.marginPx + c * (layout.photoWidthPx + layout.spacingPx)) * scaleX;
-      final top = (layout.marginPx + r * (layout.photoHeightPx + layout.spacingPx)) * scaleY;
+      final left =
+          (layout.marginPx + c * (layout.photoWidthPx + layout.spacingPx)) *
+          scaleX;
+      final top =
+          (layout.marginPx + r * (layout.photoHeightPx + layout.spacingPx)) *
+          scaleY;
       final w = layout.photoWidthPx * scaleX;
       final h = layout.photoHeightPx * scaleY;
       final rect = Rect.fromLTWH(left, top, w, h);

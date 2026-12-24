@@ -84,10 +84,7 @@ class CheckerboardPreview extends StatelessWidget {
 }
 
 class _CheckerboardPainter extends CustomPainter {
-  const _CheckerboardPainter({
-    required this.lightTile,
-    required this.darkTile,
-  });
+  const _CheckerboardPainter({required this.lightTile, required this.darkTile});
 
   final Color lightTile;
   final Color darkTile;

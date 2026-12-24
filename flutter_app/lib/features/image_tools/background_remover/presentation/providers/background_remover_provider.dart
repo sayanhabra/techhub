@@ -139,7 +139,8 @@ class BackgroundRemoverController extends Notifier<BackgroundRemoverState> {
       if (!ref.mounted) return;
       if (!validation.isValid) {
         state = state.copyWith(
-          errorMessage: validation.userMessage ?? 'Unsupported background image.',
+          errorMessage:
+              validation.userMessage ?? 'Unsupported background image.',
         );
         return;
       }
@@ -281,8 +282,7 @@ class BackgroundRemoverController extends Notifier<BackgroundRemoverState> {
       if (!result.isSuccess) {
         state = state.copyWith(
           runStatus: BackgroundRemovalRunStatus.failed,
-          errorMessage:
-              result.errorMessage ?? 'Background removal failed.',
+          errorMessage: result.errorMessage ?? 'Background removal failed.',
         );
         await ref
             .read(historyControllerProvider.notifier)

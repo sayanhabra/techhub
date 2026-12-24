@@ -55,20 +55,19 @@ class _ImageEditorScreenState extends ConsumerState<ImageEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = context.techHubColors;
     final state = ref.watch(imageEditorControllerProvider);
     final controller = ref.read(imageEditorControllerProvider.notifier);
 
-    ref.listen(
-      imageEditorControllerProvider.select((s) => s.feedbackMessage),
-      (prev, next) {
-        if (next != null && next.isNotEmpty && mounted) {
-          final isErr = ref.read(imageEditorControllerProvider).feedbackIsError;
-          _showSnack(next, isError: isErr);
-          controller.clearFeedback();
-        }
-      },
-    );
+    ref.listen(imageEditorControllerProvider.select((s) => s.feedbackMessage), (
+      prev,
+      next,
+    ) {
+      if (next != null && next.isNotEmpty && mounted) {
+        final isErr = ref.read(imageEditorControllerProvider).feedbackIsError;
+        _showSnack(next, isError: isErr);
+        controller.clearFeedback();
+      }
+    });
 
     final selectedImage = state.selectedImage;
     final meta = selectedImage?.metadata;
@@ -215,7 +214,10 @@ class _ImageEditorScreenState extends ConsumerState<ImageEditorScreen> {
                             : controller.rotateAnticlockwise,
                       ),
                       ActionChip(
-                        avatar: const Icon(Icons.rotate_right_rounded, size: 18),
+                        avatar: const Icon(
+                          Icons.rotate_right_rounded,
+                          size: 18,
+                        ),
                         label: const Text('Right'),
                         onPressed: state.isBusy
                             ? null
@@ -326,11 +328,7 @@ class _EditorPreviewStage extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               if (bytes != null)
-                Image.memory(
-                  bytes!,
-                  fit: BoxFit.contain,
-                  gaplessPlayback: true,
-                )
+                Image.memory(bytes!, fit: BoxFit.contain, gaplessPlayback: true)
               else
                 const Center(child: CircularProgressIndicator()),
               if (isRendering)

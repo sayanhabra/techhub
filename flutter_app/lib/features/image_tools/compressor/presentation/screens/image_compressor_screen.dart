@@ -66,7 +66,9 @@ class _ImageCompressorScreenState extends ConsumerState<ImageCompressorScreen> {
   Future<void> _onCompressAnother() async {
     _maxWidthController.clear();
     _maxHeightController.clear();
-    await ref.read(imageCompressorControllerProvider.notifier).compressAnother();
+    await ref
+        .read(imageCompressorControllerProvider.notifier)
+        .compressAnother();
   }
 
   @override

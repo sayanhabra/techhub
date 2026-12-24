@@ -317,12 +317,14 @@ _CropWorkerOutput? _cropWorker({
 
   final cropX = (safeLeft * working.width).round().clamp(0, working.width - 1);
   final cropY = (safeTop * working.height).round().clamp(0, working.height - 1);
-  final cropW = ((safeRight - safeLeft) * working.width)
-      .round()
-      .clamp(1, working.width - cropX);
-  final cropH = ((safeBottom - safeTop) * working.height)
-      .round()
-      .clamp(1, working.height - cropY);
+  final cropW = ((safeRight - safeLeft) * working.width).round().clamp(
+    1,
+    working.width - cropX,
+  );
+  final cropH = ((safeBottom - safeTop) * working.height).round().clamp(
+    1,
+    working.height - cropY,
+  );
 
   if (cropX != 0 ||
       cropY != 0 ||

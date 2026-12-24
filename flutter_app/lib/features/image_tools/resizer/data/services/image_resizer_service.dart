@@ -128,8 +128,9 @@ class ImageResizerService {
     if (total > ImageResizerConfig.maxOutputTotalPixels) {
       final mp = (ImageResizerConfig.maxOutputTotalPixels / 1000000).round();
       return ImageProcessingException.dimensionsTooLarge(
-        '$mp MP (${width} × $height px would require excessive memory)',
-        technicalDetail: '$prefix$total pixels > ${ImageResizerConfig.maxOutputTotalPixels}',
+        '$mp MP ($width × $height px would require excessive memory)',
+        technicalDetail:
+            '$prefix$total pixels > ${ImageResizerConfig.maxOutputTotalPixels}',
       );
     }
     return null;
@@ -151,9 +152,10 @@ class ImageResizerService {
         )
         .toList(growable: false);
 
-    final effectiveValidation = (validationConfig ??
-            const ImageValidationConfig())
-        .copyWith(allowAnimated: false);
+    final effectiveValidation =
+        (validationConfig ?? const ImageValidationConfig()).copyWith(
+          allowAnimated: false,
+        );
 
     return _processingService.startBatchOperation(
       files: files,
@@ -213,9 +215,12 @@ class ImageResizerService {
       }
 
       final sourceBytes = await sourceFile.readAsBytes();
-      final modeName = (config.options['resize_mode'] as String?) ?? 'customDimensions';
-      final percentage = (config.options['percentage'] as num?)?.toDouble() ?? 100.0;
-      final stripMetadata = (config.options['strip_metadata'] as bool?) ?? false;
+      final modeName =
+          (config.options['resize_mode'] as String?) ?? 'customDimensions';
+      final percentage =
+          (config.options['percentage'] as num?)?.toDouble() ?? 100.0;
+      final stripMetadata =
+          (config.options['strip_metadata'] as bool?) ?? false;
       final outputFormatTag = config.outputFormat.canonicalExtension;
 
       final payload = await Isolate.run(

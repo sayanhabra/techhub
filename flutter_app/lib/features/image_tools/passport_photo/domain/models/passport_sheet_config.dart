@@ -79,10 +79,9 @@ class PassportSheetConfig {
   double get effectiveHeight =>
       preset == PrintableSheetPreset.custom ? customHeightMm : preset.height;
 
-  PhysicalUnit get effectiveUnit =>
-      preset == PrintableSheetPreset.custom
-          ? PhysicalUnit.millimeters
-          : preset.unit;
+  PhysicalUnit get effectiveUnit => preset == PrintableSheetPreset.custom
+      ? PhysicalUnit.millimeters
+      : preset.unit;
 
   /// Computes guaranteed non-overlapping, in-bounds grid layout at [dpi].
   SheetGridLayout computeLayout({

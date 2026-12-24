@@ -116,7 +116,9 @@ class ImageEditorService {
         );
       }
 
-      if (!ImageEditConfig.supportedOutputFormats.contains(config.outputFormat)) {
+      if (!ImageEditConfig.supportedOutputFormats.contains(
+        config.outputFormat,
+      )) {
         sw.stop();
         return ImageProcessingResult.failure(
           originalFile: originalFile,
@@ -391,12 +393,14 @@ _EditorWorkerOutput? _applyPipelineWorker({
   final safeB = bottom.clamp(safeT + 0.01, 1.0);
   final cropX = (safeL * working.width).round().clamp(0, working.width - 1);
   final cropY = (safeT * working.height).round().clamp(0, working.height - 1);
-  final cropW = ((safeR - safeL) * working.width)
-      .round()
-      .clamp(1, working.width - cropX);
-  final cropH = ((safeB - safeT) * working.height)
-      .round()
-      .clamp(1, working.height - cropY);
+  final cropW = ((safeR - safeL) * working.width).round().clamp(
+    1,
+    working.width - cropX,
+  );
+  final cropH = ((safeB - safeT) * working.height).round().clamp(
+    1,
+    working.height - cropY,
+  );
   if (cropX != 0 ||
       cropY != 0 ||
       cropW != working.width ||

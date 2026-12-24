@@ -140,7 +140,8 @@ class DefaultImageFileService implements ImageFileService {
       operationTag: operationTag,
       outputFormat: outputFormat,
     );
-    var candidatePath = '${targetDir.path}${Platform.pathSeparator}$initialName';
+    var candidatePath =
+        '${targetDir.path}${Platform.pathSeparator}$initialName';
     if (!await File(candidatePath).exists()) {
       return candidatePath;
     }
@@ -263,8 +264,8 @@ class DefaultImageFileService implements ImageFileService {
       RandomAccessFile? raf;
       try {
         raf = await file.open(mode: FileMode.read);
-        final readLen = sizeBytes > 0 &&
-                sizeBytes < ImageFormatDetector.signatureReadLength
+        final readLen =
+            sizeBytes > 0 && sizeBytes < ImageFormatDetector.signatureReadLength
             ? sizeBytes
             : ImageFormatDetector.signatureReadLength;
         final header = await raf.read(readLen);

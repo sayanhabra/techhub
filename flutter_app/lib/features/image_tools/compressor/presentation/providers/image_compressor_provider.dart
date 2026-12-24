@@ -14,6 +14,7 @@ import 'package:techhub_app/features/image_tools/domain/models/image_operation_h
 import 'package:techhub_app/features/image_tools/domain/models/image_processing_progress.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_processing_result.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_validation_config.dart';
+import 'package:techhub_app/features/image_tools/domain/repositories/image_tools_repository.dart';
 import 'package:techhub_app/features/image_tools/presentation/providers/image_tools_providers.dart';
 import 'package:techhub_app/features/image_tools/presentation/utils/image_file_size_formatter.dart';
 import 'package:techhub_app/features/tools/domain/tool_capability.dart';
@@ -24,17 +25,19 @@ import 'package:techhub_app/features/tools/domain/tool_capability.dart';
 /// and existing [HistoryController].
 class ImageCompressorController extends Notifier<ImageCompressorState> {
   StreamSubscription<ImageProcessingProgress>? _progressSub;
+  late final ImageToolsRepository _repository;
+  String? _activeOperationId;
 
   static const ImageValidationConfig _selectionValidation =
       ImageValidationConfig(allowAnimated: false);
 
   @override
   ImageCompressorState build() {
+    _repository = ref.read(imageToolsRepositoryProvider);
     ref.onDispose(() {
       _progressSub?.cancel();
-      final opId = state.activeOperationId;
-      if (opId != null) {
-        ref.read(imageToolsRepositoryProvider).cancelOperation(opId);
+      if (_activeOperationId != null) {
+        _repository.cancelOperation(_activeOperationId!);
       }
     });
     return const ImageCompressorState();
@@ -282,10 +285,7 @@ class ImageCompressorController extends Notifier<ImageCompressorState> {
             customQuality: state.config.quality,
           );
     state = state.copyWith(
-      config: state.config.copyWith(
-        outputFormat: format,
-        quality: nextQuality,
-      ),
+      config: state.config.copyWith(outputFormat: format, quality: nextQuality),
       clearError: true,
     );
   }
@@ -333,9 +333,7 @@ class ImageCompressorController extends Notifier<ImageCompressorState> {
 
   void setStripMetadata(bool strip) {
     if (state.isBusy) return;
-    state = state.copyWith(
-      config: state.config.copyWith(stripMetadata: strip),
-    );
+    state = state.copyWith(config: state.config.copyWith(stripMetadata: strip));
   }
 
   void togglePreviewMode(bool showOriginal) {
@@ -404,6 +402,7 @@ class ImageCompressorController extends Notifier<ImageCompressorState> {
       config: effectiveConfig,
       validationConfig: _selectionValidation,
     );
+    _activeOperationId = handle.operationId;
 
     state = state.copyWith(
       config: effectiveConfig,
@@ -448,9 +447,9 @@ class ImageCompressorController extends Notifier<ImageCompressorState> {
       batchResult: batchResult,
       errorMessage: batchResult.isTotalFailure
           ? (batchResult.wasCancelled
-              ? 'Compression was cancelled.'
-              : (batchResult.failedResults.firstOrNull?.errorMessage ??
-                  'Unable to compress the selected image(s).'))
+                ? 'Compression was cancelled.'
+                : (batchResult.failedResults.firstOrNull?.errorMessage ??
+                      'Unable to compress the selected image(s).'))
           : null,
     );
 
@@ -483,7 +482,9 @@ class ImageCompressorController extends Notifier<ImageCompressorState> {
 
   /// Discards an output file from app-managed storage without touching the original.
   Future<void> discardOutput(String outputPath) async {
-    await ref.read(imageToolsRepositoryProvider).deleteTemporaryFile(outputPath);
+    await ref
+        .read(imageToolsRepositoryProvider)
+        .deleteTemporaryFile(outputPath);
     if (!ref.mounted) return;
     final nextDiscarded = Set<String>.unmodifiable({
       ...state.discardedOutputPaths,

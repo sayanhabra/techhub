@@ -85,9 +85,7 @@ class ConversionOptionsCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: colors.accent.withValues(alpha: 0.1),
                 borderRadius: AppRadii.input,
-                border: Border.all(
-                  color: colors.accent.withValues(alpha: 0.3),
-                ),
+                border: Border.all(color: colors.accent.withValues(alpha: 0.3)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

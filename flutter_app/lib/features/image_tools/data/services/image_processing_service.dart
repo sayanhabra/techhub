@@ -153,10 +153,11 @@ class DefaultImageProcessingService implements ImageProcessingService {
           active.currentIndex = i + 1;
           active.currentFileName = file.fileName;
 
-          final basePercent = ImageFileSizeFormatter.calculateProgressPercentage(
-            completed: i,
-            total: files.length,
-          );
+          final basePercent =
+              ImageFileSizeFormatter.calculateProgressPercentage(
+                completed: i,
+                total: files.length,
+              );
 
           // Step 1: Validate individual item before processing.
           if (validationConfig != null) {
@@ -243,10 +244,11 @@ class DefaultImageProcessingService implements ImageProcessingService {
 
           results.add(itemResult);
 
-          final nextPercent = ImageFileSizeFormatter.calculateProgressPercentage(
-            completed: i + 1,
-            total: files.length,
-          );
+          final nextPercent =
+              ImageFileSizeFormatter.calculateProgressPercentage(
+                completed: i + 1,
+                total: files.length,
+              );
           emit(
             ImageProcessingProgress(
               operationId: opId,
@@ -277,8 +279,8 @@ class DefaultImageProcessingService implements ImageProcessingService {
 
         final finalMessage = wasCancelled
             ? (batchResult.successCount > 0
-                ? 'Cancelled. ${batchResult.successCount} of ${files.length} completed.'
-                : 'Operation cancelled.')
+                  ? 'Cancelled. ${batchResult.successCount} of ${files.length} completed.'
+                  : 'Operation cancelled.')
             : batchResult.isFullSuccess
             ? 'Completed ${batchResult.successCount} of ${files.length}.'
             : batchResult.isPartialSuccess
@@ -345,7 +347,9 @@ class DefaultImageProcessingService implements ImageProcessingService {
 
   @override
   Future<void> dispose() async {
-    for (final op in List<_ActiveImageOperation>.from(_activeOperations.values)) {
+    for (final op in List<_ActiveImageOperation>.from(
+      _activeOperations.values,
+    )) {
       op.token.requestCancellation();
       if (!op.controller.isClosed) {
         await op.controller.close();

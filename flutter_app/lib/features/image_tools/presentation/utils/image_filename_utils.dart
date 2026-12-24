@@ -56,8 +56,10 @@ abstract final class ImageFilenameUtils {
     DateTime? timestamp,
   }) {
     final base = sanitizeBaseName(sourceFileName);
-    final safeOp = sanitizeBaseName(operationTag, fallback: 'processed')
-        .toLowerCase();
+    final safeOp = sanitizeBaseName(
+      operationTag,
+      fallback: 'processed',
+    ).toLowerCase();
     final ext = outputFormat.canonicalExtension.isNotEmpty
         ? outputFormat.canonicalExtension
         : normalizeExtension(extractExtension(sourceFileName));

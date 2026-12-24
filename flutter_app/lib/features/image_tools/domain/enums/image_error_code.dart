@@ -78,13 +78,14 @@ class ImageProcessingException implements Exception {
     technicalDetail: technicalDetail,
   );
 
-  factory ImageProcessingException.unsupportedAnimatedImage([String? detail]) =>
-      ImageProcessingException(
-        code: ImageErrorCode.unsupportedAnimatedImage,
-        userMessage:
-            'Animated images are not supported by this operation because animation frames would be lost.',
-        technicalDetail: detail,
-      );
+  factory ImageProcessingException.unsupportedAnimatedImage([
+    String? detail,
+  ]) => ImageProcessingException(
+    code: ImageErrorCode.unsupportedAnimatedImage,
+    userMessage:
+        'Animated images are not supported by this operation because animation frames would be lost.',
+    technicalDetail: detail,
+  );
 
   factory ImageProcessingException.fileTooLarge(
     String limitLabel, {

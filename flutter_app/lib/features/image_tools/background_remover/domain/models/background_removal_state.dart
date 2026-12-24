@@ -71,7 +71,10 @@ class BackgroundRemoverState {
   bool get hasImage => selectedImage != null;
 
   bool get canRunRemoval =>
-      isModelAvailable && hasImage && !isBusy && !config.hasTransparencyFormatConflict;
+      isModelAvailable &&
+      hasImage &&
+      !isBusy &&
+      !config.hasTransparencyFormatConflict;
 
   BackgroundRemoverState copyWith({
     BackgroundModelStatus? modelStatus,

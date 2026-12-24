@@ -614,10 +614,30 @@ All 7 Phase 11 tools are registered in `ToolRegistry` (`tools_providers.dart`), 
 - **Theme & responsiveness:** All screens consume `Theme.of(context)`, `context.techHubColors`, `AppSpacing`, `AppRadii`, and accessible 48 dp touch targets via `TechHubPrimaryButton`/`TechHubSecondaryButton`, supporting light/dark modes and small/large Android screens.
 - **Monetization preparation:** `ImageToolAccessTier` (`free`, `configurablePro`) and `ImageToolFeatureKey` (`basicImageTools`, `batchProcessing`, `advancedImageEditing`, `backgroundRemoval`, `passportPhotoSheet`) provide clean configuration metadata aligned with existing `UserPublicDto.isPremium` **without** enforcing artificial paywalls, subscriptions, or payment flows.
 
-### Remaining Known Limitations (Phase 11 Complete)
-- **Backend catalog seeding:** Currently `backend/app/db/seed.py` seeds `'image-compress'`. Ensure backend catalog entries for `image-resizer`, `image-converter`, `image-crop`, `background-remover`, `image-editor`, and `passport-photo` are seeded with category `image-tools` and `execution_mode: offline` so they appear from the API catalog.
-- **Background remover model:** Disabled honestly until a verified Apache-2.0 (`u2netp` / `MODNet`) or Play Services ML Kit Subject Segmentation engine is bundled and validated.
-- **HEIC/HEIF & animated GIF/WebP:** Explicitly rejected because `package:image` `4.13.1` cannot decode HEIC/HEIF or preserve animation frames on write.
-- **Passport photo DPI metadata & camera/face detection:** Calculated pixels are exact; embedded DPI header tags, camera capture, and auto face detection are not bundled.
-- **Localization:** Image Tools UI strings are English-only pending a dedicated ARB localization pass.
-- **Verification pending:** Per Phase 11.1–11.9 instructions, no automated tests or static analysis commands have been executed yet.
+### Phase 11.10 Verification Status
+
+Automated verification performed on 2026-12-24:
+
+- `flutter pub get`: completed successfully.
+- `flutter analyze`: no Phase 11 errors or warnings; 18 remaining style `info` findings are
+  constructor-initializing-formal preferences.
+- Focused Phase 11 foundation suite:
+  [test/features/image_tools/image_tools_foundation_test.dart](/D:/TechHub/flutter_app/test/features/image_tools/image_tools_foundation_test.dart):
+  8 tests passed, 0 failed.
+- `flutter build apk --debug`: completed successfully; APK is at
+  `build/app/outputs/flutter-apk/app-debug.apk`.
+
+### Remaining Known Limitations (Phase 11.10)
+- **Backend catalog seeding:** Verify `backend/app/db/seed.py` contains all seven image-tool
+  entries with `image-tools` category and `execution_mode: offline`.
+- **Background remover model:** Disabled until a verified, licensed model and runtime are
+  bundled. No real inference was executed in this environment.
+- **HEIC/HEIF & animated GIF/WebP:** Explicitly rejected because `package:image` `4.13.1`
+  cannot decode HEIC/HEIF or preserve animation frames on static pipelines.
+- **Passport photo DPI metadata & camera/face detection:** Calculated pixels are exact;
+  embedded DPI header tags, camera capture, and auto face detection are not bundled.
+- **Localization:** Image Tools UI strings are English-only pending a dedicated ARB
+  localization pass.
+- **Device verification:** Gallery permissions, camera capture, low-memory behavior,
+  transparent PNG display, sharing, screen rotation, and real on-device background removal
+  remain device-level checklist items; no Android device/emulator was used for those checks.

@@ -67,7 +67,8 @@ class EditorAdjustmentsPanel extends StatelessWidget {
             value: adjustments.exposure,
             min: -1.0,
             max: 1.0,
-            valueLabel: '${adjustments.exposure >= 0 ? '+' : ''}${adjustments.exposure.toStringAsFixed(2)} EV',
+            valueLabel:
+                '${adjustments.exposure >= 0 ? '+' : ''}${adjustments.exposure.toStringAsFixed(2)} EV',
             isLocked: isLocked,
             onChangeStart: onChangeStart,
             onChanged: (v) => onChanged(adjustments.copyWith(exposure: v)),

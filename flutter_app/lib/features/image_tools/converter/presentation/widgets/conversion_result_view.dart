@@ -138,7 +138,11 @@ class ConversionSingleResultView extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  TechHubIcon(AppIcons.success, size: 20, color: colors.success),
+                  TechHubIcon(
+                    AppIcons.success,
+                    size: 20,
+                    color: colors.success,
+                  ),
                   const SizedBox(width: AppSpacing.xs),
                   Expanded(
                     child: Text(
@@ -154,10 +158,7 @@ class ConversionSingleResultView extends StatelessWidget {
                 value:
                     '${result.originalFile.format.label} → ${outputFile.format.label}',
               ),
-              _ConvertMetric(
-                label: 'Output file',
-                value: outputFile.fileName,
-              ),
+              _ConvertMetric(label: 'Output file', value: outputFile.fileName),
               _ConvertMetric(
                 label: 'Original size',
                 value: ImageFileSizeFormatter.formatBytes(

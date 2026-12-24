@@ -10,28 +10,30 @@ import 'package:techhub_app/features/image_tools/domain/models/image_operation_h
 import 'package:techhub_app/features/image_tools/domain/models/image_processing_progress.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_processing_result.dart';
 import 'package:techhub_app/features/image_tools/domain/models/image_validation_config.dart';
+import 'package:techhub_app/features/image_tools/domain/repositories/image_tools_repository.dart';
 import 'package:techhub_app/features/image_tools/presentation/providers/image_tools_providers.dart';
 import 'package:techhub_app/features/image_tools/resizer/data/services/image_resizer_service.dart';
 import 'package:techhub_app/features/image_tools/resizer/domain/models/image_resize_mode.dart';
 import 'package:techhub_app/features/image_tools/resizer/domain/models/image_resize_preset.dart';
-import 'package:techhub_app/features/image_tools/resizer/domain/models/image_resizer_config.dart';
 import 'package:techhub_app/features/image_tools/resizer/domain/models/image_resizer_state.dart';
 import 'package:techhub_app/features/tools/domain/tool_capability.dart';
 
 /// Dedicated Riverpod controller for the Phase 11.3 Image Resizer.
 class ImageResizerController extends Notifier<ImageResizerState> {
   StreamSubscription<ImageProcessingProgress>? _progressSub;
+  late final ImageToolsRepository _repository;
+  String? _activeOperationId;
 
   static const ImageValidationConfig _selectionValidation =
       ImageValidationConfig(allowAnimated: false);
 
   @override
   ImageResizerState build() {
+    _repository = ref.read(imageToolsRepositoryProvider);
     ref.onDispose(() {
       _progressSub?.cancel();
-      final opId = state.activeOperationId;
-      if (opId != null) {
-        ref.read(imageToolsRepositoryProvider).cancelOperation(opId);
+      if (_activeOperationId != null) {
+        _repository.cancelOperation(_activeOperationId!);
       }
     });
     return const ImageResizerState();
@@ -306,16 +308,12 @@ class ImageResizerController extends Notifier<ImageResizerState> {
 
   void setQuality(int quality) {
     if (state.isBusy) return;
-    state = state.copyWith(
-      config: state.config.copyWith(quality: quality),
-    );
+    state = state.copyWith(config: state.config.copyWith(quality: quality));
   }
 
   void setStripMetadata(bool strip) {
     if (state.isBusy) return;
-    state = state.copyWith(
-      config: state.config.copyWith(stripMetadata: strip),
-    );
+    state = state.copyWith(config: state.config.copyWith(stripMetadata: strip));
   }
 
   void togglePreviewMode(bool showOriginal) {
@@ -344,7 +342,8 @@ class ImageResizerController extends Notifier<ImageResizerState> {
       final parsedH = int.tryParse(hText);
       if (parsedW == null || parsedH == null) {
         state = state.copyWith(
-          errorMessage: 'Enter valid numeric pixel values for width and height.',
+          errorMessage:
+              'Enter valid numeric pixel values for width and height.',
         );
         return;
       }
@@ -367,10 +366,7 @@ class ImageResizerController extends Notifier<ImageResizerState> {
 
     final validationError = ref
         .read(imageResizerServiceProvider)
-        .validateRequest(
-          config: effectiveConfig,
-          files: state.selectedImages,
-        );
+        .validateRequest(config: effectiveConfig, files: state.selectedImages);
     if (validationError != null) {
       state = state.copyWith(errorMessage: validationError.userMessage);
       return;
@@ -383,6 +379,7 @@ class ImageResizerController extends Notifier<ImageResizerState> {
       config: effectiveConfig,
       validationConfig: _selectionValidation,
     );
+    _activeOperationId = handle.operationId;
 
     state = state.copyWith(
       config: effectiveConfig,
@@ -425,9 +422,9 @@ class ImageResizerController extends Notifier<ImageResizerState> {
       batchResult: batchResult,
       errorMessage: batchResult.isTotalFailure
           ? (batchResult.wasCancelled
-              ? 'Resize operation was cancelled.'
-              : (batchResult.failedResults.firstOrNull?.errorMessage ??
-                  'Unable to resize the selected image(s).'))
+                ? 'Resize operation was cancelled.'
+                : (batchResult.failedResults.firstOrNull?.errorMessage ??
+                      'Unable to resize the selected image(s).'))
           : null,
     );
 

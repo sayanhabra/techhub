@@ -32,17 +32,17 @@ class BackgroundRemovalModelMetadata {
   final int? requiredInputHeight;
 
   /// Honest placeholder metadata used when no verified model binary is bundled.
-  static const BackgroundRemovalModelMetadata unbundled =
-      BackgroundRemovalModelMetadata(
-        modelId: 'none',
-        displayName: 'No on-device segmentation model bundled',
-        version: 'unavailable',
-        licenseName: 'N/A',
-        isCommercialUseAllowed: false,
-        sourceDescription:
-            'No verified commercial-safe model binary or ML runtime plugin is currently installed in this build.',
-        requiresInitialDownload: false,
-        isFullyOfflineAfterSetup: true,
-        supportedPlatforms: 'None enabled in this build',
-      );
+  static const BackgroundRemovalModelMetadata
+  unbundled = BackgroundRemovalModelMetadata(
+    modelId: 'none',
+    displayName: 'No on-device segmentation model bundled',
+    version: 'unavailable',
+    licenseName: 'N/A',
+    isCommercialUseAllowed: false,
+    sourceDescription:
+        'No verified commercial-safe model binary or ML runtime plugin is currently installed in this build.',
+    requiresInitialDownload: false,
+    isFullyOfflineAfterSetup: true,
+    supportedPlatforms: 'None enabled in this build',
+  );
 }

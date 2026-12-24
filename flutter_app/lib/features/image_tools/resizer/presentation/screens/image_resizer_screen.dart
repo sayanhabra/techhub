@@ -167,25 +167,27 @@ class _ImageResizerScreenState extends ConsumerState<ImageResizerScreen> {
     final state = ref.watch(imageResizerControllerProvider);
     final controller = ref.read(imageResizerControllerProvider.notifier);
 
-    ref.listen(
-      imageResizerControllerProvider.select((s) => s.selectedImages),
-      (prev, next) {
-        if (next.length == 1 && next.first.metadata != null) {
-          final meta = next.first.metadata!;
-          if (prev == null ||
-              prev.length != 1 ||
-              prev.first.filePath != next.first.filePath) {
-            _syncControllersFromMeta(meta.width, meta.height);
-          }
+    ref.listen(imageResizerControllerProvider.select((s) => s.selectedImages), (
+      prev,
+      next,
+    ) {
+      if (next.length == 1 && next.first.metadata != null) {
+        final meta = next.first.metadata!;
+        if (prev == null ||
+            prev.length != 1 ||
+            prev.first.filePath != next.first.filePath) {
+          _syncControllersFromMeta(meta.width, meta.height);
         }
-      },
-    );
+      }
+    });
 
     ref.listen(
       imageResizerControllerProvider.select((s) => s.feedbackMessage),
       (prev, next) {
         if (next != null && next.isNotEmpty && mounted) {
-          final isErr = ref.read(imageResizerControllerProvider).feedbackIsError;
+          final isErr = ref
+              .read(imageResizerControllerProvider)
+              .feedbackIsError;
           _showSnack(next, isError: isErr);
           controller.clearFeedback();
         }
@@ -301,8 +303,8 @@ class _ImageResizerScreenState extends ConsumerState<ImageResizerScreen> {
               ImagePreviewCard(
                 filePath: state.selectedImages.first.filePath,
                 badgeText: 'Original',
-                caption: state.selectedImages.first.metadata?.dimensions
-                    .formatted,
+                caption:
+                    state.selectedImages.first.metadata?.dimensions.formatted,
                 height: 200,
               ),
               const SizedBox(height: AppSpacing.md),

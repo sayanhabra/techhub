@@ -44,7 +44,10 @@ class ImageMetadataCard extends StatelessWidget {
             ),
           ),
           if (meta != null) ...[
-            _MetaRow(label: 'Dimensions', value: '${meta.width} × ${meta.height} px'),
+            _MetaRow(
+              label: 'Dimensions',
+              value: '${meta.width} × ${meta.height} px',
+            ),
             _MetaRow(
               label: 'Aspect ratio',
               value: ImageDimensionUtils.formatAspectRatio(
@@ -52,13 +55,18 @@ class ImageMetadataCard extends StatelessWidget {
                 meta.height,
               ),
             ),
-            _MetaRow(label: 'Orientation', value: meta.dimensions.orientation.label),
+            _MetaRow(
+              label: 'Orientation',
+              value: meta.dimensions.orientation.label,
+            ),
             _MetaRow(label: 'MIME type', value: meta.mimeType),
             _MetaRow(
               label: 'Transparency',
               value: meta.hasTransparency == true
                   ? 'Yes (alpha channel)'
-                  : (meta.supportsTransparency ? 'Supported (opaque)' : 'Not supported'),
+                  : (meta.supportsTransparency
+                        ? 'Supported (opaque)'
+                        : 'Not supported'),
             ),
             if (meta.exifOrientation != null)
               _MetaRow(
