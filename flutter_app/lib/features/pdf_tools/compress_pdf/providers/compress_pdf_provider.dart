@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
@@ -59,6 +60,7 @@ class CompressPdfState {
     this.isCompressing = false,
     this.isFinalizingWrite = false,
     this.isSharing = false,
+    this.isSaving = false,
     this.needsPassword = false,
     this.progress,
     this.result,
@@ -73,6 +75,7 @@ class CompressPdfState {
   final bool isCompressing;
   final bool isFinalizingWrite;
   final bool isSharing;
+  final bool isSaving;
   final bool needsPassword;
   final PdfProcessingProgress? progress;
   final CompressPdfResultModel? result;
@@ -96,6 +99,7 @@ class CompressPdfState {
     bool? isCompressing,
     bool? isFinalizingWrite,
     bool? isSharing,
+    bool? isSaving,
     bool? needsPassword,
     PdfProcessingProgress? progress,
     bool clearProgress = false,
@@ -114,6 +118,7 @@ class CompressPdfState {
       isCompressing: isCompressing ?? this.isCompressing,
       isFinalizingWrite: isFinalizingWrite ?? this.isFinalizingWrite,
       isSharing: isSharing ?? this.isSharing,
+      isSaving: isSaving ?? this.isSaving,
       needsPassword: needsPassword ?? this.needsPassword,
       progress: clearProgress ? null : (progress ?? this.progress),
       result: clearResult ? null : (result ?? this.result),
@@ -202,6 +207,7 @@ class CompressPdfController extends Notifier<CompressPdfState> {
         isPicking: false,
         needsPassword: false,
         document: inspected,
+        status: CompressPdfUiStatus.idle,
         clearResult: true,
         clearProgress: true,
       );
@@ -266,7 +272,9 @@ class CompressPdfController extends Notifier<CompressPdfState> {
   void setCustomTargetSizeUnit(PdfTargetSizeUnit unit) {
     if (state.isCompressing) return;
     state = state.copyWith(
-      config: state.config.copyWith(customTargetSizeUnit: unit),
+      config: state.config.copyWith(
+        customTargetSizeUnit: unit,
+      ),
       clearError: true,
     );
   }
@@ -371,7 +379,9 @@ class CompressPdfController extends Notifier<CompressPdfState> {
       );
 
       // Record History strictly when genuine file-size reduction succeeded.
-      if (out != null && !out.isLargerOrUnchanged) {
+      if (out != null &&
+          !out.isLargerOrUnchanged &&
+          out.targetNotAchievedMessage == null) {
         await ref
             .read(historyControllerProvider.notifier)
             .recordSuccess(
@@ -427,6 +437,46 @@ class CompressPdfController extends Notifier<CompressPdfState> {
         ),
       );
       return CompressPdfShareOutcome.failed;
+    }
+
+    Future<CompressPdfSaveOutcome> saveCompressedPdf() async {
+      final out = state.result;
+      if (out == null || state.isSaving) return CompressPdfSaveOutcome.failed;
+      final source = File(out.outputFilePath);
+      if (!await source.exists()) {
+        state = state.copyWith(
+          error: PdfProcessingException.fileNotFound(
+            'Compressed PDF file is no longer available.',
+          ),
+        );
+        return CompressPdfSaveOutcome.failed;
+      }
+
+      state = state.copyWith(isSaving: true);
+      try {
+        final destination = await FilePicker.platform.saveFile(
+          dialogTitle: 'Save compressed PDF',
+          fileName: out.outputFileName,
+          type: FileType.custom,
+          allowedExtensions: const ['pdf'],
+          bytes: await source.readAsBytes(),
+        );
+        if (destination == null) {
+          if (ref.mounted) state = state.copyWith(isSaving: false);
+          return CompressPdfSaveOutcome.cancelled;
+        }
+        final destinationFile = File(destination);
+        if (destinationFile.path == source.path) {
+          if (ref.mounted) state = state.copyWith(isSaving: false);
+          return CompressPdfSaveOutcome.success;
+        }
+        await source.copy(destination);
+        if (ref.mounted) state = state.copyWith(isSaving: false);
+        return CompressPdfSaveOutcome.success;
+      } catch (_) {
+        if (ref.mounted) state = state.copyWith(isSaving: false);
+        return CompressPdfSaveOutcome.failed;
+      }
     }
 
     state = state.copyWith(isSharing: true);

@@ -5,6 +5,7 @@ import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/features/pdf_tools/compress_pdf/domain/models/compress_pdf_result_model.dart';
 import 'package:techhub_app/features/pdf_tools/utils/pdf_size_utils.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/tool_common_widgets.dart';
+import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
 /// Visual byte-size comparison widget displaying actual original vs compressed sizes.
 class CompressionComparisonCard extends StatelessWidget {
@@ -16,6 +17,7 @@ class CompressionComparisonCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = context.techHubColors;
+    final l10n = AppLocalizations.of(context);
     final orig = result.originalSizeBytes;
     final comp = result.compressedSizeBytes;
     final ratio = orig > 0 ? (comp / orig).clamp(0.0, 1.0) : 1.0;
@@ -107,7 +109,9 @@ class CompressionComparisonCard extends StatelessWidget {
           if (result.targetSizeBytes != null)
             ToolMetricRow(
               label: 'Target Status',
-              value: result.targetAchieved ? 'Achieved' : 'Not achieved safely',
+              value: result.targetAchieved
+                  ? l10n.compressionTargetStatusAchieved
+                  : l10n.compressionTargetStatusNotAchieved,
               highlight: result.targetAchieved,
             ),
           ToolMetricRow(

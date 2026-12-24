@@ -54,6 +54,21 @@ class CompressPdfWorkspace extends ConsumerWidget {
         isError: true,
       );
     }
+
+    Future<void> _saveCompressedPdf(
+      BuildContext context,
+      CompressPdfController controller,
+    ) async {
+      final outcome = await controller.saveCompressedPdf();
+      if (!context.mounted) return;
+      if (outcome == CompressPdfSaveOutcome.cancelled) {
+        _showSnack(context, 'Save cancelled.');
+      } else if (outcome == CompressPdfSaveOutcome.success) {
+        _showSnack(context, 'Compressed PDF saved.');
+      } else {
+        _showSnack(context, 'Unable to save compressed PDF.', isError: true);
+      }
+    }
   }
 
   void _openPreview(
@@ -257,6 +272,7 @@ class CompressPdfWorkspace extends ConsumerWidget {
           CompressionResultCard(
             result: state.result!,
             isSharing: state.isSharing,
+            isSaving: state.isSaving,
             onOpenPreview: () {
               final res = state.result!;
               _openPreview(
@@ -265,6 +281,7 @@ class CompressPdfWorkspace extends ConsumerWidget {
                 fileName: res.outputFileName,
                 password: controller.unlockedPassword,
                 onShare: () => _shareCompressedPdf(context, controller),
+                onSave: () => _saveCompressedPdf(context, controller),
               );
             },
             onShare: () => _shareCompressedPdf(context, controller),

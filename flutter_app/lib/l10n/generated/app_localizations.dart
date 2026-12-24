@@ -1396,6 +1396,13 @@ abstract class AppLocalizations {
   /// **'Compression Quality'**
   String get compressionQualityLabel;
 
+  String get compressionCustomTargetLabel;
+  String get compressionCustomTargetHint;
+  String get compressionCustomTargetWarning;
+  String get compressionTargetStatusAchieved;
+  String get compressionTargetStatusNotAchieved;
+  String get compressionTargetNotAchievedMessage;
+
   /// No description provided for @originalSizeLabel.
   ///
   /// In en, this message translates to:

@@ -701,6 +701,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get compressionQualityLabel => 'কম্প্রেশন কোয়ালিটি';
 
   @override
+  String get compressionCustomTargetLabel => 'সর্বোচ্চ আউটপুট আকার';
+  @override
+  String get compressionCustomTargetHint => 'যেমন 500';
+  @override
+  String get compressionCustomTargetWarning =>
+      'কাস্টম কম্প্রেশনে 72 DPI এবং সর্বনিম্ন JPEG কোয়ালিটি ব্যবহৃত হয়। খুব ছোট টার্গেটে ছবির পাঠযোগ্যতা কমতে পারে।';
+  @override
+  String get compressionTargetStatusAchieved => 'পৌঁছানো হয়েছে';
+  @override
+  String get compressionTargetStatusNotAchieved => 'নিরাপদভাবে পাওয়া যায়নি';
+  @override
+  String get compressionTargetNotAchievedMessage =>
+      'অতিরিক্ত মানের ক্ষতি ছাড়া আপনার PDF নির্বাচিত আকারে সংকুচিত করা যায়নি। সবচেয়ে ছোট প্রাপ্ত আউটপুট দেখানো হয়েছে।';
+
+  @override
   String get originalSizeLabel => 'মূল আকার';
 
   @override

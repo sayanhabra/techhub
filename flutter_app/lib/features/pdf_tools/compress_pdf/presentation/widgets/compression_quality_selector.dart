@@ -5,6 +5,7 @@ import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/pdf_tools/compress_pdf/domain/models/compression_preset.dart';
 import 'package:techhub_app/features/pdf_tools/compress_pdf/domain/models/compress_pdf_config.dart';
+import 'package:techhub_app/l10n/generated/app_localizations.dart';
 import 'package:techhub_app/techhub_icons/app_icons.dart';
 import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
@@ -33,6 +34,7 @@ class CompressionQualitySelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = context.techHubColors;
+    final l10n = AppLocalizations.of(context);
 
     return TechHubCard(
       child: Column(
@@ -58,7 +60,7 @@ class CompressionQualitySelector extends StatelessWidget {
           if (selectedPreset == CompressionPreset.custom) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Maximum output size',
+              l10n.compressionCustomTargetLabel,
               style: theme.textTheme.bodySmall?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -74,7 +76,7 @@ class CompressionQualitySelector extends StatelessWidget {
                       decimal: true,
                     ),
                     decoration: const InputDecoration(
-                      hintText: 'e.g. 500',
+                      hintText: l10n.compressionCustomTargetHint,
                       isDense: true,
                     ),
                     onChanged: (value) {
@@ -144,7 +146,7 @@ class CompressionQualitySelector extends StatelessWidget {
                 borderRadius: AppRadii.input,
               ),
               child: Text(
-                'Custom compression uses 72 DPI and minimum JPEG quality. Very small targets may noticeably reduce image readability.',
+                l10n.compressionCustomTargetWarning,
                 style: theme.textTheme.bodySmall,
               ),
             ),
