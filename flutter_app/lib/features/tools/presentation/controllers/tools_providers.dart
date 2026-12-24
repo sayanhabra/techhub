@@ -1,4 +1,10 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:techhub_app/features/image_tools/background_remover/data/services/background_remover_executor.dart';
+import 'package:techhub_app/features/image_tools/editor/data/services/image_editor_executor.dart';
+import 'package:techhub_app/features/image_tools/passport_photo/data/services/passport_photo_executor.dart';
+import 'package:techhub_app/features/image_tools/converter/data/services/image_converter_executor.dart';
+import 'package:techhub_app/features/image_tools/crop/data/services/image_crop_executor.dart';
+import 'package:techhub_app/features/image_tools/resizer/data/services/image_resizer_executor.dart';
 import 'package:techhub_app/features/notes/presentation/controllers/notes_providers.dart';
 import 'package:techhub_app/features/pdf_tools/compress_pdf/data/compress_pdf_executor.dart';
 import 'package:techhub_app/features/pdf_tools/images_to_pdf/data/images_to_pdf_executor.dart';
@@ -68,5 +74,11 @@ ToolRegistry toolRegistry(Ref ref) {
     const MergePdfExecutor(),
     const SplitPdfExecutor(),
     const CompressPdfExecutor(),
+    const ImageResizerExecutor(),
+    const ImageConverterExecutor(),
+    const ImageCropExecutor(),
+    const BackgroundRemoverExecutor(),
+    const ImageEditorExecutor(),
+    const PassportPhotoExecutor(),
   ]);
 }

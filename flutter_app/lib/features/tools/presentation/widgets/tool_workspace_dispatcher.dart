@@ -1,5 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_tool.dart';
+import 'package:techhub_app/features/image_tools/background_remover/data/services/background_remover_executor.dart';
+import 'package:techhub_app/features/image_tools/background_remover/presentation/screens/background_remover_screen.dart';
+import 'package:techhub_app/features/image_tools/editor/data/services/image_editor_executor.dart';
+import 'package:techhub_app/features/image_tools/editor/presentation/screens/image_editor_screen.dart';
+import 'package:techhub_app/features/image_tools/passport_photo/data/services/passport_photo_executor.dart';
+import 'package:techhub_app/features/image_tools/passport_photo/presentation/screens/passport_photo_screen.dart';
+import 'package:techhub_app/features/image_tools/compressor/presentation/screens/image_compressor_screen.dart';
+import 'package:techhub_app/features/image_tools/converter/data/services/image_converter_executor.dart';
+import 'package:techhub_app/features/image_tools/converter/presentation/screens/image_converter_screen.dart';
+import 'package:techhub_app/features/image_tools/crop/data/services/image_crop_executor.dart';
+import 'package:techhub_app/features/image_tools/crop/presentation/screens/image_crop_screen.dart';
+import 'package:techhub_app/features/image_tools/resizer/data/services/image_resizer_executor.dart';
+import 'package:techhub_app/features/image_tools/resizer/presentation/screens/image_resizer_screen.dart';
 import 'package:techhub_app/features/pdf_tools/compress_pdf/data/compress_pdf_executor.dart';
 import 'package:techhub_app/features/pdf_tools/compress_pdf/presentation/screens/compress_pdf_workspace.dart';
 import 'package:techhub_app/features/pdf_tools/images_to_pdf/data/images_to_pdf_executor.dart';
@@ -18,7 +31,6 @@ import 'package:techhub_app/features/tools/data/executors/wifi_qr_executor.dart'
 import 'package:techhub_app/features/tools/data/tool_registry.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/digital_notes_workspace.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/gst_calculator_workspace.dart';
-import 'package:techhub_app/features/tools/presentation/widgets/image_compress_workspace.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/upi_qr_workspace.dart';
 import 'package:techhub_app/features/tools/presentation/widgets/wifi_qr_workspace.dart';
 
@@ -43,7 +55,25 @@ abstract final class ToolWorkspaceDispatcher {
       DigitalNotesExecutor.toolSlug => DigitalNotesWorkspace(
         toolName: tool.name,
       ),
-      ImageCompressExecutor.toolSlug => ImageCompressWorkspace(
+      ImageCompressExecutor.toolSlug => ImageCompressorScreen(
+        toolName: tool.name,
+      ),
+      ImageResizerExecutor.toolSlug => ImageResizerScreen(
+        toolName: tool.name,
+      ),
+      ImageConverterExecutor.toolSlug => ImageConverterScreen(
+        toolName: tool.name,
+      ),
+      ImageCropExecutor.toolSlug => ImageCropScreen(
+        toolName: tool.name,
+      ),
+      BackgroundRemoverExecutor.toolSlug => BackgroundRemoverScreen(
+        toolName: tool.name,
+      ),
+      ImageEditorExecutor.toolSlug => ImageEditorScreen(
+        toolName: tool.name,
+      ),
+      PassportPhotoExecutor.toolSlug => PassportPhotoScreen(
         toolName: tool.name,
       ),
       ImagesToPdfExecutor.toolSlug => ImagesToPdfWorkspace(toolName: tool.name),
