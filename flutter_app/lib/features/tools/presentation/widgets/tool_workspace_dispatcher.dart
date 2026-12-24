@@ -23,6 +23,15 @@ import 'package:techhub_app/features/pdf_tools/pdf_to_images/data/pdf_to_images_
 import 'package:techhub_app/features/pdf_tools/pdf_to_images/presentation/screens/pdf_to_images_workspace.dart';
 import 'package:techhub_app/features/pdf_tools/split_pdf/data/split_pdf_executor.dart';
 import 'package:techhub_app/features/pdf_tools/split_pdf/presentation/screens/split_pdf_workspace.dart';
+import 'package:techhub_app/features/qr_barcode/data/services/barcode_generator_executor.dart';
+import 'package:techhub_app/features/qr_barcode/data/services/barcode_scanner_executor.dart';
+import 'package:techhub_app/features/qr_barcode/data/services/qr_generator_executor.dart';
+import 'package:techhub_app/features/qr_barcode/data/services/qr_history_executor.dart';
+import 'package:techhub_app/features/qr_barcode/data/services/qr_scanner_executor.dart';
+import 'package:techhub_app/features/qr_barcode/presentation/screens/barcode_generator_screen.dart';
+import 'package:techhub_app/features/qr_barcode/presentation/screens/qr_barcode_history_screen.dart';
+import 'package:techhub_app/features/qr_barcode/presentation/screens/qr_generator_screen.dart';
+import 'package:techhub_app/features/qr_barcode/presentation/screens/qr_scanner_screen.dart';
 import 'package:techhub_app/features/tools/data/executors/digital_notes_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/gst_calculator_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/image_compress_executor.dart';
@@ -75,6 +84,22 @@ abstract final class ToolWorkspaceDispatcher {
       ),
       PassportPhotoExecutor.toolSlug => PassportPhotoScreen(
         toolName: tool.name,
+      ),
+      QrGeneratorExecutor.toolSlug => QrGeneratorScreen(
+        toolName: tool.name,
+      ),
+      QrScannerExecutor.toolSlug => QrScannerScreen(
+        toolName: tool.name,
+      ),
+      BarcodeGeneratorExecutor.toolSlug => BarcodeGeneratorScreen(
+        toolName: tool.name,
+      ),
+      BarcodeScannerExecutor.toolSlug => QrScannerScreen(
+        toolName: tool.name,
+        isBarcodeMode: true,
+      ),
+      QrHistoryExecutor.toolSlug => const QrBarcodeHistoryScreen(
+        embedded: true,
       ),
       ImagesToPdfExecutor.toolSlug => ImagesToPdfWorkspace(toolName: tool.name),
       PdfToImagesExecutor.toolSlug => PdfToImagesWorkspace(toolName: tool.name),

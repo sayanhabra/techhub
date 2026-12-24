@@ -27,6 +27,7 @@ abstract final class AppRoutes {
 
   // Deep-link utility & preview routes
   static const String toolDetailPattern = '/tools/:slug';
+  static const String qrHistory = '/qr-history';
   static const String guides = '/guides';
   static const String guideCategoryPattern = '/guides/category/:platform';
   static const String guideDetailPattern = '/guides/:slug';

@@ -20,6 +20,7 @@ import 'package:techhub_app/features/history/presentation/screens/execution_hist
 import 'package:techhub_app/features/home/presentation/home_screen.dart';
 import 'package:techhub_app/features/profile/presentation/profile_screen.dart';
 import 'package:techhub_app/features/profile/presentation/profile_subpages.dart';
+import 'package:techhub_app/features/qr_barcode/presentation/screens/qr_barcode_history_screen.dart';
 import 'package:techhub_app/features/routing/not_found_screen.dart';
 
 /// Overridable initial route path (used for deep-link tests).
@@ -220,6 +221,12 @@ GoRouter createAppRouter({
           slug: state.pathParameters['slug'] ?? '',
           heroTag: state.extra as String?,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.qrHistory,
+        name: 'qrHistory',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const QrBarcodeHistoryScreen(),
       ),
       GoRoute(
         path: AppRoutes.guides,

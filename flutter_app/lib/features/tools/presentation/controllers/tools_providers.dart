@@ -11,6 +11,11 @@ import 'package:techhub_app/features/pdf_tools/images_to_pdf/data/images_to_pdf_
 import 'package:techhub_app/features/pdf_tools/merge_pdf/data/merge_pdf_executor.dart';
 import 'package:techhub_app/features/pdf_tools/pdf_to_images/data/pdf_to_images_executor.dart';
 import 'package:techhub_app/features/pdf_tools/split_pdf/data/split_pdf_executor.dart';
+import 'package:techhub_app/features/qr_barcode/data/services/barcode_generator_executor.dart';
+import 'package:techhub_app/features/qr_barcode/data/services/barcode_scanner_executor.dart';
+import 'package:techhub_app/features/qr_barcode/data/services/qr_generator_executor.dart';
+import 'package:techhub_app/features/qr_barcode/data/services/qr_history_executor.dart';
+import 'package:techhub_app/features/qr_barcode/data/services/qr_scanner_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/digital_notes_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/gst_calculator_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/image_compress_executor.dart';
@@ -80,5 +85,10 @@ ToolRegistry toolRegistry(Ref ref) {
     const BackgroundRemoverExecutor(),
     const ImageEditorExecutor(),
     const PassportPhotoExecutor(),
+    const QrGeneratorExecutor(),
+    const QrScannerExecutor(),
+    const BarcodeGeneratorExecutor(),
+    const BarcodeScannerExecutor(),
+    const QrHistoryExecutor(),
   ]);
 }
