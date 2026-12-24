@@ -79,8 +79,7 @@ final qrBarcodeRepositoryProvider = Provider<QrBarcodeRepository>((ref) {
 // Scan history reactive state controller
 // ---------------------------------------------------------------------------
 
-class QrScanHistoryController
-    extends AsyncNotifier<List<ScanResultEntity>> {
+class QrScanHistoryController extends AsyncNotifier<List<ScanResultEntity>> {
   @override
   Future<List<ScanResultEntity>> build() {
     return ref.watch(qrBarcodeRepositoryProvider).getScanHistory();

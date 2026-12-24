@@ -3,11 +3,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Outcome of an explicit user-triggered smart QR action.
-enum QrActionOutcome {
-  success,
-  unavailable,
-  failed,
-}
+enum QrActionOutcome { success, unavailable, failed }
 
 /// Safe wrapper around `Clipboard`, `share_plus`, and `url_launcher`.
 ///
@@ -22,9 +18,7 @@ class QrSmartActionService {
 
   Future<QrActionOutcome> shareText(String text, {String? subject}) async {
     try {
-      await SharePlus.instance.share(
-        ShareParams(text: text, subject: subject),
-      );
+      await SharePlus.instance.share(ShareParams(text: text, subject: subject));
       return QrActionOutcome.success;
     } catch (_) {
       return QrActionOutcome.failed;

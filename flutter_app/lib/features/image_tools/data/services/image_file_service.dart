@@ -46,8 +46,7 @@ abstract interface class ImageFileService {
 }
 
 class DefaultImageFileService implements ImageFileService {
-  DefaultImageFileService({required ImageLocalDatasource datasource})
-    : _datasource = datasource;
+  DefaultImageFileService({required this._datasource});
 
   static const String _tempSubdir = 'techhub_image_temp';
   static const String _outputSubdir = 'techhub_image_outputs';

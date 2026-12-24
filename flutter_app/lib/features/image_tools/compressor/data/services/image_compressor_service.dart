@@ -29,10 +29,9 @@ import 'package:techhub_app/features/image_tools/presentation/utils/image_filena
 /// - Uses genuine lossless deflate level 9 for PNG instead of fake quality scaling.
 class ImageCompressorService {
   const ImageCompressorService({
-    required ImageProcessingService processingService,
-    required ImageFileService fileService,
-  }) : _processingService = processingService,
-       _fileService = fileService;
+    required this._processingService,
+    required this._fileService,
+  });
 
   static const String toolSlug = 'image-compress';
   static const String outputSubDirectory = 'compressed';

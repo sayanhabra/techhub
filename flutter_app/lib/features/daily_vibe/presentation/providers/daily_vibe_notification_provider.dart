@@ -75,7 +75,8 @@ class DailyVibeNotificationController
     final nowOffset = DateTime.now().timeZoneOffset.inMinutes;
     state = state.copyWith(
       permissionStatus: status,
-      nextScheduledLocal: prefs.dailyNotificationEnabled && scheduler.isPluginAvailable
+      nextScheduledLocal:
+          prefs.dailyNotificationEnabled && scheduler.isPluginAvailable
           ? DailyVibeScheduleCalculator.computeNextReminderTime(prefs: prefs)
           : null,
       clearNextScheduled:
@@ -132,7 +133,8 @@ class DailyVibeNotificationController
           isBusy: false,
           permissionStatus: permission,
           clearNextScheduled: true,
-          errorMessage: permission == DailyVibePermissionStatus.pluginUnavailable
+          errorMessage:
+              permission == DailyVibePermissionStatus.pluginUnavailable
               ? UnavailableDailyVibeNotificationScheduler.unavailableReason
               : 'Notification permission was denied.',
         );

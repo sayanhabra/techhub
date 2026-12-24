@@ -57,7 +57,11 @@ class _BarcodeGeneratorScreenState
     super.dispose();
   }
 
-  void _showSnack(String message, {bool isError = false, bool isSuccess = false}) {
+  void _showSnack(
+    String message, {
+    bool isError = false,
+    bool isSuccess = false,
+  }) {
     if (!mounted) return;
     final theme = Theme.of(context);
     final colors = context.techHubColors;
@@ -403,7 +407,10 @@ class _BarcodeGeneratorScreenState
                   onChanged: (val) => controller.updateOptions(
                     state.options.copyWith(drawText: val),
                   ),
-                  title: Text(s.showTextLabel, style: theme.textTheme.bodyMedium),
+                  title: Text(
+                    s.showTextLabel,
+                    style: theme.textTheme.bodyMedium,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Align(
@@ -491,7 +498,9 @@ class _BarcodeGeneratorScreenState
             ),
           ),
         ),
-        SizedBox(height: MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg),
+        SizedBox(
+          height: MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg,
+        ),
       ],
     );
   }

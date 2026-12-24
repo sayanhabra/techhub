@@ -19,7 +19,8 @@ class BarcodeValidatorService {
       );
     }
 
-    if (trimmed.length < format.minLength || trimmed.length > format.maxLength) {
+    if (trimmed.length < format.minLength ||
+        trimmed.length > format.maxLength) {
       return QrBarcodeException(
         code: QrBarcodeErrorCode.invalidBarcodeLength,
         userMessage:
@@ -80,9 +81,7 @@ class BarcodeValidatorService {
         }
 
       case BarcodeFormatType.upcE:
-        if (trimmed.length == 8 &&
-            trimmed[0] != '0' &&
-            trimmed[0] != '1') {
+        if (trimmed.length == 8 && trimmed[0] != '0' && trimmed[0] != '1') {
           return const QrBarcodeException(
             code: QrBarcodeErrorCode.invalidBarcodeValue,
             userMessage: '8-digit UPC-E codes must start with 0 or 1.',

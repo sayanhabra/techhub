@@ -64,6 +64,13 @@ class CompressionResultCard extends StatelessWidget {
               style: theme.textTheme.bodySmall?.copyWith(color: colors.accent),
             ),
           ],
+          if (result.targetNotAchievedMessage != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              result.targetNotAchievedMessage!,
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.accent),
+            ),
+          ],
           const SizedBox(height: AppSpacing.sm),
           CompressionComparisonCard(result: result),
           const SizedBox(height: AppSpacing.xs),

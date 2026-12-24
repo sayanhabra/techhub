@@ -74,7 +74,9 @@ class DailyVibeTemplateGalleryScreen extends ConsumerWidget {
           actions: [
             FilledButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(_pick(lang, en: 'Close', bn: 'বন্ধ করুন', hi: 'बंद करें')),
+              child: Text(
+                _pick(lang, en: 'Close', bn: 'বন্ধ করুন', hi: 'बंद करें'),
+              ),
             ),
           ],
         ),
@@ -136,7 +138,12 @@ class DailyVibeTemplateGalleryScreen extends ConsumerWidget {
                 Chip(
                   label: Text(
                     pack.isPremium
-                        ? _pick(lang, en: 'Premium', bn: 'প্রিমিয়াম', hi: 'प्रीमियम')
+                        ? _pick(
+                            lang,
+                            en: 'Premium',
+                            bn: 'প্রিমিয়াম',
+                            hi: 'प्रीमियम',
+                          )
                         : _pick(lang, en: 'Free', bn: 'ফ্রি', hi: 'फ़्री'),
                   ),
                   visualDensity: VisualDensity.compact,
@@ -163,12 +170,16 @@ class DailyVibeTemplateGalleryScreen extends ConsumerWidget {
               itemCount: pack.items.length,
               itemBuilder: (context, idx) {
                 final item = pack.items[idx];
-                final locked = item.isPremium && !entitlement.canUsePremiumLayouts;
+                final locked =
+                    item.isPremium && !entitlement.canUsePremiumLayouts;
                 final sampleDesign = item.applyToDesign(
                   QuoteDesign(
                     id: item.id,
                     text: 'Quiet focus shapes lasting progress.',
-                    updatedAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+                    updatedAt: DateTime.fromMillisecondsSinceEpoch(
+                      0,
+                      isUtc: true,
+                    ),
                   ),
                 );
                 return TechHubCard(
@@ -190,7 +201,8 @@ class DailyVibeTemplateGalleryScreen extends ConsumerWidget {
                             children: [
                               QuoteCanvasWidget(
                                 design: sampleDesign,
-                                enforceWatermark: !entitlement.canRemoveWatermark,
+                                enforceWatermark:
+                                    !entitlement.canRemoveWatermark,
                                 interactive: false,
                               ),
                               if (locked)

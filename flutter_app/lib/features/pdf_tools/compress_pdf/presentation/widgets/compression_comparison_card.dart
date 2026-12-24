@@ -99,6 +99,17 @@ class CompressionComparisonCard extends StatelessWidget {
             highlight: !result.isLargerOrUnchanged,
           ),
           ToolMetricRow(label: 'Preset', value: result.preset.title),
+          if (result.targetSizeBytes != null)
+            ToolMetricRow(
+              label: 'Target Size',
+              value: PdfSizeUtils.formatBytes(result.targetSizeBytes!),
+            ),
+          if (result.targetSizeBytes != null)
+            ToolMetricRow(
+              label: 'Target Status',
+              value: result.targetAchieved ? 'Achieved' : 'Not achieved safely',
+              highlight: result.targetAchieved,
+            ),
           ToolMetricRow(
             label: 'Embedded Images',
             value:

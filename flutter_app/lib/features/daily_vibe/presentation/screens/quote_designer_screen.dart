@@ -74,7 +74,10 @@ class _QuoteDesignerScreenState extends ConsumerState<QuoteDesignerScreen> {
       ref
           .read(dailyVibeAnalyticsServiceProvider)
           .record(DailyVibeAnalyticsEvent.designCreated);
-      _textController.text = ref.read(quoteEditorControllerProvider).design.text;
+      _textController.text = ref
+          .read(quoteEditorControllerProvider)
+          .design
+          .text;
     });
   }
 
@@ -112,7 +115,9 @@ class _QuoteDesignerScreenState extends ConsumerState<QuoteDesignerScreen> {
     try {
       final picked = await ref
           .read(imageFileServiceProvider)
-          .pickSingleImage(allowedExtensions: const ['png', 'jpg', 'jpeg', 'webp']);
+          .pickSingleImage(
+            allowedExtensions: const ['png', 'jpg', 'jpeg', 'webp'],
+          );
       if (picked == null || !mounted) return;
       final ctrl = ref.read(quoteEditorControllerProvider.notifier);
       final current = ref.read(quoteEditorControllerProvider).design;
@@ -286,8 +291,10 @@ class _QuoteDesignerScreenState extends ConsumerState<QuoteDesignerScreen> {
               tooltip: s.resetAction,
               onPressed: () {
                 ctrl.resetDesign();
-                _textController.text =
-                    ref.read(quoteEditorControllerProvider).design.text;
+                _textController.text = ref
+                    .read(quoteEditorControllerProvider)
+                    .design
+                    .text;
               },
               icon: const Icon(Icons.restart_alt_rounded),
             ),
@@ -299,7 +306,10 @@ class _QuoteDesignerScreenState extends ConsumerState<QuoteDesignerScreen> {
             // Live Unified Preview & Export Target
             Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxHeight: 380, maxWidth: 360),
+                constraints: const BoxConstraints(
+                  maxHeight: 380,
+                  maxWidth: 360,
+                ),
                 child: RepaintBoundary(
                   key: _canvasKey,
                   child: QuoteCanvasWidget(
@@ -339,10 +349,8 @@ class _QuoteDesignerScreenState extends ConsumerState<QuoteDesignerScreen> {
                 labelText: s.quoteTextLabel,
                 border: OutlineInputBorder(borderRadius: AppRadii.input),
               ),
-              onChanged: (v) => ctrl.applyChange(
-                design.copyWith(text: v),
-                recordUndo: false,
-              ),
+              onChanged: (v) =>
+                  ctrl.applyChange(design.copyWith(text: v), recordUndo: false),
             ),
             const SizedBox(height: AppSpacing.md),
             // Control category selector

@@ -7,6 +7,7 @@ import 'package:techhub_app/features/qr_barcode/domain/repositories/qr_barcode_r
 import 'package:techhub_app/features/qr_barcode/utils/qr_barcode_validators.dart';
 import 'package:techhub_app/features/tools/data/executors/upi_qr_executor.dart';
 import 'package:techhub_app/features/tools/data/executors/wifi_qr_executor.dart';
+import 'package:techhub_app/features/tools/domain/tool_capability.dart';
 import 'package:techhub_app/features/tools/domain/tool_execution_result.dart';
 import 'package:techhub_app/features/tools/domain/tool_input.dart';
 
@@ -16,10 +17,9 @@ import 'package:techhub_app/features/tools/domain/tool_input.dart';
 /// their proven validation/escaping rules.
 class QrContentEncoderService {
   const QrContentEncoderService({
-    UpiQrExecutor upiExecutor = const UpiQrExecutor(),
-    WifiQrExecutor wifiExecutor = const WifiQrExecutor(),
-  }) : _upiExecutor = upiExecutor,
-       _wifiExecutor = wifiExecutor;
+    this._upiExecutor = const UpiQrExecutor(),
+    this._wifiExecutor = const WifiQrExecutor(),
+  });
 
   /// Practical safe UTF-8 byte limit keeping generated QR codes scannable
   /// across mobile cameras (below QR Version 40-M raw max of 2,331 bytes).
@@ -47,7 +47,8 @@ class QrContentEncoderService {
         if (url == null) {
           return const QrBarcodeException(
             code: QrBarcodeErrorCode.invalidUrl,
-            userMessage: 'Enter a valid website URL (e.g., https://example.com).',
+            userMessage:
+                'Enter a valid website URL (e.g., https://example.com).',
           );
         }
         return null;
@@ -374,7 +375,8 @@ class QrContentEncoderService {
     }
 
     // Never persist raw Wi-Fi passwords or UPI payment values in metadata maps.
-    final safeMetadata = (request.type == QrContentType.wifi ||
+    final safeMetadata =
+        (request.type == QrContentType.wifi ||
             request.type == QrContentType.upiPayment)
         ? const <String, String>{}
         : <String, String>{

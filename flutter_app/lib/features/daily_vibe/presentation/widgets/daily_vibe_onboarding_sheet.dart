@@ -47,10 +47,7 @@ class _DailyVibeOnboardingSheetState
           children: [
             Text(s.preferencesTitle, style: theme.textTheme.titleLarge),
             const SizedBox(height: AppSpacing.xs),
-            Text(
-              s.preferencesSubtitle,
-              style: theme.textTheme.bodySmall,
-            ),
+            Text(s.preferencesSubtitle, style: theme.textTheme.bodySmall),
             const SizedBox(height: AppSpacing.md),
             Text(
               s.languageLabel,

@@ -7,7 +7,12 @@ enum QuoteCanvasFormat {
   square('square', '1:1', 1080, 1080),
   landscape('landscape', '1.91:1', 1200, 628);
 
-  const QuoteCanvasFormat(this.key, this.ratioLabel, this.widthPx, this.heightPx);
+  const QuoteCanvasFormat(
+    this.key,
+    this.ratioLabel,
+    this.widthPx,
+    this.heightPx,
+  );
 
   final String key;
   final String ratioLabel;
@@ -413,7 +418,10 @@ class QuotePreferences {
       selectedCategories: selectedCategories ?? this.selectedCategories,
       dailyNotificationEnabled:
           dailyNotificationEnabled ?? this.dailyNotificationEnabled,
-      notificationHour: (notificationHour ?? this.notificationHour).clamp(0, 23),
+      notificationHour: (notificationHour ?? this.notificationHour).clamp(
+        0,
+        23,
+      ),
       notificationMinute: (notificationMinute ?? this.notificationMinute).clamp(
         0,
         59,
@@ -463,7 +471,8 @@ class QuotePreferences {
       quietStartMinute: (json['quiet_start_minute'] as num?)?.toInt() ?? 0,
       quietEndHour: (json['quiet_end_hour'] as num?)?.toInt() ?? 7,
       quietEndMinute: (json['quiet_end_minute'] as num?)?.toInt() ?? 0,
-      hasCompletedOnboarding: json['has_completed_onboarding'] as bool? ?? false,
+      hasCompletedOnboarding:
+          json['has_completed_onboarding'] as bool? ?? false,
     );
   }
 }

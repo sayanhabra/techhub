@@ -175,10 +175,7 @@ class _DailyVibeQuoteDetailScreenState
             children: [
               Text(_error ?? s.emptyFeedTitle),
               const SizedBox(height: AppSpacing.sm),
-              FilledButton(
-                onPressed: _loadQuote,
-                child: Text(s.retryAction),
-              ),
+              FilledButton(onPressed: _loadQuote, child: Text(s.retryAction)),
             ],
           ),
         ),
@@ -241,9 +238,8 @@ class _DailyVibeQuoteDetailScreenState
             runSpacing: AppSpacing.xs,
             children: [
               FilledButton.icon(
-                onPressed: () => ref
-                    .read(dailyVibeFavoritesProvider.notifier)
-                    .toggle(quote),
+                onPressed: () =>
+                    ref.read(dailyVibeFavoritesProvider.notifier).toggle(quote),
                 icon: Icon(
                   isFavorite
                       ? Icons.favorite_rounded

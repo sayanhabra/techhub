@@ -3,17 +3,22 @@ enum CompressionPreset {
   low(
     'Low Compression',
     'High Quality',
-    'Minimal quality reduction (up to 300 DPI). Preserves crisp vectors, fonts, and fine photo detail.',
+    'Best quality, larger output. Conservative 200 DPI image downsampling and high JPEG quality.',
   ),
   medium(
     'Medium Compression',
     'Recommended',
-    'Balanced reduction (150 DPI, medium JPEG image optimization). Keeps text and vectors sharp.',
+    'Balanced quality and size. Moderate 120 DPI downsampling and JPEG optimization.',
   ),
   high(
     'High Compression',
     'Smallest File',
-    'Strongest downsampling (96 DPI, stronger JPEG compression). Embedded photos may look softer.',
+    'Smaller output, lower image quality. Aggressive 72 DPI downsampling and lower JPEG quality.',
+  ),
+  custom(
+    'Custom Target Size',
+    'Maximum Size',
+    'Choose your maximum output size. The engine uses bounded retries and reports if the target is not achievable.',
   );
 
   const CompressionPreset(this.title, this.badgeLabel, this.description);
@@ -27,6 +32,7 @@ enum CompressionPreset {
 enum PdfCompressDpiPreset {
   dpi72(72, '72 DPI'),
   dpi96(96, '96 DPI'),
+  dpi120(120, '120 DPI'),
   dpi150(150, '150 DPI'),
   dpi200(200, '200 DPI'),
   dpi300(300, '300 DPI');
@@ -39,9 +45,10 @@ enum PdfCompressDpiPreset {
 
 /// JPEG recompression quality factor applied to eligible embedded images.
 enum PdfCompressJpegQuality {
-  low(55, 'Low'),
-  medium(75, 'Medium'),
-  high(90, 'High');
+  low(40, 'Low'),
+  minimum(25, 'Minimum'),
+  medium(65, 'Medium'),
+  high(85, 'High');
 
   const PdfCompressJpegQuality(this.qualityValue, this.label);
 

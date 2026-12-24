@@ -35,13 +35,17 @@ class QrHistoryStrings {
     hi: 'शीर्षक, सामग्री या फ़ॉर्मेट खोजें…',
   );
   String get filterAll => _pick(en: 'All', bn: 'সব', hi: 'सभी');
-  String get filterGenerated => _pick(en: 'Generated', bn: 'তৈরি করা', hi: 'बनाया गया');
-  String get filterScanned => _pick(en: 'Scanned', bn: 'স্ক্যান করা', hi: 'स्कैन किया गया');
+  String get filterGenerated =>
+      _pick(en: 'Generated', bn: 'তৈরি করা', hi: 'बनाया गया');
+  String get filterScanned =>
+      _pick(en: 'Scanned', bn: 'স্ক্যান করা', hi: 'स्कैन किया गया');
   String get filterQr => _pick(en: 'QR', bn: 'QR', hi: 'QR');
   String get filterBarcode => _pick(en: 'Barcode', bn: 'বারকোড', hi: 'बारकोड');
-  String get filterFavorites => _pick(en: 'Favorites', bn: 'পছন্দ', hi: 'पसंदीदा');
+  String get filterFavorites =>
+      _pick(en: 'Favorites', bn: 'পছন্দ', hi: 'पसंदीदा');
   String get newestFirst => _pick(en: 'Newest', bn: 'নতুন আগে', hi: 'नवीनतम');
-  String get oldestFirst => _pick(en: 'Oldest', bn: 'পুরোনো আগে', hi: 'सबसे पुराना');
+  String get oldestFirst =>
+      _pick(en: 'Oldest', bn: 'পুরোনো আগে', hi: 'सबसे पुराना');
 
   String get emptyTitle => _pick(
     en: 'No History Items Yet',
@@ -54,7 +58,8 @@ class QrHistoryStrings {
     hi: 'सहेजे गए QR कोड और बारकोड यहाँ दिखाई देंगे।',
   );
 
-  String get clearAllAction => _pick(en: 'Clear All', bn: 'সব মুছুন', hi: 'सब साफ़ करें');
+  String get clearAllAction =>
+      _pick(en: 'Clear All', bn: 'সব মুছুন', hi: 'सब साफ़ करें');
   String get clearConfirmTitle => _pick(
     en: 'Clear All History?',
     bn: 'সব হিস্ট্রি মুছবেন?',
@@ -65,11 +70,8 @@ class QrHistoryStrings {
     bn: 'এটি পছন্দসহ সব সংরক্ষিত QR ও বারকোড হিস্ট্রি স্থায়ীভাবে মুছে ফেলবে।',
     hi: 'इससे पसंदीदा सहित सभी सहेजे गए QR और बारकोड इतिहास आइटम स्थायी रूप से हट जाएँगे।',
   );
-  String get deleteConfirmTitle => _pick(
-    en: 'Delete Item?',
-    bn: 'আইটেম মুছবেন?',
-    hi: 'आइटम हटाएँ?',
-  );
+  String get deleteConfirmTitle =>
+      _pick(en: 'Delete Item?', bn: 'আইটেম মুছবেন?', hi: 'आइटम हटाएँ?');
   String get deleteConfirmBody => _pick(
     en: 'Remove this item from your local QR & barcode history?',
     bn: 'আপনার স্থানীয় QR ও বারকোড হিস্ট্রি থেকে এই আইটেমটি সরাতে চান?',
@@ -79,11 +81,8 @@ class QrHistoryStrings {
   String get cancelAction => _pick(en: 'Cancel', bn: 'বাতিল', hi: 'रद्द करें');
   String get copyAction => _pick(en: 'Copy', bn: 'কপি', hi: 'कॉपी');
   String get shareAction => _pick(en: 'Share', bn: 'শেয়ার', hi: 'शेयर');
-  String get regenerateAction => _pick(
-    en: 'Open Generator',
-    bn: 'জেনারেটর খুলুন',
-    hi: 'जनरेटर खोलें',
-  );
+  String get regenerateAction =>
+      _pick(en: 'Open Generator', bn: 'জেনারেটর খুলুন', hi: 'जनरेटर खोलें');
   String get saveToHistoryAction => _pick(
     en: 'Save to History',
     bn: 'হিস্ট্রিতে সংরক্ষণ',
@@ -109,14 +108,8 @@ class QrHistoryStrings {
     bn: 'ক্লিপবোর্ডে কপি হয়েছে।',
     hi: 'क्लिपबोर्ड पर कॉपी किया गया।',
   );
-  String get historyTooltip => _pick(
-    en: 'History',
-    bn: 'হিস্ট্রি',
-    hi: 'इतिहास',
-  );
-  String get detailsTitle => _pick(
-    en: 'Item Details',
-    bn: 'বিস্তারিত তথ্য',
-    hi: 'आइटम विवरण',
-  );
+  String get historyTooltip =>
+      _pick(en: 'History', bn: 'হিস্ট্রি', hi: 'इतिहास');
+  String get detailsTitle =>
+      _pick(en: 'Item Details', bn: 'বিস্তারিত তথ্য', hi: 'आइटम विवरण');
 }

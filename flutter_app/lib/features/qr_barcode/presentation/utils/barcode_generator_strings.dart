@@ -9,7 +9,9 @@ class BarcodeGeneratorStrings {
 
   factory BarcodeGeneratorStrings.of(BuildContext context) {
     final code = Localizations.localeOf(context).languageCode.toLowerCase();
-    return BarcodeGeneratorStrings._((code == 'bn' || code == 'hi') ? code : 'en');
+    return BarcodeGeneratorStrings._(
+      (code == 'bn' || code == 'hi') ? code : 'en',
+    );
   }
 
   String _pick({required String en, required String bn, required String hi}) {
@@ -26,28 +28,36 @@ class BarcodeGeneratorStrings {
     hi: 'बारकोड पूरी तरह ऑफ़लाइन जाँचे और बनाए जाते हैं। कोई प्रोडक्ट लुकअप API उपयोग नहीं होता।',
   );
 
-  String get selectFormatLabel => _pick(
-    en: 'Barcode Format',
-    bn: 'বারকোড ফরম্যাট',
-    hi: 'बारकोड फ़ॉर्मेट',
+  String get selectFormatLabel =>
+      _pick(en: 'Barcode Format', bn: 'বারকোড ফরম্যাট', hi: 'बारकोड फ़ॉर्मेट');
+
+  String get valueLabel =>
+      _pick(en: 'Barcode Value', bn: 'বারকোড মান', hi: 'बारकोड मान');
+  String get valueHint => _pick(
+    en: 'Enter value for selected format',
+    bn: 'নির্বাচিত ফরম্যাটের মান লিখুন',
+    hi: 'चुने गए फ़ॉर्मेट का मान दर्ज करें',
   );
 
-  String get valueLabel => _pick(en: 'Barcode Value', bn: 'বারকোড মান', hi: 'बारकोड मान');
-  String get valueHint => _pick(en: 'Enter value for selected format', bn: 'নির্বাচিত ফরম্যাটের মান লিখুন', hi: 'चुने गए फ़ॉर्मेट का मान दर्ज करें');
-
-  String get generateAction => _pick(en: 'Generate Barcode', bn: 'বারকোড তৈরি করুন', hi: 'बारकोड बनाएँ');
+  String get generateAction =>
+      _pick(en: 'Generate Barcode', bn: 'বারকোড তৈরি করুন', hi: 'बारकोड बनाएँ');
   String get resetAction => _pick(en: 'Reset', bn: 'রিসেট', hi: 'रीसेट');
-  String get copyValueAction => _pick(en: 'Copy Value', bn: 'মান কপি', hi: 'मान कॉपी करें');
-  String get saveImageAction => _pick(en: 'Save PNG', bn: 'PNG সংরক্ষণ', hi: 'PNG सहेजें');
-  String get shareImageAction => _pick(en: 'Share PNG', bn: 'PNG শেয়ার', hi: 'PNG शेयर करें');
-  String get previewLabel => _pick(en: 'Barcode Preview', bn: 'বারকোড প্রিভিউ', hi: 'बारकोड प्रीव्यू');
+  String get copyValueAction =>
+      _pick(en: 'Copy Value', bn: 'মান কপি', hi: 'मान कॉपी करें');
+  String get saveImageAction =>
+      _pick(en: 'Save PNG', bn: 'PNG সংরক্ষণ', hi: 'PNG सहेजें');
+  String get shareImageAction =>
+      _pick(en: 'Share PNG', bn: 'PNG শেয়ার', hi: 'PNG शेयर करें');
+  String get previewLabel =>
+      _pick(en: 'Barcode Preview', bn: 'বারকোড প্রিভিউ', hi: 'बारकोड प्रीव्यू');
   String get emptyPreviewHint => _pick(
     en: 'Enter a valid value above to preview and export your barcode.',
     bn: 'বারকোড প্রিভিউ ও সংরক্ষণ করতে উপরে বৈধ মান লিখুন।',
     hi: 'बारकोड प्रीव्यू और सेव करने के लिए ऊपर मान्य मान दर्ज करें।',
   );
 
-  String get appearanceTitle => _pick(en: 'Size & Style', bn: 'আকার ও স্টাইল', hi: 'आकार और स्टाइल');
+  String get appearanceTitle =>
+      _pick(en: 'Size & Style', bn: 'আকার ও স্টাইল', hi: 'आकार और स्टाइल');
   String get widthLabel => _pick(en: 'Width', bn: 'প্রস্থ', hi: 'चौड़ाई');
   String get heightLabel => _pick(en: 'Height', bn: 'উচ্চতা', hi: 'ऊँचाई');
   String get showTextLabel => _pick(
@@ -55,8 +65,10 @@ class BarcodeGeneratorStrings {
     bn: 'বারকোডের নিচে টেক্সট দেখান',
     hi: 'बारकोड के नीचे टेक्स्ट दिखाएँ',
   );
-  String get fgColorLabel => _pick(en: 'Bar Color', bn: 'বার রং', hi: 'बार रंग');
-  String get bgColorLabel => _pick(en: 'Background', bn: 'ব্যাকগ্রাউন্ড', hi: 'बैकग्राउंड');
+  String get fgColorLabel =>
+      _pick(en: 'Bar Color', bn: 'বার রং', hi: 'बार रंग');
+  String get bgColorLabel =>
+      _pick(en: 'Background', bn: 'ব্যাকগ্রাউন্ড', hi: 'बैकग्राउंड');
   String get lowContrastWarning => _pick(
     en: 'Low contrast between bars and background may prevent scanners from reading this barcode.',
     bn: 'বার ও ব্যাকগ্রাউন্ডের কনট্রাস্ট কম হলে স্ক্যানার বারকোড পড়তে নাও পারে।',
@@ -74,10 +86,26 @@ class BarcodeGeneratorStrings {
     hi: 'एन्कोड किया गया मान',
   );
 
-  String get copiedFeedback => _pick(en: 'Barcode value copied.', bn: 'বারকোড মান কপি হয়েছে।', hi: 'बारकोड मान कॉपी किया गया।');
-  String get savedFeedback => _pick(en: 'Barcode saved to gallery.', bn: 'বারকোড গ্যালারিতে সংরক্ষিত হয়েছে।', hi: 'बारकोड गैलरी में सहेजा गया।');
-  String get saveFailedFeedback => _pick(en: 'Failed to save barcode image.', bn: 'বারকোড ছবি সংরক্ষণ করা যায়নি।', hi: 'बारकोड छवि सहेजी नहीं जा सकी।');
-  String get shareFailedFeedback => _pick(en: 'Failed to share barcode image.', bn: 'বারকোড ছবি শেয়ার করা যায়নি।', hi: 'बारकोड छवि शेयर नहीं की जा सकी।');
+  String get copiedFeedback => _pick(
+    en: 'Barcode value copied.',
+    bn: 'বারকোড মান কপি হয়েছে।',
+    hi: 'बारकोड मान कॉपी किया गया।',
+  );
+  String get savedFeedback => _pick(
+    en: 'Barcode saved to gallery.',
+    bn: 'বারকোড গ্যালারিতে সংরক্ষিত হয়েছে।',
+    hi: 'बारकोड गैलरी में सहेजा गया।',
+  );
+  String get saveFailedFeedback => _pick(
+    en: 'Failed to save barcode image.',
+    bn: 'বারকোড ছবি সংরক্ষণ করা যায়নি।',
+    hi: 'बारकोड छवि सहेजी नहीं जा सकी।',
+  );
+  String get shareFailedFeedback => _pick(
+    en: 'Failed to share barcode image.',
+    bn: 'বারকোড ছবি শেয়ার করা যায়নি।',
+    hi: 'बारकोड छवि शेयर नहीं की जा सकी।',
+  );
 
   String get supportedSymbologiesLabel => _pick(
     en: 'Supported formats:',

@@ -26,8 +26,7 @@ import 'package:techhub_app/features/image_tools/presentation/utils/image_filena
 /// 7. Flatten alpha onto white only for JPEG; preserve alpha for PNG/WebP
 /// 8. Encode once
 class ImageEditorService {
-  const ImageEditorService({required ImageFileService fileService})
-    : _fileService = fileService;
+  const ImageEditorService({required this._fileService});
 
   static const String toolSlug = 'image-editor';
   static const String outputSubDirectory = 'edited';

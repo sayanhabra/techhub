@@ -29,23 +29,14 @@ class DailyVibeStrings {
     bn: 'দৈনিক উক্তি, স্ট্যাটাস ও অনুপ্রেরণা',
     hi: 'दैनिक विचार, स्टेटस और प्रेरणा',
   );
-  String get todaysQuoteLabel => _pick(
-    en: "Today's Quote",
-    bn: 'আজকের উক্তি',
-    hi: 'आज का विचार',
-  );
-  String get recentQuotesLabel => _pick(
-    en: 'Recent Quotes',
-    bn: 'সাম্প্রতিক উক্তি',
-    hi: 'हाल के विचार',
-  );
+  String get todaysQuoteLabel =>
+      _pick(en: "Today's Quote", bn: 'আজকের উক্তি', hi: 'आज का विचार');
+  String get recentQuotesLabel =>
+      _pick(en: 'Recent Quotes', bn: 'সাম্প্রতিক উক্তি', hi: 'हाल के विचार');
   String get allCategoriesLabel => _pick(en: 'All', bn: 'সব', hi: 'सभी');
   String get languageLabel => _pick(en: 'Language', bn: 'ভাষা', hi: 'भाषा');
-  String get searchHint => _pick(
-    en: 'Search quotes…',
-    bn: 'উক্তি খুঁজুন…',
-    hi: 'विचार खोजें…',
-  );
+  String get searchHint =>
+      _pick(en: 'Search quotes…', bn: 'উক্তি খুঁজুন…', hi: 'विचार खोजें…');
   String get searchSavedHint => _pick(
     en: 'Search saved quotes…',
     bn: 'সংরক্ষিত উক্তি খুঁজুন…',
@@ -53,50 +44,40 @@ class DailyVibeStrings {
   );
 
   // Actions
-  String get randomQuoteAction => _pick(
-    en: 'Random Quote',
-    bn: 'র‍্যান্ডম উক্তি',
-    hi: 'रैंडम विचार',
-  );
-  String get createQuoteAction => _pick(
-    en: 'Create Quote',
-    bn: 'উক্তি তৈরি',
-    hi: 'विचार बनाएँ',
-  );
-  String get favoritesAction => _pick(
-    en: 'Favorites',
-    bn: 'পছন্দ',
-    hi: 'पसंदीदा',
-  );
+  String get randomQuoteAction =>
+      _pick(en: 'Random Quote', bn: 'র‍্যান্ডম উক্তি', hi: 'रैंडम विचार');
+  String get createQuoteAction =>
+      _pick(en: 'Create Quote', bn: 'উক্তি তৈরি', hi: 'विचार बनाएँ');
+  String get favoritesAction =>
+      _pick(en: 'Favorites', bn: 'পছন্দ', hi: 'पसंदीदा');
   String get historyTabLabel => _pick(
     en: 'Recently Viewed',
     bn: 'সম্প্রতি দেখা',
     hi: 'हाल ही में देखे गए',
   );
-  String get aiQuoteAction => _pick(
-    en: 'AI Quote',
-    bn: 'AI উক্তি',
-    hi: 'AI विचार',
-  );
-  String get templatesAction => _pick(
-    en: 'Templates',
-    bn: 'টেমপ্লেট',
-    hi: 'टेम्पलेट',
-  );
+  String get aiQuoteAction =>
+      _pick(en: 'AI Quote', bn: 'AI উক্তি', hi: 'AI विचार');
+  String get templatesAction =>
+      _pick(en: 'Templates', bn: 'টেমপ্লেট', hi: 'टेम्पलेट');
   String get copyAction => _pick(en: 'Copy', bn: 'কপি', hi: 'कॉपी');
   String get shareAction => _pick(en: 'Share', bn: 'শেয়ার', hi: 'शेयर');
-  String get designerAction => _pick(
-    en: 'Open Designer',
-    bn: 'ডিজাইনার খুলুন',
-    hi: 'डिज़ाइनर खोलें',
-  );
+  String get designerAction =>
+      _pick(en: 'Open Designer', bn: 'ডিজাইনার খুলুন', hi: 'डिज़ाइनर खोलें');
   String get reportAction => _pick(en: 'Report', bn: 'রিপোর্ট', hi: 'रिपोर्ट');
-  String get loadMoreAction => _pick(en: 'Load More', bn: 'আরও দেখুন', hi: 'और देखें');
-  String get retryAction => _pick(en: 'Retry', bn: 'আবার চেষ্টা করুন', hi: 'पुनः प्रयास');
-  String get clearHistoryAction => _pick(en: 'Clear', bn: 'মুছুন', hi: 'साफ़ करें');
-  String get savePreferencesAction => _pick(en: 'Save & Continue', bn: 'সংরক্ষণ করুন', hi: 'सहेजें और आगे बढ़ें');
+  String get loadMoreAction =>
+      _pick(en: 'Load More', bn: 'আরও দেখুন', hi: 'और देखें');
+  String get retryAction =>
+      _pick(en: 'Retry', bn: 'আবার চেষ্টা করুন', hi: 'पुनः प्रयास');
+  String get clearHistoryAction =>
+      _pick(en: 'Clear', bn: 'মুছুন', hi: 'साफ़ करें');
+  String get savePreferencesAction => _pick(
+    en: 'Save & Continue',
+    bn: 'সংরক্ষণ করুন',
+    hi: 'सहेजें और आगे बढ़ें',
+  );
   String get cancelAction => _pick(en: 'Cancel', bn: 'বাতিল', hi: 'रद्द करें');
-  String get submitAction => _pick(en: 'Submit', bn: 'জমা দিন', hi: 'सबमिट करें');
+  String get submitAction =>
+      _pick(en: 'Submit', bn: 'জমা দিন', hi: 'सबमिट करें');
   String get okAction => _pick(en: 'OK', bn: 'ঠিক আছে', hi: 'ठीक है');
 
   // States & Feedback
@@ -150,7 +131,11 @@ class DailyVibeStrings {
     bn: 'এই মুহূর্তে রিপোর্ট পাঠানো যায়নি।',
     hi: 'अभी रिपोर्ट नहीं भेजी जा सकी।',
   );
-  String get reportTitle => _pick(en: 'Report Quote', bn: 'উক্তি রিপোর্ট করুন', hi: 'विचार रिपोर्ट करें');
+  String get reportTitle => _pick(
+    en: 'Report Quote',
+    bn: 'উক্তি রিপোর্ট করুন',
+    hi: 'विचार रिपोर्ट करें',
+  );
   String get reportDetailsHint => _pick(
     en: 'Optional details…',
     bn: 'ঐচ্ছিক বিবরণ…',
@@ -191,11 +176,8 @@ class DailyVibeStrings {
     bn: 'সাধারণ উক্তি ব্রাউজ করতে কখনোই AI ক্রেডিট খরচ হয় না। কাস্টম AI উক্তি তৈরি এখনো চালু হয়নি।',
     hi: 'सामान्य विचार ब्राउज़ करने में AI क्रेडिट खर्च नहीं होते। कस्टम AI जनरेशन अभी चालू नहीं है।',
   );
-  String get preferencesTooltip => _pick(
-    en: 'Preferences',
-    bn: 'পছন্দসমূহ',
-    hi: 'प्राथमिकताएँ',
-  );
+  String get preferencesTooltip =>
+      _pick(en: 'Preferences', bn: 'পছন্দসমূহ', hi: 'प्राथमिकताएँ');
   String get unattributedLabel => _pick(
     en: 'DailyVibe Collection',
     bn: 'DailyVibe সংগ্রহ',
@@ -203,11 +185,27 @@ class DailyVibeStrings {
   );
 
   String reportReasonLabel(QuoteReportReason reason) => switch (reason) {
-    QuoteReportReason.inappropriate => _pick(en: 'Inappropriate', bn: 'অনুপযুক্ত', hi: 'अनुचित'),
-    QuoteReportReason.misattributed => _pick(en: 'Misattributed', bn: 'ভুল উৎস', hi: 'गलत श्रेय'),
+    QuoteReportReason.inappropriate => _pick(
+      en: 'Inappropriate',
+      bn: 'অনুপযুক্ত',
+      hi: 'अनुचित',
+    ),
+    QuoteReportReason.misattributed => _pick(
+      en: 'Misattributed',
+      bn: 'ভুল উৎস',
+      hi: 'गलत श्रेय',
+    ),
     QuoteReportReason.spam => _pick(en: 'Spam', bn: 'স্প্যাম', hi: 'स्पैम'),
-    QuoteReportReason.offensive => _pick(en: 'Offensive', bn: 'আপত্তিকর', hi: 'आपत्तिजनक'),
-    QuoteReportReason.copyright => _pick(en: 'Copyright', bn: 'কপিরাইট', hi: 'कॉपीराइट'),
+    QuoteReportReason.offensive => _pick(
+      en: 'Offensive',
+      bn: 'আপত্তিকর',
+      hi: 'आपत्तिजनक',
+    ),
+    QuoteReportReason.copyright => _pick(
+      en: 'Copyright',
+      bn: 'কপিরাইট',
+      hi: 'कॉपीराइट',
+    ),
     QuoteReportReason.other => _pick(en: 'Other', bn: 'অন্যান্য', hi: 'अन्य'),
   };
 }

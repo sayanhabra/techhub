@@ -22,34 +22,30 @@ import 'package:techhub_app/features/image_tools/domain/repositories/image_tools
 /// file, validation, metadata, and processing services.
 class ImageToolsRepositoryImpl implements ImageToolsRepository {
   ImageToolsRepositoryImpl({
-    required ImageFileService fileService,
-    required ImageValidationService validationService,
-    required ImageMetadataService metadataService,
-    required ImageProcessingService processingService,
+    required this._fileService,
+    required this._validationService,
+    required this._metadataService,
+    required this._processingService,
     ImageCompressorService? compressorService,
     ImageResizerService? resizerService,
     ImageConverterService? converterService,
-  }) : _fileService = fileService,
-       _validationService = validationService,
-       _metadataService = metadataService,
-       _processingService = processingService,
-       _compressorService =
+  }) : _compressorService =
            compressorService ??
            ImageCompressorService(
-             processingService: processingService,
-             fileService: fileService,
+             processingService: _processingService,
+             fileService: _fileService,
            ),
        _resizerService =
            resizerService ??
            ImageResizerService(
-             processingService: processingService,
-             fileService: fileService,
+             processingService: _processingService,
+             fileService: _fileService,
            ),
        _converterService =
            converterService ??
            ImageConverterService(
-             processingService: processingService,
-             fileService: fileService,
+             processingService: _processingService,
+             fileService: _fileService,
            );
 
   final ImageFileService _fileService;

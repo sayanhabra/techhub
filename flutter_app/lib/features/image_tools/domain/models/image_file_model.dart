@@ -21,6 +21,8 @@ class ImageFileModel {
   final ImageFormat format;
   final ImageMetadataModel? metadata;
 
+  String get path => filePath;
+
   bool get hasMetadata => metadata != null;
 
   bool get isAnimated => metadata?.isAnimated ?? false;

@@ -11,11 +11,7 @@ import 'package:techhub_app/features/tools/data/image_export_service.dart';
 
 /// Input payload descriptor for encoding any supported [QrContentType].
 class QrEncodeRequest {
-  const QrEncodeRequest({
-    required this.type,
-    required this.fields,
-    this.title,
-  });
+  const QrEncodeRequest({required this.type, required this.fields, this.title});
 
   final QrContentType type;
   final Map<String, String> fields;

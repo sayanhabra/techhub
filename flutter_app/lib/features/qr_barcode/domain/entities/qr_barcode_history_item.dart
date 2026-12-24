@@ -61,9 +61,7 @@ class QrBarcodeHistoryItem {
       return contentType == QrContentType.wifi ? 'Wi-Fi QR' : 'UPI Payment QR';
     }
     final firstLine = content.trim().split('\n').first;
-    return firstLine.length > 48
-        ? '${firstLine.substring(0, 48)}…'
-        : firstLine;
+    return firstLine.length > 48 ? '${firstLine.substring(0, 48)}…' : firstLine;
   }
 
   QrBarcodeHistoryItem copyWith({

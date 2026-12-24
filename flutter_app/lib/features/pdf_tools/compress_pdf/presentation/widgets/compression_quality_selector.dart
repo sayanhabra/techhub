@@ -4,6 +4,7 @@ import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/pdf_tools/compress_pdf/domain/models/compression_preset.dart';
+import 'package:techhub_app/features/pdf_tools/compress_pdf/domain/models/compress_pdf_config.dart';
 import 'package:techhub_app/techhub_icons/app_icons.dart';
 import 'package:techhub_app/techhub_icons/techhub_icon.dart';
 
@@ -14,11 +15,19 @@ class CompressionQualitySelector extends StatelessWidget {
     required this.selectedPreset,
     required this.isLocked,
     required this.onSelected,
+    this.customTargetSizeBytes,
+    this.customTargetSizeUnit = PdfTargetSizeUnit.mb,
+    this.onCustomTargetChanged,
+    this.onCustomTargetUnitChanged,
   });
 
   final CompressionPreset selectedPreset;
   final bool isLocked;
   final ValueChanged<CompressionPreset> onSelected;
+  final int? customTargetSizeBytes;
+  final PdfTargetSizeUnit customTargetSizeUnit;
+  final ValueChanged<int?>? onCustomTargetChanged;
+  final ValueChanged<PdfTargetSizeUnit>? onCustomTargetUnitChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +55,100 @@ class CompressionQualitySelector extends StatelessWidget {
             if (preset != CompressionPreset.values.last)
               const SizedBox(height: AppSpacing.xs),
           ],
+          if (selectedPreset == CompressionPreset.custom) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              'Maximum output size',
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: TextField(
+                    enabled: !isLocked,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: const InputDecoration(
+                      hintText: 'e.g. 500',
+                      isDense: true,
+                    ),
+                    onChanged: (value) {
+                      final parsed = num.tryParse(value.trim());
+                      if (parsed == null) {
+                        onCustomTargetChanged?.call(null);
+                        return;
+                      }
+                      final bytes = customTargetSizeUnit == PdfTargetSizeUnit.mb
+                          ? (parsed * 1024 * 1024).round()
+                          : (parsed * 1024).round();
+                      onCustomTargetChanged?.call(bytes);
+                    },
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: SegmentedButton<PdfTargetSizeUnit>(
+                    segments: const [
+                      ButtonSegment(
+                        value: PdfTargetSizeUnit.kb,
+                        label: Text('KB'),
+                      ),
+                      ButtonSegment(
+                        value: PdfTargetSizeUnit.mb,
+                        label: Text('MB'),
+                      ),
+                    ],
+                    selected: {customTargetSizeUnit},
+                    onSelectionChanged: isLocked
+                        ? null
+                        : (values) =>
+                              onCustomTargetUnitChanged?.call(values.first),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Wrap(
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
+              children: [
+                for (final preset in <({String label, int bytes})>[
+                  (label: '100 KB', bytes: 100 * 1024),
+                  (label: '200 KB', bytes: 200 * 1024),
+                  (label: '500 KB', bytes: 500 * 1024),
+                  (label: '1 MB', bytes: 1024 * 1024),
+                  (label: '2 MB', bytes: 2 * 1024 * 1024),
+                ])
+                  ActionChip(
+                    label: Text(preset.label),
+                    onPressed: isLocked
+                        ? null
+                        : () => onCustomTargetChanged?.call(preset.bytes),
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              'Targets below 10 KB are rejected. The target must be smaller than the original PDF.',
+              style: theme.textTheme.bodySmall,
+            ),
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.xs),
+              decoration: BoxDecoration(
+                color: colors.accent.withValues(alpha: 0.12),
+                borderRadius: AppRadii.input,
+              ),
+              child: Text(
+                'Custom compression uses 72 DPI and minimum JPEG quality. Very small targets may noticeably reduce image readability.',
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+          ],
           if (selectedPreset == CompressionPreset.high) ...[
             const SizedBox(height: AppSpacing.sm),
             Container(
@@ -61,7 +164,7 @@ class CompressionQualitySelector extends StatelessWidget {
                   const SizedBox(width: AppSpacing.xs),
                   Expanded(
                     child: Text(
-                      'High compression reduces photo sharpness (96 DPI, Low JPEG). Selectable text and vectors remain crisp.',
+                      'High compression reduces photo sharpness (72 DPI, 40 JPEG quality). Selectable text and vectors remain in the PDF.',
                       style: theme.textTheme.bodySmall,
                     ),
                   ),

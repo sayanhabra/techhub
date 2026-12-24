@@ -220,6 +220,12 @@ class CompressPdfWorkspace extends ConsumerWidget {
             selectedPreset: state.config.preset,
             isLocked: state.isCompressing,
             onSelected: controller.selectPreset,
+            customTargetSizeBytes: state.config.customTargetSizeBytes,
+            customTargetSizeUnit: state.config.customTargetSizeUnit,
+            onCustomTargetChanged: (bytes) => bytes == null
+                ? controller.clearCustomTargetSize()
+                : controller.setCustomTargetSize(bytes: bytes),
+            onCustomTargetUnitChanged: controller.setCustomTargetSizeUnit,
           ),
           const SizedBox(height: AppSpacing.md),
           CompressionAdvancedSettings(

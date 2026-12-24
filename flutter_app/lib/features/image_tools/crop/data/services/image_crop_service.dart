@@ -27,10 +27,9 @@ import 'package:techhub_app/features/image_tools/presentation/utils/image_filena
 /// 6. Encode once and save to `<appDocs>/techhub_image_outputs/cropped/`
 class ImageCropService {
   const ImageCropService({
-    required ImageValidationService validationService,
-    required ImageFileService fileService,
-  }) : _validationService = validationService,
-       _fileService = fileService;
+    required this._validationService,
+    required this._fileService,
+  });
 
   static const String toolSlug = 'image-crop';
   static const String outputSubDirectory = 'cropped';

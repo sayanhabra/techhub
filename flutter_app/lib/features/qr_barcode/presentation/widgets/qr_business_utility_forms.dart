@@ -160,9 +160,7 @@ class QrWifiForm extends StatelessWidget {
           label: strings.wifiSsidLabel,
           hintText: strings.wifiSsidHint,
           errorText: _ssidError(),
-          textInputAction: isOpen
-              ? TextInputAction.done
-              : TextInputAction.next,
+          textInputAction: isOpen ? TextInputAction.done : TextInputAction.next,
           onChanged: (_) => onChanged(),
         ),
         const SizedBox(height: AppSpacing.sm),

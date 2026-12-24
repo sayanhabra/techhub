@@ -38,6 +38,18 @@ final compressPdfServiceProvider = Provider<CompressPdfService>((ref) {
 
 enum CompressPdfShareOutcome { success, cancelled, failed }
 
+enum CompressPdfSaveOutcome { success, cancelled, failed }
+
+enum CompressPdfUiStatus {
+  idle,
+  validating,
+  processing,
+  completed,
+  targetNotAchieved,
+  failed,
+  cancelled,
+}
+
 @immutable
 class CompressPdfState {
   const CompressPdfState({
@@ -52,6 +64,7 @@ class CompressPdfState {
     this.result,
     this.discardNotice,
     this.error,
+    this.status = CompressPdfUiStatus.idle,
   });
 
   final PdfDocumentModel? document;
@@ -65,6 +78,7 @@ class CompressPdfState {
   final CompressPdfResultModel? result;
   final String? discardNotice;
   final PdfProcessingException? error;
+  final CompressPdfUiStatus status;
 
   bool get canCompress =>
       document != null &&
@@ -91,6 +105,7 @@ class CompressPdfState {
     bool clearDiscardNotice = false,
     PdfProcessingException? error,
     bool clearError = false,
+    CompressPdfUiStatus? status,
   }) {
     return CompressPdfState(
       document: clearDocument ? null : (document ?? this.document),
@@ -106,6 +121,7 @@ class CompressPdfState {
           ? null
           : (discardNotice ?? this.discardNotice),
       error: clearError ? null : (error ?? this.error),
+      status: status ?? this.status,
     );
   }
 }
@@ -160,6 +176,7 @@ class CompressPdfController extends Notifier<CompressPdfState> {
   Future<void> loadPdfFromPath(String filePath, {String? password}) async {
     state = state.copyWith(
       isPicking: true,
+      status: CompressPdfUiStatus.validating,
       clearError: true,
       clearDiscardNotice: true,
     );
@@ -223,7 +240,33 @@ class CompressPdfController extends Notifier<CompressPdfState> {
         colorMode: state.config.colorMode,
         preserveMetadata: state.config.preserveMetadata,
         outputFileName: state.config.outputFileName,
+        customTargetSizeBytes: state.config.customTargetSizeBytes,
+        customTargetSizeUnit: state.config.customTargetSizeUnit,
       ),
+      clearError: true,
+    );
+  }
+
+  void setCustomTargetSize({required int bytes}) {
+    if (state.isCompressing) return;
+    state = state.copyWith(
+      config: state.config.copyWith(customTargetSizeBytes: bytes),
+      clearError: true,
+    );
+  }
+
+  void clearCustomTargetSize() {
+    if (state.isCompressing) return;
+    state = state.copyWith(
+      config: state.config.copyWith(clearCustomTargetSize: true),
+      clearError: true,
+    );
+  }
+
+  void setCustomTargetSizeUnit(PdfTargetSizeUnit unit) {
+    if (state.isCompressing) return;
+    state = state.copyWith(
+      config: state.config.copyWith(customTargetSizeUnit: unit),
       clearError: true,
     );
   }
@@ -236,6 +279,38 @@ class CompressPdfController extends Notifier<CompressPdfState> {
   Future<void> compressPdf({required String toolName}) async {
     final doc = state.document;
     if (doc == null || !state.canCompress) return;
+
+    if (state.config.preset == CompressionPreset.custom) {
+      final target = state.config.customTargetSizeBytes;
+      if (target == null || target <= 0) {
+        state = state.copyWith(
+          error: const PdfProcessingException(
+            code: PdfErrorCode.invalidPdf,
+            userMessage: 'Enter a valid target output size.',
+          ),
+        );
+        return;
+      }
+      if (target < 10 * 1024) {
+        state = state.copyWith(
+          error: const PdfProcessingException(
+            code: PdfErrorCode.invalidPdf,
+            userMessage: 'The target size is too small. Choose at least 10 KB.',
+          ),
+        );
+        return;
+      }
+      if (target >= doc.fileSizeBytes) {
+        state = state.copyWith(
+          error: PdfProcessingException(
+            code: PdfErrorCode.invalidPdf,
+            userMessage:
+                'Compression is unnecessary: the target is equal to or larger than the original PDF (${PdfSizeUtils.formatBytes(doc.fileSizeBytes)}).',
+          ),
+        );
+        return;
+      }
+    }
 
     await _progressSub?.cancel();
     final service = ref.read(compressPdfServiceProvider);
@@ -255,6 +330,7 @@ class CompressPdfController extends Notifier<CompressPdfState> {
     state = state.copyWith(
       isCompressing: true,
       isFinalizingWrite: false,
+      status: CompressPdfUiStatus.processing,
       progress: PdfProcessingProgress(
         operationId: bundle.task.operationId,
         progress: 0.05,
@@ -288,6 +364,9 @@ class CompressPdfController extends Notifier<CompressPdfState> {
         isCompressing: false,
         isFinalizingWrite: false,
         result: out,
+        status: out?.targetNotAchievedMessage != null
+            ? CompressPdfUiStatus.targetNotAchieved
+            : CompressPdfUiStatus.completed,
         clearError: true,
       );
 
@@ -307,6 +386,7 @@ class CompressPdfController extends Notifier<CompressPdfState> {
       state = state.copyWith(
         isCompressing: false,
         isFinalizingWrite: false,
+        status: CompressPdfUiStatus.failed,
         error: PdfProcessingException(
           code: res.errorCode ?? PdfErrorCode.processingFailed,
           userMessage: res.errorMessage ?? 'Unable to compress this PDF.',
@@ -318,6 +398,7 @@ class CompressPdfController extends Notifier<CompressPdfState> {
   void cancelCompression() {
     if (!state.isCompressing || state.isFinalizingWrite) return;
     _activeTask?.cancel();
+    state = state.copyWith(status: CompressPdfUiStatus.cancelled);
   }
 
   /// Deletes a larger-or-unchanged output PDF and retains the original source.

@@ -144,6 +144,7 @@ class CompressPdfService {
         'jpegQuality': config.jpegQuality.qualityValue,
         'colorMode': config.colorMode.name,
         'preserveMetadata': config.preserveMetadata,
+        'customTargetSizeBytes': config.customTargetSizeBytes,
       },
       createdAt: DateTime.now().toUtc(),
     );
@@ -355,34 +356,82 @@ class CompressPdfService {
           }
 
           token.throwIfCancelled();
-          final outFile = File(outputTarget.path);
-          try {
-            await stagingFile.rename(outFile.path);
-          } catch (_) {
-            await stagingFile.copy(outFile.path);
+          final stagingSizeBytes = await stagingFile.length();
+          final isCustomTarget = config.preset == CompressionPreset.custom;
+          final customTargetBytes = config.customTargetSizeBytes;
+          final candidateIsSmallerThanOriginal =
+              stagingSizeBytes < originalSizeBytes;
+          final targetAchieved =
+              isCustomTarget &&
+              customTargetBytes != null &&
+              candidateIsSmallerThanOriginal &&
+              stagingSizeBytes <= customTargetBytes;
+
+          if (isCustomTarget && !candidateIsSmallerThanOriginal) {
             await _pdfFileService.deleteFileIfExists(stagingPath);
+            final smallestMessage =
+                'Your PDF could not be compressed to the selected size without excessive quality loss. The smallest available output is shown.';
+            final sourceDirectory = File(pdfPath).parent.path;
+            detailedResult = CompressPdfResultModel(
+              outputFilePath: pdfPath,
+              outputFileName: pdfFileName,
+              outputDirectoryPath: sourceDirectory,
+              sourceFileName: pdfFileName,
+              originalSizeBytes: originalSizeBytes,
+              compressedSizeBytes: originalSizeBytes,
+              imagesInspectedCount: imagesInspected,
+              imagesOptimizedCount: imagesOptimized,
+              transparentImagesSkipped: transparentSkipped,
+              preset: config.preset,
+              targetSizeBytes: customTargetBytes,
+              targetAchieved: false,
+              targetNotAchievedMessage: smallestMessage,
+              durationMs: 0,
+            );
+          } else {
+            final outFile = File(outputTarget.path);
+            try {
+              await stagingFile.rename(outFile.path);
+            } catch (_) {
+              await stagingFile.copy(outFile.path);
+              await _pdfFileService.deleteFileIfExists(stagingPath);
+            }
+            createdFinalOutput = true;
+
+            final compressedSizeBytes = await outFile.length();
+            detailedResult = CompressPdfResultModel(
+              outputFilePath: outFile.path,
+              outputFileName: outputTarget.fileName,
+              outputDirectoryPath: outputTarget.directoryPath,
+              sourceFileName: pdfFileName,
+              originalSizeBytes: originalSizeBytes,
+              compressedSizeBytes: compressedSizeBytes,
+              imagesInspectedCount: imagesInspected,
+              imagesOptimizedCount: imagesOptimized,
+              transparentImagesSkipped: transparentSkipped,
+              preset: config.preset,
+              targetSizeBytes: customTargetBytes,
+              targetAchieved: targetAchieved,
+              targetNotAchievedMessage: isCustomTarget && !targetAchieved
+                  ? 'Your PDF could not be compressed to the selected size without excessive quality loss. The smallest available output is shown.'
+                  : null,
+              durationMs: 0,
+            );
           }
-          createdFinalOutput = true;
 
-          final compressedSizeBytes = await outFile.length();
-          detailedResult = CompressPdfResultModel(
-            outputFilePath: outFile.path,
-            outputFileName: outputTarget.fileName,
-            outputDirectoryPath: outputTarget.directoryPath,
-            sourceFileName: pdfFileName,
-            originalSizeBytes: originalSizeBytes,
-            compressedSizeBytes: compressedSizeBytes,
-            imagesInspectedCount: imagesInspected,
-            imagesOptimizedCount: imagesOptimized,
-            transparentImagesSkipped: transparentSkipped,
-            preset: config.preset,
-            durationMs: 0,
-          );
-
+          final result = detailedResult;
+          if (result == null) {
+            throw PdfProcessingException.processingFailed(
+              'Compressed PDF result could not be created.',
+            );
+          }
+          final resultPath = result.outputFilePath;
+          final resultName = result.outputFileName;
+          final resultSize = result.compressedSizeBytes;
           return PdfProcessingResult.success(
-            outputFilePath: outFile.path,
-            outputFileName: outputTarget.fileName,
-            outputFileSizeBytes: compressedSizeBytes,
+            outputFilePath: resultPath,
+            outputFileName: resultName,
+            outputFileSizeBytes: resultSize,
           );
         } catch (error) {
           await _pdfFileService.deleteFileIfExists(stagingPath);
@@ -701,7 +750,7 @@ Uint8List? _recompressBitmapToJpeg({
   if (maxTargetW < width || maxTargetH < height) {
     final scale = math.min(
       1.0,
-      math.max(maxTargetW / width, maxTargetH / height),
+      math.min(maxTargetW / width, maxTargetH / height),
     );
     final newW = (width * scale).round().clamp(16, width);
     final newH = (height * scale).round().clamp(16, height);

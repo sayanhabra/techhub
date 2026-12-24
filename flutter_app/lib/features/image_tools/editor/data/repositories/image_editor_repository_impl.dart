@@ -7,8 +7,7 @@ import 'package:techhub_app/features/image_tools/editor/domain/models/image_edit
 import 'package:techhub_app/features/image_tools/editor/domain/repositories/image_editor_repository.dart';
 
 class ImageEditorRepositoryImpl implements ImageEditorRepository {
-  const ImageEditorRepositoryImpl({required ImageEditorService service})
-    : _service = service;
+  const ImageEditorRepositoryImpl({required this._service});
 
   final ImageEditorService _service;
 

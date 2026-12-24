@@ -76,10 +76,7 @@ class _DailyVibeHomeScreenState extends ConsumerState<DailyVibeHomeScreen> {
         );
     await ref.read(dailyVibeHistoryProvider.notifier).recordViewed(quote);
     if (!mounted) return;
-    context.push(
-      AppRoutes.dailyVibeQuoteDetailPath(quote.id),
-      extra: quote,
-    );
+    context.push(AppRoutes.dailyVibeQuoteDetailPath(quote.id), extra: quote);
   }
 
   Future<void> _copyQuote(Quote quote, DailyVibeStrings s) async {
@@ -180,7 +177,11 @@ class _DailyVibeHomeScreenState extends ConsumerState<DailyVibeHomeScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.cloud_off_rounded, size: 18, color: colors.warning),
+                    Icon(
+                      Icons.cloud_off_rounded,
+                      size: 18,
+                      color: colors.warning,
+                    ),
                     const SizedBox(width: AppSpacing.xs),
                     Expanded(
                       child: Text(
@@ -282,7 +283,9 @@ class _DailyVibeHomeScreenState extends ConsumerState<DailyVibeHomeScreen> {
                       Padding(
                         padding: const EdgeInsets.only(right: AppSpacing.xs),
                         child: ChoiceChip(
-                          label: Text(cat.localizedName(prefs.selectedLanguage)),
+                          label: Text(
+                            cat.localizedName(prefs.selectedLanguage),
+                          ),
                           selected: feed.activeCategorySlug == cat.slug,
                           onSelected: (_) {
                             ref

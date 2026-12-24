@@ -26,10 +26,7 @@ import 'package:techhub_app/features/qr_barcode/presentation/widgets/qr_customiz
 /// Works both standalone (via `AppRoutes.qrHistory`) and embedded inside
 /// `ToolDetailScreen` (via `qr-history` slug).
 class QrBarcodeHistoryScreen extends ConsumerStatefulWidget {
-  const QrBarcodeHistoryScreen({
-    super.key,
-    this.embedded = false,
-  });
+  const QrBarcodeHistoryScreen({super.key, this.embedded = false});
 
   final bool embedded;
 
@@ -411,11 +408,12 @@ class _HistoryDetailSheet extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = context.techHubColors;
     final actions = ref.read(qrSmartActionServiceProvider);
-    final liveItem = ref
-        .watch(qrBarcodeHistoryControllerProvider)
-        .items
-        .where((e) => e.id == item.id)
-        .firstOrNull ??
+    final liveItem =
+        ref
+            .watch(qrBarcodeHistoryControllerProvider)
+            .items
+            .where((e) => e.id == item.id)
+            .firstOrNull ??
         item;
 
     return SafeArea(
