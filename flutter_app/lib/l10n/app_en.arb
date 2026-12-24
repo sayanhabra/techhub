@@ -530,5 +530,177 @@
       }
     }
   },
-  "imageTransparencyNotice": "Transparency is preserved in PNG and WebP; JPG flattens transparent pixels onto white."
+  "imageTransparencyNotice": "Transparency is preserved in PNG and WebP; JPG flattens transparent pixels onto white.",
+  "aiDocLabTitle": "AI Document Lab",
+  "aiDocLabSubtitle": "Transform documents into smarter, more useful results.",
+  "aiDocLabBadgeLabel": "AI Workspace",
+  "aiDocLabEntrySubtitle": "15 smart tools for PDFs, resumes, study & business",
+  "aiDocLabInfoTooltip": "About AI Document Lab",
+  "aiDocLabInfoTitle": "About AI Document Lab",
+  "aiDocLabInfoPrivacy": "Documents are never uploaded automatically. AI workflows will run securely via TechHub+ servers only when you choose to run an available tool.",
+  "aiDocLabInfoCredits": "When tools launch, AI usage will share your existing TechHub+ credit balance. Unavailable tools never consume credits.",
+  "aiDocLabInfoRoadmap": "This workspace introduces the AI Document Lab foundation and catalog. Individual tool workflows will roll out progressively.",
+  "aiDocLabCreditsLabel": "{count} credits",
+  "@aiDocLabCreditsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiDocLabCreditsSignIn": "Sign in for credits",
+  "aiDocLabQuickAccessTitle": "Categories",
+  "aiDocLabAllToolsTitle": "All Tools",
+  "aiDocLabAllCategoriesChip": "All",
+  "aiDocLabToolsCount": "{count} tools",
+  "@aiDocLabToolsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiDocLabRecentActivityTitle": "Recent Activity",
+  "aiDocLabEmptyActivityTitle": "No recent activity yet",
+  "aiDocLabEmptyActivitySubtitle": "Your completed AI Document Lab sessions will appear here once tools are available and used.",
+  "aiDocLabOfflineBanner": "Showing offline catalog. Connect to check live availability.",
+  "aiDocLabModuleDisabledTitle": "AI Document Lab is temporarily disabled",
+  "aiDocLabModuleDisabledSubtitle": "This workspace is currently turned off by configuration. Please check back later.",
+  "aiDocLabErrorTitle": "Could not refresh catalog",
+  "aiDocLabComingSoonBadge": "Coming soon",
+  "aiDocLabAvailableBadge": "Available",
+  "aiDocLabDisabledBadge": "Unavailable",
+  "aiDocLabMaintenanceBadge": "Maintenance",
+  "aiDocLabPremiumBadge": "Pro",
+  "aiDocLabComingSoonMessage": "{tool} is coming soon. No credits were used.",
+  "@aiDocLabComingSoonMessage": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDocLabDisabledMessage": "{tool} is currently unavailable. No credits were used.",
+  "@aiDocLabDisabledMessage": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDocLabPremiumSectionTitle": "TechHub+ Pro Access",
+  "aiDocLabPremiumActiveSubtitle": "Your Pro entitlement is active. Pro document workflows will unlock automatically as they launch.",
+  "aiDocLabPremiumInfoSubtitle": "Selected advanced AI document workflows will require TechHub+ Pro when launched. All tools share your existing account and credits.",
+  "aiDocLabPremiumUnavailableNote": "Subscription management is not enabled yet in this build.",
+  "aiDocLabCatPdfTitle": "PDF Intelligence",
+  "aiDocLabCatPdfDesc": "Summarize, question, and extract key ideas from PDFs.",
+  "aiDocLabCatCareerTitle": "Resume & Career",
+  "aiDocLabCatCareerDesc": "Craft tailored resumes, match jobs, and write cover letters.",
+  "aiDocLabCatStudyTitle": "Study & Learning",
+  "aiDocLabCatStudyDesc": "Turn study material into clear notes, quizzes, and flashcards.",
+  "aiDocLabCatBusinessTitle": "Business Documents",
+  "aiDocLabCatBusinessDesc": "Translate, simplify, recap meetings, and draft invoices.",
+  "aiDocLabToolPdfSummaryTitle": "AI PDF Summary",
+  "aiDocLabToolPdfSummaryDesc": "Condense long PDFs into crisp, structured summaries.",
+  "aiDocLabToolChatPdfTitle": "AI Chat with PDF",
+  "aiDocLabToolChatPdfDesc": "Ask focused questions directly across your PDF pages.",
+  "aiDocLabToolKeyPointsTitle": "AI Important Point Extractor",
+  "aiDocLabToolKeyPointsDesc": "Pull out key takeaways, dates, and action items.",
+  "aiDocLabToolResumeBuilderTitle": "AI Resume Builder",
+  "aiDocLabToolResumeBuilderDesc": "Build a clean, structured resume tailored to your goals.",
+  "aiDocLabToolResumeAnalyzerTitle": "AI Resume Analyzer",
+  "aiDocLabToolResumeAnalyzerDesc": "Review clarity, structure, and strengths in your resume.",
+  "aiDocLabToolJobMatcherTitle": "AI Job Description Matcher",
+  "aiDocLabToolJobMatcherDesc": "Compare your resume against a target job description.",
+  "aiDocLabToolCoverLetterTitle": "AI Cover Letter Generator",
+  "aiDocLabToolCoverLetterDesc": "Draft concise, role-specific cover letters quickly.",
+  "aiDocLabToolNotesGenTitle": "AI Notes Generator",
+  "aiDocLabToolNotesGenDesc": "Organize lectures or source text into structured notes.",
+  "aiDocLabToolQuizTitle": "AI Notes to Quiz",
+  "aiDocLabToolQuizDesc": "Convert study notes into practice questions automatically.",
+  "aiDocLabToolFlashcardsTitle": "AI Flashcard Maker",
+  "aiDocLabToolFlashcardsDesc": "Create quick-review flashcards from key concepts.",
+  "aiDocLabToolAssignmentTitle": "AI Assignment Helper",
+  "aiDocLabToolAssignmentDesc": "Break down prompts and outline structured drafts.",
+  "aiDocLabToolTranslatorTitle": "AI Document Translator",
+  "aiDocLabToolTranslatorDesc": "Translate document text across English, Bengali, and Hindi.",
+  "aiDocLabToolMeetingSummaryTitle": "AI Meeting Summary",
+  "aiDocLabToolMeetingSummaryDesc": "Turn meeting transcripts into decisions and next steps.",
+  "aiDocLabToolSimplifierTitle": "AI Document Simplifier",
+  "aiDocLabToolSimplifierDesc": "Rewrite dense legal or technical text in plain language.",
+  "aiDocLabToolInvoiceTitle": "AI Invoice Generator",
+  "aiDocLabToolInvoiceDesc": "Draft clean, itemized business invoices with smart totals.",
+  "aiDocLabCloseAction": "Close",
+  "aiPdfSumTitle": "AI PDF Summary",
+  "aiPdfSumUploadTitle": "Select a PDF document",
+  "aiPdfSumUploadSubtitle": "Choose a text-based PDF up to 10 MB. Files are never uploaded until you tap Generate Summary.",
+  "aiPdfSumChooseAction": "Choose PDF",
+  "aiPdfSumReplaceAction": "Replace",
+  "aiPdfSumRemoveAction": "Remove",
+  "aiPdfSumPagesLabel": "{count} pages",
+  "@aiPdfSumPagesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiPdfSumPagesUnknown": "Page count unavailable",
+  "aiPdfSumConfigureAction": "Summary Options",
+  "aiPdfSumConfigureTitle": "Summary Configuration",
+  "aiPdfSumModeLabel": "Summary style",
+  "aiPdfSumModeShort": "Short",
+  "aiPdfSumModeDetailed": "Detailed",
+  "aiPdfSumModeBullets": "Bullet points",
+  "aiPdfSumModeTakeaways": "Key takeaways",
+  "aiPdfSumLanguageLabel": "Summary language",
+  "aiPdfSumInstructionLabel": "Custom instruction (optional)",
+  "aiPdfSumInstructionHint": "e.g., Focus on deadlines, budgets, or key risks",
+  "aiPdfSumApplyConfigAction": "Apply Options",
+  "aiPdfSumGenerateAction": "Generate Summary",
+  "aiPdfSumUploadDisclosure": "Your PDF is uploaded securely only after confirmation and deleted from temporary server storage right after processing.",
+  "aiPdfSumProcessingTitle": "Summarizing your PDF…",
+  "aiPdfSumProcessingSubtitle": "Extracting text, structuring sections, and synthesizing key points. Please keep this screen open.",
+  "aiPdfSumCancelAction": "Cancel",
+  "aiPdfSumCancelledTitle": "Summarization cancelled",
+  "aiPdfSumCancelledSubtitle": "No further processing is running. You can adjust options or start again whenever ready.",
+  "aiPdfSumSignInTitle": "Sign in required",
+  "aiPdfSumSignInSubtitle": "AI PDF Summary uses your TechHub+ account and shared AI credits. Sign in to generate a summary.",
+  "aiPdfSumSignInAction": "Sign In",
+  "aiPdfSumOverviewLabel": "Overview",
+  "aiPdfSumTakeawaysLabel": "Key Takeaways",
+  "aiPdfSumUncertaintyLabel": "Notes & Uncertainty",
+  "aiPdfSumPagesRefPrefix": "Pages",
+  "aiPdfSumMockBanner": "Development preview: This summary was generated by the local stub provider (AI_PROVIDER=stub), not a live AI model.",
+  "aiPdfSumWarningsLabel": "Processing notices",
+  "aiPdfSumCreditsUsedLabel": "Credits used: {used} • Remaining: {remaining}",
+  "@aiPdfSumCreditsUsedLabel": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "aiPdfSumCopyAction": "Copy",
+  "aiPdfSumShareAction": "Share",
+  "aiPdfSumExportAction": "Export TXT",
+  "aiPdfSumCopiedMessage": "Summary copied to clipboard.",
+  "aiPdfSumExportedMessage": "Summary saved to {path}",
+  "@aiPdfSumExportedMessage": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPdfSumExportFailedMessage": "Could not export summary file.",
+  "aiPdfSumNewSummaryAction": "New Summary",
+  "aiPdfSumRetryAction": "Retry",
+  "aiPdfSumErrorTitle": "Could not summarize PDF",
+  "aiPdfSumGenericError": "Something went wrong while processing your PDF. Please try again.",
+  "aiPdfSumEncryptedError": "Password-protected PDFs cannot be summarized. Please unlock the file and try again.",
+  "aiPdfSumAuthRequiredError": "Please sign in to run AI PDF Summary."
 }

@@ -61,6 +61,11 @@ abstract final class ApiEndpoints {
   static const String aiCaption = '/ai/caption';
   static const String aiEmailWriter = '/ai/email-writer';
 
+  // AI Document Lab (/api/v1/ai/document)
+  static const String aiDocumentFeatures = '/ai/document/features';
+  static const String aiDocumentPdfSummary = '/ai/document/pdf-summary';
+  static const String aiDocumentJobById = '/ai/document/jobs/{job_id}';
+
   // DailyVibe (/api/v1/daily-vibe)
   static const String dailyVibeFeed = '/daily-vibe/feed';
   static const String dailyVibeRandom = '/daily-vibe/random';

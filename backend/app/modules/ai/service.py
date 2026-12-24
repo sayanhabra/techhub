@@ -105,26 +105,17 @@ async def add_paid_credits(
     return balance
 
 
-async def run_ai_task(
+async def reserve_ai_credits(
     db: AsyncSession,
     user: User,
     *,
-    task_type: str,
-    system_prompt: str,
-    user_prompt: str,
     credit_cost: int = 1,
     settings: Settings | None = None,
-) -> AIUtilityResponse:
-    """Enforce input bounds and atomic credit reservation, call provider, and log usage."""
+) -> int:
+    """Atomically reserve AI credits and return remaining total available."""
     cfg = settings or get_settings()
-    if len(user_prompt) > cfg.ai_max_input_chars:
-        raise BadRequestError(
-            f"Input exceeds maximum allowed length of {cfg.ai_max_input_chars} characters"
-        )
-
     await get_or_refresh_credits(db, user, settings=cfg)
 
-    # Atomically reserve credits in SQL before calling external AI provider.
     deduct_free = case(
         (AICreditBalance.free_daily_remaining >= credit_cost, credit_cost),
         else_=AICreditBalance.free_daily_remaining,
@@ -151,34 +142,89 @@ async def run_ai_task(
     if reserved is None:
         raise QuotaExceededError("Insufficient AI credits. Try again tomorrow or add credits.")
 
-    new_free, new_paid = int(reserved[0]), int(reserved[1])
+    return int(reserved[0]) + int(reserved[1])
+
+
+async def refund_ai_credits(
+    db: AsyncSession,
+    user: User,
+    *,
+    credit_cost: int = 1,
+) -> None:
+    """Refund previously reserved credits after a failed upstream operation."""
+    await db.execute(
+        update(AICreditBalance)
+        .where(AICreditBalance.user_id == user.id)
+        .values(paid_credits=AICreditBalance.paid_credits + credit_cost)
+    )
+    await db.commit()
+
+
+async def record_ai_usage(
+    db: AsyncSession,
+    user: User,
+    *,
+    task_type: str,
+    provider: str,
+    model_name: str,
+    input_chars: int,
+    output_chars: int,
+    credits_charged: int,
+    estimated_cost_usd: float,
+) -> None:
+    """Persist cost-control audit log without storing prompt or document content."""
+    db.add(
+        AIUsageLog(
+            user_id=user.id,
+            task_type=task_type,
+            provider=provider,
+            model_name=model_name,
+            input_chars=input_chars,
+            output_chars=output_chars,
+            credits_charged=credits_charged,
+            estimated_cost_usd=estimated_cost_usd,
+        )
+    )
+    await db.commit()
+
+
+async def run_ai_task(
+    db: AsyncSession,
+    user: User,
+    *,
+    task_type: str,
+    system_prompt: str,
+    user_prompt: str,
+    credit_cost: int = 1,
+    settings: Settings | None = None,
+) -> AIUtilityResponse:
+    """Enforce input bounds and atomic credit reservation, call provider, and log usage."""
+    cfg = settings or get_settings()
+    if len(user_prompt) > cfg.ai_max_input_chars:
+        raise BadRequestError(
+            f"Input exceeds maximum allowed length of {cfg.ai_max_input_chars} characters"
+        )
+
+    remaining = await reserve_ai_credits(db, user, credit_cost=credit_cost, settings=cfg)
 
     provider = get_ai_provider(cfg)
     try:
         result = await provider.complete(system_prompt=system_prompt, user_prompt=user_prompt)
     except Exception:
-        # Refund reserved credits if the upstream AI call fails.
-        await db.execute(
-            update(AICreditBalance)
-            .where(AICreditBalance.user_id == user.id)
-            .values(paid_credits=AICreditBalance.paid_credits + credit_cost)
-        )
-        await db.commit()
+        await refund_ai_credits(db, user, credit_cost=credit_cost)
         raise
 
-    db.add(
-        AIUsageLog(
-            user_id=user.id,
-            task_type=task_type,
-            provider=result.provider,
-            model_name=result.model_name,
-            input_chars=len(user_prompt),
-            output_chars=len(result.output_text),
-            credits_charged=credit_cost,
-            estimated_cost_usd=result.estimated_cost_usd,
-        )
+    await record_ai_usage(
+        db,
+        user,
+        task_type=task_type,
+        provider=result.provider,
+        model_name=result.model_name,
+        input_chars=len(user_prompt),
+        output_chars=len(result.output_text),
+        credits_charged=credit_cost,
+        estimated_cost_usd=result.estimated_cost_usd,
     )
-    await db.commit()
 
     return AIUtilityResponse(
         task_type=task_type,
@@ -186,5 +232,5 @@ async def run_ai_task(
         provider=result.provider,
         model_name=result.model_name,
         credits_charged=credit_cost,
-        credits_remaining=new_free + new_paid,
+        credits_remaining=remaining,
     )

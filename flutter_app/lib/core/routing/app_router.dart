@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/widgets/techhub_bottom_nav_shell.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_document_lab_dashboard_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_pdf_summary_screen.dart';
 import 'package:techhub_app/features/auth/domain/auth_state.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/auth/presentation/screens/account_screen.dart';
@@ -282,6 +284,18 @@ GoRouter createAppRouter({
           quoteId: state.pathParameters['id'] ?? '',
           initialQuote: state.extra is Quote ? state.extra as Quote : null,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLab,
+        name: 'aiDocumentLab',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiDocumentLabDashboardScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabPdfSummary,
+        name: 'aiDocumentLabPdfSummary',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiPdfSummaryScreen(),
       ),
       GoRoute(
         path: AppRoutes.guides,

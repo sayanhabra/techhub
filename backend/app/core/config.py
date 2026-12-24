@@ -73,6 +73,11 @@ class Settings(BaseSettings):
     ai_default_model: str = "gpt-4o-mini"
     ai_free_daily_credits: int = Field(default=5, ge=0, le=1000)
     ai_max_input_chars: int = Field(default=8000, ge=100, le=50000)
+    ai_document_lab_enabled: bool = True
+    ai_pdf_summary_max_file_mb: int = Field(default=10, ge=1, le=50)
+    ai_pdf_summary_max_pages: int = Field(default=30, ge=1, le=200)
+    ai_pdf_summary_max_chunks: int = Field(default=6, ge=1, le=20)
+    ai_pdf_summary_credit_cost: int = Field(default=1, ge=1, le=20)
 
     # Firebase Cloud Messaging (optional)
     fcm_project_id: str | None = None

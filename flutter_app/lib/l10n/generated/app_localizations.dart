@@ -2499,6 +2499,726 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transparency is preserved in PNG and WebP; JPG flattens transparent pixels onto white.'**
   String get imageTransparencyNotice;
+
+  /// No description provided for @aiDocLabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Document Lab'**
+  String get aiDocLabTitle;
+
+  /// No description provided for @aiDocLabSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transform documents into smarter, more useful results.'**
+  String get aiDocLabSubtitle;
+
+  /// No description provided for @aiDocLabBadgeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Workspace'**
+  String get aiDocLabBadgeLabel;
+
+  /// No description provided for @aiDocLabEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'15 smart tools for PDFs, resumes, study & business'**
+  String get aiDocLabEntrySubtitle;
+
+  /// No description provided for @aiDocLabInfoTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'About AI Document Lab'**
+  String get aiDocLabInfoTooltip;
+
+  /// No description provided for @aiDocLabInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About AI Document Lab'**
+  String get aiDocLabInfoTitle;
+
+  /// No description provided for @aiDocLabInfoPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents are never uploaded automatically. AI workflows will run securely via TechHub+ servers only when you choose to run an available tool.'**
+  String get aiDocLabInfoPrivacy;
+
+  /// No description provided for @aiDocLabInfoCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'When tools launch, AI usage will share your existing TechHub+ credit balance. Unavailable tools never consume credits.'**
+  String get aiDocLabInfoCredits;
+
+  /// No description provided for @aiDocLabInfoRoadmap.
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace introduces the AI Document Lab foundation and catalog. Individual tool workflows will roll out progressively.'**
+  String get aiDocLabInfoRoadmap;
+
+  /// No description provided for @aiDocLabCreditsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} credits'**
+  String aiDocLabCreditsLabel(int count);
+
+  /// No description provided for @aiDocLabCreditsSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in for credits'**
+  String get aiDocLabCreditsSignIn;
+
+  /// No description provided for @aiDocLabQuickAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get aiDocLabQuickAccessTitle;
+
+  /// No description provided for @aiDocLabAllToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All Tools'**
+  String get aiDocLabAllToolsTitle;
+
+  /// No description provided for @aiDocLabAllCategoriesChip.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get aiDocLabAllCategoriesChip;
+
+  /// No description provided for @aiDocLabToolsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tools'**
+  String aiDocLabToolsCount(int count);
+
+  /// No description provided for @aiDocLabRecentActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activity'**
+  String get aiDocLabRecentActivityTitle;
+
+  /// No description provided for @aiDocLabEmptyActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent activity yet'**
+  String get aiDocLabEmptyActivityTitle;
+
+  /// No description provided for @aiDocLabEmptyActivitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your completed AI Document Lab sessions will appear here once tools are available and used.'**
+  String get aiDocLabEmptyActivitySubtitle;
+
+  /// No description provided for @aiDocLabOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing offline catalog. Connect to check live availability.'**
+  String get aiDocLabOfflineBanner;
+
+  /// No description provided for @aiDocLabModuleDisabledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Document Lab is temporarily disabled'**
+  String get aiDocLabModuleDisabledTitle;
+
+  /// No description provided for @aiDocLabModuleDisabledSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace is currently turned off by configuration. Please check back later.'**
+  String get aiDocLabModuleDisabledSubtitle;
+
+  /// No description provided for @aiDocLabErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh catalog'**
+  String get aiDocLabErrorTitle;
+
+  /// No description provided for @aiDocLabComingSoonBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get aiDocLabComingSoonBadge;
+
+  /// No description provided for @aiDocLabAvailableBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get aiDocLabAvailableBadge;
+
+  /// No description provided for @aiDocLabDisabledBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get aiDocLabDisabledBadge;
+
+  /// No description provided for @aiDocLabMaintenanceBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get aiDocLabMaintenanceBadge;
+
+  /// No description provided for @aiDocLabPremiumBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get aiDocLabPremiumBadge;
+
+  /// No description provided for @aiDocLabComingSoonMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{tool} is coming soon. No credits were used.'**
+  String aiDocLabComingSoonMessage(String tool);
+
+  /// No description provided for @aiDocLabDisabledMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{tool} is currently unavailable. No credits were used.'**
+  String aiDocLabDisabledMessage(String tool);
+
+  /// No description provided for @aiDocLabPremiumSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TechHub+ Pro Access'**
+  String get aiDocLabPremiumSectionTitle;
+
+  /// No description provided for @aiDocLabPremiumActiveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Pro entitlement is active. Pro document workflows will unlock automatically as they launch.'**
+  String get aiDocLabPremiumActiveSubtitle;
+
+  /// No description provided for @aiDocLabPremiumInfoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected advanced AI document workflows will require TechHub+ Pro when launched. All tools share your existing account and credits.'**
+  String get aiDocLabPremiumInfoSubtitle;
+
+  /// No description provided for @aiDocLabPremiumUnavailableNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription management is not enabled yet in this build.'**
+  String get aiDocLabPremiumUnavailableNote;
+
+  /// No description provided for @aiDocLabCatPdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF Intelligence'**
+  String get aiDocLabCatPdfTitle;
+
+  /// No description provided for @aiDocLabCatPdfDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize, question, and extract key ideas from PDFs.'**
+  String get aiDocLabCatPdfDesc;
+
+  /// No description provided for @aiDocLabCatCareerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume & Career'**
+  String get aiDocLabCatCareerTitle;
+
+  /// No description provided for @aiDocLabCatCareerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Craft tailored resumes, match jobs, and write cover letters.'**
+  String get aiDocLabCatCareerDesc;
+
+  /// No description provided for @aiDocLabCatStudyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study & Learning'**
+  String get aiDocLabCatStudyTitle;
+
+  /// No description provided for @aiDocLabCatStudyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn study material into clear notes, quizzes, and flashcards.'**
+  String get aiDocLabCatStudyDesc;
+
+  /// No description provided for @aiDocLabCatBusinessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Documents'**
+  String get aiDocLabCatBusinessTitle;
+
+  /// No description provided for @aiDocLabCatBusinessDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate, simplify, recap meetings, and draft invoices.'**
+  String get aiDocLabCatBusinessDesc;
+
+  /// No description provided for @aiDocLabToolPdfSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI PDF Summary'**
+  String get aiDocLabToolPdfSummaryTitle;
+
+  /// No description provided for @aiDocLabToolPdfSummaryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Condense long PDFs into crisp, structured summaries.'**
+  String get aiDocLabToolPdfSummaryDesc;
+
+  /// No description provided for @aiDocLabToolChatPdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Chat with PDF'**
+  String get aiDocLabToolChatPdfTitle;
+
+  /// No description provided for @aiDocLabToolChatPdfDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask focused questions directly across your PDF pages.'**
+  String get aiDocLabToolChatPdfDesc;
+
+  /// No description provided for @aiDocLabToolKeyPointsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Important Point Extractor'**
+  String get aiDocLabToolKeyPointsTitle;
+
+  /// No description provided for @aiDocLabToolKeyPointsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull out key takeaways, dates, and action items.'**
+  String get aiDocLabToolKeyPointsDesc;
+
+  /// No description provided for @aiDocLabToolResumeBuilderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Resume Builder'**
+  String get aiDocLabToolResumeBuilderTitle;
+
+  /// No description provided for @aiDocLabToolResumeBuilderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a clean, structured resume tailored to your goals.'**
+  String get aiDocLabToolResumeBuilderDesc;
+
+  /// No description provided for @aiDocLabToolResumeAnalyzerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Resume Analyzer'**
+  String get aiDocLabToolResumeAnalyzerTitle;
+
+  /// No description provided for @aiDocLabToolResumeAnalyzerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Review clarity, structure, and strengths in your resume.'**
+  String get aiDocLabToolResumeAnalyzerDesc;
+
+  /// No description provided for @aiDocLabToolJobMatcherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Job Description Matcher'**
+  String get aiDocLabToolJobMatcherTitle;
+
+  /// No description provided for @aiDocLabToolJobMatcherDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare your resume against a target job description.'**
+  String get aiDocLabToolJobMatcherDesc;
+
+  /// No description provided for @aiDocLabToolCoverLetterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Cover Letter Generator'**
+  String get aiDocLabToolCoverLetterTitle;
+
+  /// No description provided for @aiDocLabToolCoverLetterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft concise, role-specific cover letters quickly.'**
+  String get aiDocLabToolCoverLetterDesc;
+
+  /// No description provided for @aiDocLabToolNotesGenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Notes Generator'**
+  String get aiDocLabToolNotesGenTitle;
+
+  /// No description provided for @aiDocLabToolNotesGenDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize lectures or source text into structured notes.'**
+  String get aiDocLabToolNotesGenDesc;
+
+  /// No description provided for @aiDocLabToolQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Notes to Quiz'**
+  String get aiDocLabToolQuizTitle;
+
+  /// No description provided for @aiDocLabToolQuizDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert study notes into practice questions automatically.'**
+  String get aiDocLabToolQuizDesc;
+
+  /// No description provided for @aiDocLabToolFlashcardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Flashcard Maker'**
+  String get aiDocLabToolFlashcardsTitle;
+
+  /// No description provided for @aiDocLabToolFlashcardsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Create quick-review flashcards from key concepts.'**
+  String get aiDocLabToolFlashcardsDesc;
+
+  /// No description provided for @aiDocLabToolAssignmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Assignment Helper'**
+  String get aiDocLabToolAssignmentTitle;
+
+  /// No description provided for @aiDocLabToolAssignmentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Break down prompts and outline structured drafts.'**
+  String get aiDocLabToolAssignmentDesc;
+
+  /// No description provided for @aiDocLabToolTranslatorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Document Translator'**
+  String get aiDocLabToolTranslatorTitle;
+
+  /// No description provided for @aiDocLabToolTranslatorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate document text across English, Bengali, and Hindi.'**
+  String get aiDocLabToolTranslatorDesc;
+
+  /// No description provided for @aiDocLabToolMeetingSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Meeting Summary'**
+  String get aiDocLabToolMeetingSummaryTitle;
+
+  /// No description provided for @aiDocLabToolMeetingSummaryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn meeting transcripts into decisions and next steps.'**
+  String get aiDocLabToolMeetingSummaryDesc;
+
+  /// No description provided for @aiDocLabToolSimplifierTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Document Simplifier'**
+  String get aiDocLabToolSimplifierTitle;
+
+  /// No description provided for @aiDocLabToolSimplifierDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewrite dense legal or technical text in plain language.'**
+  String get aiDocLabToolSimplifierDesc;
+
+  /// No description provided for @aiDocLabToolInvoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Invoice Generator'**
+  String get aiDocLabToolInvoiceTitle;
+
+  /// No description provided for @aiDocLabToolInvoiceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft clean, itemized business invoices with smart totals.'**
+  String get aiDocLabToolInvoiceDesc;
+
+  /// No description provided for @aiDocLabCloseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get aiDocLabCloseAction;
+
+  /// No description provided for @aiPdfSumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI PDF Summary'**
+  String get aiPdfSumTitle;
+
+  /// No description provided for @aiPdfSumUploadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a PDF document'**
+  String get aiPdfSumUploadTitle;
+
+  /// No description provided for @aiPdfSumUploadSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a text-based PDF up to 10 MB. Files are never uploaded until you tap Generate Summary.'**
+  String get aiPdfSumUploadSubtitle;
+
+  /// No description provided for @aiPdfSumChooseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose PDF'**
+  String get aiPdfSumChooseAction;
+
+  /// No description provided for @aiPdfSumReplaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get aiPdfSumReplaceAction;
+
+  /// No description provided for @aiPdfSumRemoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get aiPdfSumRemoveAction;
+
+  /// No description provided for @aiPdfSumPagesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pages'**
+  String aiPdfSumPagesLabel(int count);
+
+  /// No description provided for @aiPdfSumPagesUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Page count unavailable'**
+  String get aiPdfSumPagesUnknown;
+
+  /// No description provided for @aiPdfSumConfigureAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary Options'**
+  String get aiPdfSumConfigureAction;
+
+  /// No description provided for @aiPdfSumConfigureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary Configuration'**
+  String get aiPdfSumConfigureTitle;
+
+  /// No description provided for @aiPdfSumModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary style'**
+  String get aiPdfSumModeLabel;
+
+  /// No description provided for @aiPdfSumModeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get aiPdfSumModeShort;
+
+  /// No description provided for @aiPdfSumModeDetailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed'**
+  String get aiPdfSumModeDetailed;
+
+  /// No description provided for @aiPdfSumModeBullets.
+  ///
+  /// In en, this message translates to:
+  /// **'Bullet points'**
+  String get aiPdfSumModeBullets;
+
+  /// No description provided for @aiPdfSumModeTakeaways.
+  ///
+  /// In en, this message translates to:
+  /// **'Key takeaways'**
+  String get aiPdfSumModeTakeaways;
+
+  /// No description provided for @aiPdfSumLanguageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary language'**
+  String get aiPdfSumLanguageLabel;
+
+  /// No description provided for @aiPdfSumInstructionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom instruction (optional)'**
+  String get aiPdfSumInstructionLabel;
+
+  /// No description provided for @aiPdfSumInstructionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Focus on deadlines, budgets, or key risks'**
+  String get aiPdfSumInstructionHint;
+
+  /// No description provided for @aiPdfSumApplyConfigAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Options'**
+  String get aiPdfSumApplyConfigAction;
+
+  /// No description provided for @aiPdfSumGenerateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Summary'**
+  String get aiPdfSumGenerateAction;
+
+  /// No description provided for @aiPdfSumUploadDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PDF is uploaded securely only after confirmation and deleted from temporary server storage right after processing.'**
+  String get aiPdfSumUploadDisclosure;
+
+  /// No description provided for @aiPdfSumProcessingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarizing your PDF…'**
+  String get aiPdfSumProcessingTitle;
+
+  /// No description provided for @aiPdfSumProcessingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracting text, structuring sections, and synthesizing key points. Please keep this screen open.'**
+  String get aiPdfSumProcessingSubtitle;
+
+  /// No description provided for @aiPdfSumCancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get aiPdfSumCancelAction;
+
+  /// No description provided for @aiPdfSumCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarization cancelled'**
+  String get aiPdfSumCancelledTitle;
+
+  /// No description provided for @aiPdfSumCancelledSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No further processing is running. You can adjust options or start again whenever ready.'**
+  String get aiPdfSumCancelledSubtitle;
+
+  /// No description provided for @aiPdfSumSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in required'**
+  String get aiPdfSumSignInTitle;
+
+  /// No description provided for @aiPdfSumSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI PDF Summary uses your TechHub+ account and shared AI credits. Sign in to generate a summary.'**
+  String get aiPdfSumSignInSubtitle;
+
+  /// No description provided for @aiPdfSumSignInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get aiPdfSumSignInAction;
+
+  /// No description provided for @aiPdfSumOverviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get aiPdfSumOverviewLabel;
+
+  /// No description provided for @aiPdfSumTakeawaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Key Takeaways'**
+  String get aiPdfSumTakeawaysLabel;
+
+  /// No description provided for @aiPdfSumUncertaintyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes & Uncertainty'**
+  String get aiPdfSumUncertaintyLabel;
+
+  /// No description provided for @aiPdfSumPagesRefPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages'**
+  String get aiPdfSumPagesRefPrefix;
+
+  /// No description provided for @aiPdfSumMockBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Development preview: This summary was generated by the local stub provider (AI_PROVIDER=stub), not a live AI model.'**
+  String get aiPdfSumMockBanner;
+
+  /// No description provided for @aiPdfSumWarningsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing notices'**
+  String get aiPdfSumWarningsLabel;
+
+  /// No description provided for @aiPdfSumCreditsUsedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits used: {used} • Remaining: {remaining}'**
+  String aiPdfSumCreditsUsedLabel(int used, int remaining);
+
+  /// No description provided for @aiPdfSumCopyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get aiPdfSumCopyAction;
+
+  /// No description provided for @aiPdfSumShareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get aiPdfSumShareAction;
+
+  /// No description provided for @aiPdfSumExportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export TXT'**
+  String get aiPdfSumExportAction;
+
+  /// No description provided for @aiPdfSumCopiedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary copied to clipboard.'**
+  String get aiPdfSumCopiedMessage;
+
+  /// No description provided for @aiPdfSumExportedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary saved to {path}'**
+  String aiPdfSumExportedMessage(String path);
+
+  /// No description provided for @aiPdfSumExportFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export summary file.'**
+  String get aiPdfSumExportFailedMessage;
+
+  /// No description provided for @aiPdfSumNewSummaryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New Summary'**
+  String get aiPdfSumNewSummaryAction;
+
+  /// No description provided for @aiPdfSumRetryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get aiPdfSumRetryAction;
+
+  /// No description provided for @aiPdfSumErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not summarize PDF'**
+  String get aiPdfSumErrorTitle;
+
+  /// No description provided for @aiPdfSumGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while processing your PDF. Please try again.'**
+  String get aiPdfSumGenericError;
+
+  /// No description provided for @aiPdfSumEncryptedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Password-protected PDFs cannot be summarized. Please unlock the file and try again.'**
+  String get aiPdfSumEncryptedError;
+
+  /// No description provided for @aiPdfSumAuthRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to run AI PDF Summary.'**
+  String get aiPdfSumAuthRequiredError;
 }
 
 class _AppLocalizationsDelegate

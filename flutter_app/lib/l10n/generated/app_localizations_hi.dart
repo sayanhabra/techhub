@@ -1312,4 +1312,419 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get imageTransparencyNotice =>
       'PNG और WebP पारदर्शिता सुरक्षित रखते हैं; JPG पारदर्शी भाग को सफेद कर देता है।';
+
+  @override
+  String get aiDocLabTitle => 'AI Document Lab';
+
+  @override
+  String get aiDocLabSubtitle =>
+      'दस्तावेज़ों को अधिक स्मार्ट और उपयोगी परिणामों में बदलें।';
+
+  @override
+  String get aiDocLabBadgeLabel => 'AI वर्कस्पेस';
+
+  @override
+  String get aiDocLabEntrySubtitle =>
+      'PDF, रिज़्यूमे, पढ़ाई और बिज़नेस के 15 स्मार्ट टूल';
+
+  @override
+  String get aiDocLabInfoTooltip => 'AI Document Lab के बारे में';
+
+  @override
+  String get aiDocLabInfoTitle => 'AI Document Lab के बारे में';
+
+  @override
+  String get aiDocLabInfoPrivacy =>
+      'दस्तावेज़ कभी भी अपने-आप अपलोड नहीं होते। केवल आपके द्वारा किसी उपलब्ध टूल को चलाने पर ही TechHub+ सर्वर पर सुरक्षित प्रोसेसिंग होगी।';
+
+  @override
+  String get aiDocLabInfoCredits =>
+      'टूल लॉन्च होने पर AI उपयोग आपके मौजूदा TechHub+ क्रेडिट बैलेंस से साझा होगा। अनुपलब्ध टूल कभी क्रेडिट नहीं काटते।';
+
+  @override
+  String get aiDocLabInfoRoadmap =>
+      'यह वर्कस्पेस AI Document Lab की नींव और कैटलॉग प्रस्तुत करता है। प्रत्येक टूल के वर्कफ़्लो धीरे-धीरे उपलब्ध होंगे।';
+
+  @override
+  String aiDocLabCreditsLabel(int count) {
+    return '$count क्रेडिट';
+  }
+
+  @override
+  String get aiDocLabCreditsSignIn => 'क्रेडिट देखने के लिए साइन इन करें';
+
+  @override
+  String get aiDocLabQuickAccessTitle => 'श्रेणियाँ';
+
+  @override
+  String get aiDocLabAllToolsTitle => 'सभी टूल';
+
+  @override
+  String get aiDocLabAllCategoriesChip => 'सभी';
+
+  @override
+  String aiDocLabToolsCount(int count) {
+    return '$count टूल';
+  }
+
+  @override
+  String get aiDocLabRecentActivityTitle => 'हाल की गतिविधि';
+
+  @override
+  String get aiDocLabEmptyActivityTitle => 'अभी कोई हाल की गतिविधि नहीं';
+
+  @override
+  String get aiDocLabEmptyActivitySubtitle =>
+      'टूल उपलब्ध होने और उपयोग करने के बाद आपके पूर्ण AI Document Lab सत्र यहाँ दिखेंगे।';
+
+  @override
+  String get aiDocLabOfflineBanner =>
+      'ऑफ़लाइन कैटलॉग दिखाया जा रहा है। लाइव उपलब्धता जांचने के लिए कनेक्ट करें।';
+
+  @override
+  String get aiDocLabModuleDisabledTitle =>
+      'AI Document Lab अस्थायी रूप से बंद है';
+
+  @override
+  String get aiDocLabModuleDisabledSubtitle =>
+      'कॉन्फ़िगरेशन द्वारा यह वर्कस्पेस अभी बंद है। कृपया बाद में पुनः देखें।';
+
+  @override
+  String get aiDocLabErrorTitle => 'कैटलॉग रीफ़्रेश नहीं हो सका';
+
+  @override
+  String get aiDocLabComingSoonBadge => 'जल्द आ रहा है';
+
+  @override
+  String get aiDocLabAvailableBadge => 'उपलब्ध';
+
+  @override
+  String get aiDocLabDisabledBadge => 'अनुपलब्ध';
+
+  @override
+  String get aiDocLabMaintenanceBadge => 'रखरखाव';
+
+  @override
+  String get aiDocLabPremiumBadge => 'Pro';
+
+  @override
+  String aiDocLabComingSoonMessage(String tool) {
+    return '$tool जल्द आ रहा है। कोई क्रेडिट उपयोग नहीं हुआ।';
+  }
+
+  @override
+  String aiDocLabDisabledMessage(String tool) {
+    return '$tool अभी अनुपलब्ध है। कोई क्रेडिट उपयोग नहीं हुआ।';
+  }
+
+  @override
+  String get aiDocLabPremiumSectionTitle => 'TechHub+ Pro एक्सेस';
+
+  @override
+  String get aiDocLabPremiumActiveSubtitle =>
+      'आपका Pro एक्सेस सक्रिय है। लॉन्च होते ही Pro दस्तावेज़ टूल अपने-आप अनलॉक हो जाएँगे।';
+
+  @override
+  String get aiDocLabPremiumInfoSubtitle =>
+      'कुछ उन्नत AI दस्तावेज़ टूल लॉन्च होने पर TechHub+ Pro की आवश्यकता होगी। सभी टूल आपका मौजूदा खाता और क्रेडिट साझा करते हैं।';
+
+  @override
+  String get aiDocLabPremiumUnavailableNote =>
+      'इस बिल्ड में सब्सक्रिप्शन प्रबंधन अभी सक्षम नहीं है।';
+
+  @override
+  String get aiDocLabCatPdfTitle => 'PDF इंटेलिजेंस';
+
+  @override
+  String get aiDocLabCatPdfDesc =>
+      'PDF का सारांश, प्रश्नोत्तर और मुख्य बिंदु निकालें।';
+
+  @override
+  String get aiDocLabCatCareerTitle => 'रिज़्यूमे और करियर';
+
+  @override
+  String get aiDocLabCatCareerDesc =>
+      'रिज़्यूमे निर्माण, विश्लेषण, जॉब मैच और कवर लेटर।';
+
+  @override
+  String get aiDocLabCatStudyTitle => 'पढ़ाई और सीखना';
+
+  @override
+  String get aiDocLabCatStudyDesc =>
+      'अध्ययन सामग्री से नोट्स, क्विज़ और फ़्लैशकार्ड बनाएँ।';
+
+  @override
+  String get aiDocLabCatBusinessTitle => 'बिज़नेस दस्तावेज़';
+
+  @override
+  String get aiDocLabCatBusinessDesc =>
+      'अनुवाद, सरलीकरण, मीटिंग सारांश और इनवॉइस ड्राफ़्ट।';
+
+  @override
+  String get aiDocLabToolPdfSummaryTitle => 'AI PDF सारांश';
+
+  @override
+  String get aiDocLabToolPdfSummaryDesc =>
+      'लंबे PDF को स्पष्ट और संक्षिप्त सारांश में बदलें।';
+
+  @override
+  String get aiDocLabToolChatPdfTitle => 'AI PDF चैट';
+
+  @override
+  String get aiDocLabToolChatPdfDesc =>
+      'अपने PDF पृष्ठों से सीधे सटीक प्रश्न पूछें।';
+
+  @override
+  String get aiDocLabToolKeyPointsTitle => 'AI मुख्य बिंदु एक्सट्रैक्टर';
+
+  @override
+  String get aiDocLabToolKeyPointsDesc =>
+      'महत्वपूर्ण बिंदु, तिथियाँ और कार्य-सूची निकालें।';
+
+  @override
+  String get aiDocLabToolResumeBuilderTitle => 'AI रिज़्यूमे बिल्डर';
+
+  @override
+  String get aiDocLabToolResumeBuilderDesc =>
+      'अपने लक्ष्यों के अनुरूप साफ़ और सुव्यवस्थित रिज़्यूमे बनाएँ।';
+
+  @override
+  String get aiDocLabToolResumeAnalyzerTitle => 'AI रिज़्यूमे विश्लेषक';
+
+  @override
+  String get aiDocLabToolResumeAnalyzerDesc =>
+      'रिज़्यूमे की स्पष्टता, संरचना और खूबियों की समीक्षा करें।';
+
+  @override
+  String get aiDocLabToolJobMatcherTitle => 'AI जॉब विवरण मैच';
+
+  @override
+  String get aiDocLabToolJobMatcherDesc =>
+      'नौकरी के विवरण से अपने रिज़्यूमे की तुलना करें।';
+
+  @override
+  String get aiDocLabToolCoverLetterTitle => 'AI कवर लेटर जनरेटर';
+
+  @override
+  String get aiDocLabToolCoverLetterDesc =>
+      'भूमिका के अनुसार संक्षिप्त कवर लेटर तुरंत तैयार करें।';
+
+  @override
+  String get aiDocLabToolNotesGenTitle => 'AI नोट्स जनरेटर';
+
+  @override
+  String get aiDocLabToolNotesGenDesc =>
+      'व्याख्यान या पाठ को व्यवस्थित नोट्स में बदलें।';
+
+  @override
+  String get aiDocLabToolQuizTitle => 'AI नोट्स से क्विज़';
+
+  @override
+  String get aiDocLabToolQuizDesc =>
+      'अध्ययन नोट्स से अभ्यास प्रश्न तैयार करें।';
+
+  @override
+  String get aiDocLabToolFlashcardsTitle => 'AI फ़्लैशकार्ड मेकर';
+
+  @override
+  String get aiDocLabToolFlashcardsDesc =>
+      'मुख्य अवधारणाओं से त्वरित रिवीज़न फ़्लैशकार्ड बनाएँ।';
+
+  @override
+  String get aiDocLabToolAssignmentTitle => 'AI असाइनमेंट सहायक';
+
+  @override
+  String get aiDocLabToolAssignmentDesc =>
+      'प्रश्नों को समझें और सुव्यवस्थित रूपरेखा तैयार करें।';
+
+  @override
+  String get aiDocLabToolTranslatorTitle => 'AI दस्तावेज़ अनुवादक';
+
+  @override
+  String get aiDocLabToolTranslatorDesc =>
+      'अंग्रेज़ी, बंगाली और हिंदी में दस्तावेज़ अनुवाद करें।';
+
+  @override
+  String get aiDocLabToolMeetingSummaryTitle => 'AI मीटिंग सारांश';
+
+  @override
+  String get aiDocLabToolMeetingSummaryDesc =>
+      'मीटिंग नोट्स से निर्णय और अगले कदम निकालें।';
+
+  @override
+  String get aiDocLabToolSimplifierTitle => 'AI दस्तावेज़ सरलीकरण';
+
+  @override
+  String get aiDocLabToolSimplifierDesc =>
+      'कठिन कानूनी या तकनीकी पाठ को सरल भाषा में लिखें।';
+
+  @override
+  String get aiDocLabToolInvoiceTitle => 'AI इनवॉइस जनरेटर';
+
+  @override
+  String get aiDocLabToolInvoiceDesc =>
+      'आइटम और कुल राशि सहित साफ़ बिज़नेस इनवॉइस बनाएँ।';
+
+  @override
+  String get aiDocLabCloseAction => 'बंद करें';
+
+  @override
+  String get aiPdfSumTitle => 'AI PDF सारांश';
+
+  @override
+  String get aiPdfSumUploadTitle => 'PDF दस्तावेज़ चुनें';
+
+  @override
+  String get aiPdfSumUploadSubtitle =>
+      '10 MB तक का टेक्स्ट-आधारित PDF चुनें। सारांश बनाएँ दबाने से पहले फ़ाइल अपलोड नहीं होती।';
+
+  @override
+  String get aiPdfSumChooseAction => 'PDF चुनें';
+
+  @override
+  String get aiPdfSumReplaceAction => 'बदलें';
+
+  @override
+  String get aiPdfSumRemoveAction => 'हटाएँ';
+
+  @override
+  String aiPdfSumPagesLabel(int count) {
+    return '$count पृष्ठ';
+  }
+
+  @override
+  String get aiPdfSumPagesUnknown => 'पृष्ठ संख्या उपलब्ध नहीं';
+
+  @override
+  String get aiPdfSumConfigureAction => 'सारांश विकल्प';
+
+  @override
+  String get aiPdfSumConfigureTitle => 'सारांश कॉन्फ़िगरेशन';
+
+  @override
+  String get aiPdfSumModeLabel => 'सारांश शैली';
+
+  @override
+  String get aiPdfSumModeShort => 'संक्षिप्त';
+
+  @override
+  String get aiPdfSumModeDetailed => 'विस्तृत';
+
+  @override
+  String get aiPdfSumModeBullets => 'बुलेट पॉइंट';
+
+  @override
+  String get aiPdfSumModeTakeaways => 'मुख्य बातें';
+
+  @override
+  String get aiPdfSumLanguageLabel => 'सारांश भाषा';
+
+  @override
+  String get aiPdfSumInstructionLabel => 'कस्टम निर्देश (वैकल्पिक)';
+
+  @override
+  String get aiPdfSumInstructionHint =>
+      'जैसे: समय-सीमा, बजट या प्रमुख जोखिमों पर ध्यान दें';
+
+  @override
+  String get aiPdfSumApplyConfigAction => 'विकल्प लागू करें';
+
+  @override
+  String get aiPdfSumGenerateAction => 'सारांश बनाएँ';
+
+  @override
+  String get aiPdfSumUploadDisclosure =>
+      'पुष्टि के बाद ही आपका PDF सुरक्षित रूप से अपलोड होता है और प्रोसेसिंग के तुरंत बाद अस्थायी सर्वर स्टोरेज से हटा दिया जाता है।';
+
+  @override
+  String get aiPdfSumProcessingTitle => 'आपका PDF सारांश बन रहा है…';
+
+  @override
+  String get aiPdfSumProcessingSubtitle =>
+      'टेक्स्ट निकाला जा रहा है और मुख्य बिंदु व्यवस्थित किए जा रहे हैं। कृपया यह स्क्रीन खुली रखें।';
+
+  @override
+  String get aiPdfSumCancelAction => 'रद्द करें';
+
+  @override
+  String get aiPdfSumCancelledTitle => 'सारांश रद्द किया गया';
+
+  @override
+  String get aiPdfSumCancelledSubtitle =>
+      'अब कोई प्रोसेसिंग नहीं चल रही। आप विकल्प बदलकर कभी भी पुनः शुरू कर सकते हैं।';
+
+  @override
+  String get aiPdfSumSignInTitle => 'साइन इन आवश्यक';
+
+  @override
+  String get aiPdfSumSignInSubtitle =>
+      'AI PDF सारांश आपके TechHub+ खाते और साझा AI क्रेडिट का उपयोग करता है। जारी रखने के लिए साइन इन करें।';
+
+  @override
+  String get aiPdfSumSignInAction => 'साइन इन';
+
+  @override
+  String get aiPdfSumOverviewLabel => 'सारांश';
+
+  @override
+  String get aiPdfSumTakeawaysLabel => 'मुख्य बिंदु';
+
+  @override
+  String get aiPdfSumUncertaintyLabel => 'नोट और अनिश्चितता';
+
+  @override
+  String get aiPdfSumPagesRefPrefix => 'पृष्ठ';
+
+  @override
+  String get aiPdfSumMockBanner =>
+      'डेवलपमेंट पूर्वावलोकन: यह सारांश लोकल स्टब प्रदाता (AI_PROVIDER=stub) द्वारा बनाया गया है, लाइव AI मॉडल द्वारा नहीं।';
+
+  @override
+  String get aiPdfSumWarningsLabel => 'प्रोसेसिंग सूचनाएँ';
+
+  @override
+  String aiPdfSumCreditsUsedLabel(int used, int remaining) {
+    return 'उपयोग किए गए क्रेडिट: $used • शेष: $remaining';
+  }
+
+  @override
+  String get aiPdfSumCopyAction => 'कॉपी';
+
+  @override
+  String get aiPdfSumShareAction => 'शेयर';
+
+  @override
+  String get aiPdfSumExportAction => 'TXT निर्यात';
+
+  @override
+  String get aiPdfSumCopiedMessage => 'सारांश क्लिपबोर्ड पर कॉपी हो गया।';
+
+  @override
+  String aiPdfSumExportedMessage(String path) {
+    return 'सारांश $path में सहेजा गया';
+  }
+
+  @override
+  String get aiPdfSumExportFailedMessage => 'सारांश फ़ाइल निर्यात नहीं की जा सकी।';
+
+  @override
+  String get aiPdfSumNewSummaryAction => 'नया सारांश';
+
+  @override
+  String get aiPdfSumRetryAction => 'पुनः प्रयास करें';
+
+  @override
+  String get aiPdfSumErrorTitle => 'PDF सारांश नहीं बन सका';
+
+  @override
+  String get aiPdfSumGenericError =>
+      'आपका PDF प्रोसेस करने में समस्या आई। कृपया पुनः प्रयास करें।';
+
+  @override
+  String get aiPdfSumEncryptedError =>
+      'पासवर्ड-सुरक्षित PDF का सारांश नहीं बनाया जा सकता। फ़ाइल अनलॉक करके पुनः प्रयास करें।';
+
+  @override
+  String get aiPdfSumAuthRequiredError =>
+      'AI PDF सारांश चलाने के लिए कृपया साइन इन करें।';
 }

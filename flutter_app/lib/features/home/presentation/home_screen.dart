@@ -7,6 +7,7 @@ import 'package:techhub_app/core/network/api_exceptions.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/widgets/document_lab_entry_card.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_bootstrap.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_tool.dart';
@@ -117,6 +118,8 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     const DailyVibePromoCard(),
+                    const SizedBox(height: AppSpacing.sm),
+                    const DocumentLabEntryCard(),
                   ]),
                 ),
               ),

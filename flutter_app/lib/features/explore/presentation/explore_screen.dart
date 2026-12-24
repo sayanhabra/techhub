@@ -5,6 +5,7 @@ import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/widgets/document_lab_entry_card.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_bootstrap.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_tool.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
@@ -119,6 +120,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             ),
             children: [
               const DailyVibePromoCard(),
+              const SizedBox(height: AppSpacing.sm),
+              const DocumentLabEntryCard(),
               const SizedBox(height: AppSpacing.md),
               // Transparent notice: live catalog + client-side text search
               TechHubCard(

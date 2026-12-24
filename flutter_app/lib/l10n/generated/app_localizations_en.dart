@@ -1314,4 +1314,419 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get imageTransparencyNotice =>
       'Transparency is preserved in PNG and WebP; JPG flattens transparent pixels onto white.';
+
+  @override
+  String get aiDocLabTitle => 'AI Document Lab';
+
+  @override
+  String get aiDocLabSubtitle =>
+      'Transform documents into smarter, more useful results.';
+
+  @override
+  String get aiDocLabBadgeLabel => 'AI Workspace';
+
+  @override
+  String get aiDocLabEntrySubtitle =>
+      '15 smart tools for PDFs, resumes, study & business';
+
+  @override
+  String get aiDocLabInfoTooltip => 'About AI Document Lab';
+
+  @override
+  String get aiDocLabInfoTitle => 'About AI Document Lab';
+
+  @override
+  String get aiDocLabInfoPrivacy =>
+      'Documents are never uploaded automatically. AI workflows will run securely via TechHub+ servers only when you choose to run an available tool.';
+
+  @override
+  String get aiDocLabInfoCredits =>
+      'When tools launch, AI usage will share your existing TechHub+ credit balance. Unavailable tools never consume credits.';
+
+  @override
+  String get aiDocLabInfoRoadmap =>
+      'This workspace introduces the AI Document Lab foundation and catalog. Individual tool workflows will roll out progressively.';
+
+  @override
+  String aiDocLabCreditsLabel(int count) {
+    return '$count credits';
+  }
+
+  @override
+  String get aiDocLabCreditsSignIn => 'Sign in for credits';
+
+  @override
+  String get aiDocLabQuickAccessTitle => 'Categories';
+
+  @override
+  String get aiDocLabAllToolsTitle => 'All Tools';
+
+  @override
+  String get aiDocLabAllCategoriesChip => 'All';
+
+  @override
+  String aiDocLabToolsCount(int count) {
+    return '$count tools';
+  }
+
+  @override
+  String get aiDocLabRecentActivityTitle => 'Recent Activity';
+
+  @override
+  String get aiDocLabEmptyActivityTitle => 'No recent activity yet';
+
+  @override
+  String get aiDocLabEmptyActivitySubtitle =>
+      'Your completed AI Document Lab sessions will appear here once tools are available and used.';
+
+  @override
+  String get aiDocLabOfflineBanner =>
+      'Showing offline catalog. Connect to check live availability.';
+
+  @override
+  String get aiDocLabModuleDisabledTitle =>
+      'AI Document Lab is temporarily disabled';
+
+  @override
+  String get aiDocLabModuleDisabledSubtitle =>
+      'This workspace is currently turned off by configuration. Please check back later.';
+
+  @override
+  String get aiDocLabErrorTitle => 'Could not refresh catalog';
+
+  @override
+  String get aiDocLabComingSoonBadge => 'Coming soon';
+
+  @override
+  String get aiDocLabAvailableBadge => 'Available';
+
+  @override
+  String get aiDocLabDisabledBadge => 'Unavailable';
+
+  @override
+  String get aiDocLabMaintenanceBadge => 'Maintenance';
+
+  @override
+  String get aiDocLabPremiumBadge => 'Pro';
+
+  @override
+  String aiDocLabComingSoonMessage(String tool) {
+    return '$tool is coming soon. No credits were used.';
+  }
+
+  @override
+  String aiDocLabDisabledMessage(String tool) {
+    return '$tool is currently unavailable. No credits were used.';
+  }
+
+  @override
+  String get aiDocLabPremiumSectionTitle => 'TechHub+ Pro Access';
+
+  @override
+  String get aiDocLabPremiumActiveSubtitle =>
+      'Your Pro entitlement is active. Pro document workflows will unlock automatically as they launch.';
+
+  @override
+  String get aiDocLabPremiumInfoSubtitle =>
+      'Selected advanced AI document workflows will require TechHub+ Pro when launched. All tools share your existing account and credits.';
+
+  @override
+  String get aiDocLabPremiumUnavailableNote =>
+      'Subscription management is not enabled yet in this build.';
+
+  @override
+  String get aiDocLabCatPdfTitle => 'PDF Intelligence';
+
+  @override
+  String get aiDocLabCatPdfDesc =>
+      'Summarize, question, and extract key ideas from PDFs.';
+
+  @override
+  String get aiDocLabCatCareerTitle => 'Resume & Career';
+
+  @override
+  String get aiDocLabCatCareerDesc =>
+      'Craft tailored resumes, match jobs, and write cover letters.';
+
+  @override
+  String get aiDocLabCatStudyTitle => 'Study & Learning';
+
+  @override
+  String get aiDocLabCatStudyDesc =>
+      'Turn study material into clear notes, quizzes, and flashcards.';
+
+  @override
+  String get aiDocLabCatBusinessTitle => 'Business Documents';
+
+  @override
+  String get aiDocLabCatBusinessDesc =>
+      'Translate, simplify, recap meetings, and draft invoices.';
+
+  @override
+  String get aiDocLabToolPdfSummaryTitle => 'AI PDF Summary';
+
+  @override
+  String get aiDocLabToolPdfSummaryDesc =>
+      'Condense long PDFs into crisp, structured summaries.';
+
+  @override
+  String get aiDocLabToolChatPdfTitle => 'AI Chat with PDF';
+
+  @override
+  String get aiDocLabToolChatPdfDesc =>
+      'Ask focused questions directly across your PDF pages.';
+
+  @override
+  String get aiDocLabToolKeyPointsTitle => 'AI Important Point Extractor';
+
+  @override
+  String get aiDocLabToolKeyPointsDesc =>
+      'Pull out key takeaways, dates, and action items.';
+
+  @override
+  String get aiDocLabToolResumeBuilderTitle => 'AI Resume Builder';
+
+  @override
+  String get aiDocLabToolResumeBuilderDesc =>
+      'Build a clean, structured resume tailored to your goals.';
+
+  @override
+  String get aiDocLabToolResumeAnalyzerTitle => 'AI Resume Analyzer';
+
+  @override
+  String get aiDocLabToolResumeAnalyzerDesc =>
+      'Review clarity, structure, and strengths in your resume.';
+
+  @override
+  String get aiDocLabToolJobMatcherTitle => 'AI Job Description Matcher';
+
+  @override
+  String get aiDocLabToolJobMatcherDesc =>
+      'Compare your resume against a target job description.';
+
+  @override
+  String get aiDocLabToolCoverLetterTitle => 'AI Cover Letter Generator';
+
+  @override
+  String get aiDocLabToolCoverLetterDesc =>
+      'Draft concise, role-specific cover letters quickly.';
+
+  @override
+  String get aiDocLabToolNotesGenTitle => 'AI Notes Generator';
+
+  @override
+  String get aiDocLabToolNotesGenDesc =>
+      'Organize lectures or source text into structured notes.';
+
+  @override
+  String get aiDocLabToolQuizTitle => 'AI Notes to Quiz';
+
+  @override
+  String get aiDocLabToolQuizDesc =>
+      'Convert study notes into practice questions automatically.';
+
+  @override
+  String get aiDocLabToolFlashcardsTitle => 'AI Flashcard Maker';
+
+  @override
+  String get aiDocLabToolFlashcardsDesc =>
+      'Create quick-review flashcards from key concepts.';
+
+  @override
+  String get aiDocLabToolAssignmentTitle => 'AI Assignment Helper';
+
+  @override
+  String get aiDocLabToolAssignmentDesc =>
+      'Break down prompts and outline structured drafts.';
+
+  @override
+  String get aiDocLabToolTranslatorTitle => 'AI Document Translator';
+
+  @override
+  String get aiDocLabToolTranslatorDesc =>
+      'Translate document text across English, Bengali, and Hindi.';
+
+  @override
+  String get aiDocLabToolMeetingSummaryTitle => 'AI Meeting Summary';
+
+  @override
+  String get aiDocLabToolMeetingSummaryDesc =>
+      'Turn meeting transcripts into decisions and next steps.';
+
+  @override
+  String get aiDocLabToolSimplifierTitle => 'AI Document Simplifier';
+
+  @override
+  String get aiDocLabToolSimplifierDesc =>
+      'Rewrite dense legal or technical text in plain language.';
+
+  @override
+  String get aiDocLabToolInvoiceTitle => 'AI Invoice Generator';
+
+  @override
+  String get aiDocLabToolInvoiceDesc =>
+      'Draft clean, itemized business invoices with smart totals.';
+
+  @override
+  String get aiDocLabCloseAction => 'Close';
+
+  @override
+  String get aiPdfSumTitle => 'AI PDF Summary';
+
+  @override
+  String get aiPdfSumUploadTitle => 'Select a PDF document';
+
+  @override
+  String get aiPdfSumUploadSubtitle =>
+      'Choose a text-based PDF up to 10 MB. Files are never uploaded until you tap Generate Summary.';
+
+  @override
+  String get aiPdfSumChooseAction => 'Choose PDF';
+
+  @override
+  String get aiPdfSumReplaceAction => 'Replace';
+
+  @override
+  String get aiPdfSumRemoveAction => 'Remove';
+
+  @override
+  String aiPdfSumPagesLabel(int count) {
+    return '$count pages';
+  }
+
+  @override
+  String get aiPdfSumPagesUnknown => 'Page count unavailable';
+
+  @override
+  String get aiPdfSumConfigureAction => 'Summary Options';
+
+  @override
+  String get aiPdfSumConfigureTitle => 'Summary Configuration';
+
+  @override
+  String get aiPdfSumModeLabel => 'Summary style';
+
+  @override
+  String get aiPdfSumModeShort => 'Short';
+
+  @override
+  String get aiPdfSumModeDetailed => 'Detailed';
+
+  @override
+  String get aiPdfSumModeBullets => 'Bullet points';
+
+  @override
+  String get aiPdfSumModeTakeaways => 'Key takeaways';
+
+  @override
+  String get aiPdfSumLanguageLabel => 'Summary language';
+
+  @override
+  String get aiPdfSumInstructionLabel => 'Custom instruction (optional)';
+
+  @override
+  String get aiPdfSumInstructionHint =>
+      'e.g., Focus on deadlines, budgets, or key risks';
+
+  @override
+  String get aiPdfSumApplyConfigAction => 'Apply Options';
+
+  @override
+  String get aiPdfSumGenerateAction => 'Generate Summary';
+
+  @override
+  String get aiPdfSumUploadDisclosure =>
+      'Your PDF is uploaded securely only after confirmation and deleted from temporary server storage right after processing.';
+
+  @override
+  String get aiPdfSumProcessingTitle => 'Summarizing your PDF…';
+
+  @override
+  String get aiPdfSumProcessingSubtitle =>
+      'Extracting text, structuring sections, and synthesizing key points. Please keep this screen open.';
+
+  @override
+  String get aiPdfSumCancelAction => 'Cancel';
+
+  @override
+  String get aiPdfSumCancelledTitle => 'Summarization cancelled';
+
+  @override
+  String get aiPdfSumCancelledSubtitle =>
+      'No further processing is running. You can adjust options or start again whenever ready.';
+
+  @override
+  String get aiPdfSumSignInTitle => 'Sign in required';
+
+  @override
+  String get aiPdfSumSignInSubtitle =>
+      'AI PDF Summary uses your TechHub+ account and shared AI credits. Sign in to generate a summary.';
+
+  @override
+  String get aiPdfSumSignInAction => 'Sign In';
+
+  @override
+  String get aiPdfSumOverviewLabel => 'Overview';
+
+  @override
+  String get aiPdfSumTakeawaysLabel => 'Key Takeaways';
+
+  @override
+  String get aiPdfSumUncertaintyLabel => 'Notes & Uncertainty';
+
+  @override
+  String get aiPdfSumPagesRefPrefix => 'Pages';
+
+  @override
+  String get aiPdfSumMockBanner =>
+      'Development preview: This summary was generated by the local stub provider (AI_PROVIDER=stub), not a live AI model.';
+
+  @override
+  String get aiPdfSumWarningsLabel => 'Processing notices';
+
+  @override
+  String aiPdfSumCreditsUsedLabel(int used, int remaining) {
+    return 'Credits used: $used • Remaining: $remaining';
+  }
+
+  @override
+  String get aiPdfSumCopyAction => 'Copy';
+
+  @override
+  String get aiPdfSumShareAction => 'Share';
+
+  @override
+  String get aiPdfSumExportAction => 'Export TXT';
+
+  @override
+  String get aiPdfSumCopiedMessage => 'Summary copied to clipboard.';
+
+  @override
+  String aiPdfSumExportedMessage(String path) {
+    return 'Summary saved to $path';
+  }
+
+  @override
+  String get aiPdfSumExportFailedMessage => 'Could not export summary file.';
+
+  @override
+  String get aiPdfSumNewSummaryAction => 'New Summary';
+
+  @override
+  String get aiPdfSumRetryAction => 'Retry';
+
+  @override
+  String get aiPdfSumErrorTitle => 'Could not summarize PDF';
+
+  @override
+  String get aiPdfSumGenericError =>
+      'Something went wrong while processing your PDF. Please try again.';
+
+  @override
+  String get aiPdfSumEncryptedError =>
+      'Password-protected PDFs cannot be summarized. Please unlock the file and try again.';
+
+  @override
+  String get aiPdfSumAuthRequiredError =>
+      'Please sign in to run AI PDF Summary.';
 }
