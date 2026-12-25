@@ -65,6 +65,28 @@ abstract final class ApiEndpoints {
   static const String aiDocumentFeatures = '/ai/document/features';
   static const String aiDocumentPdfSummary = '/ai/document/pdf-summary';
   static const String aiDocumentJobById = '/ai/document/jobs/{job_id}';
+  static const String aiDocumentChatSessions = '/ai/document/chat/sessions';
+  static const String aiDocumentChatSessionById =
+      '/ai/document/chat/sessions/{session_id}';
+  static const String aiDocumentChatSessionMessages =
+      '/ai/document/chat/sessions/{session_id}/messages';
+  static const String aiDocumentExtractPoints = '/ai/document/extract-points';
+  static const String aiDocumentResumeAssist = '/ai/document/resume/assist';
+  static const String aiDocumentResumeAnalyze = '/ai/document/resume/analyze';
+  static const String aiDocumentResumeMatchJob =
+      '/ai/document/resume/match-job';
+  static const String aiDocumentResumeCoverLetter =
+      '/ai/document/resume/cover-letter';
+  static const String aiDocumentStudyNotes = '/ai/document/study/notes';
+  static const String aiDocumentStudyQuiz = '/ai/document/study/quiz';
+  static const String aiDocumentStudyFlashcards =
+      '/ai/document/study/flashcards';
+  static const String aiDocumentAssignmentHelp =
+      '/ai/document/study/assignment-help';
+  static const String aiDocumentSimplify = '/ai/document/simplify';
+  static const String aiDocumentTranslate = '/ai/document/translate';
+  static const String aiDocumentMeetingSummary = '/ai/document/meeting-summary';
+  static const String aiDocumentInvoiceAssist = '/ai/document/invoice/assist';
 
   // DailyVibe (/api/v1/daily-vibe)
   static const String dailyVibeFeed = '/daily-vibe/feed';

@@ -217,6 +217,11 @@ async def summarize_pdf_document(
     cfg = settings or get_settings()
     await _ensure_pdf_summary_enabled(db, cfg)
 
+    if cfg.ai_provider == "stub" and cfg.environment == "production":
+        raise ExternalServiceError(
+            "AI PDF Summary is not configured with a live AI provider in production."
+        )
+
     cleaned_instruction = (custom_instruction or "").strip() or None
     if cleaned_instruction and len(cleaned_instruction) > MAX_CUSTOM_INSTRUCTION_CHARS:
         raise BadRequestError(

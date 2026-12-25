@@ -7,20 +7,19 @@ import 'package:techhub_app/features/ai_document_lab/domain/repositories/documen
 /// and safe offline fallback metadata.
 class DocumentLabRepositoryImpl implements DocumentLabRepository {
   DocumentLabRepositoryImpl({
-    required DocumentLabRemoteDatasource remoteDatasource,
-    required Map<String, bool> Function() readGlobalFeatureFlags,
-  }) : _remoteDatasource = remoteDatasource,
-       _readGlobalFeatureFlags = readGlobalFeatureFlags;
+    required this.remoteDatasource,
+    required this.readGlobalFeatureFlags,
+  });
 
-  final DocumentLabRemoteDatasource _remoteDatasource;
-  final Map<String, bool> Function() _readGlobalFeatureFlags;
+  final DocumentLabRemoteDatasource remoteDatasource;
+  final Map<String, bool> Function() readGlobalFeatureFlags;
 
   DocumentLabFeaturesCatalog? _cachedCatalog;
 
   @override
   DocumentLabFeaturesCatalog getLocalCatalog() {
     return DocumentLabLocalCatalog.buildCatalog(
-      featureFlags: _readGlobalFeatureFlags(),
+      featureFlags: readGlobalFeatureFlags(),
     );
   }
 
@@ -32,9 +31,9 @@ class DocumentLabRepositoryImpl implements DocumentLabRepository {
       return _cachedCatalog!;
     }
 
-    final globalFlags = _readGlobalFeatureFlags();
+    final globalFlags = readGlobalFeatureFlags();
     try {
-      final remote = await _remoteDatasource.fetchFeatures();
+      final remote = await remoteDatasource.fetchFeatures();
       final moduleEnabled =
           remote.moduleEnabled &&
           (globalFlags[remote.moduleFlagKey] ?? true);

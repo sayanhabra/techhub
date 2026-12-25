@@ -704,15 +704,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compressionCustomTargetLabel => 'Maximum output size';
+
   @override
   String get compressionCustomTargetHint => 'e.g. 500';
+
   @override
   String get compressionCustomTargetWarning =>
       'Custom compression uses 72 DPI and minimum JPEG quality. Very small targets may noticeably reduce image readability.';
+
   @override
   String get compressionTargetStatusAchieved => 'Achieved';
+
   @override
   String get compressionTargetStatusNotAchieved => 'Not achieved safely';
+
   @override
   String get compressionTargetNotAchievedMessage =>
       'Your PDF could not be compressed to the selected size without excessive quality loss. The smallest available output is shown.';
@@ -1744,4 +1749,844 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiPdfSumAuthRequiredError =>
       'Please sign in to run AI PDF Summary.';
+
+  @override
+  String get aiChatPdfTitle => 'Chat with PDF';
+
+  @override
+  String get aiChatPdfHeroTitle => 'Ask questions about your PDF';
+
+  @override
+  String get aiChatPdfHeroSubtitle =>
+      'Upload a PDF document to ask grounded questions and view source page references.';
+
+  @override
+  String get aiChatPdfSelectButton => 'Select PDF Document';
+
+  @override
+  String get aiChatPdfStartButton => 'Start Document Chat';
+
+  @override
+  String get aiChatPdfReplaceFile => 'Replace';
+
+  @override
+  String get aiChatPdfRemoveFile => 'Remove';
+
+  @override
+  String get aiChatPdfEncryptedWarning =>
+      'Password-protected PDFs cannot be processed yet. Please unlock it first.';
+
+  @override
+  String get aiChatPdfSignInRequired =>
+      'Sign in to upload a PDF and chat with your document.';
+
+  @override
+  String get aiChatPdfResumeSession => 'Recent document session';
+
+  @override
+  String get aiChatPdfResumeAction => 'Resume';
+
+  @override
+  String get aiChatPdfPrivacyNote =>
+      'Files are processed only after you tap Start Document Chat and temporary copies are deleted immediately after extraction.';
+
+  @override
+  String get aiChatPdfProcessingTitle => 'Processing your PDF for chat...';
+
+  @override
+  String get aiChatPdfCancel => 'Cancel';
+
+  @override
+  String get aiChatPdfEmptyChatTitle => 'Your document is ready';
+
+  @override
+  String get aiChatPdfEmptyChatSubtitle =>
+      'Ask a question about the PDF or choose a quick shortcut below.';
+
+  @override
+  String get aiChatPdfSuggestionsLabel => 'Suggested questions';
+
+  @override
+  String get aiChatPdfSuggestionAbout => 'What is this document about?';
+
+  @override
+  String get aiChatPdfSuggestionSections => 'Summarize the important sections.';
+
+  @override
+  String get aiChatPdfSuggestionFindings => 'Explain the key findings.';
+
+  @override
+  String get aiChatPdfSuggestionConclusions =>
+      'What conclusions does the document contain?';
+
+  @override
+  String get aiChatPdfInputHint => 'Ask a question about this PDF...';
+
+  @override
+  String get aiChatPdfSend => 'Send question';
+
+  @override
+  String get aiChatPdfClearConversation => 'Clear conversation';
+
+  @override
+  String get aiChatPdfNewDocument => 'New document';
+
+  @override
+  String get aiChatPdfRetry => 'Retry';
+
+  @override
+  String get aiChatPdfCopied => 'Response copied to clipboard.';
+
+  @override
+  String get aiChatPdfInsufficientContext =>
+      'Based on the retrieved excerpts, the document may not contain enough information.';
+
+  @override
+  String get aiChatPdfMockBanner =>
+      'Development mock mode is active (AI_PROVIDER=stub). Answers are preview placeholders.';
+
+  @override
+  String aiChatPdfPageRef(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String get aiKeyPtsTitle => 'Important Point Extractor';
+
+  @override
+  String get aiKeyPtsInputTypeLabel => 'Input source';
+
+  @override
+  String get aiKeyPtsInputPdf => 'PDF';
+
+  @override
+  String get aiKeyPtsInputText => 'Text';
+
+  @override
+  String get aiKeyPtsInputSession => 'Session';
+
+  @override
+  String get aiKeyPtsSelectPdf => 'Select PDF document';
+
+  @override
+  String get aiKeyPtsTextHint =>
+      'Paste text, meeting notes, or article content here...';
+
+  @override
+  String get aiKeyPtsNoActiveSession =>
+      'No active Chat with PDF session found. Start a PDF chat first or choose PDF/Text input.';
+
+  @override
+  String get aiKeyPtsUseSession => 'Use';
+
+  @override
+  String get aiKeyPtsSessionSelected => 'Selected';
+
+  @override
+  String get aiKeyPtsModesLabel => 'What to extract';
+
+  @override
+  String get aiKeyPtsModeKeyPoints => 'Key points';
+
+  @override
+  String get aiKeyPtsModeFacts => 'Facts & figures';
+
+  @override
+  String get aiKeyPtsModeDates => 'Dates & deadlines';
+
+  @override
+  String get aiKeyPtsModeActions => 'Action items';
+
+  @override
+  String get aiKeyPtsModeEntities => 'Names & entities';
+
+  @override
+  String get aiKeyPtsModeDecisions => 'Decisions';
+
+  @override
+  String get aiKeyPtsModeRisks => 'Risks & concerns';
+
+  @override
+  String get aiKeyPtsModeCustom => 'Custom';
+
+  @override
+  String get aiKeyPtsCustomLabel => 'Custom extraction instruction (optional)';
+
+  @override
+  String get aiKeyPtsCustomHint =>
+      'e.g., Extract all payment terms and renewal clauses';
+
+  @override
+  String get aiKeyPtsLanguageLabel => 'Output language';
+
+  @override
+  String get aiKeyPtsGenerateButton => 'Extract Important Points';
+
+  @override
+  String get aiKeyPtsProcessing => 'Extracting structured points...';
+
+  @override
+  String get aiKeyPtsCancel => 'Cancel';
+
+  @override
+  String get aiKeyPtsSignInRequired =>
+      'Sign in to run Important Point Extractor.';
+
+  @override
+  String get aiKeyPtsEmptyCategory => 'No items found';
+
+  @override
+  String get aiKeyPtsNoItemsFound =>
+      'Nothing in the supplied content matched this category.';
+
+  @override
+  String get aiKeyPtsCopyItem => 'Copy item';
+
+  @override
+  String get aiKeyPtsItemCopied => 'Item copied to clipboard.';
+
+  @override
+  String get aiKeyPtsCopyAll => 'Copy all';
+
+  @override
+  String get aiKeyPtsAllCopied => 'All extracted points copied.';
+
+  @override
+  String get aiKeyPtsShare => 'Share';
+
+  @override
+  String get aiKeyPtsEditAgain => 'New extraction';
+
+  @override
+  String get aiKeyPtsInferredBadge => 'Inferred';
+
+  @override
+  String get aiKeyPtsUncertainBadge => 'Uncertain';
+
+  @override
+  String get aiKeyPtsMockBanner =>
+      'Development mock mode is active (AI_PROVIDER=stub). Output is a preview placeholder.';
+
+  @override
+  String aiKeyPtsResultMeta(int items, int categories) {
+    return '$items item(s) across $categories category(ies)';
+  }
+
+  @override
+  String get aiResumeTitle => 'AI Resume Builder';
+
+  @override
+  String get aiResumeHeroTitle => 'Build a clean, readable resume';
+
+  @override
+  String get aiResumeHeroSubtitle =>
+      'Draft locally on your device, customize templates, preview live, and export selectable A4 PDFs. AI assistance is optional.';
+
+  @override
+  String get aiResumeCreateNew => 'Create New Resume';
+
+  @override
+  String get aiResumeCreate => 'Create';
+
+  @override
+  String get aiResumeCancel => 'Cancel';
+
+  @override
+  String get aiResumeSave => 'Save';
+
+  @override
+  String get aiResumeRename => 'Rename';
+
+  @override
+  String get aiResumeDuplicate => 'Duplicate';
+
+  @override
+  String get aiResumeDelete => 'Delete';
+
+  @override
+  String get aiResumeTitleField => 'Resume title';
+
+  @override
+  String get aiResumeTitleHint => 'e.g., Software Developer Resume';
+
+  @override
+  String get aiResumeMyResumes => 'My resumes';
+
+  @override
+  String get aiResumeEmptyList =>
+      'No resumes yet. Tap Create New Resume to get started.';
+
+  @override
+  String get aiResumeTabEdit => 'Edit';
+
+  @override
+  String get aiResumeTabDesign => 'Design';
+
+  @override
+  String get aiResumeTabExport => 'Export';
+
+  @override
+  String get aiResumePersonalInfo => 'Personal information';
+
+  @override
+  String get aiResumeFullName => 'Full name';
+
+  @override
+  String get aiResumeJobTitle => 'Target role / headline';
+
+  @override
+  String get aiResumeEmail => 'Email';
+
+  @override
+  String get aiResumePhone => 'Phone';
+
+  @override
+  String get aiResumeLocation => 'Location';
+
+  @override
+  String get aiResumeLinkedIn => 'LinkedIn URL';
+
+  @override
+  String get aiResumeWebsite => 'Portfolio / Website';
+
+  @override
+  String get aiResumeSectionSummary => 'Professional summary';
+
+  @override
+  String get aiResumeSummaryHint =>
+      'Briefly describe your background and key strengths...';
+
+  @override
+  String get aiResumeSectionExperience => 'Work experience';
+
+  @override
+  String get aiResumeRole => 'Job title / role';
+
+  @override
+  String get aiResumeCompany => 'Company';
+
+  @override
+  String get aiResumeStartDate => 'Start date';
+
+  @override
+  String get aiResumeEndDate => 'End date';
+
+  @override
+  String get aiResumeBullets => 'Key responsibilities (one per line)';
+
+  @override
+  String get aiResumeSectionEducation => 'Education';
+
+  @override
+  String get aiResumeDegree => 'Degree / qualification';
+
+  @override
+  String get aiResumeInstitution => 'School / university';
+
+  @override
+  String get aiResumeSectionSkills => 'Skills';
+
+  @override
+  String get aiResumeSkillName => 'Skill name';
+
+  @override
+  String get aiResumeLevelOptional => 'Level (optional)';
+
+  @override
+  String get aiResumeSectionProjects => 'Projects';
+
+  @override
+  String get aiResumeProjectTitle => 'Project title';
+
+  @override
+  String get aiResumeProjectDesc => 'Short description';
+
+  @override
+  String get aiResumeSectionCertifications => 'Certifications';
+
+  @override
+  String get aiResumeCertName => 'Certification name';
+
+  @override
+  String get aiResumeIssuer => 'Issuing organization';
+
+  @override
+  String get aiResumeSectionLanguages => 'Languages';
+
+  @override
+  String get aiResumeLanguageName => 'Language';
+
+  @override
+  String get aiResumeProficiency => 'Proficiency';
+
+  @override
+  String get aiResumeTapToEdit => 'Tap to edit';
+
+  @override
+  String get aiResumeTapToAdd => 'Tap to add an entry';
+
+  @override
+  String get aiResumeAiImprove => 'AI assist';
+
+  @override
+  String get aiResumeTemplatesLabel => 'Template';
+
+  @override
+  String get aiResumeTemplateClean => 'Clean Single Column';
+
+  @override
+  String get aiResumeTemplateClassic => 'Classic Minimal';
+
+  @override
+  String get aiResumeTemplateModern => 'Modern Professional';
+
+  @override
+  String get aiResumeAccentColor => 'Accent color';
+
+  @override
+  String get aiResumeFontLabel => 'Font family';
+
+  @override
+  String get aiResumeSectionOrderLabel => 'Section order & visibility';
+
+  @override
+  String get aiResumeExportPdf => 'Export A4 PDF';
+
+  @override
+  String get aiResumeExportFailed =>
+      'Could not export resume PDF. Please try again.';
+
+  @override
+  String get aiResumeLocalPrivacyNote =>
+      'Your resume drafts are stored locally on this device and are only sent to the server when you explicitly tap AI assist.';
+
+  @override
+  String get aiCareerUploadPdf => 'Upload Resume PDF';
+
+  @override
+  String get aiCareerOrSelectDraft => 'Or select a Resume Builder draft';
+
+  @override
+  String get aiCareerPasteResume => 'Paste resume text';
+
+  @override
+  String get aiCareerTargetRoleOptional => 'Target role (optional)';
+
+  @override
+  String get aiCareerResumeInputRequired =>
+      'Please upload a PDF, select a draft, or paste resume text.';
+
+  @override
+  String get aiCareerGenericError => 'Request failed. Please try again.';
+
+  @override
+  String get aiCareerCopied => 'Copied to clipboard.';
+
+  @override
+  String get aiCareerMockBanner =>
+      'Development mock mode is active (AI_PROVIDER=stub). Output is a preview placeholder.';
+
+  @override
+  String get aiCareerStartOver => 'Start over';
+
+  @override
+  String get aiAnalyzerTitle => 'AI Resume Analyzer';
+
+  @override
+  String get aiAnalyzerAction => 'Analyze Resume';
+
+  @override
+  String get aiAnalyzerProcessing => 'Reviewing your resume...';
+
+  @override
+  String get aiAnalyzerStrengths => 'Strengths';
+
+  @override
+  String get aiAnalyzerPriorities => 'Priority recommendations';
+
+  @override
+  String get aiAnalyzerImprovements => 'Improvement opportunities';
+
+  @override
+  String get aiAnalyzerFormatting => 'Formatting notes';
+
+  @override
+  String get aiMatcherTitle => 'Job Description Matcher';
+
+  @override
+  String get aiMatcherJobDescription => 'Job description';
+
+  @override
+  String get aiMatcherJdRequired => 'Please enter a job description.';
+
+  @override
+  String get aiMatcherAction => 'Compare with Job';
+
+  @override
+  String get aiMatcherProcessing => 'Comparing resume and job description...';
+
+  @override
+  String get aiMatcherMatchingSkills => 'Matching skills';
+
+  @override
+  String get aiMatcherMissingSkills => 'Missing skills';
+
+  @override
+  String get aiMatcherSupportedKeywords => 'Supported keywords';
+
+  @override
+  String get aiMatcherImprovements => 'Suggested improvements';
+
+  @override
+  String get aiMatcherInterviewTopics => 'Interview prep topics';
+
+  @override
+  String get aiCoverTitle => 'AI Cover Letter Generator';
+
+  @override
+  String get aiCoverJobTitle => 'Target job title';
+
+  @override
+  String get aiCoverCompany => 'Company name';
+
+  @override
+  String get aiCoverFieldsRequired =>
+      'Please enter your name, target job title, company, and job description.';
+
+  @override
+  String get aiCoverToneLabel => 'Tone';
+
+  @override
+  String get aiCoverLengthLabel => 'Length';
+
+  @override
+  String get aiCoverGenerateAction => 'Generate Cover Letter';
+
+  @override
+  String get aiCoverProcessing => 'Drafting cover letter...';
+
+  @override
+  String get aiCoverRegenerate => 'Regenerate';
+
+  @override
+  String get aiCoverExportPdf => 'Export PDF';
+
+  @override
+  String get aiStudyNotesTitle => 'AI Notes Generator';
+
+  @override
+  String get aiStudyNotesProcessing => 'Generating structured study notes...';
+
+  @override
+  String get aiStudyInputRequired =>
+      'Please upload a PDF, paste text, or enter a topic.';
+
+  @override
+  String get aiStudyTopicLabel => 'Topic (optional)';
+
+  @override
+  String get aiStudyPasteLabel => 'Paste study text or notes';
+
+  @override
+  String get aiStudyStyleLabel => 'Note style';
+
+  @override
+  String get aiStudyGenerateNotes => 'Generate Notes';
+
+  @override
+  String get aiStudySavedNotes => 'Saved study notes';
+
+  @override
+  String get aiStudySaved => 'Saved locally.';
+
+  @override
+  String get aiStudyKeyConcepts => 'Key concepts';
+
+  @override
+  String get aiStudyDefinitions => 'Definitions';
+
+  @override
+  String get aiStudyImportantFacts => 'Important facts';
+
+  @override
+  String get aiStudyExamples => 'Examples';
+
+  @override
+  String get aiStudyChecklist => 'Revision checklist';
+
+  @override
+  String get aiQuizTitle => 'AI Notes to Quiz';
+
+  @override
+  String get aiQuizProcessing => 'Generating quiz questions...';
+
+  @override
+  String get aiQuizCountLabel => 'Number of questions';
+
+  @override
+  String get aiQuizDifficultyLabel => 'Difficulty';
+
+  @override
+  String get aiQuizTypeLabel => 'Question type';
+
+  @override
+  String get aiQuizFocusOptional => 'Topic focus (optional)';
+
+  @override
+  String get aiQuizGenerateAction => 'Generate Quiz';
+
+  @override
+  String get aiQuizSubmit => 'Submit Quiz';
+
+  @override
+  String get aiQuizRetry => 'Retry Quiz';
+
+  @override
+  String get aiFlashTitle => 'AI Flashcard Maker';
+
+  @override
+  String get aiFlashCreateDeck => 'Create Deck';
+
+  @override
+  String get aiFlashDeckTitle => 'Deck title';
+
+  @override
+  String get aiFlashAddCard => 'Add Card';
+
+  @override
+  String get aiFlashFront => 'Front (term / question)';
+
+  @override
+  String get aiFlashBack => 'Back (definition / answer)';
+
+  @override
+  String get aiFlashGenerateAi => 'Generate with AI';
+
+  @override
+  String get aiFlashStartStudy => 'Study Deck';
+
+  @override
+  String get aiFlashEmptyDeck =>
+      'No cards yet. Add a card manually or generate with AI.';
+
+  @override
+  String get aiFlashNoDecks => 'No flashcard decks yet.';
+
+  @override
+  String get aiFlashTapToFlip => 'Tap card to flip';
+
+  @override
+  String get aiFlashMarkKnown => 'Known';
+
+  @override
+  String get aiFlashNeedsReview => 'Needs review';
+
+  @override
+  String get aiFlashPrevious => 'Previous';
+
+  @override
+  String get aiFlashNext => 'Next';
+
+  @override
+  String get aiAssignTitle => 'AI Assignment Helper';
+
+  @override
+  String get aiAssignProcessing => 'Preparing guided explanation...';
+
+  @override
+  String get aiAssignInputRequired =>
+      'Please upload a PDF or enter your assignment question.';
+
+  @override
+  String get aiAssignSubjectOptional => 'Subject (optional)';
+
+  @override
+  String get aiAssignQuestionLabel => 'Assignment question or prompt';
+
+  @override
+  String get aiAssignLevelLabel => 'Education level';
+
+  @override
+  String get aiAssignModeLabel => 'Assistance mode';
+
+  @override
+  String get aiAssignDraftLabel => 'Your draft for review';
+
+  @override
+  String get aiAssignAction => 'Get Guided Help';
+
+  @override
+  String get aiAssignHints => 'Hints';
+
+  @override
+  String get aiAssignNextSteps => 'Suggested next steps';
+
+  @override
+  String get aiSimplifyTitle => 'AI Document Simplifier';
+
+  @override
+  String get aiSimplifyProcessing => 'Simplifying document...';
+
+  @override
+  String get aiSimplifyInputRequired =>
+      'Please upload a PDF or paste text to simplify.';
+
+  @override
+  String get aiSimplifyPasteLabel => 'Paste complex text or clauses';
+
+  @override
+  String get aiSimplifyLevelLabel => 'Simplification level';
+
+  @override
+  String get aiSimplifyAction => 'Simplify Document';
+
+  @override
+  String get aiSimplifyWarnings => 'Preserved warnings & conditions';
+
+  @override
+  String get aiSimplifyGlossary => 'Glossary';
+
+  @override
+  String get aiTranslateTitle => 'AI Document Translator';
+
+  @override
+  String get aiTranslateProcessing => 'Translating document...';
+
+  @override
+  String get aiTranslateInputRequired =>
+      'Please upload a PDF or enter text to translate.';
+
+  @override
+  String get aiTranslateSourceLang => 'Source language';
+
+  @override
+  String get aiTranslateTargetLang => 'Target language';
+
+  @override
+  String get aiTranslateTextLabel => 'Text to translate';
+
+  @override
+  String get aiTranslateFormality => 'Formality';
+
+  @override
+  String get aiTranslatePreserveTerms => 'Preserve technical terms';
+
+  @override
+  String get aiTranslatePreserveStructure => 'Preserve document structure';
+
+  @override
+  String get aiTranslateAction => 'Translate Document';
+
+  @override
+  String get aiMeetingTitle => 'AI Meeting Summary';
+
+  @override
+  String get aiMeetingProcessing => 'Generating meeting minutes...';
+
+  @override
+  String get aiMeetingInputRequired =>
+      'Please upload a document or paste a meeting transcript.';
+
+  @override
+  String get aiMeetingTitleField => 'Meeting title';
+
+  @override
+  String get aiMeetingDateField => 'Meeting date (optional)';
+
+  @override
+  String get aiMeetingParticipantsField => 'Participants (optional)';
+
+  @override
+  String get aiMeetingContextField => 'Context (optional)';
+
+  @override
+  String get aiMeetingTranscriptLabel => 'Meeting transcript or notes';
+
+  @override
+  String get aiMeetingAction => 'Generate Meeting Summary';
+
+  @override
+  String get aiMeetingTopics => 'Discussion topics';
+
+  @override
+  String get aiMeetingDecisions => 'Key decisions';
+
+  @override
+  String get aiMeetingActions => 'Action items';
+
+  @override
+  String get aiMeetingOpenQuestions => 'Open questions';
+
+  @override
+  String get aiMeetingFollowUps => 'Follow-up items';
+
+  @override
+  String get aiInvoiceTitle => 'AI Invoice Generator';
+
+  @override
+  String get aiInvoiceCreateNew => 'Create Invoice';
+
+  @override
+  String get aiInvoiceEmptyList =>
+      'No invoices yet. Tap Create Invoice to begin.';
+
+  @override
+  String get aiInvoiceSeller => 'Seller information';
+
+  @override
+  String get aiInvoiceCustomer => 'Customer information';
+
+  @override
+  String get aiInvoiceAddress => 'Address';
+
+  @override
+  String get aiInvoiceGstinOptional => 'GSTIN (optional)';
+
+  @override
+  String get aiInvoiceItems => 'Line items';
+
+  @override
+  String get aiInvoiceAddItem => 'Add Item';
+
+  @override
+  String get aiInvoiceItemDesc => 'Description';
+
+  @override
+  String get aiInvoiceQty => 'Quantity';
+
+  @override
+  String get aiInvoiceUnitPrice => 'Unit price';
+
+  @override
+  String get aiInvoiceDiscountPct => 'Discount %';
+
+  @override
+  String get aiInvoiceTaxPct => 'Tax %';
+
+  @override
+  String get aiInvoicePaymentInfo => 'Payment information';
+
+  @override
+  String get aiInvoiceNotesLabel => 'Payment & notes';
+
+  @override
+  String get aiInvoiceSubtotal => 'Subtotal';
+
+  @override
+  String get aiInvoiceTax => 'Tax';
+
+  @override
+  String get aiInvoiceGrandTotal => 'Grand Total';
+
+  @override
+  String get aiInvoiceTemplateClean => 'Clean Business';
+
+  @override
+  String get aiInvoiceTemplateMinimal => 'Minimal Professional';
+
+  @override
+  String get aiInvoiceExportPdf => 'Export Invoice PDF';
+
+  @override
+  String get aiInvoiceExportFailed => 'Could not export invoice PDF.';
 }

@@ -37,6 +37,28 @@ abstract final class AppRoutes {
   static const String dailyVibeQuoteDetailPattern = '/daily-vibe/quotes/:id';
   static const String aiDocumentLab = '/ai-document-lab';
   static const String aiDocumentLabPdfSummary = '/ai-document-lab/pdf-summary';
+  static const String aiDocumentLabChatPdf = '/ai-document-lab/chat-pdf';
+  static const String aiDocumentLabKeyPoints = '/ai-document-lab/key-points';
+  static const String aiDocumentLabResumeBuilder =
+      '/ai-document-lab/resume-builder';
+  static const String aiDocumentLabResumeAnalyzer =
+      '/ai-document-lab/resume-analyzer';
+  static const String aiDocumentLabJobMatcher =
+      '/ai-document-lab/job-matcher';
+  static const String aiDocumentLabCoverLetter =
+      '/ai-document-lab/cover-letter';
+  static const String aiDocumentLabStudyNotes = '/ai-document-lab/study-notes';
+  static const String aiDocumentLabNotesToQuiz =
+      '/ai-document-lab/notes-to-quiz';
+  static const String aiDocumentLabFlashcards = '/ai-document-lab/flashcards';
+  static const String aiDocumentLabAssignmentHelper =
+      '/ai-document-lab/assignment-helper';
+  static const String aiDocumentLabSimplifier = '/ai-document-lab/simplifier';
+  static const String aiDocumentLabTranslator = '/ai-document-lab/translator';
+  static const String aiDocumentLabMeetingSummary =
+      '/ai-document-lab/meeting-summary';
+  static const String aiDocumentLabInvoiceGenerator =
+      '/ai-document-lab/invoice-generator';
   static const String guides = '/guides';
   static const String guideCategoryPattern = '/guides/category/:platform';
   static const String guideDetailPattern = '/guides/:slug';

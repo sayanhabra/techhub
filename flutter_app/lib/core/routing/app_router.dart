@@ -3,8 +3,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/widgets/techhub_bottom_nav_shell.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_chat_pdf_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_assignment_helper_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_cover_letter_screen.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_document_lab_dashboard_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_document_simplifier_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_document_translator_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_flashcards_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_invoice_generator_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_job_matcher_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_key_points_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_meeting_summary_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_notes_to_quiz_screen.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_pdf_summary_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_resume_analyzer_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_resume_builder_screen.dart';
+import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_study_notes_screen.dart';
 import 'package:techhub_app/features/auth/domain/auth_state.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/auth/presentation/screens/account_screen.dart';
@@ -296,6 +310,90 @@ GoRouter createAppRouter({
         name: 'aiDocumentLabPdfSummary',
         parentNavigatorKey: rootKey,
         builder: (context, state) => const AiPdfSummaryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabChatPdf,
+        name: 'aiDocumentLabChatPdf',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiChatPdfScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabKeyPoints,
+        name: 'aiDocumentLabKeyPoints',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiKeyPointsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabResumeBuilder,
+        name: 'aiDocumentLabResumeBuilder',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiResumeBuilderScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabResumeAnalyzer,
+        name: 'aiDocumentLabResumeAnalyzer',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiResumeAnalyzerScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabJobMatcher,
+        name: 'aiDocumentLabJobMatcher',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiJobMatcherScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabCoverLetter,
+        name: 'aiDocumentLabCoverLetter',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiCoverLetterScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabStudyNotes,
+        name: 'aiDocumentLabStudyNotes',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiStudyNotesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabNotesToQuiz,
+        name: 'aiDocumentLabNotesToQuiz',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiNotesToQuizScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabFlashcards,
+        name: 'aiDocumentLabFlashcards',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiFlashcardsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabAssignmentHelper,
+        name: 'aiDocumentLabAssignmentHelper',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiAssignmentHelperScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabSimplifier,
+        name: 'aiDocumentLabSimplifier',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiDocumentSimplifierScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabTranslator,
+        name: 'aiDocumentLabTranslator',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiDocumentTranslatorScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabMeetingSummary,
+        name: 'aiDocumentLabMeetingSummary',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiMeetingSummaryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDocumentLabInvoiceGenerator,
+        name: 'aiDocumentLabInvoiceGenerator',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AiInvoiceGeneratorScreen(),
       ),
       GoRoute(
         path: AppRoutes.guides,

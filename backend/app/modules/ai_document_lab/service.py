@@ -53,9 +53,7 @@ async def get_document_lab_features(
     tools: list[DocumentLabToolOut] = []
     for tool in DOCUMENT_LAB_TOOLS:
         availability: DocumentLabAvailability = tool.default_availability
-        if not module_enabled:
-            availability = "disabled"
-        elif tool.feature_flag_key in db_flags and not db_flags[tool.feature_flag_key]:
+        if not module_enabled or tool.feature_flag_key in db_flags and not db_flags[tool.feature_flag_key]:
             availability = "disabled"
 
         tools.append(

@@ -439,46 +439,6 @@ class CompressPdfController extends Notifier<CompressPdfState> {
       return CompressPdfShareOutcome.failed;
     }
 
-    Future<CompressPdfSaveOutcome> saveCompressedPdf() async {
-      final out = state.result;
-      if (out == null || state.isSaving) return CompressPdfSaveOutcome.failed;
-      final source = File(out.outputFilePath);
-      if (!await source.exists()) {
-        state = state.copyWith(
-          error: PdfProcessingException.fileNotFound(
-            'Compressed PDF file is no longer available.',
-          ),
-        );
-        return CompressPdfSaveOutcome.failed;
-      }
-
-      state = state.copyWith(isSaving: true);
-      try {
-        final destination = await FilePicker.platform.saveFile(
-          dialogTitle: 'Save compressed PDF',
-          fileName: out.outputFileName,
-          type: FileType.custom,
-          allowedExtensions: const ['pdf'],
-          bytes: await source.readAsBytes(),
-        );
-        if (destination == null) {
-          if (ref.mounted) state = state.copyWith(isSaving: false);
-          return CompressPdfSaveOutcome.cancelled;
-        }
-        final destinationFile = File(destination);
-        if (destinationFile.path == source.path) {
-          if (ref.mounted) state = state.copyWith(isSaving: false);
-          return CompressPdfSaveOutcome.success;
-        }
-        await source.copy(destination);
-        if (ref.mounted) state = state.copyWith(isSaving: false);
-        return CompressPdfSaveOutcome.success;
-      } catch (_) {
-        if (ref.mounted) state = state.copyWith(isSaving: false);
-        return CompressPdfSaveOutcome.failed;
-      }
-    }
-
     state = state.copyWith(isSharing: true);
     try {
       final shareRes = await ref.read(compressPdfShareProvider)(
@@ -498,6 +458,45 @@ class CompressPdfController extends Notifier<CompressPdfState> {
         state = state.copyWith(isSharing: false);
       }
       return CompressPdfShareOutcome.failed;
+    }
+  }
+
+  Future<CompressPdfSaveOutcome> saveCompressedPdf() async {
+    final out = state.result;
+    if (out == null || state.isSaving) return CompressPdfSaveOutcome.failed;
+    final source = File(out.outputFilePath);
+    if (!await source.exists()) {
+      state = state.copyWith(
+        error: PdfProcessingException.fileNotFound(
+          'Compressed PDF file is no longer available.',
+        ),
+      );
+      return CompressPdfSaveOutcome.failed;
+    }
+
+    state = state.copyWith(isSaving: true);
+    try {
+      final destination = await FilePicker.saveFile(
+        dialogTitle: 'Save compressed PDF',
+        fileName: out.outputFileName,
+        bytes: await source.readAsBytes(),
+      );
+      if (destination == null) {
+        if (ref.mounted) state = state.copyWith(isSaving: false);
+        return CompressPdfSaveOutcome.cancelled;
+      }
+      final destinationPath = destination.toFilePath();
+      final destinationFile = File(destinationPath);
+      if (destinationFile.path == source.path) {
+        if (ref.mounted) state = state.copyWith(isSaving: false);
+        return CompressPdfSaveOutcome.success;
+      }
+      await source.copy(destinationPath);
+      if (ref.mounted) state = state.copyWith(isSaving: false);
+      return CompressPdfSaveOutcome.success;
+    } catch (_) {
+      if (ref.mounted) state = state.copyWith(isSaving: false);
+      return CompressPdfSaveOutcome.failed;
     }
   }
 

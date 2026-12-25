@@ -22,7 +22,7 @@ def compute_content_hash(text: str, language: str) -> str:
     """Compute stable SHA-256 hash over NFKC-normalized, whitespace-collapsed text."""
     normalized = unicodedata.normalize("NFKC", text).strip().lower()
     normalized = re.sub(r"\s+", " ", normalized)
-    return hashlib.sha256(f"{language}:{normalized}".encode("utf-8")).hexdigest()
+    return hashlib.sha256(f"{language}:{normalized}".encode()).hexdigest()
 
 
 SEED_QUOTE_CATEGORIES: list[dict] = [

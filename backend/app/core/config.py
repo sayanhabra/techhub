@@ -78,6 +78,17 @@ class Settings(BaseSettings):
     ai_pdf_summary_max_pages: int = Field(default=30, ge=1, le=200)
     ai_pdf_summary_max_chunks: int = Field(default=6, ge=1, le=20)
     ai_pdf_summary_credit_cost: int = Field(default=1, ge=1, le=20)
+    ai_chat_pdf_max_chunks: int = Field(default=20, ge=1, le=60)
+    ai_chat_pdf_top_k_chunks: int = Field(default=4, ge=1, le=10)
+    ai_chat_pdf_max_history_messages: int = Field(default=10, ge=2, le=30)
+    ai_chat_pdf_max_question_chars: int = Field(default=1200, ge=100, le=4000)
+    ai_chat_pdf_session_ttl_seconds: int = Field(default=3600, ge=300, le=86400)
+    ai_chat_pdf_max_sessions: int = Field(default=100, ge=10, le=1000)
+    ai_chat_pdf_message_credit_cost: int = Field(default=1, ge=1, le=20)
+    ai_extract_points_max_chunks: int = Field(default=8, ge=1, le=30)
+    ai_extract_points_max_text_chars: int = Field(default=40000, ge=1000, le=200000)
+    ai_extract_points_credit_cost: int = Field(default=1, ge=1, le=20)
+    ai_resume_assist_credit_cost: int = Field(default=1, ge=1, le=20)
 
     # Firebase Cloud Messaging (optional)
     fcm_project_id: str | None = None

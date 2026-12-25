@@ -39,6 +39,14 @@ class SelectedPdfDocument {
   final int? pageCount;
   final bool isEncrypted;
 
+  String get formattedSize {
+    if (fileSizeBytes < 1024) return '$fileSizeBytes B';
+    if (fileSizeBytes < 1024 * 1024) {
+      return '${(fileSizeBytes / 1024).toStringAsFixed(1)} KB';
+    }
+    return '${(fileSizeBytes / (1024 * 1024)).toStringAsFixed(2)} MB';
+  }
+
   DocumentMetadata toMetadata() => DocumentMetadata(
     fileName: fileName,
     sizeBytes: fileSizeBytes,

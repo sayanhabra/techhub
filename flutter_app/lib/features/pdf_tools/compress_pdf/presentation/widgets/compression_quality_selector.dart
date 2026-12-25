@@ -75,7 +75,7 @@ class CompressionQualitySelector extends StatelessWidget {
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       hintText: l10n.compressionCustomTargetHint,
                       isDense: true,
                     ),

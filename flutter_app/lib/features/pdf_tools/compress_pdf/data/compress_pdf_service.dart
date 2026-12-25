@@ -286,7 +286,7 @@ class CompressPdfService {
         await attemptFile.writeAsBytes(pdfBytes, flush: true);
         final validated = await _pdfRepository.inspectDocument(
           attemptPath,
-          password: password.isEmpty ? null : password,
+          password: password == null || password.isEmpty ? null : password,
           includePageDetails: false,
         );
         if (validated.pageCount != pageCount) {
@@ -438,7 +438,7 @@ class CompressPdfService {
               await candidateFile.rename(outFile.path);
             } catch (_) {
               await candidateFile.copy(outFile.path);
-              await _pdfFileService.deleteFileIfExists(custom.candidatePath);
+              await _pdfFileService.deleteFileIfExists(custom.candidatePath!);
             }
             createdFinalOutput = true;
             final target = config.customTargetSizeBytes;

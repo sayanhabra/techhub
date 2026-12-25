@@ -41,20 +41,25 @@ def upgrade() -> None:
     )
     op.add_column(
         "quotes",
-        sa.Column(
-            "reviewed_by_user_id",
-            sa.Uuid(as_uuid=True),
-            sa.ForeignKey("users.id", ondelete="SET NULL"),
-            nullable=True,
-        ),
-    )
-    op.add_column(
-        "quotes",
         sa.Column("reviewed_at", sa.DateTime(timezone=True), nullable=True),
     )
     op.create_index("ix_quotes_moderation_status", "quotes", ["moderation_status"])
 
     with op.batch_alter_table("quotes") as batch_op:
+        batch_op.add_column(
+            sa.Column(
+                "reviewed_by_user_id",
+                sa.Uuid(as_uuid=True),
+                nullable=True,
+            )
+        )
+        batch_op.create_foreign_key(
+            "fk_quotes_reviewed_by_user_id",
+            "users",
+            ["reviewed_by_user_id"],
+            ["id"],
+            ondelete="SET NULL",
+        )
         batch_op.drop_constraint("ck_quotes_publication_status", type_="check")
         batch_op.create_check_constraint(
             "ck_quotes_publication_status",
@@ -129,6 +134,8 @@ def downgrade() -> None:
         op.drop_column("quote_generation_jobs", col)
 
     with op.batch_alter_table("quotes") as batch_op:
+        batch_op.drop_constraint("fk_quotes_reviewed_by_user_id", type_="foreignkey")
+        batch_op.drop_column("reviewed_by_user_id")
         batch_op.drop_constraint("ck_quotes_moderation_status", type_="check")
         batch_op.drop_constraint("ck_quotes_publication_status", type_="check")
         batch_op.create_check_constraint(
@@ -136,5 +143,5 @@ def downgrade() -> None:
             "publication_status IN ('draft', 'published', 'archived', 'flagged')",
         )
     op.drop_index("ix_quotes_moderation_status", table_name="quotes")
-    for col in ("reviewed_at", "reviewed_by_user_id", "moderation_flags_json", "moderation_status"):
+    for col in ("reviewed_at", "moderation_flags_json", "moderation_status"):
         op.drop_column("quotes", col)

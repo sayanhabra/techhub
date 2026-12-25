@@ -1396,11 +1396,40 @@ abstract class AppLocalizations {
   /// **'Compression Quality'**
   String get compressionQualityLabel;
 
+  /// No description provided for @compressionCustomTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum output size'**
   String get compressionCustomTargetLabel;
+
+  /// No description provided for @compressionCustomTargetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 500'**
   String get compressionCustomTargetHint;
+
+  /// No description provided for @compressionCustomTargetWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom compression uses 72 DPI and minimum JPEG quality. Very small targets may noticeably reduce image readability.'**
   String get compressionCustomTargetWarning;
+
+  /// No description provided for @compressionTargetStatusAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved'**
   String get compressionTargetStatusAchieved;
+
+  /// No description provided for @compressionTargetStatusNotAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not achieved safely'**
   String get compressionTargetStatusNotAchieved;
+
+  /// No description provided for @compressionTargetNotAchievedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PDF could not be compressed to the selected size without excessive quality loss. The smallest available output is shown.'**
   String get compressionTargetNotAchievedMessage;
 
   /// No description provided for @originalSizeLabel.
@@ -3226,6 +3255,1620 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please sign in to run AI PDF Summary.'**
   String get aiPdfSumAuthRequiredError;
+
+  /// No description provided for @aiChatPdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with PDF'**
+  String get aiChatPdfTitle;
+
+  /// No description provided for @aiChatPdfHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask questions about your PDF'**
+  String get aiChatPdfHeroTitle;
+
+  /// No description provided for @aiChatPdfHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a PDF document to ask grounded questions and view source page references.'**
+  String get aiChatPdfHeroSubtitle;
+
+  /// No description provided for @aiChatPdfSelectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Select PDF Document'**
+  String get aiChatPdfSelectButton;
+
+  /// No description provided for @aiChatPdfStartButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Document Chat'**
+  String get aiChatPdfStartButton;
+
+  /// No description provided for @aiChatPdfReplaceFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get aiChatPdfReplaceFile;
+
+  /// No description provided for @aiChatPdfRemoveFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get aiChatPdfRemoveFile;
+
+  /// No description provided for @aiChatPdfEncryptedWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Password-protected PDFs cannot be processed yet. Please unlock it first.'**
+  String get aiChatPdfEncryptedWarning;
+
+  /// No description provided for @aiChatPdfSignInRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to upload a PDF and chat with your document.'**
+  String get aiChatPdfSignInRequired;
+
+  /// No description provided for @aiChatPdfResumeSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent document session'**
+  String get aiChatPdfResumeSession;
+
+  /// No description provided for @aiChatPdfResumeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get aiChatPdfResumeAction;
+
+  /// No description provided for @aiChatPdfPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Files are processed only after you tap Start Document Chat and temporary copies are deleted immediately after extraction.'**
+  String get aiChatPdfPrivacyNote;
+
+  /// No description provided for @aiChatPdfProcessingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing your PDF for chat...'**
+  String get aiChatPdfProcessingTitle;
+
+  /// No description provided for @aiChatPdfCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get aiChatPdfCancel;
+
+  /// No description provided for @aiChatPdfEmptyChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your document is ready'**
+  String get aiChatPdfEmptyChatTitle;
+
+  /// No description provided for @aiChatPdfEmptyChatSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question about the PDF or choose a quick shortcut below.'**
+  String get aiChatPdfEmptyChatSubtitle;
+
+  /// No description provided for @aiChatPdfSuggestionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested questions'**
+  String get aiChatPdfSuggestionsLabel;
+
+  /// No description provided for @aiChatPdfSuggestionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'What is this document about?'**
+  String get aiChatPdfSuggestionAbout;
+
+  /// No description provided for @aiChatPdfSuggestionSections.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize the important sections.'**
+  String get aiChatPdfSuggestionSections;
+
+  /// No description provided for @aiChatPdfSuggestionFindings.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain the key findings.'**
+  String get aiChatPdfSuggestionFindings;
+
+  /// No description provided for @aiChatPdfSuggestionConclusions.
+  ///
+  /// In en, this message translates to:
+  /// **'What conclusions does the document contain?'**
+  String get aiChatPdfSuggestionConclusions;
+
+  /// No description provided for @aiChatPdfInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question about this PDF...'**
+  String get aiChatPdfInputHint;
+
+  /// No description provided for @aiChatPdfSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send question'**
+  String get aiChatPdfSend;
+
+  /// No description provided for @aiChatPdfClearConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear conversation'**
+  String get aiChatPdfClearConversation;
+
+  /// No description provided for @aiChatPdfNewDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'New document'**
+  String get aiChatPdfNewDocument;
+
+  /// No description provided for @aiChatPdfRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get aiChatPdfRetry;
+
+  /// No description provided for @aiChatPdfCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Response copied to clipboard.'**
+  String get aiChatPdfCopied;
+
+  /// No description provided for @aiChatPdfInsufficientContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on the retrieved excerpts, the document may not contain enough information.'**
+  String get aiChatPdfInsufficientContext;
+
+  /// No description provided for @aiChatPdfMockBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Development mock mode is active (AI_PROVIDER=stub). Answers are preview placeholders.'**
+  String get aiChatPdfMockBanner;
+
+  /// No description provided for @aiChatPdfPageRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String aiChatPdfPageRef(int page);
+
+  /// No description provided for @aiKeyPtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Important Point Extractor'**
+  String get aiKeyPtsTitle;
+
+  /// No description provided for @aiKeyPtsInputTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Input source'**
+  String get aiKeyPtsInputTypeLabel;
+
+  /// No description provided for @aiKeyPtsInputPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get aiKeyPtsInputPdf;
+
+  /// No description provided for @aiKeyPtsInputText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get aiKeyPtsInputText;
+
+  /// No description provided for @aiKeyPtsInputSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get aiKeyPtsInputSession;
+
+  /// No description provided for @aiKeyPtsSelectPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Select PDF document'**
+  String get aiKeyPtsSelectPdf;
+
+  /// No description provided for @aiKeyPtsTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste text, meeting notes, or article content here...'**
+  String get aiKeyPtsTextHint;
+
+  /// No description provided for @aiKeyPtsNoActiveSession.
+  ///
+  /// In en, this message translates to:
+  /// **'No active Chat with PDF session found. Start a PDF chat first or choose PDF/Text input.'**
+  String get aiKeyPtsNoActiveSession;
+
+  /// No description provided for @aiKeyPtsUseSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get aiKeyPtsUseSession;
+
+  /// No description provided for @aiKeyPtsSessionSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get aiKeyPtsSessionSelected;
+
+  /// No description provided for @aiKeyPtsModesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What to extract'**
+  String get aiKeyPtsModesLabel;
+
+  /// No description provided for @aiKeyPtsModeKeyPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Key points'**
+  String get aiKeyPtsModeKeyPoints;
+
+  /// No description provided for @aiKeyPtsModeFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Facts & figures'**
+  String get aiKeyPtsModeFacts;
+
+  /// No description provided for @aiKeyPtsModeDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates & deadlines'**
+  String get aiKeyPtsModeDates;
+
+  /// No description provided for @aiKeyPtsModeActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Action items'**
+  String get aiKeyPtsModeActions;
+
+  /// No description provided for @aiKeyPtsModeEntities.
+  ///
+  /// In en, this message translates to:
+  /// **'Names & entities'**
+  String get aiKeyPtsModeEntities;
+
+  /// No description provided for @aiKeyPtsModeDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions'**
+  String get aiKeyPtsModeDecisions;
+
+  /// No description provided for @aiKeyPtsModeRisks.
+  ///
+  /// In en, this message translates to:
+  /// **'Risks & concerns'**
+  String get aiKeyPtsModeRisks;
+
+  /// No description provided for @aiKeyPtsModeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get aiKeyPtsModeCustom;
+
+  /// No description provided for @aiKeyPtsCustomLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom extraction instruction (optional)'**
+  String get aiKeyPtsCustomLabel;
+
+  /// No description provided for @aiKeyPtsCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Extract all payment terms and renewal clauses'**
+  String get aiKeyPtsCustomHint;
+
+  /// No description provided for @aiKeyPtsLanguageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Output language'**
+  String get aiKeyPtsLanguageLabel;
+
+  /// No description provided for @aiKeyPtsGenerateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract Important Points'**
+  String get aiKeyPtsGenerateButton;
+
+  /// No description provided for @aiKeyPtsProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracting structured points...'**
+  String get aiKeyPtsProcessing;
+
+  /// No description provided for @aiKeyPtsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get aiKeyPtsCancel;
+
+  /// No description provided for @aiKeyPtsSignInRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to run Important Point Extractor.'**
+  String get aiKeyPtsSignInRequired;
+
+  /// No description provided for @aiKeyPtsEmptyCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get aiKeyPtsEmptyCategory;
+
+  /// No description provided for @aiKeyPtsNoItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the supplied content matched this category.'**
+  String get aiKeyPtsNoItemsFound;
+
+  /// No description provided for @aiKeyPtsCopyItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy item'**
+  String get aiKeyPtsCopyItem;
+
+  /// No description provided for @aiKeyPtsItemCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Item copied to clipboard.'**
+  String get aiKeyPtsItemCopied;
+
+  /// No description provided for @aiKeyPtsCopyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get aiKeyPtsCopyAll;
+
+  /// No description provided for @aiKeyPtsAllCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'All extracted points copied.'**
+  String get aiKeyPtsAllCopied;
+
+  /// No description provided for @aiKeyPtsShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get aiKeyPtsShare;
+
+  /// No description provided for @aiKeyPtsEditAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'New extraction'**
+  String get aiKeyPtsEditAgain;
+
+  /// No description provided for @aiKeyPtsInferredBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Inferred'**
+  String get aiKeyPtsInferredBadge;
+
+  /// No description provided for @aiKeyPtsUncertainBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncertain'**
+  String get aiKeyPtsUncertainBadge;
+
+  /// No description provided for @aiKeyPtsMockBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Development mock mode is active (AI_PROVIDER=stub). Output is a preview placeholder.'**
+  String get aiKeyPtsMockBanner;
+
+  /// No description provided for @aiKeyPtsResultMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{items} item(s) across {categories} category(ies)'**
+  String aiKeyPtsResultMeta(int items, int categories);
+
+  /// No description provided for @aiResumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Resume Builder'**
+  String get aiResumeTitle;
+
+  /// No description provided for @aiResumeHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a clean, readable resume'**
+  String get aiResumeHeroTitle;
+
+  /// No description provided for @aiResumeHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft locally on your device, customize templates, preview live, and export selectable A4 PDFs. AI assistance is optional.'**
+  String get aiResumeHeroSubtitle;
+
+  /// No description provided for @aiResumeCreateNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create New Resume'**
+  String get aiResumeCreateNew;
+
+  /// No description provided for @aiResumeCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get aiResumeCreate;
+
+  /// No description provided for @aiResumeCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get aiResumeCancel;
+
+  /// No description provided for @aiResumeSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get aiResumeSave;
+
+  /// No description provided for @aiResumeRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get aiResumeRename;
+
+  /// No description provided for @aiResumeDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get aiResumeDuplicate;
+
+  /// No description provided for @aiResumeDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get aiResumeDelete;
+
+  /// No description provided for @aiResumeTitleField.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume title'**
+  String get aiResumeTitleField;
+
+  /// No description provided for @aiResumeTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Software Developer Resume'**
+  String get aiResumeTitleHint;
+
+  /// No description provided for @aiResumeMyResumes.
+  ///
+  /// In en, this message translates to:
+  /// **'My resumes'**
+  String get aiResumeMyResumes;
+
+  /// No description provided for @aiResumeEmptyList.
+  ///
+  /// In en, this message translates to:
+  /// **'No resumes yet. Tap Create New Resume to get started.'**
+  String get aiResumeEmptyList;
+
+  /// No description provided for @aiResumeTabEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get aiResumeTabEdit;
+
+  /// No description provided for @aiResumeTabDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Design'**
+  String get aiResumeTabDesign;
+
+  /// No description provided for @aiResumeTabExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get aiResumeTabExport;
+
+  /// No description provided for @aiResumePersonalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal information'**
+  String get aiResumePersonalInfo;
+
+  /// No description provided for @aiResumeFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get aiResumeFullName;
+
+  /// No description provided for @aiResumeJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Target role / headline'**
+  String get aiResumeJobTitle;
+
+  /// No description provided for @aiResumeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get aiResumeEmail;
+
+  /// No description provided for @aiResumePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get aiResumePhone;
+
+  /// No description provided for @aiResumeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get aiResumeLocation;
+
+  /// No description provided for @aiResumeLinkedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'LinkedIn URL'**
+  String get aiResumeLinkedIn;
+
+  /// No description provided for @aiResumeWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio / Website'**
+  String get aiResumeWebsite;
+
+  /// No description provided for @aiResumeSectionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional summary'**
+  String get aiResumeSectionSummary;
+
+  /// No description provided for @aiResumeSummaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Briefly describe your background and key strengths...'**
+  String get aiResumeSummaryHint;
+
+  /// No description provided for @aiResumeSectionExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Work experience'**
+  String get aiResumeSectionExperience;
+
+  /// No description provided for @aiResumeRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Job title / role'**
+  String get aiResumeRole;
+
+  /// No description provided for @aiResumeCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get aiResumeCompany;
+
+  /// No description provided for @aiResumeStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get aiResumeStartDate;
+
+  /// No description provided for @aiResumeEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get aiResumeEndDate;
+
+  /// No description provided for @aiResumeBullets.
+  ///
+  /// In en, this message translates to:
+  /// **'Key responsibilities (one per line)'**
+  String get aiResumeBullets;
+
+  /// No description provided for @aiResumeSectionEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get aiResumeSectionEducation;
+
+  /// No description provided for @aiResumeDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Degree / qualification'**
+  String get aiResumeDegree;
+
+  /// No description provided for @aiResumeInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'School / university'**
+  String get aiResumeInstitution;
+
+  /// No description provided for @aiResumeSectionSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get aiResumeSectionSkills;
+
+  /// No description provided for @aiResumeSkillName.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill name'**
+  String get aiResumeSkillName;
+
+  /// No description provided for @aiResumeLevelOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Level (optional)'**
+  String get aiResumeLevelOptional;
+
+  /// No description provided for @aiResumeSectionProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get aiResumeSectionProjects;
+
+  /// No description provided for @aiResumeProjectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project title'**
+  String get aiResumeProjectTitle;
+
+  /// No description provided for @aiResumeProjectDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Short description'**
+  String get aiResumeProjectDesc;
+
+  /// No description provided for @aiResumeSectionCertifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Certifications'**
+  String get aiResumeSectionCertifications;
+
+  /// No description provided for @aiResumeCertName.
+  ///
+  /// In en, this message translates to:
+  /// **'Certification name'**
+  String get aiResumeCertName;
+
+  /// No description provided for @aiResumeIssuer.
+  ///
+  /// In en, this message translates to:
+  /// **'Issuing organization'**
+  String get aiResumeIssuer;
+
+  /// No description provided for @aiResumeSectionLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get aiResumeSectionLanguages;
+
+  /// No description provided for @aiResumeLanguageName.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get aiResumeLanguageName;
+
+  /// No description provided for @aiResumeProficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency'**
+  String get aiResumeProficiency;
+
+  /// No description provided for @aiResumeTapToEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to edit'**
+  String get aiResumeTapToEdit;
+
+  /// No description provided for @aiResumeTapToAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add an entry'**
+  String get aiResumeTapToAdd;
+
+  /// No description provided for @aiResumeAiImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assist'**
+  String get aiResumeAiImprove;
+
+  /// No description provided for @aiResumeTemplatesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Template'**
+  String get aiResumeTemplatesLabel;
+
+  /// No description provided for @aiResumeTemplateClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean Single Column'**
+  String get aiResumeTemplateClean;
+
+  /// No description provided for @aiResumeTemplateClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic Minimal'**
+  String get aiResumeTemplateClassic;
+
+  /// No description provided for @aiResumeTemplateModern.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern Professional'**
+  String get aiResumeTemplateModern;
+
+  /// No description provided for @aiResumeAccentColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color'**
+  String get aiResumeAccentColor;
+
+  /// No description provided for @aiResumeFontLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Font family'**
+  String get aiResumeFontLabel;
+
+  /// No description provided for @aiResumeSectionOrderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Section order & visibility'**
+  String get aiResumeSectionOrderLabel;
+
+  /// No description provided for @aiResumeExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export A4 PDF'**
+  String get aiResumeExportPdf;
+
+  /// No description provided for @aiResumeExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export resume PDF. Please try again.'**
+  String get aiResumeExportFailed;
+
+  /// No description provided for @aiResumeLocalPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your resume drafts are stored locally on this device and are only sent to the server when you explicitly tap AI assist.'**
+  String get aiResumeLocalPrivacyNote;
+
+  /// No description provided for @aiCareerUploadPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Resume PDF'**
+  String get aiCareerUploadPdf;
+
+  /// No description provided for @aiCareerOrSelectDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Or select a Resume Builder draft'**
+  String get aiCareerOrSelectDraft;
+
+  /// No description provided for @aiCareerPasteResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste resume text'**
+  String get aiCareerPasteResume;
+
+  /// No description provided for @aiCareerTargetRoleOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Target role (optional)'**
+  String get aiCareerTargetRoleOptional;
+
+  /// No description provided for @aiCareerResumeInputRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload a PDF, select a draft, or paste resume text.'**
+  String get aiCareerResumeInputRequired;
+
+  /// No description provided for @aiCareerGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Request failed. Please try again.'**
+  String get aiCareerGenericError;
+
+  /// No description provided for @aiCareerCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard.'**
+  String get aiCareerCopied;
+
+  /// No description provided for @aiCareerMockBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Development mock mode is active (AI_PROVIDER=stub). Output is a preview placeholder.'**
+  String get aiCareerMockBanner;
+
+  /// No description provided for @aiCareerStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get aiCareerStartOver;
+
+  /// No description provided for @aiAnalyzerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Resume Analyzer'**
+  String get aiAnalyzerTitle;
+
+  /// No description provided for @aiAnalyzerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze Resume'**
+  String get aiAnalyzerAction;
+
+  /// No description provided for @aiAnalyzerProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewing your resume...'**
+  String get aiAnalyzerProcessing;
+
+  /// No description provided for @aiAnalyzerStrengths.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengths'**
+  String get aiAnalyzerStrengths;
+
+  /// No description provided for @aiAnalyzerPriorities.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority recommendations'**
+  String get aiAnalyzerPriorities;
+
+  /// No description provided for @aiAnalyzerImprovements.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvement opportunities'**
+  String get aiAnalyzerImprovements;
+
+  /// No description provided for @aiAnalyzerFormatting.
+  ///
+  /// In en, this message translates to:
+  /// **'Formatting notes'**
+  String get aiAnalyzerFormatting;
+
+  /// No description provided for @aiMatcherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Description Matcher'**
+  String get aiMatcherTitle;
+
+  /// No description provided for @aiMatcherJobDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Job description'**
+  String get aiMatcherJobDescription;
+
+  /// No description provided for @aiMatcherJdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a job description.'**
+  String get aiMatcherJdRequired;
+
+  /// No description provided for @aiMatcherAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with Job'**
+  String get aiMatcherAction;
+
+  /// No description provided for @aiMatcherProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing resume and job description...'**
+  String get aiMatcherProcessing;
+
+  /// No description provided for @aiMatcherMatchingSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching skills'**
+  String get aiMatcherMatchingSkills;
+
+  /// No description provided for @aiMatcherMissingSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing skills'**
+  String get aiMatcherMissingSkills;
+
+  /// No description provided for @aiMatcherSupportedKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported keywords'**
+  String get aiMatcherSupportedKeywords;
+
+  /// No description provided for @aiMatcherImprovements.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested improvements'**
+  String get aiMatcherImprovements;
+
+  /// No description provided for @aiMatcherInterviewTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview prep topics'**
+  String get aiMatcherInterviewTopics;
+
+  /// No description provided for @aiCoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Cover Letter Generator'**
+  String get aiCoverTitle;
+
+  /// No description provided for @aiCoverJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Target job title'**
+  String get aiCoverJobTitle;
+
+  /// No description provided for @aiCoverCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company name'**
+  String get aiCoverCompany;
+
+  /// No description provided for @aiCoverFieldsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name, target job title, company, and job description.'**
+  String get aiCoverFieldsRequired;
+
+  /// No description provided for @aiCoverToneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tone'**
+  String get aiCoverToneLabel;
+
+  /// No description provided for @aiCoverLengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get aiCoverLengthLabel;
+
+  /// No description provided for @aiCoverGenerateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Cover Letter'**
+  String get aiCoverGenerateAction;
+
+  /// No description provided for @aiCoverProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafting cover letter...'**
+  String get aiCoverProcessing;
+
+  /// No description provided for @aiCoverRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get aiCoverRegenerate;
+
+  /// No description provided for @aiCoverExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get aiCoverExportPdf;
+
+  /// No description provided for @aiStudyNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Notes Generator'**
+  String get aiStudyNotesTitle;
+
+  /// No description provided for @aiStudyNotesProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating structured study notes...'**
+  String get aiStudyNotesProcessing;
+
+  /// No description provided for @aiStudyInputRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload a PDF, paste text, or enter a topic.'**
+  String get aiStudyInputRequired;
+
+  /// No description provided for @aiStudyTopicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic (optional)'**
+  String get aiStudyTopicLabel;
+
+  /// No description provided for @aiStudyPasteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste study text or notes'**
+  String get aiStudyPasteLabel;
+
+  /// No description provided for @aiStudyStyleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note style'**
+  String get aiStudyStyleLabel;
+
+  /// No description provided for @aiStudyGenerateNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Notes'**
+  String get aiStudyGenerateNotes;
+
+  /// No description provided for @aiStudySavedNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved study notes'**
+  String get aiStudySavedNotes;
+
+  /// No description provided for @aiStudySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved locally.'**
+  String get aiStudySaved;
+
+  /// No description provided for @aiStudyKeyConcepts.
+  ///
+  /// In en, this message translates to:
+  /// **'Key concepts'**
+  String get aiStudyKeyConcepts;
+
+  /// No description provided for @aiStudyDefinitions.
+  ///
+  /// In en, this message translates to:
+  /// **'Definitions'**
+  String get aiStudyDefinitions;
+
+  /// No description provided for @aiStudyImportantFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Important facts'**
+  String get aiStudyImportantFacts;
+
+  /// No description provided for @aiStudyExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples'**
+  String get aiStudyExamples;
+
+  /// No description provided for @aiStudyChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision checklist'**
+  String get aiStudyChecklist;
+
+  /// No description provided for @aiQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Notes to Quiz'**
+  String get aiQuizTitle;
+
+  /// No description provided for @aiQuizProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating quiz questions...'**
+  String get aiQuizProcessing;
+
+  /// No description provided for @aiQuizCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of questions'**
+  String get aiQuizCountLabel;
+
+  /// No description provided for @aiQuizDifficultyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get aiQuizDifficultyLabel;
+
+  /// No description provided for @aiQuizTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Question type'**
+  String get aiQuizTypeLabel;
+
+  /// No description provided for @aiQuizFocusOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic focus (optional)'**
+  String get aiQuizFocusOptional;
+
+  /// No description provided for @aiQuizGenerateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Quiz'**
+  String get aiQuizGenerateAction;
+
+  /// No description provided for @aiQuizSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Quiz'**
+  String get aiQuizSubmit;
+
+  /// No description provided for @aiQuizRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry Quiz'**
+  String get aiQuizRetry;
+
+  /// No description provided for @aiFlashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Flashcard Maker'**
+  String get aiFlashTitle;
+
+  /// No description provided for @aiFlashCreateDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Deck'**
+  String get aiFlashCreateDeck;
+
+  /// No description provided for @aiFlashDeckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deck title'**
+  String get aiFlashDeckTitle;
+
+  /// No description provided for @aiFlashAddCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Card'**
+  String get aiFlashAddCard;
+
+  /// No description provided for @aiFlashFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front (term / question)'**
+  String get aiFlashFront;
+
+  /// No description provided for @aiFlashBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back (definition / answer)'**
+  String get aiFlashBack;
+
+  /// No description provided for @aiFlashGenerateAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate with AI'**
+  String get aiFlashGenerateAi;
+
+  /// No description provided for @aiFlashStartStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study Deck'**
+  String get aiFlashStartStudy;
+
+  /// No description provided for @aiFlashEmptyDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards yet. Add a card manually or generate with AI.'**
+  String get aiFlashEmptyDeck;
+
+  /// No description provided for @aiFlashNoDecks.
+  ///
+  /// In en, this message translates to:
+  /// **'No flashcard decks yet.'**
+  String get aiFlashNoDecks;
+
+  /// No description provided for @aiFlashTapToFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap card to flip'**
+  String get aiFlashTapToFlip;
+
+  /// No description provided for @aiFlashMarkKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Known'**
+  String get aiFlashMarkKnown;
+
+  /// No description provided for @aiFlashNeedsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get aiFlashNeedsReview;
+
+  /// No description provided for @aiFlashPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get aiFlashPrevious;
+
+  /// No description provided for @aiFlashNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get aiFlashNext;
+
+  /// No description provided for @aiAssignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Assignment Helper'**
+  String get aiAssignTitle;
+
+  /// No description provided for @aiAssignProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing guided explanation...'**
+  String get aiAssignProcessing;
+
+  /// No description provided for @aiAssignInputRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload a PDF or enter your assignment question.'**
+  String get aiAssignInputRequired;
+
+  /// No description provided for @aiAssignSubjectOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject (optional)'**
+  String get aiAssignSubjectOptional;
+
+  /// No description provided for @aiAssignQuestionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignment question or prompt'**
+  String get aiAssignQuestionLabel;
+
+  /// No description provided for @aiAssignLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Education level'**
+  String get aiAssignLevelLabel;
+
+  /// No description provided for @aiAssignModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistance mode'**
+  String get aiAssignModeLabel;
+
+  /// No description provided for @aiAssignDraftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your draft for review'**
+  String get aiAssignDraftLabel;
+
+  /// No description provided for @aiAssignAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Guided Help'**
+  String get aiAssignAction;
+
+  /// No description provided for @aiAssignHints.
+  ///
+  /// In en, this message translates to:
+  /// **'Hints'**
+  String get aiAssignHints;
+
+  /// No description provided for @aiAssignNextSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested next steps'**
+  String get aiAssignNextSteps;
+
+  /// No description provided for @aiSimplifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Document Simplifier'**
+  String get aiSimplifyTitle;
+
+  /// No description provided for @aiSimplifyProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Simplifying document...'**
+  String get aiSimplifyProcessing;
+
+  /// No description provided for @aiSimplifyInputRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload a PDF or paste text to simplify.'**
+  String get aiSimplifyInputRequired;
+
+  /// No description provided for @aiSimplifyPasteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste complex text or clauses'**
+  String get aiSimplifyPasteLabel;
+
+  /// No description provided for @aiSimplifyLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Simplification level'**
+  String get aiSimplifyLevelLabel;
+
+  /// No description provided for @aiSimplifyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Simplify Document'**
+  String get aiSimplifyAction;
+
+  /// No description provided for @aiSimplifyWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Preserved warnings & conditions'**
+  String get aiSimplifyWarnings;
+
+  /// No description provided for @aiSimplifyGlossary.
+  ///
+  /// In en, this message translates to:
+  /// **'Glossary'**
+  String get aiSimplifyGlossary;
+
+  /// No description provided for @aiTranslateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Document Translator'**
+  String get aiTranslateTitle;
+
+  /// No description provided for @aiTranslateProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Translating document...'**
+  String get aiTranslateProcessing;
+
+  /// No description provided for @aiTranslateInputRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload a PDF or enter text to translate.'**
+  String get aiTranslateInputRequired;
+
+  /// No description provided for @aiTranslateSourceLang.
+  ///
+  /// In en, this message translates to:
+  /// **'Source language'**
+  String get aiTranslateSourceLang;
+
+  /// No description provided for @aiTranslateTargetLang.
+  ///
+  /// In en, this message translates to:
+  /// **'Target language'**
+  String get aiTranslateTargetLang;
+
+  /// No description provided for @aiTranslateTextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to translate'**
+  String get aiTranslateTextLabel;
+
+  /// No description provided for @aiTranslateFormality.
+  ///
+  /// In en, this message translates to:
+  /// **'Formality'**
+  String get aiTranslateFormality;
+
+  /// No description provided for @aiTranslatePreserveTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Preserve technical terms'**
+  String get aiTranslatePreserveTerms;
+
+  /// No description provided for @aiTranslatePreserveStructure.
+  ///
+  /// In en, this message translates to:
+  /// **'Preserve document structure'**
+  String get aiTranslatePreserveStructure;
+
+  /// No description provided for @aiTranslateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate Document'**
+  String get aiTranslateAction;
+
+  /// No description provided for @aiMeetingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Meeting Summary'**
+  String get aiMeetingTitle;
+
+  /// No description provided for @aiMeetingProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating meeting minutes...'**
+  String get aiMeetingProcessing;
+
+  /// No description provided for @aiMeetingInputRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload a document or paste a meeting transcript.'**
+  String get aiMeetingInputRequired;
+
+  /// No description provided for @aiMeetingTitleField.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting title'**
+  String get aiMeetingTitleField;
+
+  /// No description provided for @aiMeetingDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting date (optional)'**
+  String get aiMeetingDateField;
+
+  /// No description provided for @aiMeetingParticipantsField.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants (optional)'**
+  String get aiMeetingParticipantsField;
+
+  /// No description provided for @aiMeetingContextField.
+  ///
+  /// In en, this message translates to:
+  /// **'Context (optional)'**
+  String get aiMeetingContextField;
+
+  /// No description provided for @aiMeetingTranscriptLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting transcript or notes'**
+  String get aiMeetingTranscriptLabel;
+
+  /// No description provided for @aiMeetingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Meeting Summary'**
+  String get aiMeetingAction;
+
+  /// No description provided for @aiMeetingTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Discussion topics'**
+  String get aiMeetingTopics;
+
+  /// No description provided for @aiMeetingDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Key decisions'**
+  String get aiMeetingDecisions;
+
+  /// No description provided for @aiMeetingActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Action items'**
+  String get aiMeetingActions;
+
+  /// No description provided for @aiMeetingOpenQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Open questions'**
+  String get aiMeetingOpenQuestions;
+
+  /// No description provided for @aiMeetingFollowUps.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up items'**
+  String get aiMeetingFollowUps;
+
+  /// No description provided for @aiInvoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Invoice Generator'**
+  String get aiInvoiceTitle;
+
+  /// No description provided for @aiInvoiceCreateNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Invoice'**
+  String get aiInvoiceCreateNew;
+
+  /// No description provided for @aiInvoiceEmptyList.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices yet. Tap Create Invoice to begin.'**
+  String get aiInvoiceEmptyList;
+
+  /// No description provided for @aiInvoiceSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller information'**
+  String get aiInvoiceSeller;
+
+  /// No description provided for @aiInvoiceCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer information'**
+  String get aiInvoiceCustomer;
+
+  /// No description provided for @aiInvoiceAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get aiInvoiceAddress;
+
+  /// No description provided for @aiInvoiceGstinOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'GSTIN (optional)'**
+  String get aiInvoiceGstinOptional;
+
+  /// No description provided for @aiInvoiceItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Line items'**
+  String get aiInvoiceItems;
+
+  /// No description provided for @aiInvoiceAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Item'**
+  String get aiInvoiceAddItem;
+
+  /// No description provided for @aiInvoiceItemDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get aiInvoiceItemDesc;
+
+  /// No description provided for @aiInvoiceQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get aiInvoiceQty;
+
+  /// No description provided for @aiInvoiceUnitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price'**
+  String get aiInvoiceUnitPrice;
+
+  /// No description provided for @aiInvoiceDiscountPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount %'**
+  String get aiInvoiceDiscountPct;
+
+  /// No description provided for @aiInvoiceTaxPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax %'**
+  String get aiInvoiceTaxPct;
+
+  /// No description provided for @aiInvoicePaymentInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment information'**
+  String get aiInvoicePaymentInfo;
+
+  /// No description provided for @aiInvoiceNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment & notes'**
+  String get aiInvoiceNotesLabel;
+
+  /// No description provided for @aiInvoiceSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get aiInvoiceSubtotal;
+
+  /// No description provided for @aiInvoiceTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get aiInvoiceTax;
+
+  /// No description provided for @aiInvoiceGrandTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Grand Total'**
+  String get aiInvoiceGrandTotal;
+
+  /// No description provided for @aiInvoiceTemplateClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean Business'**
+  String get aiInvoiceTemplateClean;
+
+  /// No description provided for @aiInvoiceTemplateMinimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal Professional'**
+  String get aiInvoiceTemplateMinimal;
+
+  /// No description provided for @aiInvoiceExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Invoice PDF'**
+  String get aiInvoiceExportPdf;
+
+  /// No description provided for @aiInvoiceExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export invoice PDF.'**
+  String get aiInvoiceExportFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -704,15 +704,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get compressionCustomTargetLabel => 'अधिकतम आउटपुट आकार';
+
   @override
   String get compressionCustomTargetHint => 'उदा. 500';
+
   @override
   String get compressionCustomTargetWarning =>
       'कस्टम कंप्रेशन 72 DPI और न्यूनतम JPEG गुणवत्ता का उपयोग करता है। बहुत छोटे लक्ष्य पर चित्रों की पठनीयता कम हो सकती है।';
+
   @override
   String get compressionTargetStatusAchieved => 'प्राप्त';
+
   @override
-  String get compressionTargetStatusNotAchieved => 'सुरक्षित रूप से प्राप्त नहीं हुआ';
+  String get compressionTargetStatusNotAchieved =>
+      'सुरक्षित रूप से प्राप्त नहीं हुआ';
+
   @override
   String get compressionTargetNotAchievedMessage =>
       'अत्यधिक गुणवत्ता हानि के बिना PDF को चुने गए आकार तक संपीड़ित नहीं किया जा सका। उपलब्ध सबसे छोटा आउटपुट दिखाया गया है।';
@@ -1720,7 +1726,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get aiPdfSumExportFailedMessage => 'सारांश फ़ाइल निर्यात नहीं की जा सकी।';
+  String get aiPdfSumExportFailedMessage =>
+      'सारांश फ़ाइल निर्यात नहीं की जा सकी।';
 
   @override
   String get aiPdfSumNewSummaryAction => 'नया सारांश';
@@ -1742,4 +1749,847 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get aiPdfSumAuthRequiredError =>
       'AI PDF सारांश चलाने के लिए कृपया साइन इन करें।';
+
+  @override
+  String get aiChatPdfTitle => 'PDF से चैट';
+
+  @override
+  String get aiChatPdfHeroTitle => 'अपने PDF के बारे में प्रश्न पूछें';
+
+  @override
+  String get aiChatPdfHeroSubtitle =>
+      'सटीक उत्तर और पेज रेफ़रेंस देखने के लिए PDF दस्तावेज़ अपलोड करें।';
+
+  @override
+  String get aiChatPdfSelectButton => 'PDF दस्तावेज़ चुनें';
+
+  @override
+  String get aiChatPdfStartButton => 'दस्तावेज़ चैट शुरू करें';
+
+  @override
+  String get aiChatPdfReplaceFile => 'बदलें';
+
+  @override
+  String get aiChatPdfRemoveFile => 'हटाएँ';
+
+  @override
+  String get aiChatPdfEncryptedWarning =>
+      'पासवर्ड-सुरक्षित PDF अभी प्रोसेस नहीं किए जा सकते। कृपया पहले अनलॉक करें।';
+
+  @override
+  String get aiChatPdfSignInRequired =>
+      'PDF अपलोड करके चैट करने के लिए कृपया साइन इन करें।';
+
+  @override
+  String get aiChatPdfResumeSession => 'हालिया दस्तावेज़ सेशन';
+
+  @override
+  String get aiChatPdfResumeAction => 'जारी रखें';
+
+  @override
+  String get aiChatPdfPrivacyNote =>
+      'फ़ाइलें तभी प्रोसेस होती हैं जब आप दस्तावेज़ चैट शुरू करें दबाते हैं, और टेक्स्ट निकालने के तुरंत बाद अस्थायी कॉपी हटा दी जाती है।';
+
+  @override
+  String get aiChatPdfProcessingTitle =>
+      'चैट के लिए आपका PDF प्रोसेस हो रहा है...';
+
+  @override
+  String get aiChatPdfCancel => 'रद्द करें';
+
+  @override
+  String get aiChatPdfEmptyChatTitle => 'आपका दस्तावेज़ तैयार है';
+
+  @override
+  String get aiChatPdfEmptyChatSubtitle =>
+      'PDF के बारे में प्रश्न पूछें या नीचे दिए गए सुझावों में से चुनें।';
+
+  @override
+  String get aiChatPdfSuggestionsLabel => 'सुझाए गए प्रश्न';
+
+  @override
+  String get aiChatPdfSuggestionAbout => 'यह दस्तावेज़ किस बारे में है?';
+
+  @override
+  String get aiChatPdfSuggestionSections =>
+      'महत्वपूर्ण अनुभागों का सारांश दें।';
+
+  @override
+  String get aiChatPdfSuggestionFindings => 'मुख्य निष्कर्ष समझाएँ।';
+
+  @override
+  String get aiChatPdfSuggestionConclusions =>
+      'इस दस्तावेज़ में क्या निष्कर्ष दिए गए हैं?';
+
+  @override
+  String get aiChatPdfInputHint => 'इस PDF के बारे में प्रश्न पूछें...';
+
+  @override
+  String get aiChatPdfSend => 'प्रश्न भेजें';
+
+  @override
+  String get aiChatPdfClearConversation => 'बातचीत साफ़ करें';
+
+  @override
+  String get aiChatPdfNewDocument => 'नया दस्तावेज़';
+
+  @override
+  String get aiChatPdfRetry => 'पुनः प्रयास करें';
+
+  @override
+  String get aiChatPdfCopied => 'उत्तर क्लिपबोर्ड पर कॉपी हो गया।';
+
+  @override
+  String get aiChatPdfInsufficientContext =>
+      'प्राप्त अंशों में इस प्रश्न का उत्तर देने के लिए पर्याप्त जानकारी नहीं हो सकती।';
+
+  @override
+  String get aiChatPdfMockBanner =>
+      'डेवलपमेंट मॉक मोड सक्रिय है (AI_PROVIDER=stub)। उत्तर प्रीव्यू प्लेसहोल्डर हैं।';
+
+  @override
+  String aiChatPdfPageRef(int page) {
+    return 'पृष्ठ $page';
+  }
+
+  @override
+  String get aiKeyPtsTitle => 'महत्वपूर्ण बिंदु एक्सट्रैक्टर';
+
+  @override
+  String get aiKeyPtsInputTypeLabel => 'इनपुट स्रोत';
+
+  @override
+  String get aiKeyPtsInputPdf => 'PDF';
+
+  @override
+  String get aiKeyPtsInputText => 'टेक्स्ट';
+
+  @override
+  String get aiKeyPtsInputSession => 'सेशन';
+
+  @override
+  String get aiKeyPtsSelectPdf => 'PDF दस्तावेज़ चुनें';
+
+  @override
+  String get aiKeyPtsTextHint =>
+      'यहाँ टेक्स्ट, मीटिंग नोट्स या लेख पेस्ट करें...';
+
+  @override
+  String get aiKeyPtsNoActiveSession =>
+      'कोई सक्रिय PDF चैट सेशन नहीं मिला। पहले PDF चैट शुरू करें या PDF/टेक्स्ट चुनें।';
+
+  @override
+  String get aiKeyPtsUseSession => 'उपयोग करें';
+
+  @override
+  String get aiKeyPtsSessionSelected => 'चयनित';
+
+  @override
+  String get aiKeyPtsModesLabel => 'क्या निकालना है';
+
+  @override
+  String get aiKeyPtsModeKeyPoints => 'मुख्य बिंदु';
+
+  @override
+  String get aiKeyPtsModeFacts => 'तथ्य और आँकड़े';
+
+  @override
+  String get aiKeyPtsModeDates => 'तिथियाँ और समयसीमा';
+
+  @override
+  String get aiKeyPtsModeActions => 'कार्य बिंदु';
+
+  @override
+  String get aiKeyPtsModeEntities => 'नाम और संस्थाएँ';
+
+  @override
+  String get aiKeyPtsModeDecisions => 'निर्णय';
+
+  @override
+  String get aiKeyPtsModeRisks => 'जोखिम और चिंताएँ';
+
+  @override
+  String get aiKeyPtsModeCustom => 'कस्टम';
+
+  @override
+  String get aiKeyPtsCustomLabel => 'कस्टम निर्देश (वैकल्पिक)';
+
+  @override
+  String get aiKeyPtsCustomHint =>
+      'जैसे: सभी भुगतान शर्तें और नवीनीकरण खंड निकालें';
+
+  @override
+  String get aiKeyPtsLanguageLabel => 'आउटपुट भाषा';
+
+  @override
+  String get aiKeyPtsGenerateButton => 'महत्वपूर्ण बिंदु निकालें';
+
+  @override
+  String get aiKeyPtsProcessing => 'संरचित बिंदु निकाले जा रहे हैं...';
+
+  @override
+  String get aiKeyPtsCancel => 'रद्द करें';
+
+  @override
+  String get aiKeyPtsSignInRequired =>
+      'महत्वपूर्ण बिंदु एक्सट्रैक्टर चलाने के लिए साइन इन करें।';
+
+  @override
+  String get aiKeyPtsEmptyCategory => 'कोई आइटम नहीं मिला';
+
+  @override
+  String get aiKeyPtsNoItemsFound =>
+      'दिए गए कंटेंट में इस श्रेणी से मेल खाने वाला कुछ नहीं मिला।';
+
+  @override
+  String get aiKeyPtsCopyItem => 'आइटम कॉपी करें';
+
+  @override
+  String get aiKeyPtsItemCopied => 'आइटम क्लिपबोर्ड पर कॉपी हो गया।';
+
+  @override
+  String get aiKeyPtsCopyAll => 'सभी कॉपी करें';
+
+  @override
+  String get aiKeyPtsAllCopied => 'सभी बिंदु क्लिपबोर्ड पर कॉपी हो गए।';
+
+  @override
+  String get aiKeyPtsShare => 'शेयर करें';
+
+  @override
+  String get aiKeyPtsEditAgain => 'नया एक्सट्रैक्शन';
+
+  @override
+  String get aiKeyPtsInferredBadge => 'अनुमानित';
+
+  @override
+  String get aiKeyPtsUncertainBadge => 'अनिश्चित';
+
+  @override
+  String get aiKeyPtsMockBanner =>
+      'डेवलपमेंट मॉक मोड सक्रिय है (AI_PROVIDER=stub)। आउटपुट प्रीव्यू प्लेसहोल्डर है।';
+
+  @override
+  String aiKeyPtsResultMeta(int items, int categories) {
+    return '$categories श्रेणियों में $items आइटम';
+  }
+
+  @override
+  String get aiResumeTitle => 'AI रिज्यूमे बिल्डर';
+
+  @override
+  String get aiResumeHeroTitle => 'साफ़ और पेशेवर रिज्यूमे बनाएँ';
+
+  @override
+  String get aiResumeHeroSubtitle =>
+      'अपने डिवाइस पर लोकली ड्राफ़्ट बनाएँ, टेम्प्लेट कस्टमाइज़ करें, लाइव प्रीव्यू देखें और A4 PDF एक्सपोर्ट करें। AI सहायता वैकल्पिक है।';
+
+  @override
+  String get aiResumeCreateNew => 'नया रिज्यूमे बनाएँ';
+
+  @override
+  String get aiResumeCreate => 'बनाएँ';
+
+  @override
+  String get aiResumeCancel => 'रद्द करें';
+
+  @override
+  String get aiResumeSave => 'सहेजें';
+
+  @override
+  String get aiResumeRename => 'नाम बदलें';
+
+  @override
+  String get aiResumeDuplicate => 'कॉपी बनाएँ';
+
+  @override
+  String get aiResumeDelete => 'हटाएँ';
+
+  @override
+  String get aiResumeTitleField => 'रिज्यूमे शीर्षक';
+
+  @override
+  String get aiResumeTitleHint => 'जैसे: सॉफ्टवेयर डेवलपर रिज्यूमे';
+
+  @override
+  String get aiResumeMyResumes => 'मेरे रिज्यूमे';
+
+  @override
+  String get aiResumeEmptyList =>
+      'अभी कोई रिज्यूमे नहीं है। शुरू करने के लिए नया रिज्यूमे बनाएँ दबाएँ।';
+
+  @override
+  String get aiResumeTabEdit => 'संपादित करें';
+
+  @override
+  String get aiResumeTabDesign => 'डिज़ाइन';
+
+  @override
+  String get aiResumeTabExport => 'एक्सपोर्ट';
+
+  @override
+  String get aiResumePersonalInfo => 'व्यक्तिगत जानकारी';
+
+  @override
+  String get aiResumeFullName => 'पूरा नाम';
+
+  @override
+  String get aiResumeJobTitle => 'लक्षित पद / हेडलाइन';
+
+  @override
+  String get aiResumeEmail => 'ईमेल';
+
+  @override
+  String get aiResumePhone => 'फ़ोन';
+
+  @override
+  String get aiResumeLocation => 'स्थान';
+
+  @override
+  String get aiResumeLinkedIn => 'LinkedIn URL';
+
+  @override
+  String get aiResumeWebsite => 'पोर्टफोलियो / वेबसाइट';
+
+  @override
+  String get aiResumeSectionSummary => 'पेशेवर सारांश';
+
+  @override
+  String get aiResumeSummaryHint =>
+      'अपने अनुभव और प्रमुख योग्यताओं का संक्षिप्त विवरण लिखें...';
+
+  @override
+  String get aiResumeSectionExperience => 'कार्य अनुभव';
+
+  @override
+  String get aiResumeRole => 'पदनाम';
+
+  @override
+  String get aiResumeCompany => 'कंपनी';
+
+  @override
+  String get aiResumeStartDate => 'प्रारंभ तिथि';
+
+  @override
+  String get aiResumeEndDate => 'समाप्ति तिथि';
+
+  @override
+  String get aiResumeBullets => 'प्रमुख ज़िम्मेदारियाँ (प्रति पंक्ति एक)';
+
+  @override
+  String get aiResumeSectionEducation => 'शिक्षा';
+
+  @override
+  String get aiResumeDegree => 'डिग्री / योग्यता';
+
+  @override
+  String get aiResumeInstitution => 'स्कूल / विश्वविद्यालय';
+
+  @override
+  String get aiResumeSectionSkills => 'कौशल';
+
+  @override
+  String get aiResumeSkillName => 'कौशल का नाम';
+
+  @override
+  String get aiResumeLevelOptional => 'स्तर (वैकल्पिक)';
+
+  @override
+  String get aiResumeSectionProjects => 'प्रोजेक्ट्स';
+
+  @override
+  String get aiResumeProjectTitle => 'प्रोजेक्ट का नाम';
+
+  @override
+  String get aiResumeProjectDesc => 'संक्षिप्त विवरण';
+
+  @override
+  String get aiResumeSectionCertifications => 'प्रमाणपत्र';
+
+  @override
+  String get aiResumeCertName => 'प्रमाणपत्र का नाम';
+
+  @override
+  String get aiResumeIssuer => 'जारीकर्ता संस्था';
+
+  @override
+  String get aiResumeSectionLanguages => 'भाषाएँ';
+
+  @override
+  String get aiResumeLanguageName => 'भाषा';
+
+  @override
+  String get aiResumeProficiency => 'दक्षता स्तर';
+
+  @override
+  String get aiResumeTapToEdit => 'संपादित करने के लिए टैप करें';
+
+  @override
+  String get aiResumeTapToAdd => 'जोड़ने के लिए टैप करें';
+
+  @override
+  String get aiResumeAiImprove => 'AI सहायता';
+
+  @override
+  String get aiResumeTemplatesLabel => 'टेम्प्लेट';
+
+  @override
+  String get aiResumeTemplateClean => 'क्लीन सिंगल कॉलम';
+
+  @override
+  String get aiResumeTemplateClassic => 'क्लासिक मिनिमल';
+
+  @override
+  String get aiResumeTemplateModern => 'मॉडर्न प्रोफेशनल';
+
+  @override
+  String get aiResumeAccentColor => 'एक्सेंट रंग';
+
+  @override
+  String get aiResumeFontLabel => 'फ़ॉन्ट';
+
+  @override
+  String get aiResumeSectionOrderLabel => 'अनुभाग क्रम और दृश्यता';
+
+  @override
+  String get aiResumeExportPdf => 'A4 PDF एक्सपोर्ट करें';
+
+  @override
+  String get aiResumeExportFailed =>
+      'रिज्यूमे PDF एक्सपोर्ट नहीं हो सका। कृपया पुनः प्रयास करें।';
+
+  @override
+  String get aiResumeLocalPrivacyNote =>
+      'आपके रिज्यूमे ड्राफ़्ट इस डिवाइस पर लोकली सहेजे जाते हैं और केवल AI सहायता चुनने पर ही सर्वर पर भेजे जाते हैं।';
+
+  @override
+  String get aiCareerUploadPdf => 'रिज्यूमे PDF अपलोड करें';
+
+  @override
+  String get aiCareerOrSelectDraft => 'या रिज्यूमे बिल्डर ड्राफ़्ट चुनें';
+
+  @override
+  String get aiCareerPasteResume => 'रिज्यूमे टेक्स्ट पेस्ट करें';
+
+  @override
+  String get aiCareerTargetRoleOptional => 'लक्षित पद (वैकल्पिक)';
+
+  @override
+  String get aiCareerResumeInputRequired =>
+      'कृपया PDF अपलोड करें, ड्राफ़्ट चुनें या टेक्स्ट पेस्ट करें।';
+
+  @override
+  String get aiCareerGenericError => 'अनुरोध विफल रहा। कृपया पुनः प्रयास करें।';
+
+  @override
+  String get aiCareerCopied => 'क्लिपबोर्ड पर कॉपी हो गया।';
+
+  @override
+  String get aiCareerMockBanner =>
+      'डेवलपमेंट मॉक मोड सक्रिय है (AI_PROVIDER=stub)। आउटपुट प्रीव्यू प्लेसहोल्डर है।';
+
+  @override
+  String get aiCareerStartOver => 'फिर से शुरू करें';
+
+  @override
+  String get aiAnalyzerTitle => 'AI रिज्यूमे विश्लेषक';
+
+  @override
+  String get aiAnalyzerAction => 'रिज्यूमे विश्लेषित करें';
+
+  @override
+  String get aiAnalyzerProcessing => 'आपके रिज्यूमे की समीक्षा हो रही है...';
+
+  @override
+  String get aiAnalyzerStrengths => 'मज़बूत पक्ष';
+
+  @override
+  String get aiAnalyzerPriorities => 'प्राथमिक सुझाव';
+
+  @override
+  String get aiAnalyzerImprovements => 'सुधार के अवसर';
+
+  @override
+  String get aiAnalyzerFormatting => 'फ़ॉर्मेटिंग नोट्स';
+
+  @override
+  String get aiMatcherTitle => 'जॉब डिस्क्रिप्शन मैचर';
+
+  @override
+  String get aiMatcherJobDescription => 'जॉब डिस्क्रिप्शन';
+
+  @override
+  String get aiMatcherJdRequired => 'कृपया जॉब डिस्क्रिप्शन दर्ज करें।';
+
+  @override
+  String get aiMatcherAction => 'नौकरी से मिलान करें';
+
+  @override
+  String get aiMatcherProcessing =>
+      'रिज्यूमे और जॉब डिस्क्रिप्शन की तुलना हो रही है...';
+
+  @override
+  String get aiMatcherMatchingSkills => 'मेल खाने वाले कौशल';
+
+  @override
+  String get aiMatcherMissingSkills => 'अनुपस्थित कौशल';
+
+  @override
+  String get aiMatcherSupportedKeywords => 'समर्थित कीवर्ड';
+
+  @override
+  String get aiMatcherImprovements => 'सुझाए गए सुधार';
+
+  @override
+  String get aiMatcherInterviewTopics => 'इंटरव्यू तैयारी विषय';
+
+  @override
+  String get aiCoverTitle => 'AI कवर लेटर जनरेटर';
+
+  @override
+  String get aiCoverJobTitle => 'लक्षित पद';
+
+  @override
+  String get aiCoverCompany => 'कंपनी का नाम';
+
+  @override
+  String get aiCoverFieldsRequired =>
+      'कृपया अपना नाम, पद, कंपनी और जॉब डिस्क्रिप्शन दर्ज करें।';
+
+  @override
+  String get aiCoverToneLabel => 'टोन';
+
+  @override
+  String get aiCoverLengthLabel => 'लंबाई';
+
+  @override
+  String get aiCoverGenerateAction => 'कवर लेटर बनाएँ';
+
+  @override
+  String get aiCoverProcessing => 'कवर लेटर तैयार हो रहा है...';
+
+  @override
+  String get aiCoverRegenerate => 'पुनः बनाएँ';
+
+  @override
+  String get aiCoverExportPdf => 'PDF एक्सपोर्ट';
+
+  @override
+  String get aiStudyNotesTitle => 'AI नोट्स जनरेटर';
+
+  @override
+  String get aiStudyNotesProcessing => 'संरचित अध्ययन नोट्स बन रहे हैं...';
+
+  @override
+  String get aiStudyInputRequired =>
+      'कृपया PDF अपलोड करें, टेक्स्ट पेस्ट करें या विषय दर्ज करें।';
+
+  @override
+  String get aiStudyTopicLabel => 'विषय (वैकल्पिक)';
+
+  @override
+  String get aiStudyPasteLabel => 'अध्ययन टेक्स्ट या नोट्स पेस्ट करें';
+
+  @override
+  String get aiStudyStyleLabel => 'नोट शैली';
+
+  @override
+  String get aiStudyGenerateNotes => 'नोट्स बनाएँ';
+
+  @override
+  String get aiStudySavedNotes => 'सहेजे गए नोट्स';
+
+  @override
+  String get aiStudySaved => 'लोकली सहेजा गया।';
+
+  @override
+  String get aiStudyKeyConcepts => 'मुख्य अवधारणाएँ';
+
+  @override
+  String get aiStudyDefinitions => 'परिभाषाएँ';
+
+  @override
+  String get aiStudyImportantFacts => 'महत्वपूर्ण तथ्य';
+
+  @override
+  String get aiStudyExamples => 'उदाहरण';
+
+  @override
+  String get aiStudyChecklist => 'रिवीज़न चेकलिस्ट';
+
+  @override
+  String get aiQuizTitle => 'AI नोट्स टू क्विज़';
+
+  @override
+  String get aiQuizProcessing => 'क्विज़ प्रश्न बन रहे हैं...';
+
+  @override
+  String get aiQuizCountLabel => 'प्रश्नों की संख्या';
+
+  @override
+  String get aiQuizDifficultyLabel => 'कठिनाई स्तर';
+
+  @override
+  String get aiQuizTypeLabel => 'प्रश्न प्रकार';
+
+  @override
+  String get aiQuizFocusOptional => 'विषय फ़ोकस (वैकल्पिक)';
+
+  @override
+  String get aiQuizGenerateAction => 'क्विज़ बनाएँ';
+
+  @override
+  String get aiQuizSubmit => 'क्विज़ जमा करें';
+
+  @override
+  String get aiQuizRetry => 'पुनः प्रयास करें';
+
+  @override
+  String get aiFlashTitle => 'AI फ़्लैशकार्ड मेकर';
+
+  @override
+  String get aiFlashCreateDeck => 'डेक बनाएँ';
+
+  @override
+  String get aiFlashDeckTitle => 'डेक शीर्षक';
+
+  @override
+  String get aiFlashAddCard => 'कार्ड जोड़ें';
+
+  @override
+  String get aiFlashFront => 'आगे (शब्द / प्रश्न)';
+
+  @override
+  String get aiFlashBack => 'पीछे (परिभाषा / उत्तर)';
+
+  @override
+  String get aiFlashGenerateAi => 'AI से बनाएँ';
+
+  @override
+  String get aiFlashStartStudy => 'अध्ययन शुरू करें';
+
+  @override
+  String get aiFlashEmptyDeck =>
+      'अभी कोई कार्ड नहीं है। मैन्युअल रूप से जोड़ें या AI से बनाएँ।';
+
+  @override
+  String get aiFlashNoDecks => 'अभी कोई फ़्लैशकार्ड डेक नहीं है।';
+
+  @override
+  String get aiFlashTapToFlip => 'पलटने के लिए कार्ड पर टैप करें';
+
+  @override
+  String get aiFlashMarkKnown => 'याद है';
+
+  @override
+  String get aiFlashNeedsReview => 'दोहराना है';
+
+  @override
+  String get aiFlashPrevious => 'पिछला';
+
+  @override
+  String get aiFlashNext => 'अगला';
+
+  @override
+  String get aiAssignTitle => 'AI असाइनमेंट हेल्पर';
+
+  @override
+  String get aiAssignProcessing => 'मार्गदर्शित व्याख्या तैयार हो रही है...';
+
+  @override
+  String get aiAssignInputRequired =>
+      'कृपया PDF अपलोड करें या असाइनमेंट प्रश्न दर्ज करें।';
+
+  @override
+  String get aiAssignSubjectOptional => 'विषय (वैकल्पिक)';
+
+  @override
+  String get aiAssignQuestionLabel => 'असाइनमेंट प्रश्न';
+
+  @override
+  String get aiAssignLevelLabel => 'शिक्षा स्तर';
+
+  @override
+  String get aiAssignModeLabel => 'सहायता प्रकार';
+
+  @override
+  String get aiAssignDraftLabel => 'समीक्षा के लिए आपका ड्राफ़्ट';
+
+  @override
+  String get aiAssignAction => 'मार्गदर्शन प्राप्त करें';
+
+  @override
+  String get aiAssignHints => 'संकेत';
+
+  @override
+  String get aiAssignNextSteps => 'अगले कदम';
+
+  @override
+  String get aiSimplifyTitle => 'AI दस्तावेज़ सिम्प्लिफ़ायर';
+
+  @override
+  String get aiSimplifyProcessing => 'दस्तावेज़ सरल किया जा रहा है...';
+
+  @override
+  String get aiSimplifyInputRequired =>
+      'कृपया PDF अपलोड करें या टेक्स्ट पेस्ट करें।';
+
+  @override
+  String get aiSimplifyPasteLabel => 'जटिल टेक्स्ट या नियम पेस्ट करें';
+
+  @override
+  String get aiSimplifyLevelLabel => 'सरलीकरण स्तर';
+
+  @override
+  String get aiSimplifyAction => 'दस्तावेज़ सरल करें';
+
+  @override
+  String get aiSimplifyWarnings => 'संरक्षित चेतावनियाँ और शर्तें';
+
+  @override
+  String get aiSimplifyGlossary => 'शब्दावली';
+
+  @override
+  String get aiTranslateTitle => 'AI दस्तावेज़ अनुवादक';
+
+  @override
+  String get aiTranslateProcessing => 'दस्तावेज़ अनुवाद हो रहा है...';
+
+  @override
+  String get aiTranslateInputRequired =>
+      'कृपया PDF अपलोड करें या अनुवाद के लिए टेक्स्ट दर्ज करें।';
+
+  @override
+  String get aiTranslateSourceLang => 'स्रोत भाषा';
+
+  @override
+  String get aiTranslateTargetLang => 'लक्ष्य भाषा';
+
+  @override
+  String get aiTranslateTextLabel => 'अनुवाद करने के लिए टेक्स्ट';
+
+  @override
+  String get aiTranslateFormality => 'औपचारिकता';
+
+  @override
+  String get aiTranslatePreserveTerms => 'तकनीकी शब्द सुरक्षित रखें';
+
+  @override
+  String get aiTranslatePreserveStructure => 'दस्तावेज़ संरचना बनाए रखें';
+
+  @override
+  String get aiTranslateAction => 'अनुवाद करें';
+
+  @override
+  String get aiMeetingTitle => 'AI मीटिंग सारांश';
+
+  @override
+  String get aiMeetingProcessing => 'मीटिंग मिनट्स बन रहे हैं...';
+
+  @override
+  String get aiMeetingInputRequired =>
+      'कृपया दस्तावेज़ अपलोड करें या मीटिंग ट्रांसक्रिप्ट पेस्ट करें।';
+
+  @override
+  String get aiMeetingTitleField => 'मीटिंग शीर्षक';
+
+  @override
+  String get aiMeetingDateField => 'मीटिंग तिथि (वैकल्पिक)';
+
+  @override
+  String get aiMeetingParticipantsField => 'प्रतिभागी (वैकल्पिक)';
+
+  @override
+  String get aiMeetingContextField => 'संदर्भ (वैकल्पिक)';
+
+  @override
+  String get aiMeetingTranscriptLabel => 'मीटिंग ट्रांसक्रिप्ट या नोट्स';
+
+  @override
+  String get aiMeetingAction => 'मीटिंग सारांश बनाएँ';
+
+  @override
+  String get aiMeetingTopics => 'चर्चा विषय';
+
+  @override
+  String get aiMeetingDecisions => 'प्रमुख निर्णय';
+
+  @override
+  String get aiMeetingActions => 'कार्य बिंदु';
+
+  @override
+  String get aiMeetingOpenQuestions => 'खुले प्रश्न';
+
+  @override
+  String get aiMeetingFollowUps => 'फ़ॉलो-अप आइटम';
+
+  @override
+  String get aiInvoiceTitle => 'AI इनवॉइस जनरेटर';
+
+  @override
+  String get aiInvoiceCreateNew => 'नया इनवॉइस बनाएँ';
+
+  @override
+  String get aiInvoiceEmptyList =>
+      'अभी कोई इनवॉइस नहीं है। शुरू करने के लिए नया इनवॉइस बनाएँ दबाएँ।';
+
+  @override
+  String get aiInvoiceSeller => 'विक्रेता विवरण';
+
+  @override
+  String get aiInvoiceCustomer => 'ग्राहक विवरण';
+
+  @override
+  String get aiInvoiceAddress => 'पता';
+
+  @override
+  String get aiInvoiceGstinOptional => 'GSTIN (वैकल्पिक)';
+
+  @override
+  String get aiInvoiceItems => 'आइटम सूची';
+
+  @override
+  String get aiInvoiceAddItem => 'आइटम जोड़ें';
+
+  @override
+  String get aiInvoiceItemDesc => 'विवरण';
+
+  @override
+  String get aiInvoiceQty => 'मात्रा';
+
+  @override
+  String get aiInvoiceUnitPrice => 'इकाई मूल्य';
+
+  @override
+  String get aiInvoiceDiscountPct => 'छूट %';
+
+  @override
+  String get aiInvoiceTaxPct => 'कर %';
+
+  @override
+  String get aiInvoicePaymentInfo => 'भुगतान जानकारी';
+
+  @override
+  String get aiInvoiceNotesLabel => 'भुगतान और नोट्स';
+
+  @override
+  String get aiInvoiceSubtotal => 'उप-योग';
+
+  @override
+  String get aiInvoiceTax => 'कर';
+
+  @override
+  String get aiInvoiceGrandTotal => 'कुल योग';
+
+  @override
+  String get aiInvoiceTemplateClean => 'क्लीन बिज़नेस';
+
+  @override
+  String get aiInvoiceTemplateMinimal => 'मिनिमल प्रोफेशनल';
+
+  @override
+  String get aiInvoiceExportPdf => 'इनवॉइस PDF एक्सपोर्ट';
+
+  @override
+  String get aiInvoiceExportFailed => 'इनवॉइस PDF एक्सपोर्ट नहीं हो सका।';
 }

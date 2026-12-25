@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from app.modules.ai_document_lab.schemas import DocumentLabAvailability
 
 MODULE_FLAG_KEY = "ai_document_lab_enabled"
-CATALOG_VERSION = "14.2.0"
+CATALOG_VERSION = "14.10.0"
 
 
 @dataclass(frozen=True)
@@ -69,8 +69,7 @@ DOCUMENT_LAB_CATEGORIES: tuple[DocumentLabCategoryDef, ...] = (
     ),
 )
 
-# Phase 14.2: ai-doc-pdf-summary is wired end-to-end and available.
-# The remaining 14 planned tools stay "coming_soon" with route_id=None.
+# Phase 14.10: All 15 AI Document Lab tools are implemented and available.
 DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
     # 1. PDF Intelligence (3 tools)
     DocumentLabToolDef(
@@ -94,11 +93,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolChatPdfDesc",
         icon_name="ai_document_assistant",
         feature_flag_key="ai_doc_chat_pdf_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=True,
         requires_auth=True,
         credit_config_ref="ai_document.chat_pdf",
         sort_order=20,
+        route_id="/ai-document-lab/chat-pdf",
     ),
     DocumentLabToolDef(
         tool_id="ai-doc-key-points",
@@ -107,11 +107,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolKeyPointsDesc",
         icon_name="checklist",
         feature_flag_key="ai_doc_key_points_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=False,
         requires_auth=True,
         credit_config_ref="ai_document.key_points",
         sort_order=30,
+        route_id="/ai-document-lab/key-points",
     ),
     # 2. Resume & Career (4 tools)
     DocumentLabToolDef(
@@ -121,11 +122,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolResumeBuilderDesc",
         icon_name="badge_outlined",
         feature_flag_key="ai_doc_resume_builder_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=False,
         requires_auth=True,
         credit_config_ref="ai_document.resume_builder",
         sort_order=10,
+        route_id="/ai-document-lab/resume-builder",
     ),
     DocumentLabToolDef(
         tool_id="ai-doc-resume-analyzer",
@@ -134,11 +136,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolResumeAnalyzerDesc",
         icon_name="analytics_outlined",
         feature_flag_key="ai_doc_resume_analyzer_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=True,
         requires_auth=True,
         credit_config_ref="ai_document.resume_analyzer",
         sort_order=20,
+        route_id="/ai-document-lab/resume-analyzer",
     ),
     DocumentLabToolDef(
         tool_id="ai-doc-job-matcher",
@@ -147,11 +150,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolJobMatcherDesc",
         icon_name="compare_arrows",
         feature_flag_key="ai_doc_job_matcher_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=True,
         requires_auth=True,
         credit_config_ref="ai_document.job_matcher",
         sort_order=30,
+        route_id="/ai-document-lab/job-matcher",
     ),
     DocumentLabToolDef(
         tool_id="ai-doc-cover-letter",
@@ -160,11 +164,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolCoverLetterDesc",
         icon_name="ai_writing",
         feature_flag_key="ai_doc_cover_letter_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=False,
         requires_auth=True,
         credit_config_ref="ai_document.cover_letter",
         sort_order=40,
+        route_id="/ai-document-lab/cover-letter",
     ),
     # 3. Study & Learning (4 tools)
     DocumentLabToolDef(
@@ -174,11 +179,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolNotesGenDesc",
         icon_name="edit_note",
         feature_flag_key="ai_doc_notes_generator_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=False,
         requires_auth=True,
         credit_config_ref="ai_document.notes_generator",
         sort_order=10,
+        route_id="/ai-document-lab/study-notes",
     ),
     DocumentLabToolDef(
         tool_id="ai-doc-notes-to-quiz",
@@ -187,11 +193,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolQuizDesc",
         icon_name="quiz_outlined",
         feature_flag_key="ai_doc_notes_to_quiz_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=False,
         requires_auth=True,
         credit_config_ref="ai_document.notes_to_quiz",
         sort_order=20,
+        route_id="/ai-document-lab/notes-to-quiz",
     ),
     DocumentLabToolDef(
         tool_id="ai-doc-flashcards",
@@ -200,11 +207,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolFlashcardsDesc",
         icon_name="style_outlined",
         feature_flag_key="ai_doc_flashcards_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=False,
         requires_auth=True,
         credit_config_ref="ai_document.flashcards",
         sort_order=30,
+        route_id="/ai-document-lab/flashcards",
     ),
     DocumentLabToolDef(
         tool_id="ai-doc-assignment-helper",
@@ -213,11 +221,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolAssignmentDesc",
         icon_name="ai_assistant",
         feature_flag_key="ai_doc_assignment_helper_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=True,
         requires_auth=True,
         credit_config_ref="ai_document.assignment_helper",
         sort_order=40,
+        route_id="/ai-document-lab/assignment-helper",
     ),
     # 4. Business Documents (4 tools)
     DocumentLabToolDef(
@@ -227,11 +236,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolTranslatorDesc",
         icon_name="ai_translation",
         feature_flag_key="ai_doc_translator_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=False,
         requires_auth=True,
         credit_config_ref="ai_document.translator",
         sort_order=10,
+        route_id="/ai-document-lab/translator",
     ),
     DocumentLabToolDef(
         tool_id="ai-doc-meeting-summary",
@@ -240,11 +250,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolMeetingSummaryDesc",
         icon_name="groups_outlined",
         feature_flag_key="ai_doc_meeting_summary_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=True,
         requires_auth=True,
         credit_config_ref="ai_document.meeting_summary",
         sort_order=20,
+        route_id="/ai-document-lab/meeting-summary",
     ),
     DocumentLabToolDef(
         tool_id="ai-doc-simplifier",
@@ -253,11 +264,12 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolSimplifierDesc",
         icon_name="auto_fix_high_outlined",
         feature_flag_key="ai_doc_simplifier_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=False,
         requires_auth=True,
         credit_config_ref="ai_document.simplifier",
         sort_order=30,
+        route_id="/ai-document-lab/simplifier",
     ),
     DocumentLabToolDef(
         tool_id="ai-doc-invoice-generator",
@@ -266,10 +278,11 @@ DOCUMENT_LAB_TOOLS: tuple[DocumentLabToolDef, ...] = (
         description_key="aiDocLabToolInvoiceDesc",
         icon_name="receipt_long_outlined",
         feature_flag_key="ai_doc_invoice_generator_enabled",
-        default_availability="coming_soon",
+        default_availability="available",
         is_premium=True,
         requires_auth=True,
         credit_config_ref="ai_document.invoice_generator",
         sort_order=40,
+        route_id="/ai-document-lab/invoice-generator",
     ),
 )

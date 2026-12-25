@@ -19,9 +19,9 @@ import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
 /// Premium independent workspace dashboard for AI Document Lab (`/ai-document-lab`).
 ///
-/// Phase 14.1 displays the typed catalog, category filters, real persisted
-/// activity (or honest empty state), and existing AI credit balance without
-/// enabling navigation to unimplemented tool workflows.
+/// Phase 14.11 displays the typed 15-tool catalog across 4 categories,
+/// real persisted activity (or honest empty state), existing AI credit balance,
+/// and enables navigation to all implemented tools.
 class AiDocumentLabDashboardScreen extends ConsumerWidget {
   const AiDocumentLabDashboardScreen({super.key});
 
