@@ -3515,4 +3515,387 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get aiInvoiceExportFailed => 'ইনভয়েস PDF এক্সপোর্ট করা যায়নি।';
+
+  @override
+  String get visionTitle => 'AI ভিশন স্টুডিও';
+
+  @override
+  String get visionHeroTitle => 'স্মার্ট ইমেজ ও OCR ওয়ার্কস্পেস';
+
+  @override
+  String get visionHeroSubtitle =>
+      'একই স্টুডিওতে ছবি বিশ্লেষণ, টেক্সট শনাক্তকরণ, ফটো উন্নতকরণ এবং অ্যাক্সেসিবল ভিজ্যুয়াল তৈরি করুন।';
+
+  @override
+  String get visionEntrySubtitle =>
+      'ছবি বিশ্লেষণ, OCR, ফটো উন্নতকরণ ও আরও অনেক কিছু';
+
+  @override
+  String get visionSelectImage => 'ছবি নির্বাচন করুন';
+
+  @override
+  String get visionSelectImageSoon =>
+      'ইমেজ বিশ্লেষণ ফিচারগুলো পরবর্তী Phase 16 আপডেটে চালু হবে।';
+
+  @override
+  String get visionAllCategories => 'সব';
+
+  @override
+  String get visionSearchHint => 'ভিশন টুল খুঁজুন...';
+
+  @override
+  String get visionFeaturedTitle => 'ফিচার্ড টুল';
+
+  @override
+  String get visionCategoriesTitle => 'বিভাগসমূহ';
+
+  @override
+  String get visionAllToolsTitle => 'সব পরিকল্পিত টুল';
+
+  @override
+  String get visionRecentTitle => 'সম্প্রতি ব্যবহৃত';
+
+  @override
+  String get visionRecentEmpty => 'এখনও কোনো সাম্প্রতিক ভিশন কার্যক্রম নেই।';
+
+  @override
+  String get visionCreditsLabel => 'উপলব্ধ ক্রেডিট';
+
+  @override
+  String get visionCreditsSignIn => 'ক্রেডিট দেখতে সাইন ইন করুন';
+
+  @override
+  String get visionCreditsOffline => 'অফলাইনে ক্রেডিট দেখা যাচ্ছে না';
+
+  @override
+  String get visionComingSoon => 'শীঘ্রই আসছে';
+
+  @override
+  String get visionEstimateLabel => 'আনুমানিক ক্রেডিট';
+
+  @override
+  String get visionNoResults => 'কোনো মিল পাওয়া যায়নি।';
+
+  @override
+  String get visionResetFilters => 'ফিল্টার রিসেট করুন';
+
+  @override
+  String get visionUploadLimits =>
+      'JPEG, PNG, WebP · সর্বোচ্চ 10 MB · সর্বোচ্চ 4096 px';
+
+  @override
+  String get visionCatIntelligence => 'ইমেজ ইন্টেলিজেন্স';
+
+  @override
+  String get visionCatOcr => 'OCR ও টেক্সট ইন্টেলিজেন্স';
+
+  @override
+  String get visionCatBusiness => 'বিজনেস ও ই-কমার্স';
+
+  @override
+  String get visionCatPhotoStudio => 'AI ফটো স্টুডিও';
+
+  @override
+  String get visionCatCreative => 'ক্রিয়েটিভ ও অ্যাক্সেসিবিলিটি';
+
+  @override
+  String get visionToolSceneTitle => 'সিন এক্সপ্লেইনার';
+
+  @override
+  String get visionToolSceneDesc =>
+      'ছবির দৃশ্য, প্রেক্ষাপট ও মূল বিবরণ ব্যাখ্যা করুন।';
+
+  @override
+  String get visionToolObjectTitle => 'অবজেক্ট ডিটেক্টর';
+
+  @override
+  String get visionToolObjectDesc => 'ছবিতে থাকা বস্তু ও লেবেল শনাক্ত করুন।';
+
+  @override
+  String get visionToolPaletteTitle => 'কালার প্যালেট এক্সট্রাক্টর';
+
+  @override
+  String get visionToolPaletteDesc => 'লোকালি প্রধান রঙগুলো সংগ্রহ করুন।';
+
+  @override
+  String get visionToolQualityTitle => 'কোয়ালিটি ইন্সপেক্টর';
+
+  @override
+  String get visionToolQualityDesc => 'তীক্ষ্ণতা, আলো ও ফ্রেমিং যাচাই করুন।';
+
+  @override
+  String get visionToolOcrTitle => 'স্মার্ট OCR';
+
+  @override
+  String get visionToolOcrDesc => 'একাধিক লিপিতে মুদ্রিত লেখা শনাক্ত করুন।';
+
+  @override
+  String get visionToolHandwritingTitle => 'হ্যান্ডরাইটিং রিডার';
+
+  @override
+  String get visionToolHandwritingDesc =>
+      'স্পষ্ট হাতে লেখা নোট ডিজিটাল টেক্সটে রূপান্তর করুন।';
+
+  @override
+  String get visionToolReceiptTitle => 'রিসিট স্ক্যানার';
+
+  @override
+  String get visionToolReceiptDesc => 'মোট মূল্য, তারিখ ও দোকানের তথ্য নিন।';
+
+  @override
+  String get visionToolTableTitle => 'টেবিল এক্সট্রাক্টর';
+
+  @override
+  String get visionToolTableDesc => 'ছবির টেবিলকে সাজানো সারিতে রূপান্তর করুন।';
+
+  @override
+  String get visionToolProductEnhanceTitle => 'প্রোডাক্ট ফটো এনহ্যান্সার';
+
+  @override
+  String get visionToolProductEnhanceDesc =>
+      'লিস্টিংয়ের জন্য পণ্যের ছবি উন্নত করুন।';
+
+  @override
+  String get visionToolProductListingTitle => 'প্রোডাক্ট লিস্টিং ভিশন';
+
+  @override
+  String get visionToolProductListingDesc =>
+      'পণ্যের ছবি থেকে লিস্টিংয়ের তথ্য তৈরি করুন।';
+
+  @override
+  String get visionToolBgRemoveTitle => 'ব্যাকগ্রাউন্ড রিমুভার';
+
+  @override
+  String get visionToolBgRemoveDesc =>
+      'মূল বিষয়বস্তুকে পরিষ্কারভাবে আলাদা করুন।';
+
+  @override
+  String get visionToolBrandCheckTitle => 'ব্র্যান্ড অ্যাসেট চেকার';
+
+  @override
+  String get visionToolBrandCheckDesc =>
+      'লোগোর স্পষ্টতা ও ভিজ্যুয়াল সামঞ্জস্য দেখুন।';
+
+  @override
+  String get visionToolPortraitTitle => 'পোর্ট্রেট রিটাচার';
+
+  @override
+  String get visionToolPortraitDesc => 'হালকা আলো ও স্পষ্টতার পরিমার্জন করুন।';
+
+  @override
+  String get visionToolLightingTitle => 'লাইটিং ফিক্সার';
+
+  @override
+  String get visionToolLightingDesc =>
+      'ছায়া, এক্সপোজার ও কনট্রাস্ট সামঞ্জস্য করুন।';
+
+  @override
+  String get visionToolStyleTitle => 'স্টাইল ট্রান্সফার';
+
+  @override
+  String get visionToolStyleDesc =>
+      'ছবিতে শৈল্পিক ভিজ্যুয়াল স্টাইল প্রয়োগ করুন।';
+
+  @override
+  String get visionToolUpscaleTitle => 'ইমেজ আপস্কেলার';
+
+  @override
+  String get visionToolUpscaleDesc =>
+      'আরও স্পষ্ট আউটপুটের জন্য রেজোলিউশন বাড়ান।';
+
+  @override
+  String get visionToolAltTextTitle => 'অল্ট টেক্সট জেনারেটর';
+
+  @override
+  String get visionToolAltTextDesc =>
+      'অ্যাক্সেসিবল ও সংক্ষিপ্ত ছবির বিবরণ তৈরি করুন।';
+
+  @override
+  String get visionToolCaptionTitle => 'ইমেজ ক্যাপশন স্টুডিও';
+
+  @override
+  String get visionToolCaptionDesc => 'প্ল্যাটফর্ম উপযোগী ক্যাপশন তৈরি করুন।';
+
+  @override
+  String get visionToolCropAdvisorTitle => 'সোশ্যাল ক্রপ অ্যাডভাইজার';
+
+  @override
+  String get visionToolCropAdvisorDesc =>
+      'সোশ্যাল অনুপাতের জন্য উপযুক্ত ক্রপ পরামর্শ।';
+
+  @override
+  String get visionToolTranslatorTitle => 'ভিজ্যুয়াল ট্রান্সলেটর';
+
+  @override
+  String get visionToolTranslatorDesc => 'ছবির লেখা শনাক্ত করে অনুবাদ করুন।';
+
+  @override
+  String get visionPickGallery => 'গ্যালারি থেকে নিন';
+
+  @override
+  String get visionTakePhoto => 'ছবি তুলুন';
+
+  @override
+  String get visionReplaceImage => 'পরিবর্তন';
+
+  @override
+  String get visionRemoveImage => 'সরান';
+
+  @override
+  String get visionProcessingImage => 'ছবি প্রস্তুত হচ্ছে...';
+
+  @override
+  String get visionPrivacyNotice =>
+      'আপনি AI অ্যাকশন শুরু না করা পর্যন্ত নির্বাচিত ছবি আপনার ডিভাইসেই থাকে; শুরু করলে অপ্টিমাইজড ছবি কনফিগার করা AI প্রোভাইডারে পাঠানো হয়।';
+
+  @override
+  String get visionOriginalSize => 'আসল';
+
+  @override
+  String get visionOptimizedSize => 'অপ্টিমাইজড';
+
+  @override
+  String get visionOriginalLabel => 'আসল';
+
+  @override
+  String get visionResultLabel => 'ফলাফল';
+
+  @override
+  String get visionSideBySide => 'পাশাপাশি';
+
+  @override
+  String get visionBeforeAfterSlider => 'স্লাইডার';
+
+  @override
+  String get visionComparisonSliderLabel => 'আসল ও ফলাফল ছবি তুলনা করুন';
+
+  @override
+  String get visionZoomHint => 'জুম করতে পিঞ্চ করুন';
+
+  @override
+  String get visionPromptHint =>
+      'আপনি কী বিশ্লেষণ বা তৈরি করতে চান তা লিখুন...';
+
+  @override
+  String get visionLanguageLabel => 'আউটপুট ভাষা';
+
+  @override
+  String get visionAspectRatioLabel => 'অ্যাসপেক্ট রেশিও';
+
+  @override
+  String get visionRunAction => 'বিশ্লেষণ / তৈরি করুন';
+
+  @override
+  String get visionCancelAction => 'বাতিল';
+
+  @override
+  String get visionDownloadAction => 'ডাউনলোড';
+
+  @override
+  String get visionFollowUpHint => 'এই ছবি সম্পর্কে আরও প্রশ্ন করুন...';
+
+  @override
+  String get visionShortcutsTitle => 'দ্রুত শর্টকাট';
+
+  @override
+  String get visionHistoryTitle => 'ইতিহাস';
+
+  @override
+  String get visionFavoritesTitle => 'পছন্দসমূহ';
+
+  @override
+  String get visionHistoryEmpty => 'এখনও কোনো সংরক্ষিত ভিশন ফলাফল নেই।';
+
+  @override
+  String get visionFavoritesEmpty =>
+      'পছন্দ করা ভিশন টুল ও ফলাফল এখানে দেখা যাবে।';
+
+  @override
+  String get visionReceiptDate => 'তারিখ';
+
+  @override
+  String get visionReceiptNumber => 'রসিদ নং';
+
+  @override
+  String get visionReceiptPayment => 'পেমেন্ট';
+
+  @override
+  String get visionReceiptDiscount => 'ছাড়';
+
+  @override
+  String get visionExportTitle => 'এক্সপোর্ট ও শেয়ার';
+
+  @override
+  String get visionHistoryDateAll => 'সব সময়';
+
+  @override
+  String get visionHistoryDateToday => 'আজ';
+
+  @override
+  String get visionHistoryDateWeek => 'গত ৭ দিন';
+
+  @override
+  String get visionHistoryDateMonth => 'গত ৩০ দিন';
+
+  @override
+  String get visionHistoryClearAll => 'ইতিহাস মুছে ফেলুন';
+
+  @override
+  String get visionHistoryClearCache => 'ক্যাশ ফাইল মুছুন';
+
+  @override
+  String get visionHistoryClearCacheDone =>
+      'অব্যবহৃত ক্যাশ ফাইল মুছে ফেলা হয়েছে।';
+
+  @override
+  String get visionHistoryRetentionTitle => 'গোপনীয়তা ও সংরক্ষণ নীতি';
+
+  @override
+  String get visionHistoryRetentionBody =>
+      'টেক্সট ফলাফল: ৯০ দিন। তৈরি ও এডিট করা ছবি: ৩০ দিন। সংবেদনশীল OCR ও রসিদ: ৭ দিন (অনুরোধ ছাড়া সংরক্ষিত হয় না)। মূল আপলোড করা ছবি ডিফল্টভাবে সংরক্ষিত হয় না। পছন্দসমূহ না সরানো পর্যন্ত থাকে।';
+
+  @override
+  String get visionHistoryDeleteConfirm =>
+      'এই আইটেম এবং অব্যবহৃত স্থানীয় ফাইল মুছে ফেলবেন?';
+
+  @override
+  String get visionHistoryClearConfirm =>
+      'এই অ্যাকাউন্টের সব সংরক্ষিত ভিশন স্টুডিও ইতিহাস মুছে ফেলবেন?';
+
+  @override
+  String get visionHistoryNoMatches =>
+      'বর্তমান ফিল্টারে কোনো ফলাফল পাওয়া যায়নি।';
+
+  @override
+  String get visionHistoryStatusCompleted => 'সম্পন্ন';
+
+  @override
+  String get visionHistoryStatusFailed => 'ব্যর্থ';
+
+  @override
+  String get visionHistoryStatusPending => 'অপেক্ষমাণ';
+
+  @override
+  String get visionTypeAnalysis => 'বিশ্লেষণ';
+
+  @override
+  String get visionTypeCaption => 'ক্যাপশন';
+
+  @override
+  String get visionTypeOcr => 'OCR';
+
+  @override
+  String get visionTypeTranslation => 'অনুবাদ';
+
+  @override
+  String get visionTypeProduct => 'পণ্যের বিবরণ';
+
+  @override
+  String get visionTypeReceipt => 'রসিদ';
+
+  @override
+  String get visionTypeGenerated => 'তৈরি ছবি';
+
+  @override
+  String get visionTypeEdited => 'এডিট করা ছবি';
 }

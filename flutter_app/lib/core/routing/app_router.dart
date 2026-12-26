@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/widgets/techhub_bottom_nav_shell.dart';
+import 'package:techhub_app/features/ai_vision_studio/presentation/screens/vision_history_screen.dart';
+import 'package:techhub_app/features/ai_vision_studio/presentation/screens/vision_studio_dashboard_screen.dart';
 import 'package:techhub_app/features/ai_writing_lab/presentation/screens/writing_dashboard_screen.dart';
 import 'package:techhub_app/features/ai_writing_lab/presentation/screens/writing_history_screen.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_chat_pdf_screen.dart';
@@ -312,6 +314,25 @@ GoRouter createAppRouter({
         name: 'aiWritingLab',
         parentNavigatorKey: rootKey,
         builder: (context, state) => const WritingDashboardScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiVisionStudio,
+        name: 'aiVisionStudio',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const VisionStudioDashboardScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiVisionHistory,
+        name: 'aiVisionHistory',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const VisionHistoryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiVisionFavorites,
+        name: 'aiVisionFavorites',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) =>
+            const VisionHistoryScreen(initialFavoritesOnly: true),
       ),
       GoRoute(
         path: AppRoutes.aiDocumentLab,

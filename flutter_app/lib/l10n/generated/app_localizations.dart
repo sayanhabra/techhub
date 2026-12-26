@@ -6681,6 +6681,726 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not export invoice PDF.'**
   String get aiInvoiceExportFailed;
+
+  /// No description provided for @visionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Vision Studio'**
+  String get visionTitle;
+
+  /// No description provided for @visionHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Image & OCR Workspace'**
+  String get visionHeroTitle;
+
+  /// No description provided for @visionHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze, extract text, enhance photos, and create accessible visuals in one studio.'**
+  String get visionHeroSubtitle;
+
+  /// No description provided for @visionEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze images, OCR, enhance photos & more'**
+  String get visionEntrySubtitle;
+
+  /// No description provided for @visionSelectImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Image'**
+  String get visionSelectImage;
+
+  /// No description provided for @visionSelectImageSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Image analysis workflows will unlock in upcoming Phase 16 updates.'**
+  String get visionSelectImageSoon;
+
+  /// No description provided for @visionAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get visionAllCategories;
+
+  /// No description provided for @visionSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search vision tools...'**
+  String get visionSearchHint;
+
+  /// No description provided for @visionFeaturedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured Tools'**
+  String get visionFeaturedTitle;
+
+  /// No description provided for @visionCategoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get visionCategoriesTitle;
+
+  /// No description provided for @visionAllToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All Planned Tools'**
+  String get visionAllToolsTitle;
+
+  /// No description provided for @visionRecentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Used'**
+  String get visionRecentTitle;
+
+  /// No description provided for @visionRecentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent vision activity yet.'**
+  String get visionRecentEmpty;
+
+  /// No description provided for @visionCreditsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits available'**
+  String get visionCreditsLabel;
+
+  /// No description provided for @visionCreditsSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to view credits'**
+  String get visionCreditsSignIn;
+
+  /// No description provided for @visionCreditsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits unavailable offline'**
+  String get visionCreditsOffline;
+
+  /// No description provided for @visionComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get visionComingSoon;
+
+  /// No description provided for @visionEstimateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. credits'**
+  String get visionEstimateLabel;
+
+  /// No description provided for @visionNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching tools found.'**
+  String get visionNoResults;
+
+  /// No description provided for @visionResetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Filters'**
+  String get visionResetFilters;
+
+  /// No description provided for @visionUploadLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG, PNG, WebP · up to 10 MB · max 4096 px'**
+  String get visionUploadLimits;
+
+  /// No description provided for @visionCatIntelligence.
+  ///
+  /// In en, this message translates to:
+  /// **'Image Intelligence'**
+  String get visionCatIntelligence;
+
+  /// No description provided for @visionCatOcr.
+  ///
+  /// In en, this message translates to:
+  /// **'OCR & Text Intelligence'**
+  String get visionCatOcr;
+
+  /// No description provided for @visionCatBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business & E-commerce'**
+  String get visionCatBusiness;
+
+  /// No description provided for @visionCatPhotoStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Photo Studio'**
+  String get visionCatPhotoStudio;
+
+  /// No description provided for @visionCatCreative.
+  ///
+  /// In en, this message translates to:
+  /// **'Creative & Accessibility'**
+  String get visionCatCreative;
+
+  /// No description provided for @visionToolSceneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene Explainer'**
+  String get visionToolSceneTitle;
+
+  /// No description provided for @visionToolSceneDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe scenes, context, and key visual details.'**
+  String get visionToolSceneDesc;
+
+  /// No description provided for @visionToolObjectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Object Detector'**
+  String get visionToolObjectTitle;
+
+  /// No description provided for @visionToolObjectDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify visible objects and structured labels.'**
+  String get visionToolObjectDesc;
+
+  /// No description provided for @visionToolPaletteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Palette Extractor'**
+  String get visionToolPaletteTitle;
+
+  /// No description provided for @visionToolPaletteDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract dominant color swatches locally.'**
+  String get visionToolPaletteDesc;
+
+  /// No description provided for @visionToolQualityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality Inspector'**
+  String get visionToolQualityTitle;
+
+  /// No description provided for @visionToolQualityDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Check sharpness, lighting, and framing issues.'**
+  String get visionToolQualityDesc;
+
+  /// No description provided for @visionToolOcrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart OCR'**
+  String get visionToolOcrTitle;
+
+  /// No description provided for @visionToolOcrDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract printed text accurately in multiple scripts.'**
+  String get visionToolOcrDesc;
+
+  /// No description provided for @visionToolHandwritingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Handwriting Reader'**
+  String get visionToolHandwritingTitle;
+
+  /// No description provided for @visionToolHandwritingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Digitize clear handwritten notes and lines.'**
+  String get visionToolHandwritingDesc;
+
+  /// No description provided for @visionToolReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt Scanner'**
+  String get visionToolReceiptTitle;
+
+  /// No description provided for @visionToolReceiptDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture totals, dates, and merchant details.'**
+  String get visionToolReceiptDesc;
+
+  /// No description provided for @visionToolTableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Table Extractor'**
+  String get visionToolTableTitle;
+
+  /// No description provided for @visionToolTableDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn photographed tables into structured rows.'**
+  String get visionToolTableDesc;
+
+  /// No description provided for @visionToolProductEnhanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Photo Enhancer'**
+  String get visionToolProductEnhanceTitle;
+
+  /// No description provided for @visionToolProductEnhanceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Polish product shots for clean listings.'**
+  String get visionToolProductEnhanceDesc;
+
+  /// No description provided for @visionToolProductListingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Listing Vision'**
+  String get visionToolProductListingTitle;
+
+  /// No description provided for @visionToolProductListingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft listing attributes from product photos.'**
+  String get visionToolProductListingDesc;
+
+  /// No description provided for @visionToolBgRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Background Remover'**
+  String get visionToolBgRemoveTitle;
+
+  /// No description provided for @visionToolBgRemoveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Isolate foreground subjects cleanly.'**
+  String get visionToolBgRemoveDesc;
+
+  /// No description provided for @visionToolBrandCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Asset Checker'**
+  String get visionToolBrandCheckTitle;
+
+  /// No description provided for @visionToolBrandCheckDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Review logo clarity and visual consistency.'**
+  String get visionToolBrandCheckDesc;
+
+  /// No description provided for @visionToolPortraitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait Retoucher'**
+  String get visionToolPortraitTitle;
+
+  /// No description provided for @visionToolPortraitDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtle lighting and clarity refinements.'**
+  String get visionToolPortraitDesc;
+
+  /// No description provided for @visionToolLightingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighting Fixer'**
+  String get visionToolLightingTitle;
+
+  /// No description provided for @visionToolLightingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance shadows, exposure, and contrast.'**
+  String get visionToolLightingDesc;
+
+  /// No description provided for @visionToolStyleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style Transfer'**
+  String get visionToolStyleTitle;
+
+  /// No description provided for @visionToolStyleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply artistic visual styles to photos.'**
+  String get visionToolStyleDesc;
+
+  /// No description provided for @visionToolUpscaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Image Upscaler'**
+  String get visionToolUpscaleTitle;
+
+  /// No description provided for @visionToolUpscaleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhance resolution for sharper output.'**
+  String get visionToolUpscaleDesc;
+
+  /// No description provided for @visionToolAltTextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alt Text Generator'**
+  String get visionToolAltTextTitle;
+
+  /// No description provided for @visionToolAltTextDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Create concise accessible image descriptions.'**
+  String get visionToolAltTextDesc;
+
+  /// No description provided for @visionToolCaptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Image Caption Studio'**
+  String get visionToolCaptionTitle;
+
+  /// No description provided for @visionToolCaptionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate platform-ready visual captions.'**
+  String get visionToolCaptionDesc;
+
+  /// No description provided for @visionToolCropAdvisorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Social Crop Advisor'**
+  String get visionToolCropAdvisorTitle;
+
+  /// No description provided for @visionToolCropAdvisorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest balanced crops for social ratios.'**
+  String get visionToolCropAdvisorDesc;
+
+  /// No description provided for @visionToolTranslatorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual Translator'**
+  String get visionToolTranslatorTitle;
+
+  /// No description provided for @visionToolTranslatorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract and translate text from images.'**
+  String get visionToolTranslatorDesc;
+
+  /// No description provided for @visionPickGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get visionPickGallery;
+
+  /// No description provided for @visionTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get visionTakePhoto;
+
+  /// No description provided for @visionReplaceImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get visionReplaceImage;
+
+  /// No description provided for @visionRemoveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get visionRemoveImage;
+
+  /// No description provided for @visionProcessingImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing image...'**
+  String get visionProcessingImage;
+
+  /// No description provided for @visionPrivacyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected images stay on your device until you start an AI action, which sends the optimized image to the configured AI provider.'**
+  String get visionPrivacyNotice;
+
+  /// No description provided for @visionOriginalSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get visionOriginalSize;
+
+  /// No description provided for @visionOptimizedSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimized'**
+  String get visionOptimizedSize;
+
+  /// No description provided for @visionOriginalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get visionOriginalLabel;
+
+  /// No description provided for @visionResultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get visionResultLabel;
+
+  /// No description provided for @visionSideBySide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side by Side'**
+  String get visionSideBySide;
+
+  /// No description provided for @visionBeforeAfterSlider.
+  ///
+  /// In en, this message translates to:
+  /// **'Slider'**
+  String get visionBeforeAfterSlider;
+
+  /// No description provided for @visionComparisonSliderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare original and result image'**
+  String get visionComparisonSliderLabel;
+
+  /// No description provided for @visionZoomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinch to zoom'**
+  String get visionZoomHint;
+
+  /// No description provided for @visionPromptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what you want to analyze or generate...'**
+  String get visionPromptHint;
+
+  /// No description provided for @visionLanguageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Output Language'**
+  String get visionLanguageLabel;
+
+  /// No description provided for @visionAspectRatioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Aspect Ratio'**
+  String get visionAspectRatioLabel;
+
+  /// No description provided for @visionRunAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze / Generate'**
+  String get visionRunAction;
+
+  /// No description provided for @visionCancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get visionCancelAction;
+
+  /// No description provided for @visionDownloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get visionDownloadAction;
+
+  /// No description provided for @visionFollowUpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a follow-up question about this image...'**
+  String get visionFollowUpHint;
+
+  /// No description provided for @visionShortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Shortcuts'**
+  String get visionShortcutsTitle;
+
+  /// No description provided for @visionHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get visionHistoryTitle;
+
+  /// No description provided for @visionFavoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get visionFavoritesTitle;
+
+  /// No description provided for @visionHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved vision results yet.'**
+  String get visionHistoryEmpty;
+
+  /// No description provided for @visionFavoritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Starred vision tools and results will appear here.'**
+  String get visionFavoritesEmpty;
+
+  /// No description provided for @visionReceiptDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get visionReceiptDate;
+
+  /// No description provided for @visionReceiptNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt #'**
+  String get visionReceiptNumber;
+
+  /// No description provided for @visionReceiptPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get visionReceiptPayment;
+
+  /// No description provided for @visionReceiptDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get visionReceiptDiscount;
+
+  /// No description provided for @visionExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export & Share'**
+  String get visionExportTitle;
+
+  /// No description provided for @visionHistoryDateAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get visionHistoryDateAll;
+
+  /// No description provided for @visionHistoryDateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get visionHistoryDateToday;
+
+  /// No description provided for @visionHistoryDateWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get visionHistoryDateWeek;
+
+  /// No description provided for @visionHistoryDateMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get visionHistoryDateMonth;
+
+  /// No description provided for @visionHistoryClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear History'**
+  String get visionHistoryClearAll;
+
+  /// No description provided for @visionHistoryClearCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Cached Files'**
+  String get visionHistoryClearCache;
+
+  /// No description provided for @visionHistoryClearCacheDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared unreferenced cached files.'**
+  String get visionHistoryClearCacheDone;
+
+  /// No description provided for @visionHistoryRetentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Retention Policy'**
+  String get visionHistoryRetentionTitle;
+
+  /// No description provided for @visionHistoryRetentionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Text results: 90 days. Generated & edited images: 30 days. Sensitive OCR & receipts: 7 days (not saved unless requested). Original uploaded images are never retained by default. Favorites stay until removed.'**
+  String get visionHistoryRetentionBody;
+
+  /// No description provided for @visionHistoryDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this history item and any unreferenced local files?'**
+  String get visionHistoryDeleteConfirm;
+
+  /// No description provided for @visionHistoryClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all saved Vision Studio history for this account?'**
+  String get visionHistoryClearConfirm;
+
+  /// No description provided for @visionHistoryNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match your current filters.'**
+  String get visionHistoryNoMatches;
+
+  /// No description provided for @visionHistoryStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get visionHistoryStatusCompleted;
+
+  /// No description provided for @visionHistoryStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get visionHistoryStatusFailed;
+
+  /// No description provided for @visionHistoryStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get visionHistoryStatusPending;
+
+  /// No description provided for @visionTypeAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get visionTypeAnalysis;
+
+  /// No description provided for @visionTypeCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Caption'**
+  String get visionTypeCaption;
+
+  /// No description provided for @visionTypeOcr.
+  ///
+  /// In en, this message translates to:
+  /// **'OCR'**
+  String get visionTypeOcr;
+
+  /// No description provided for @visionTypeTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get visionTypeTranslation;
+
+  /// No description provided for @visionTypeProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Description'**
+  String get visionTypeProduct;
+
+  /// No description provided for @visionTypeReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get visionTypeReceipt;
+
+  /// No description provided for @visionTypeGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated Image'**
+  String get visionTypeGenerated;
+
+  /// No description provided for @visionTypeEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited Image'**
+  String get visionTypeEdited;
 }
 
 class _AppLocalizationsDelegate

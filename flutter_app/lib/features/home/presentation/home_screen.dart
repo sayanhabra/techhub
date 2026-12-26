@@ -8,6 +8,7 @@ import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/widgets/document_lab_entry_card.dart';
+import 'package:techhub_app/features/ai_vision_studio/presentation/widgets/vision_studio_cards.dart';
 import 'package:techhub_app/features/ai_writing_lab/presentation/widgets/writing_cards.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_bootstrap.dart';
@@ -123,6 +124,8 @@ class HomeScreen extends ConsumerWidget {
                     const DocumentLabEntryCard(),
                     const SizedBox(height: AppSpacing.sm),
                     const WritingLabEntryCard(),
+                    const SizedBox(height: AppSpacing.sm),
+                    const VisionStudioEntryCard(),
                   ]),
                 ),
               ),

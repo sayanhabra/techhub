@@ -57,6 +57,30 @@ abstract final class ApiEndpoints {
   static const String aiCredits = '/ai/credits';
   static const String aiWritingFeatures = '/ai/writing/features';
   static const String aiWritingGenerate = '/ai/writing/generate';
+  static const String aiVisionFeatures = '/ai/vision/features';
+  static const String aiVisionPricing = '/ai/vision/pricing';
+  static const String aiVisionAnalyze = '/ai/vision/analyze';
+  static const String aiVisionCaption = '/ai/vision/caption';
+  static const String aiVisionAsk = '/ai/vision/ask';
+  static const String aiVisionScene = '/ai/vision/scene';
+  static const String aiVisionOcr = '/ai/vision/ocr';
+  static const String aiVisionHandwriting = '/ai/vision/handwriting';
+  static const String aiVisionTranslateImage = '/ai/vision/translate-image';
+  static const String aiVisionReceipt = '/ai/vision/receipt';
+  static const String aiVisionTable = '/ai/vision/table';
+  static const String aiVisionProductDescription =
+      '/ai/vision/product-description';
+  static const String aiVisionProductListing = '/ai/vision/product-listing';
+  static const String aiVisionProductPhoto = '/ai/vision/product-photo';
+  static const String aiVisionVisualAd = '/ai/vision/visual-ad';
+  static const String aiVisionStudioCapabilities =
+      '/ai/vision/studio/capabilities';
+  static const String aiVisionBackgroundGenerate =
+      '/ai/vision/studio/background-generate';
+  static const String aiVisionPhotoRestyle = '/ai/vision/studio/restyle';
+  static const String aiVisionAltText = '/ai/vision/alt-text';
+  static const String aiVisionCreativeText = '/ai/vision/creative-text';
+  static const String aiVisionGenerateImage = '/ai/vision/generate-image';
   static const String aiSummarize = '/ai/summarize';
   static const String aiTranslate = '/ai/translate';
   static const String aiGrammar = '/ai/grammar';

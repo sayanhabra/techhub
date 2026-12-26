@@ -12,3 +12,5 @@ Thumbs.db
 *.p12
 *.pk8
 *.pem
+
+/.gradle_tmp/

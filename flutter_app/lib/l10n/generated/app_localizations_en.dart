@@ -3524,4 +3524,393 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiInvoiceExportFailed => 'Could not export invoice PDF.';
+
+  @override
+  String get visionTitle => 'AI Vision Studio';
+
+  @override
+  String get visionHeroTitle => 'Smart Image & OCR Workspace';
+
+  @override
+  String get visionHeroSubtitle =>
+      'Analyze, extract text, enhance photos, and create accessible visuals in one studio.';
+
+  @override
+  String get visionEntrySubtitle =>
+      'Analyze images, OCR, enhance photos & more';
+
+  @override
+  String get visionSelectImage => 'Select Image';
+
+  @override
+  String get visionSelectImageSoon =>
+      'Image analysis workflows will unlock in upcoming Phase 16 updates.';
+
+  @override
+  String get visionAllCategories => 'All';
+
+  @override
+  String get visionSearchHint => 'Search vision tools...';
+
+  @override
+  String get visionFeaturedTitle => 'Featured Tools';
+
+  @override
+  String get visionCategoriesTitle => 'Categories';
+
+  @override
+  String get visionAllToolsTitle => 'All Planned Tools';
+
+  @override
+  String get visionRecentTitle => 'Recently Used';
+
+  @override
+  String get visionRecentEmpty => 'No recent vision activity yet.';
+
+  @override
+  String get visionCreditsLabel => 'Credits available';
+
+  @override
+  String get visionCreditsSignIn => 'Sign in to view credits';
+
+  @override
+  String get visionCreditsOffline => 'Credits unavailable offline';
+
+  @override
+  String get visionComingSoon => 'Coming Soon';
+
+  @override
+  String get visionEstimateLabel => 'Est. credits';
+
+  @override
+  String get visionNoResults => 'No matching tools found.';
+
+  @override
+  String get visionResetFilters => 'Reset Filters';
+
+  @override
+  String get visionUploadLimits =>
+      'JPEG, PNG, WebP · up to 10 MB · max 4096 px';
+
+  @override
+  String get visionCatIntelligence => 'Image Intelligence';
+
+  @override
+  String get visionCatOcr => 'OCR & Text Intelligence';
+
+  @override
+  String get visionCatBusiness => 'Business & E-commerce';
+
+  @override
+  String get visionCatPhotoStudio => 'AI Photo Studio';
+
+  @override
+  String get visionCatCreative => 'Creative & Accessibility';
+
+  @override
+  String get visionToolSceneTitle => 'Scene Explainer';
+
+  @override
+  String get visionToolSceneDesc =>
+      'Describe scenes, context, and key visual details.';
+
+  @override
+  String get visionToolObjectTitle => 'Object Detector';
+
+  @override
+  String get visionToolObjectDesc =>
+      'Identify visible objects and structured labels.';
+
+  @override
+  String get visionToolPaletteTitle => 'Color Palette Extractor';
+
+  @override
+  String get visionToolPaletteDesc =>
+      'Extract dominant color swatches locally.';
+
+  @override
+  String get visionToolQualityTitle => 'Quality Inspector';
+
+  @override
+  String get visionToolQualityDesc =>
+      'Check sharpness, lighting, and framing issues.';
+
+  @override
+  String get visionToolOcrTitle => 'Smart OCR';
+
+  @override
+  String get visionToolOcrDesc =>
+      'Extract printed text accurately in multiple scripts.';
+
+  @override
+  String get visionToolHandwritingTitle => 'Handwriting Reader';
+
+  @override
+  String get visionToolHandwritingDesc =>
+      'Digitize clear handwritten notes and lines.';
+
+  @override
+  String get visionToolReceiptTitle => 'Receipt Scanner';
+
+  @override
+  String get visionToolReceiptDesc =>
+      'Capture totals, dates, and merchant details.';
+
+  @override
+  String get visionToolTableTitle => 'Table Extractor';
+
+  @override
+  String get visionToolTableDesc =>
+      'Turn photographed tables into structured rows.';
+
+  @override
+  String get visionToolProductEnhanceTitle => 'Product Photo Enhancer';
+
+  @override
+  String get visionToolProductEnhanceDesc =>
+      'Polish product shots for clean listings.';
+
+  @override
+  String get visionToolProductListingTitle => 'Product Listing Vision';
+
+  @override
+  String get visionToolProductListingDesc =>
+      'Draft listing attributes from product photos.';
+
+  @override
+  String get visionToolBgRemoveTitle => 'Background Remover';
+
+  @override
+  String get visionToolBgRemoveDesc => 'Isolate foreground subjects cleanly.';
+
+  @override
+  String get visionToolBrandCheckTitle => 'Brand Asset Checker';
+
+  @override
+  String get visionToolBrandCheckDesc =>
+      'Review logo clarity and visual consistency.';
+
+  @override
+  String get visionToolPortraitTitle => 'Portrait Retoucher';
+
+  @override
+  String get visionToolPortraitDesc =>
+      'Subtle lighting and clarity refinements.';
+
+  @override
+  String get visionToolLightingTitle => 'Lighting Fixer';
+
+  @override
+  String get visionToolLightingDesc =>
+      'Balance shadows, exposure, and contrast.';
+
+  @override
+  String get visionToolStyleTitle => 'Style Transfer';
+
+  @override
+  String get visionToolStyleDesc => 'Apply artistic visual styles to photos.';
+
+  @override
+  String get visionToolUpscaleTitle => 'Image Upscaler';
+
+  @override
+  String get visionToolUpscaleDesc => 'Enhance resolution for sharper output.';
+
+  @override
+  String get visionToolAltTextTitle => 'Alt Text Generator';
+
+  @override
+  String get visionToolAltTextDesc =>
+      'Create concise accessible image descriptions.';
+
+  @override
+  String get visionToolCaptionTitle => 'Image Caption Studio';
+
+  @override
+  String get visionToolCaptionDesc =>
+      'Generate platform-ready visual captions.';
+
+  @override
+  String get visionToolCropAdvisorTitle => 'Social Crop Advisor';
+
+  @override
+  String get visionToolCropAdvisorDesc =>
+      'Suggest balanced crops for social ratios.';
+
+  @override
+  String get visionToolTranslatorTitle => 'Visual Translator';
+
+  @override
+  String get visionToolTranslatorDesc =>
+      'Extract and translate text from images.';
+
+  @override
+  String get visionPickGallery => 'Choose from Gallery';
+
+  @override
+  String get visionTakePhoto => 'Take Photo';
+
+  @override
+  String get visionReplaceImage => 'Replace';
+
+  @override
+  String get visionRemoveImage => 'Remove';
+
+  @override
+  String get visionProcessingImage => 'Preparing image...';
+
+  @override
+  String get visionPrivacyNotice =>
+      'Selected images stay on your device until you start an AI action, which sends the optimized image to the configured AI provider.';
+
+  @override
+  String get visionOriginalSize => 'Original';
+
+  @override
+  String get visionOptimizedSize => 'Optimized';
+
+  @override
+  String get visionOriginalLabel => 'Original';
+
+  @override
+  String get visionResultLabel => 'Result';
+
+  @override
+  String get visionSideBySide => 'Side by Side';
+
+  @override
+  String get visionBeforeAfterSlider => 'Slider';
+
+  @override
+  String get visionComparisonSliderLabel => 'Compare original and result image';
+
+  @override
+  String get visionZoomHint => 'Pinch to zoom';
+
+  @override
+  String get visionPromptHint =>
+      'Describe what you want to analyze or generate...';
+
+  @override
+  String get visionLanguageLabel => 'Output Language';
+
+  @override
+  String get visionAspectRatioLabel => 'Aspect Ratio';
+
+  @override
+  String get visionRunAction => 'Analyze / Generate';
+
+  @override
+  String get visionCancelAction => 'Cancel';
+
+  @override
+  String get visionDownloadAction => 'Download';
+
+  @override
+  String get visionFollowUpHint =>
+      'Ask a follow-up question about this image...';
+
+  @override
+  String get visionShortcutsTitle => 'Quick Shortcuts';
+
+  @override
+  String get visionHistoryTitle => 'History';
+
+  @override
+  String get visionFavoritesTitle => 'Favorites';
+
+  @override
+  String get visionHistoryEmpty => 'No saved vision results yet.';
+
+  @override
+  String get visionFavoritesEmpty =>
+      'Starred vision tools and results will appear here.';
+
+  @override
+  String get visionReceiptDate => 'Date';
+
+  @override
+  String get visionReceiptNumber => 'Receipt #';
+
+  @override
+  String get visionReceiptPayment => 'Payment';
+
+  @override
+  String get visionReceiptDiscount => 'Discount';
+
+  @override
+  String get visionExportTitle => 'Export & Share';
+
+  @override
+  String get visionHistoryDateAll => 'All time';
+
+  @override
+  String get visionHistoryDateToday => 'Today';
+
+  @override
+  String get visionHistoryDateWeek => 'Last 7 days';
+
+  @override
+  String get visionHistoryDateMonth => 'Last 30 days';
+
+  @override
+  String get visionHistoryClearAll => 'Clear History';
+
+  @override
+  String get visionHistoryClearCache => 'Clear Cached Files';
+
+  @override
+  String get visionHistoryClearCacheDone =>
+      'Cleared unreferenced cached files.';
+
+  @override
+  String get visionHistoryRetentionTitle => 'Privacy & Retention Policy';
+
+  @override
+  String get visionHistoryRetentionBody =>
+      'Text results: 90 days. Generated & edited images: 30 days. Sensitive OCR & receipts: 7 days (not saved unless requested). Original uploaded images are never retained by default. Favorites stay until removed.';
+
+  @override
+  String get visionHistoryDeleteConfirm =>
+      'Delete this history item and any unreferenced local files?';
+
+  @override
+  String get visionHistoryClearConfirm =>
+      'Clear all saved Vision Studio history for this account?';
+
+  @override
+  String get visionHistoryNoMatches => 'No items match your current filters.';
+
+  @override
+  String get visionHistoryStatusCompleted => 'Completed';
+
+  @override
+  String get visionHistoryStatusFailed => 'Failed';
+
+  @override
+  String get visionHistoryStatusPending => 'Pending';
+
+  @override
+  String get visionTypeAnalysis => 'Analysis';
+
+  @override
+  String get visionTypeCaption => 'Caption';
+
+  @override
+  String get visionTypeOcr => 'OCR';
+
+  @override
+  String get visionTypeTranslation => 'Translation';
+
+  @override
+  String get visionTypeProduct => 'Product Description';
+
+  @override
+  String get visionTypeReceipt => 'Receipt';
+
+  @override
+  String get visionTypeGenerated => 'Generated Image';
+
+  @override
+  String get visionTypeEdited => 'Edited Image';
 }
