@@ -5,6 +5,10 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .env
+.env.local
+.env.prod
+*.pem
+*.key
 *.db
 *.sqlite3
 .coverage

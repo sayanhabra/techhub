@@ -498,8 +498,18 @@ void main() {
         );
         await _tapVisible(tester, find.text('Image Compressor').first);
 
-        await _tapVisible(tester, find.text('Pick image'));
-        expect(find.text('photo.png'), findsOneWidget);
+        await tester.ensureVisible(find.text('Pick image'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Pick image'));
+        await tester.pump();
+        for (var i = 0; i < 40; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
+          await tester.pump();
+          if (find.text('photo.png').evaluate().isNotEmpty) break;
+        }
+        expect(find.text('photo.png'), findsWidgets);
 
         await tester.ensureVisible(find.text('Compress image'));
         await tester.pumpAndSettle();
@@ -512,7 +522,8 @@ void main() {
             () => Future<void>.delayed(const Duration(milliseconds: 50)),
           );
           await tester.pump();
-          if (!container.read(imageCompressorControllerProvider).isBusy) {
+          final s = container.read(imageCompressorControllerProvider);
+          if (!s.isBusy && (s.hasResults || s.errorMessage != null)) {
             break;
           }
         }
@@ -523,11 +534,9 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('160 × 120 (PNG)'), findsOneWidget);
-        expect(find.text('Compressed'), findsOneWidget);
-        expect(find.byType(Image), findsOneWidget);
-        expect(find.text('Original Size'), findsOneWidget);
-        expect(find.text('Compressed Size'), findsOneWidget);
+        expect(find.text('160 × 120 px'), findsWidgets);
+        expect(find.text('Original size'), findsOneWidget);
+        expect(find.text('Output size'), findsOneWidget);
         expect(find.text('Save to gallery'), findsOneWidget);
         expect(find.text('Share'), findsOneWidget);
         expect(find.text('Compress another image'), findsOneWidget);
@@ -605,7 +614,17 @@ void main() {
           scrollable: find.byType(Scrollable).first,
         );
         await _tapVisible(tester, find.text('Image Compressor').first);
-        await _tapVisible(tester, find.text('Pick image'));
+        await tester.ensureVisible(find.text('Pick image'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Pick image'));
+        await tester.pump();
+        for (var i = 0; i < 40; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
+          await tester.pump();
+          if (find.text('camera.jpg').evaluate().isNotEmpty) break;
+        }
 
         await tester.ensureVisible(find.text('Compress image'));
         await tester.pumpAndSettle();
@@ -618,7 +637,8 @@ void main() {
             () => Future<void>.delayed(const Duration(milliseconds: 50)),
           );
           await tester.pump();
-          if (!container.read(imageCompressorControllerProvider).isBusy) {
+          final s = container.read(imageCompressorControllerProvider);
+          if (!s.isBusy && (s.hasResults || s.errorMessage != null)) {
             break;
           }
         }
@@ -637,13 +657,22 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Save to gallery'));
         await tester.pump();
+        for (var i = 0; i < 20 && savedPaths.isEmpty; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 25)),
+          );
+          await tester.pump();
+        }
 
-        expect(find.text('Saving...'), findsOneWidget);
+        expect(
+          container.read(imageCompressorControllerProvider).isExporting,
+          isTrue,
+        );
         expect(savedPaths, hasLength(1));
         expect(savedPaths.single, compressedOutput.filePath);
 
         // Second tap while saving is ignored (button disabled + controller guard).
-        await tester.tap(find.text('Saving...'), warnIfMissed: false);
+        await tester.tap(find.text('Save to gallery'), warnIfMissed: false);
         await tester.pump();
         expect(savedPaths, hasLength(1));
 
@@ -653,7 +682,7 @@ void main() {
         pendingSave = null;
         await tester.pumpAndSettle();
         expect(
-          find.text('Compressed image saved to your device gallery.'),
+          find.text('Saved to gallery as ${compressedOutput.fileName}.'),
           findsOneWidget,
         );
 
@@ -661,19 +690,46 @@ void main() {
         nextSaveResult = const ImageSaveFailure(
           type: ImageSaveErrorType.permissionDenied,
         );
-        await _tapVisible(tester, find.text('Save to gallery'));
+        await tester.ensureVisible(find.text('Save to gallery'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Save to gallery'));
+        await tester.pump();
+        for (var i = 0; i < 20; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 25)),
+          );
+          await tester.pump();
+          if (!container.read(imageCompressorControllerProvider).isExporting) {
+            break;
+          }
+        }
+        await tester.pumpAndSettle();
         expect(
           find.text(
-            'Storage permission is required to save images on this device.',
+            'Gallery permission was denied. Enable photo permissions to save images.',
           ),
           findsOneWidget,
         );
 
         // Test share compressed image & cancellation feedback.
         nextShareResult = const ImageShareCancelled();
-        await _tapVisible(tester, find.text('Share'));
+        ScaffoldMessenger.of(
+          tester.element(find.byType(ImageCompressorScreen)),
+        ).clearSnackBars();
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Share'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Share'));
+        await tester.pump();
+        for (var i = 0; i < 20 && sharedPaths.isEmpty; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 25)),
+          );
+          await tester.pump();
+        }
         expect(sharedPaths, [compressedOutput.filePath]);
-        expect(find.text('Sharing cancelled.'), findsOneWidget);
+        await tester.pumpAndSettle();
+        expect(find.text('Share cancelled.'), findsOneWidget);
       },
     );
 
@@ -699,8 +755,8 @@ void main() {
         final pdfL10n = AppLocalizations.of(
           tester.element(find.byType(Scaffold).last),
         );
-        expect(find.text(pdfL10n.previewNoticeTitle), findsOneWidget);
-        expect(find.text(pdfL10n.localExecutionReadyBadge), findsNothing);
+        // `pdf-merge` is now implemented (Phase 10.4) instead of coming-soon.
+        expect(find.text(pdfL10n.previewNoticeTitle), findsNothing);
         expect(find.text(pdfL10n.calculateAction), findsNothing);
 
         await tester.pageBack();

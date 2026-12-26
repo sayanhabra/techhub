@@ -100,6 +100,1818 @@ abstract class AppLocalizations {
     Locale('hi'),
   ];
 
+  /// No description provided for @libraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing history'**
+  String get libraryTitle;
+
+  /// No description provided for @libraryHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get libraryHistory;
+
+  /// No description provided for @libraryDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get libraryDrafts;
+
+  /// No description provided for @librarySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search saved writing'**
+  String get librarySearch;
+
+  /// No description provided for @libraryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved writing here yet'**
+  String get libraryEmpty;
+
+  /// No description provided for @libraryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching entries'**
+  String get libraryNone;
+
+  /// No description provided for @libraryLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to access your writing library'**
+  String get libraryLogin;
+
+  /// No description provided for @libraryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry from this device? This cannot be undone.'**
+  String get libraryDelete;
+
+  /// No description provided for @libraryExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get libraryExport;
+
+  /// No description provided for @libraryPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF supports basic Latin text here. Use DOCX or TXT for other scripts.'**
+  String get libraryPdf;
+
+  /// No description provided for @libraryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete this action. Please try again.'**
+  String get libraryError;
+
+  /// No description provided for @libraryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated successfully, but history could not be saved. Copy the result before leaving.'**
+  String get libraryFailed;
+
+  /// No description provided for @librarySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save input draft'**
+  String get librarySave;
+
+  /// No description provided for @libraryOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in tool'**
+  String get libraryOpen;
+
+  /// No description provided for @libraryLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device'**
+  String get libraryLocal;
+
+  /// No description provided for @libraryInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Original input'**
+  String get libraryInput;
+
+  /// No description provided for @libraryOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated output'**
+  String get libraryOutput;
+
+  /// No description provided for @libraryFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by tool'**
+  String get libraryFilter;
+
+  /// No description provided for @librarySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved'**
+  String get librarySaved;
+
+  /// No description provided for @libraryOutputDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved result'**
+  String get libraryOutputDraft;
+
+  /// No description provided for @creativeSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source language'**
+  String get creativeSource;
+
+  /// No description provided for @creativeTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target language'**
+  String get creativeTarget;
+
+  /// No description provided for @creativeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect automatically'**
+  String get creativeAuto;
+
+  /// No description provided for @creativeDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different target language.'**
+  String get creativeDifferent;
+
+  /// No description provided for @creativeExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain difficult expressions'**
+  String get creativeExplain;
+
+  /// No description provided for @creativeTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated text'**
+  String get creativeTranslation;
+
+  /// No description provided for @creativeAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternative phrasing'**
+  String get creativeAlternative;
+
+  /// No description provided for @creativeExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Expression notes'**
+  String get creativeExplanation;
+
+  /// No description provided for @creativeNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'AI translation for reference only. It is not certified or legally authoritative.'**
+  String get creativeNotice;
+
+  /// No description provided for @creativeGenre.
+  ///
+  /// In en, this message translates to:
+  /// **'Genre'**
+  String get creativeGenre;
+
+  /// No description provided for @creativeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short story'**
+  String get creativeShort;
+
+  /// No description provided for @creativeVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video script'**
+  String get creativeVideo;
+
+  /// No description provided for @creativeDialogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Dialogue'**
+  String get creativeDialogue;
+
+  /// No description provided for @creativeEducational.
+  ///
+  /// In en, this message translates to:
+  /// **'Educational script'**
+  String get creativeEducational;
+
+  /// No description provided for @creativeStorytelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Creative storytelling'**
+  String get creativeStorytelling;
+
+  /// No description provided for @creativeStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Story or script'**
+  String get creativeStory;
+
+  /// No description provided for @creativeMotivational.
+  ///
+  /// In en, this message translates to:
+  /// **'Motivational speech'**
+  String get creativeMotivational;
+
+  /// No description provided for @creativeSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School speech'**
+  String get creativeSchool;
+
+  /// No description provided for @creativeOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Office presentation'**
+  String get creativeOffice;
+
+  /// No description provided for @creativeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event speech'**
+  String get creativeEvent;
+
+  /// No description provided for @creativeOutline.
+  ///
+  /// In en, this message translates to:
+  /// **'Presentation outline'**
+  String get creativeOutline;
+
+  /// No description provided for @creativeOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening'**
+  String get creativeOpening;
+
+  /// No description provided for @creativePoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Main points'**
+  String get creativePoints;
+
+  /// No description provided for @creativeClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing'**
+  String get creativeClosing;
+
+  /// No description provided for @creativeProfessional.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional bio'**
+  String get creativeProfessional;
+
+  /// No description provided for @creativeSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social media bio'**
+  String get creativeSocial;
+
+  /// No description provided for @creativeFreelancer.
+  ///
+  /// In en, this message translates to:
+  /// **'Freelancer bio'**
+  String get creativeFreelancer;
+
+  /// No description provided for @creativeBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business introduction'**
+  String get creativeBusiness;
+
+  /// No description provided for @creativeAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About Me'**
+  String get creativeAbout;
+
+  /// No description provided for @creativeFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Facts about you or your business'**
+  String get creativeFacts;
+
+  /// No description provided for @creativeBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get creativeBio;
+
+  /// No description provided for @creativeCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that every detail matches the facts you supplied.'**
+  String get creativeCheck;
+
+  /// No description provided for @creatorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get creatorName;
+
+  /// No description provided for @creatorCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Product category'**
+  String get creatorCategory;
+
+  /// No description provided for @creatorFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Product features'**
+  String get creatorFeatures;
+
+  /// No description provided for @creatorSpecs.
+  ///
+  /// In en, this message translates to:
+  /// **'Material or specifications (optional)'**
+  String get creatorSpecs;
+
+  /// No description provided for @creatorPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling platform'**
+  String get creatorPlatform;
+
+  /// No description provided for @creatorBlog.
+  ///
+  /// In en, this message translates to:
+  /// **'Blog topic'**
+  String get creatorBlog;
+
+  /// No description provided for @creatorVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video topic'**
+  String get creatorVideo;
+
+  /// No description provided for @creatorStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Content style'**
+  String get creatorStyle;
+
+  /// No description provided for @creatorVideoStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Video style'**
+  String get creatorVideoStyle;
+
+  /// No description provided for @creatorHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How-to guide'**
+  String get creatorHow;
+
+  /// No description provided for @creatorEducational.
+  ///
+  /// In en, this message translates to:
+  /// **'Educational'**
+  String get creatorEducational;
+
+  /// No description provided for @creatorList.
+  ///
+  /// In en, this message translates to:
+  /// **'List article'**
+  String get creatorList;
+
+  /// No description provided for @creatorOpinion.
+  ///
+  /// In en, this message translates to:
+  /// **'Opinion'**
+  String get creatorOpinion;
+
+  /// No description provided for @creatorStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Storytelling'**
+  String get creatorStory;
+
+  /// No description provided for @creatorTutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutorial'**
+  String get creatorTutorial;
+
+  /// No description provided for @creatorVlog.
+  ///
+  /// In en, this message translates to:
+  /// **'Vlog'**
+  String get creatorVlog;
+
+  /// No description provided for @creatorReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get creatorReview;
+
+  /// No description provided for @creatorExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Explainer'**
+  String get creatorExplainer;
+
+  /// No description provided for @creatorInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview'**
+  String get creatorInterview;
+
+  /// No description provided for @creatorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product title'**
+  String get creatorTitle;
+
+  /// No description provided for @creatorShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short description'**
+  String get creatorShort;
+
+  /// No description provided for @creatorDetailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed description'**
+  String get creatorDetailed;
+
+  /// No description provided for @creatorKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Key features'**
+  String get creatorKey;
+
+  /// No description provided for @creatorKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested search keywords'**
+  String get creatorKeywords;
+
+  /// No description provided for @creatorSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Title idea'**
+  String get creatorSuggestion;
+
+  /// No description provided for @creatorIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduction idea'**
+  String get creatorIntro;
+
+  /// No description provided for @creatorOutline.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading outline'**
+  String get creatorOutline;
+
+  /// No description provided for @creatorFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested FAQs'**
+  String get creatorFaq;
+
+  /// No description provided for @creatorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Video description'**
+  String get creatorDescription;
+
+  /// No description provided for @creatorChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested chapters'**
+  String get creatorChapters;
+
+  /// No description provided for @creatorTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get creatorTags;
+
+  /// No description provided for @creatorProductNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Check all claims against the product specifications before publishing.'**
+  String get creatorProductNotice;
+
+  /// No description provided for @creatorBlogNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'These ideas do not use verified search volume or ranking data.'**
+  String get creatorBlogNotice;
+
+  /// No description provided for @creatorVideoNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Review chapters against your video. Views are not guaranteed.'**
+  String get creatorVideoNotice;
+
+  /// No description provided for @marketPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get marketPlatform;
+
+  /// No description provided for @marketEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'Emoji preference'**
+  String get marketEmoji;
+
+  /// No description provided for @marketNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No emojis'**
+  String get marketNone;
+
+  /// No description provided for @marketLight.
+  ///
+  /// In en, this message translates to:
+  /// **'One or two'**
+  String get marketLight;
+
+  /// No description provided for @marketExpressive.
+  ///
+  /// In en, this message translates to:
+  /// **'Expressive'**
+  String get marketExpressive;
+
+  /// No description provided for @marketCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of hashtags'**
+  String get marketCount;
+
+  /// No description provided for @marketTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic or caption'**
+  String get marketTopic;
+
+  /// No description provided for @marketProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product or service'**
+  String get marketProduct;
+
+  /// No description provided for @marketAudience.
+  ///
+  /// In en, this message translates to:
+  /// **'Target audience'**
+  String get marketAudience;
+
+  /// No description provided for @marketBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Main benefit'**
+  String get marketBenefit;
+
+  /// No description provided for @marketCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Call to action'**
+  String get marketCta;
+
+  /// No description provided for @marketOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Call to action (optional)'**
+  String get marketOptional;
+
+  /// No description provided for @marketVariation.
+  ///
+  /// In en, this message translates to:
+  /// **'Caption'**
+  String get marketVariation;
+
+  /// No description provided for @marketGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get marketGeneral;
+
+  /// No description provided for @marketNiche.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialized tags'**
+  String get marketNiche;
+
+  /// No description provided for @marketTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy hashtags'**
+  String get marketTags;
+
+  /// No description provided for @marketHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Headline'**
+  String get marketHeadline;
+
+  /// No description provided for @marketPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary copy'**
+  String get marketPrimary;
+
+  /// No description provided for @marketAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'Short alternative'**
+  String get marketAlternative;
+
+  /// No description provided for @marketNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions are based on your topic. Live trends have not been checked.'**
+  String get marketNotice;
+
+  /// No description provided for @marketReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that you can support every claim before publishing.'**
+  String get marketReview;
+
+  /// No description provided for @commType.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get commType;
+
+  /// No description provided for @commRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient role (optional)'**
+  String get commRecipient;
+
+  /// No description provided for @commPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get commPurpose;
+
+  /// No description provided for @commPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Key points (optional)'**
+  String get commPoints;
+
+  /// No description provided for @commIncoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a message or email'**
+  String get commIncoming;
+
+  /// No description provided for @commGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'What should the reply say? (optional)'**
+  String get commGuidance;
+
+  /// No description provided for @commPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the text you provide is used. Nothing is sent to recipients.'**
+  String get commPrivacy;
+
+  /// No description provided for @commJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Job application'**
+  String get commJob;
+
+  /// No description provided for @commLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave request'**
+  String get commLeave;
+
+  /// No description provided for @commFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up'**
+  String get commFollow;
+
+  /// No description provided for @commComplaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint'**
+  String get commComplaint;
+
+  /// No description provided for @commSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer support'**
+  String get commSupport;
+
+  /// No description provided for @commSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales email'**
+  String get commSales;
+
+  /// No description provided for @commThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank-you email'**
+  String get commThanks;
+
+  /// No description provided for @commFormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Formal letter'**
+  String get commFormal;
+
+  /// No description provided for @commApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave application'**
+  String get commApplication;
+
+  /// No description provided for @commEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'School or college application'**
+  String get commEducation;
+
+  /// No description provided for @commOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Office application'**
+  String get commOffice;
+
+  /// No description provided for @commComplaintLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint letter'**
+  String get commComplaintLetter;
+
+  /// No description provided for @commRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request letter'**
+  String get commRequest;
+
+  /// No description provided for @commPolite.
+  ///
+  /// In en, this message translates to:
+  /// **'Polite'**
+  String get commPolite;
+
+  /// No description provided for @commWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp business message'**
+  String get commWhatsapp;
+
+  /// No description provided for @commCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer response'**
+  String get commCustomer;
+
+  /// No description provided for @commTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team announcement'**
+  String get commTeam;
+
+  /// No description provided for @commMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting request'**
+  String get commMeeting;
+
+  /// No description provided for @commSender.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name (optional)'**
+  String get commSender;
+
+  /// No description provided for @commAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address (optional)'**
+  String get commAddress;
+
+  /// No description provided for @commDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient address (optional)'**
+  String get commDestination;
+
+  /// No description provided for @commDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter date (optional)'**
+  String get commDate;
+
+  /// No description provided for @commSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get commSubject;
+
+  /// No description provided for @commAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternative subject'**
+  String get commAlternative;
+
+  /// No description provided for @commBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get commBody;
+
+  /// No description provided for @commCopySubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy subject'**
+  String get commCopySubject;
+
+  /// No description provided for @commCopyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy body'**
+  String get commCopyBody;
+
+  /// No description provided for @commReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check details and replace any placeholders before sharing.'**
+  String get commReview;
+
+  /// No description provided for @commDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare a draft'**
+  String get commDraft;
+
+  /// No description provided for @summaryFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary format'**
+  String get summaryFormat;
+
+  /// No description provided for @summaryShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short summary'**
+  String get summaryShort;
+
+  /// No description provided for @summaryDetailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed summary'**
+  String get summaryDetailed;
+
+  /// No description provided for @summaryBullets.
+  ///
+  /// In en, this message translates to:
+  /// **'Bullet points'**
+  String get summaryBullets;
+
+  /// No description provided for @summaryTakeaways.
+  ///
+  /// In en, this message translates to:
+  /// **'Key takeaways'**
+  String get summaryTakeaways;
+
+  /// No description provided for @summaryExecutive.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive summary'**
+  String get summaryExecutive;
+
+  /// No description provided for @summaryStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student-friendly summary'**
+  String get summaryStudent;
+
+  /// No description provided for @summarySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source type'**
+  String get summarySource;
+
+  /// No description provided for @summarySentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence'**
+  String get summarySentence;
+
+  /// No description provided for @summaryNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get summaryNotes;
+
+  /// No description provided for @summaryOutline.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline'**
+  String get summaryOutline;
+
+  /// No description provided for @summaryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get summaryMessage;
+
+  /// No description provided for @summaryCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Social caption'**
+  String get summaryCaption;
+
+  /// No description provided for @summaryParagraph.
+  ///
+  /// In en, this message translates to:
+  /// **'Long paragraph'**
+  String get summaryParagraph;
+
+  /// No description provided for @summaryTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate length'**
+  String get summaryTarget;
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get summaryTitle;
+
+  /// No description provided for @summaryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get summaryBody;
+
+  /// No description provided for @summaryPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Key points'**
+  String get summaryPoints;
+
+  /// No description provided for @summaryActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested actions'**
+  String get summaryActions;
+
+  /// No description provided for @summaryCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get summaryCopy;
+
+  /// No description provided for @summaryCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'AI summary based on the supplied text. Check details against the original.'**
+  String get summaryCheck;
+
+  /// No description provided for @summarySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize in Writing Lab'**
+  String get summarySend;
+
+  /// No description provided for @summaryPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Review or paste text here. Text is sent only when you generate.'**
+  String get summaryPrivacy;
+
+  /// No description provided for @improvePrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous result. Generate again to apply the current text and settings.'**
+  String get improvePrevious;
+
+  /// No description provided for @improveUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get improveUndo;
+
+  /// No description provided for @improveOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original text'**
+  String get improveOriginal;
+
+  /// No description provided for @improveCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get improveCharacters;
+
+  /// No description provided for @improveWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get improveWords;
+
+  /// No description provided for @improvePreference.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction preference'**
+  String get improvePreference;
+
+  /// No description provided for @improveMinimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get improveMinimal;
+
+  /// No description provided for @improveStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get improveStandard;
+
+  /// No description provided for @improveThorough.
+  ///
+  /// In en, this message translates to:
+  /// **'Thorough'**
+  String get improveThorough;
+
+  /// No description provided for @improveStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewrite style'**
+  String get improveStyle;
+
+  /// No description provided for @improveSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple'**
+  String get improveSimple;
+
+  /// No description provided for @improveCreative.
+  ///
+  /// In en, this message translates to:
+  /// **'Creative'**
+  String get improveCreative;
+
+  /// No description provided for @improveAcademic.
+  ///
+  /// In en, this message translates to:
+  /// **'Academic'**
+  String get improveAcademic;
+
+  /// No description provided for @improveShorter.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorter'**
+  String get improveShorter;
+
+  /// No description provided for @improveDetailed.
+  ///
+  /// In en, this message translates to:
+  /// **'More detailed'**
+  String get improveDetailed;
+
+  /// No description provided for @improveCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual'**
+  String get improveCasual;
+
+  /// No description provided for @improvePersuasive.
+  ///
+  /// In en, this message translates to:
+  /// **'Persuasive'**
+  String get improvePersuasive;
+
+  /// No description provided for @improveEmpathetic.
+  ///
+  /// In en, this message translates to:
+  /// **'Empathetic'**
+  String get improveEmpathetic;
+
+  /// No description provided for @improveConfident.
+  ///
+  /// In en, this message translates to:
+  /// **'Confident'**
+  String get improveConfident;
+
+  /// No description provided for @improveExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand'**
+  String get improveExpand;
+
+  /// No description provided for @improveShorten.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorten'**
+  String get improveShorten;
+
+  /// No description provided for @improveBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get improveBefore;
+
+  /// No description provided for @improveAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get improveAfter;
+
+  /// No description provided for @improveReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace original'**
+  String get improveReplace;
+
+  /// No description provided for @improveCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the meaning and details before replacing your original.'**
+  String get improveCheck;
+
+  /// No description provided for @improveCorrections.
+  ///
+  /// In en, this message translates to:
+  /// **'Important corrections'**
+  String get improveCorrections;
+
+  /// No description provided for @improveReadability.
+  ///
+  /// In en, this message translates to:
+  /// **'Readability suggestions'**
+  String get improveReadability;
+
+  /// No description provided for @improveUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes suggested'**
+  String get improveUnchanged;
+
+  /// No description provided for @improveDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your edits and generate again?'**
+  String get improveDiscard;
+
+  /// No description provided for @improveReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Original text replaced'**
+  String get improveReplaced;
+
+  /// No description provided for @improveLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave room for expansion by entering fewer than 4,000 characters.'**
+  String get improveLimit;
+
+  /// No description provided for @writerTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get writerTopic;
+
+  /// No description provided for @writerType.
+  ///
+  /// In en, this message translates to:
+  /// **'Content type'**
+  String get writerType;
+
+  /// No description provided for @writerArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Article'**
+  String get writerArticle;
+
+  /// No description provided for @writerParagraph.
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraph'**
+  String get writerParagraph;
+
+  /// No description provided for @writerIntroduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduction'**
+  String get writerIntroduction;
+
+  /// No description provided for @writerConclusion.
+  ///
+  /// In en, this message translates to:
+  /// **'Conclusion'**
+  String get writerConclusion;
+
+  /// No description provided for @writerProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product content'**
+  String get writerProduct;
+
+  /// No description provided for @writerWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website content'**
+  String get writerWebsite;
+
+  /// No description provided for @writerInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Informational content'**
+  String get writerInfo;
+
+  /// No description provided for @writerPromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotional content'**
+  String get writerPromo;
+
+  /// No description provided for @writerKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords (optional)'**
+  String get writerKeywords;
+
+  /// No description provided for @writerInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional instructions (optional)'**
+  String get writerInstructions;
+
+  /// No description provided for @writerBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your draft'**
+  String get writerBrief;
+
+  /// No description provided for @writerCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits per generation'**
+  String get writerCost;
+
+  /// No description provided for @writerRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get writerRetry;
+
+  /// No description provided for @writerAlternate.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternative title'**
+  String get writerAlternate;
+
+  /// No description provided for @writerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested title'**
+  String get writerTitle;
+
+  /// No description provided for @writerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated content'**
+  String get writerBody;
+
+  /// No description provided for @writerEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit result'**
+  String get writerEdit;
+
+  /// No description provided for @writerPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get writerPreview;
+
+  /// No description provided for @writerSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get writerSave;
+
+  /// No description provided for @writerOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open saved draft'**
+  String get writerOpen;
+
+  /// No description provided for @writerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved on this device'**
+  String get writerSaved;
+
+  /// No description provided for @writerMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No draft saved on this device'**
+  String get writerMissing;
+
+  /// No description provided for @writerReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the saved draft on this device?'**
+  String get writerReplace;
+
+  /// No description provided for @writerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not access the saved draft.'**
+  String get writerError;
+
+  /// No description provided for @writerReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check facts and sources before publishing.'**
+  String get writerReview;
+
+  /// No description provided for @writingGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate'**
+  String get writingGenerate;
+
+  /// No description provided for @writingInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Text or brief'**
+  String get writingInput;
+
+  /// No description provided for @writingAudience.
+  ///
+  /// In en, this message translates to:
+  /// **'Audience (optional)'**
+  String get writingAudience;
+
+  /// No description provided for @writingContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Context (optional)'**
+  String get writingContext;
+
+  /// No description provided for @writingTone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tone'**
+  String get writingTone;
+
+  /// No description provided for @writingLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get writingLength;
+
+  /// No description provided for @writingNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral'**
+  String get writingNeutral;
+
+  /// No description provided for @writingFormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Formal'**
+  String get writingFormal;
+
+  /// No description provided for @writingFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly'**
+  String get writingFriendly;
+
+  /// No description provided for @writingProfessional.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional'**
+  String get writingProfessional;
+
+  /// No description provided for @writingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get writingShort;
+
+  /// No description provided for @writingMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get writingMedium;
+
+  /// No description provided for @writingLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long'**
+  String get writingLong;
+
+  /// No description provided for @writingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not confirm generation. Retry unchanged to avoid a second charge.'**
+  String get writingFailed;
+
+  /// No description provided for @writingDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already completed. No additional charge.'**
+  String get writingDuplicate;
+
+  /// No description provided for @writingLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit or request limit reached.'**
+  String get writingLimit;
+
+  /// No description provided for @writingInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your input and shorten the text or options.'**
+  String get writingInvalid;
+
+  /// No description provided for @writingPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Development preview'**
+  String get writingPreview;
+
+  /// No description provided for @writingUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits used'**
+  String get writingUsed;
+
+  /// No description provided for @writingSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get writingSuggestions;
+
+  /// No description provided for @writingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Writing Lab'**
+  String get writingTitle;
+
+  /// No description provided for @writingHero.
+  ///
+  /// In en, this message translates to:
+  /// **'From first idea to final draft'**
+  String get writingHero;
+
+  /// No description provided for @writingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore 20 tools for writing, editing and translation.'**
+  String get writingIntro;
+
+  /// No description provided for @writingEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing & Editing'**
+  String get writingEditing;
+
+  /// No description provided for @writingCommunication.
+  ///
+  /// In en, this message translates to:
+  /// **'Communication'**
+  String get writingCommunication;
+
+  /// No description provided for @writingMarketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Social Media & Marketing'**
+  String get writingMarketing;
+
+  /// No description provided for @writingCreative.
+  ///
+  /// In en, this message translates to:
+  /// **'Language & Creative Writing'**
+  String get writingCreative;
+
+  /// No description provided for @writingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'AI credits'**
+  String get writingBalance;
+
+  /// No description provided for @writingOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance unavailable'**
+  String get writingOffline;
+
+  /// No description provided for @writingLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see your AI credits'**
+  String get writingLogin;
+
+  /// No description provided for @writingSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search writing tools'**
+  String get writingSearch;
+
+  /// No description provided for @writingAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get writingAll;
+
+  /// No description provided for @writingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get writingSoon;
+
+  /// No description provided for @writingEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated credits'**
+  String get writingEstimate;
+
+  /// No description provided for @writingRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get writingRecent;
+
+  /// No description provided for @writingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your writing activity will appear here.'**
+  String get writingEmpty;
+
+  /// No description provided for @writingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching tools'**
+  String get writingNone;
+
+  /// No description provided for @writingReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get writingReset;
+
+  /// No description provided for @writingContentWriter.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Content Writer'**
+  String get writingContentWriter;
+
+  /// No description provided for @writingContentWriterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft an article from a brief.'**
+  String get writingContentWriterHint;
+
+  /// No description provided for @writingGrammarCorrector.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar & Spelling Corrector'**
+  String get writingGrammarCorrector;
+
+  /// No description provided for @writingGrammarCorrectorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix grammar, spelling and punctuation.'**
+  String get writingGrammarCorrectorHint;
+
+  /// No description provided for @writingTextRewriter.
+  ///
+  /// In en, this message translates to:
+  /// **'Text Rewriter & Paraphraser'**
+  String get writingTextRewriter;
+
+  /// No description provided for @writingTextRewriterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rephrase text while keeping its meaning.'**
+  String get writingTextRewriterHint;
+
+  /// No description provided for @writingTextSummarizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Text Summarizer'**
+  String get writingTextSummarizer;
+
+  /// No description provided for @writingTextSummarizerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract the main ideas from a passage.'**
+  String get writingTextSummarizerHint;
+
+  /// No description provided for @writingTextResizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Text Expander & Shortener'**
+  String get writingTextResizer;
+
+  /// No description provided for @writingTextResizerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add detail or trim a draft.'**
+  String get writingTextResizerHint;
+
+  /// No description provided for @writingToneChanger.
+  ///
+  /// In en, this message translates to:
+  /// **'Tone Changer'**
+  String get writingToneChanger;
+
+  /// No description provided for @writingToneChangerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adapt your voice to your audience.'**
+  String get writingToneChangerHint;
+
+  /// No description provided for @writingEmailWriter.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Email Writer'**
+  String get writingEmailWriter;
+
+  /// No description provided for @writingEmailWriterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn notes into a polished email.'**
+  String get writingEmailWriterHint;
+
+  /// No description provided for @writingLetterWriter.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter & Application Writer'**
+  String get writingLetterWriter;
+
+  /// No description provided for @writingLetterWriterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare a formal letter or application.'**
+  String get writingLetterWriterHint;
+
+  /// No description provided for @writingReplyGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Reply Generator'**
+  String get writingReplyGenerator;
+
+  /// No description provided for @writingReplyGeneratorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft a reply that fits the conversation.'**
+  String get writingReplyGeneratorHint;
+
+  /// No description provided for @writingProfessionalMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional Message Writer'**
+  String get writingProfessionalMessage;
+
+  /// No description provided for @writingProfessionalMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write clear workplace updates.'**
+  String get writingProfessionalMessageHint;
+
+  /// No description provided for @writingCaptionGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Caption Generator'**
+  String get writingCaptionGenerator;
+
+  /// No description provided for @writingCaptionGeneratorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write captions for social posts.'**
+  String get writingCaptionGeneratorHint;
+
+  /// No description provided for @writingHashtagGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Hashtag Generator'**
+  String get writingHashtagGenerator;
+
+  /// No description provided for @writingHashtagGeneratorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find relevant tags for a topic.'**
+  String get writingHashtagGeneratorHint;
+
+  /// No description provided for @writingProductDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Description Generator'**
+  String get writingProductDescription;
+
+  /// No description provided for @writingProductDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn features into buyer benefits.'**
+  String get writingProductDescriptionHint;
+
+  /// No description provided for @writingAdCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Advertisement Copy Generator'**
+  String get writingAdCopy;
+
+  /// No description provided for @writingAdCopyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft a headline and call to action.'**
+  String get writingAdCopyHint;
+
+  /// No description provided for @writingBlogOutline.
+  ///
+  /// In en, this message translates to:
+  /// **'Blog Title & Outline Generator'**
+  String get writingBlogOutline;
+
+  /// No description provided for @writingBlogOutlineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize a topic into blog sections.'**
+  String get writingBlogOutlineHint;
+
+  /// No description provided for @writingYoutubeMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'YouTube Title & Description Generator'**
+  String get writingYoutubeMetadata;
+
+  /// No description provided for @writingYoutubeMetadataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce a video to viewers.'**
+  String get writingYoutubeMetadataHint;
+
+  /// No description provided for @writingTranslator.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Translator'**
+  String get writingTranslator;
+
+  /// No description provided for @writingTranslatorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate text across languages.'**
+  String get writingTranslatorHint;
+
+  /// No description provided for @writingStoryScript.
+  ///
+  /// In en, this message translates to:
+  /// **'Story & Script Writer'**
+  String get writingStoryScript;
+
+  /// No description provided for @writingStoryScriptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Develop a premise into scenes.'**
+  String get writingStoryScriptHint;
+
+  /// No description provided for @writingSpeechPresentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech & Presentation Writer'**
+  String get writingSpeechPresentation;
+
+  /// No description provided for @writingSpeechPresentationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape talking points into a speech.'**
+  String get writingSpeechPresentationHint;
+
+  /// No description provided for @writingBioGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio & About Me Generator'**
+  String get writingBioGenerator;
+
+  /// No description provided for @writingBioGeneratorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce yourself in a short profile.'**
+  String get writingBioGeneratorHint;
+
   /// Application brand name
   ///
   /// In en, this message translates to:

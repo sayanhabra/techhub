@@ -927,7 +927,10 @@ class _ResumeDesignTab extends StatelessWidget {
         ReorderableListView(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          onReorder: onReorderSections,
+          onReorderItem: (oldIndex, newIndex) => onReorderSections(
+            oldIndex,
+            newIndex > oldIndex ? newIndex + 1 : newIndex,
+          ),
           children: [
             for (final section in design.sectionOrder)
               ListTile(

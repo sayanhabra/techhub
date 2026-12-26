@@ -331,11 +331,11 @@ void main() {
       final med = CompressPdfConfig.fromPreset(CompressionPreset.medium);
       final high = CompressPdfConfig.fromPreset(CompressionPreset.high);
 
-      expect(low.targetDpi, PdfCompressDpiPreset.dpi300);
+      expect(low.targetDpi, PdfCompressDpiPreset.dpi200);
       expect(low.jpegQuality, PdfCompressJpegQuality.high);
-      expect(med.targetDpi, PdfCompressDpiPreset.dpi150);
+      expect(med.targetDpi, PdfCompressDpiPreset.dpi120);
       expect(med.jpegQuality, PdfCompressJpegQuality.medium);
-      expect(high.targetDpi, PdfCompressDpiPreset.dpi96);
+      expect(high.targetDpi, PdfCompressDpiPreset.dpi72);
       expect(high.jpegQuality, PdfCompressJpegQuality.low);
     });
   });

@@ -233,11 +233,15 @@ void main() {
         expect(find.text('Catalog service unreachable'), findsOneWidget);
 
         mode = 'empty';
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Retry'));
         await tester.pumpAndSettle();
         expect(find.text('No tools available'), findsOneWidget);
 
         mode = 'data';
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Retry'));
         await tester.pumpAndSettle();
         expect(find.text('Merge PDF'), findsOneWidget);
@@ -273,9 +277,16 @@ void main() {
           initialLocation: '/explore',
         );
 
+        await tester.scrollUntilVisible(
+          find.text('Merge PDF'),
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
         expect(find.text('Merge PDF'), findsOneWidget);
         expect(find.text('Image Resizer'), findsOneWidget);
 
+        await tester.ensureVisible(find.text('Image Tools').first);
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Image Tools').first);
         await tester.pumpAndSettle();
 

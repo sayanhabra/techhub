@@ -185,7 +185,9 @@ class _AiFlashcardsScreenState extends ConsumerState<AiFlashcardsScreen> {
     );
     final rawText = textC.text.trim();
     textC.dispose();
-    if (confirmed != true || (pdf == null && rawText.isEmpty)) return;
+    if (confirmed != true || (pdf == null && rawText.isEmpty) || !mounted) {
+      return;
+    }
 
     final langCode = Localizations.localeOf(context).languageCode;
     setState(() => _isAiLoading = true);

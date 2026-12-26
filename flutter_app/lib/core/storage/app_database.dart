@@ -206,8 +206,30 @@ class GuideReadingStates extends Table {
   Set<Column<Object>> get primaryKey => {ownerUserId, slug};
 }
 
+@TableIndex(name: 'idx_writing_owner_updated', columns: {#ownerUserId, #updatedAt})
+class WritingRecords extends Table {
+  TextColumn get ownerUserId => text()();
+  // A generation UUID for history, or an independent draft UUID.
+  TextColumn get id => text()();
+  TextColumn get toolId => text()();
+  TextColumn get title => text()();
+  TextColumn get inputText => text()();
+  TextColumn get outputText => text().nullable()();
+  TextColumn get language => text()();
+  TextColumn get tone => text()();
+  TextColumn get lengthSetting => text()();
+  TextColumn get optionsJson => text()();
+  BoolColumn get favorite => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {ownerUserId, id};
+}
+
 @DriftDatabase(
   tables: [
+    WritingRecords,
     FavoriteTools,
     RecentTools,
     ToolExecutionLogs,
@@ -233,7 +255,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -319,6 +341,12 @@ class AppDatabase extends _$AppDatabase {
         );
         await _createV5Indexes();
       }
+      if (from < 6) {
+        await m.createTable(writingRecords);
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS idx_writing_owner_updated ON writing_records (owner_user_id, updated_at)',
+        );
+      }
     },
     beforeOpen: (OpeningDetails details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -331,6 +359,7 @@ class AppDatabase extends _$AppDatabase {
     final cleaned = ownerUserId.trim();
     if (cleaned.isEmpty) return;
     await transaction(() async {
+      await (delete(writingRecords)..where((t) => t.ownerUserId.equals(cleaned))).go();
       await (delete(
         favoriteTools,
       )..where((t) => t.ownerUserId.equals(cleaned))).go();

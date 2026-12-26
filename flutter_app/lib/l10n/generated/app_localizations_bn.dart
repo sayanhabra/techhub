@@ -9,6 +9,931 @@ class AppLocalizationsBn extends AppLocalizations {
   AppLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
+  String get libraryTitle => 'লেখার ইতিহাস';
+
+  @override
+  String get libraryHistory => 'ইতিহাস';
+
+  @override
+  String get libraryDrafts => 'খসড়া';
+
+  @override
+  String get librarySearch => 'সংরক্ষিত লেখা খুঁজুন';
+
+  @override
+  String get libraryEmpty => 'এখানে এখনও কোনো লেখা নেই';
+
+  @override
+  String get libraryNone => 'কোনো লেখা মেলেনি';
+
+  @override
+  String get libraryLogin => 'সংরক্ষিত লেখা দেখতে সাইন ইন করুন';
+
+  @override
+  String get libraryDelete => 'এই ডিভাইস থেকে লেখাটি স্থায়ীভাবে মুছবেন?';
+
+  @override
+  String get libraryExport => 'এক্সপোর্ট করুন';
+
+  @override
+  String get libraryPdf =>
+      'এখানে পিডিএফ শুধু সাধারণ লাতিন অক্ষর সমর্থন করে। অন্য লিপির জন্য DOCX বা TXT ব্যবহার করুন।';
+
+  @override
+  String get libraryError => 'কাজটি সম্পন্ন হয়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get libraryFailed =>
+      'লেখা তৈরি হয়েছে কিন্তু ইতিহাসে রাখা যায়নি। যাওয়ার আগে কপি করুন।';
+
+  @override
+  String get librarySave => 'লেখার খসড়া রাখুন';
+
+  @override
+  String get libraryOpen => 'টুলে খুলুন';
+
+  @override
+  String get libraryLocal => 'এই ডিভাইসে সংরক্ষিত';
+
+  @override
+  String get libraryInput => 'মূল ইনপুট';
+
+  @override
+  String get libraryOutput => 'তৈরি করা লেখা';
+
+  @override
+  String get libraryFilter => 'টুল অনুযায়ী বাছুন';
+
+  @override
+  String get librarySaved => 'ফাইল সংরক্ষিত হয়েছে';
+
+  @override
+  String get libraryOutputDraft => 'সংরক্ষিত ফলাফল';
+
+  @override
+  String get creativeSource => 'উৎস ভাষা';
+
+  @override
+  String get creativeTarget => 'লক্ষ্য ভাষা';
+
+  @override
+  String get creativeAuto => 'স্বয়ংক্রিয়ভাবে শনাক্ত করুন';
+
+  @override
+  String get creativeDifferent => 'অন্য লক্ষ্য ভাষা বাছুন।';
+
+  @override
+  String get creativeExplain => 'কঠিন অভিব্যক্তির ব্যাখ্যা দিন';
+
+  @override
+  String get creativeTranslation => 'অনূদিত লেখা';
+
+  @override
+  String get creativeAlternative => 'বিকল্প ভাষ্য';
+
+  @override
+  String get creativeExplanation => 'অভিব্যক্তির ব্যাখ্যা';
+
+  @override
+  String get creativeNotice =>
+      'এই এআই অনুবাদ শুধু সহায়তার জন্য। এটি প্রত্যয়িত বা আইনগতভাবে প্রামাণ্য নয়।';
+
+  @override
+  String get creativeGenre => 'ধারা';
+
+  @override
+  String get creativeShort => 'ছোটগল্প';
+
+  @override
+  String get creativeVideo => 'ভিডিও চিত্রনাট্য';
+
+  @override
+  String get creativeDialogue => 'সংলাপ';
+
+  @override
+  String get creativeEducational => 'শিক্ষামূলক চিত্রনাট্য';
+
+  @override
+  String get creativeStorytelling => 'সৃজনশীল গল্প বলা';
+
+  @override
+  String get creativeStory => 'গল্প বা চিত্রনাট্য';
+
+  @override
+  String get creativeMotivational => 'অনুপ্রেরণামূলক বক্তৃতা';
+
+  @override
+  String get creativeSchool => 'স্কুলের বক্তৃতা';
+
+  @override
+  String get creativeOffice => 'অফিসের উপস্থাপনা';
+
+  @override
+  String get creativeEvent => 'অনুষ্ঠানের বক্তৃতা';
+
+  @override
+  String get creativeOutline => 'উপস্থাপনার রূপরেখা';
+
+  @override
+  String get creativeOpening => 'সূচনা';
+
+  @override
+  String get creativePoints => 'মূল বক্তব্য';
+
+  @override
+  String get creativeClosing => 'সমাপ্তি';
+
+  @override
+  String get creativeProfessional => 'পেশাগত পরিচিতি';
+
+  @override
+  String get creativeSocial => 'সামাজিক মাধ্যমের পরিচিতি';
+
+  @override
+  String get creativeFreelancer => 'ফ্রিল্যান্সার পরিচিতি';
+
+  @override
+  String get creativeBusiness => 'ব্যবসার পরিচিতি';
+
+  @override
+  String get creativeAbout => 'আমার সম্পর্কে';
+
+  @override
+  String get creativeFacts => 'আপনার বা ব্যবসার তথ্য';
+
+  @override
+  String get creativeBio => 'পরিচিতি';
+
+  @override
+  String get creativeCheck =>
+      'প্রতিটি বিবরণ আপনার দেওয়া তথ্যের সঙ্গে মিলিয়ে নিন।';
+
+  @override
+  String get creatorName => 'পণ্যের নাম';
+
+  @override
+  String get creatorCategory => 'পণ্যের শ্রেণি';
+
+  @override
+  String get creatorFeatures => 'পণ্যের বৈশিষ্ট্য';
+
+  @override
+  String get creatorSpecs => 'উপাদান বা বিবরণ (ঐচ্ছিক)';
+
+  @override
+  String get creatorPlatform => 'বিক্রির প্ল্যাটফর্ম';
+
+  @override
+  String get creatorBlog => 'ব্লগের বিষয়';
+
+  @override
+  String get creatorVideo => 'ভিডিওর বিষয়';
+
+  @override
+  String get creatorStyle => 'লেখার ধরন';
+
+  @override
+  String get creatorVideoStyle => 'ভিডিওর ধরন';
+
+  @override
+  String get creatorHow => 'ধাপে ধাপে নির্দেশিকা';
+
+  @override
+  String get creatorEducational => 'শিক্ষামূলক';
+
+  @override
+  String get creatorList => 'তালিকাভিত্তিক নিবন্ধ';
+
+  @override
+  String get creatorOpinion => 'মতামত';
+
+  @override
+  String get creatorStory => 'গল্পের আকারে';
+
+  @override
+  String get creatorTutorial => 'টিউটোরিয়াল';
+
+  @override
+  String get creatorVlog => 'ভ্লগ';
+
+  @override
+  String get creatorReview => 'পর্যালোচনা';
+
+  @override
+  String get creatorExplainer => 'ব্যাখ্যামূলক';
+
+  @override
+  String get creatorInterview => 'সাক্ষাৎকার';
+
+  @override
+  String get creatorTitle => 'পণ্যের শিরোনাম';
+
+  @override
+  String get creatorShort => 'সংক্ষিপ্ত বিবরণ';
+
+  @override
+  String get creatorDetailed => 'বিস্তারিত বিবরণ';
+
+  @override
+  String get creatorKey => 'মূল বৈশিষ্ট্য';
+
+  @override
+  String get creatorKeywords => 'প্রস্তাবিত অনুসন্ধান শব্দ';
+
+  @override
+  String get creatorSuggestion => 'সম্ভাব্য শিরোনাম';
+
+  @override
+  String get creatorIntro => 'ভূমিকার ধারণা';
+
+  @override
+  String get creatorOutline => 'শিরোনামের রূপরেখা';
+
+  @override
+  String get creatorFaq => 'সম্ভাব্য প্রশ্ন';
+
+  @override
+  String get creatorDescription => 'ভিডিওর বিবরণ';
+
+  @override
+  String get creatorChapters => 'প্রস্তাবিত অধ্যায়';
+
+  @override
+  String get creatorTags => 'ট্যাগ';
+
+  @override
+  String get creatorProductNotice =>
+      'প্রকাশের আগে পণ্যের বিবরণের সঙ্গে সব দাবি মিলিয়ে নিন।';
+
+  @override
+  String get creatorBlogNotice =>
+      'এই ধারণাগুলিতে যাচাই করা অনুসন্ধান বা র‍্যাঙ্কিংয়ের তথ্য ব্যবহৃত হয়নি।';
+
+  @override
+  String get creatorVideoNotice =>
+      'ভিডিওর সঙ্গে অধ্যায় মিলিয়ে নিন। ভিউয়ের নিশ্চয়তা নেই।';
+
+  @override
+  String get marketPlatform => 'প্ল্যাটফর্ম';
+
+  @override
+  String get marketEmoji => 'ইমোজির ব্যবহার';
+
+  @override
+  String get marketNone => 'ইমোজি ছাড়া';
+
+  @override
+  String get marketLight => 'এক বা দুটি';
+
+  @override
+  String get marketExpressive => 'বেশ কয়েকটি';
+
+  @override
+  String get marketCount => 'হ্যাশট্যাগের সংখ্যা';
+
+  @override
+  String get marketTopic => 'বিষয় বা ক্যাপশন';
+
+  @override
+  String get marketProduct => 'পণ্য বা পরিষেবা';
+
+  @override
+  String get marketAudience => 'লক্ষ্য শ্রোতা';
+
+  @override
+  String get marketBenefit => 'মূল সুবিধা';
+
+  @override
+  String get marketCta => 'কাজের আহ্বান';
+
+  @override
+  String get marketOptional => 'কাজের আহ্বান (ঐচ্ছিক)';
+
+  @override
+  String get marketVariation => 'ক্যাপশন';
+
+  @override
+  String get marketGeneral => 'বিষয়';
+
+  @override
+  String get marketNiche => 'বিশেষায়িত ট্যাগ';
+
+  @override
+  String get marketTags => 'হ্যাশট্যাগ কপি করুন';
+
+  @override
+  String get marketHeadline => 'শিরোনাম';
+
+  @override
+  String get marketPrimary => 'মূল বিজ্ঞাপন';
+
+  @override
+  String get marketAlternative => 'সংক্ষিপ্ত বিকল্প';
+
+  @override
+  String get marketNotice =>
+      'আপনার বিষয় অনুযায়ী পরামর্শ দেওয়া হয়েছে। বর্তমান ট্রেন্ড যাচাই করা হয়নি।';
+
+  @override
+  String get marketReview => 'প্রকাশের আগে প্রতিটি দাবির প্রমাণ যাচাই করুন।';
+
+  @override
+  String get commType => 'ধরন';
+
+  @override
+  String get commRecipient => 'প্রাপকের ভূমিকা (ঐচ্ছিক)';
+
+  @override
+  String get commPurpose => 'উদ্দেশ্য';
+
+  @override
+  String get commPoints => 'মূল বিষয় (ঐচ্ছিক)';
+
+  @override
+  String get commIncoming => 'বার্তা বা ইমেল পেস্ট করুন';
+
+  @override
+  String get commGuidance => 'উত্তরে কী জানাতে চান? (ঐচ্ছিক)';
+
+  @override
+  String get commPrivacy =>
+      'শুধু আপনার দেওয়া লেখা ব্যবহার করা হয়। প্রাপককে কিছু পাঠানো হয় না।';
+
+  @override
+  String get commJob => 'চাকরির আবেদন';
+
+  @override
+  String get commLeave => 'ছুটির অনুরোধ';
+
+  @override
+  String get commFollow => 'ফলো-আপ';
+
+  @override
+  String get commComplaint => 'অভিযোগ';
+
+  @override
+  String get commSupport => 'গ্রাহক সহায়তা';
+
+  @override
+  String get commSales => 'বিক্রয় ইমেল';
+
+  @override
+  String get commThanks => 'ধন্যবাদ জানিয়ে ইমেল';
+
+  @override
+  String get commFormal => 'আনুষ্ঠানিক চিঠি';
+
+  @override
+  String get commApplication => 'ছুটির আবেদন';
+
+  @override
+  String get commEducation => 'স্কুল বা কলেজে আবেদন';
+
+  @override
+  String get commOffice => 'অফিসে আবেদন';
+
+  @override
+  String get commComplaintLetter => 'অভিযোগপত্র';
+
+  @override
+  String get commRequest => 'অনুরোধপত্র';
+
+  @override
+  String get commPolite => 'বিনয়ী';
+
+  @override
+  String get commWhatsapp => 'WhatsApp ব্যবসায়িক বার্তা';
+
+  @override
+  String get commCustomer => 'গ্রাহককে উত্তর';
+
+  @override
+  String get commTeam => 'দলের জন্য ঘোষণা';
+
+  @override
+  String get commMeeting => 'বৈঠকের অনুরোধ';
+
+  @override
+  String get commSender => 'আপনার নাম (ঐচ্ছিক)';
+
+  @override
+  String get commAddress => 'আপনার ঠিকানা (ঐচ্ছিক)';
+
+  @override
+  String get commDestination => 'প্রাপকের ঠিকানা (ঐচ্ছিক)';
+
+  @override
+  String get commDate => 'চিঠির তারিখ (ঐচ্ছিক)';
+
+  @override
+  String get commSubject => 'বিষয়';
+
+  @override
+  String get commAlternative => 'বিকল্প বিষয়';
+
+  @override
+  String get commBody => 'মূল বার্তা';
+
+  @override
+  String get commCopySubject => 'বিষয় কপি করুন';
+
+  @override
+  String get commCopyBody => 'মূল বার্তা কপি করুন';
+
+  @override
+  String get commReview =>
+      'শেয়ার করার আগে তথ্য যাচাই করে বন্ধনীর ফাঁকা অংশ পূরণ করুন।';
+
+  @override
+  String get commDraft => 'খসড়া তৈরি করুন';
+
+  @override
+  String get summaryFormat => 'সারাংশের ধরন';
+
+  @override
+  String get summaryShort => 'সংক্ষিপ্ত সারাংশ';
+
+  @override
+  String get summaryDetailed => 'বিস্তারিত সারাংশ';
+
+  @override
+  String get summaryBullets => 'বুলেট পয়েন্ট';
+
+  @override
+  String get summaryTakeaways => 'মূল শিক্ষা';
+
+  @override
+  String get summaryExecutive => 'নির্বাহী সারাংশ';
+
+  @override
+  String get summaryStudent => 'শিক্ষার্থীদের জন্য সহজ সারাংশ';
+
+  @override
+  String get summarySource => 'লেখার ধরন';
+
+  @override
+  String get summarySentence => 'বাক্য';
+
+  @override
+  String get summaryNotes => 'নোট';
+
+  @override
+  String get summaryOutline => 'রূপরেখা';
+
+  @override
+  String get summaryMessage => 'বার্তা';
+
+  @override
+  String get summaryCaption => 'সামাজিক মাধ্যমের ক্যাপশন';
+
+  @override
+  String get summaryParagraph => 'দীর্ঘ অনুচ্ছেদ';
+
+  @override
+  String get summaryTarget => 'আনুমানিক দৈর্ঘ্য';
+
+  @override
+  String get summaryTitle => 'শিরোনাম';
+
+  @override
+  String get summaryBody => 'সারাংশ';
+
+  @override
+  String get summaryPoints => 'মূল বিষয়';
+
+  @override
+  String get summaryActions => 'প্রস্তাবিত পদক্ষেপ';
+
+  @override
+  String get summaryCopy => 'সব কপি করুন';
+
+  @override
+  String get summaryCheck =>
+      'দেওয়া লেখার এআই সারাংশ। মূল লেখার সঙ্গে তথ্য মিলিয়ে নিন।';
+
+  @override
+  String get summarySend => 'রাইটিং ল্যাবে সারাংশ তৈরি করুন';
+
+  @override
+  String get summaryPrivacy =>
+      'এখানে লেখা দেখুন বা পেস্ট করুন। তৈরি করার সময়ই লেখা পাঠানো হবে।';
+
+  @override
+  String get improvePrevious =>
+      'আগের ফলাফল। বর্তমান লেখা ও সেটিংস প্রয়োগ করতে আবার তৈরি করুন।';
+
+  @override
+  String get improveUndo => 'পূর্বাবস্থায় ফেরান';
+
+  @override
+  String get improveOriginal => 'মূল লেখা';
+
+  @override
+  String get improveCharacters => 'অক্ষর';
+
+  @override
+  String get improveWords => 'শব্দ';
+
+  @override
+  String get improvePreference => 'সংশোধনের ধরন';
+
+  @override
+  String get improveMinimal => 'সামান্য';
+
+  @override
+  String get improveStandard => 'সাধারণ';
+
+  @override
+  String get improveThorough => 'বিস্তারিত';
+
+  @override
+  String get improveStyle => 'পুনর্লিখনের ধরন';
+
+  @override
+  String get improveSimple => 'সহজ';
+
+  @override
+  String get improveCreative => 'সৃজনশীল';
+
+  @override
+  String get improveAcademic => 'একাডেমিক';
+
+  @override
+  String get improveShorter => 'আরও সংক্ষিপ্ত';
+
+  @override
+  String get improveDetailed => 'আরও বিস্তারিত';
+
+  @override
+  String get improveCasual => 'অনানুষ্ঠানিক';
+
+  @override
+  String get improvePersuasive => 'প্রভাবশালী';
+
+  @override
+  String get improveEmpathetic => 'সহানুভূতিশীল';
+
+  @override
+  String get improveConfident => 'আত্মবিশ্বাসী';
+
+  @override
+  String get improveExpand => 'বড় করুন';
+
+  @override
+  String get improveShorten => 'সংক্ষিপ্ত করুন';
+
+  @override
+  String get improveBefore => 'আগে';
+
+  @override
+  String get improveAfter => 'পরে';
+
+  @override
+  String get improveReplace => 'মূল লেখা বদলান';
+
+  @override
+  String get improveCheck => 'মূল লেখা বদলানোর আগে অর্থ ও বিবরণ মিলিয়ে নিন।';
+
+  @override
+  String get improveCorrections => 'গুরুত্বপূর্ণ সংশোধন';
+
+  @override
+  String get improveReadability => 'পাঠযোগ্যতার পরামর্শ';
+
+  @override
+  String get improveUnchanged => 'কোনো পরিবর্তনের পরামর্শ নেই';
+
+  @override
+  String get improveDiscard => 'আপনার সম্পাদনা বাদ দিয়ে আবার তৈরি করবেন?';
+
+  @override
+  String get improveReplaced => 'মূল লেখা বদলানো হয়েছে';
+
+  @override
+  String get improveLimit => 'লেখা বাড়াতে ৪,০০০ অক্ষরের কম লিখুন।';
+
+  @override
+  String get writerTopic => 'বিষয়';
+
+  @override
+  String get writerType => 'লেখার ধরন';
+
+  @override
+  String get writerArticle => 'নিবন্ধ';
+
+  @override
+  String get writerParagraph => 'অনুচ্ছেদ';
+
+  @override
+  String get writerIntroduction => 'ভূমিকা';
+
+  @override
+  String get writerConclusion => 'উপসংহার';
+
+  @override
+  String get writerProduct => 'পণ্যের বিবরণ';
+
+  @override
+  String get writerWebsite => 'ওয়েবসাইটের লেখা';
+
+  @override
+  String get writerInfo => 'তথ্যভিত্তিক লেখা';
+
+  @override
+  String get writerPromo => 'প্রচারমূলক লেখা';
+
+  @override
+  String get writerKeywords => 'মূল শব্দ (ঐচ্ছিক)';
+
+  @override
+  String get writerInstructions => 'অতিরিক্ত নির্দেশনা (ঐচ্ছিক)';
+
+  @override
+  String get writerBrief => 'খসড়ার পরিকল্পনা করুন';
+
+  @override
+  String get writerCost => 'প্রতিবারের ক্রেডিট খরচ';
+
+  @override
+  String get writerRetry => 'আবার তৈরি করুন';
+
+  @override
+  String get writerAlternate => 'বিকল্প শিরোনাম';
+
+  @override
+  String get writerTitle => 'প্রস্তাবিত শিরোনাম';
+
+  @override
+  String get writerBody => 'তৈরি করা লেখা';
+
+  @override
+  String get writerEdit => 'ফলাফল সম্পাদনা করুন';
+
+  @override
+  String get writerPreview => 'প্রিভিউ';
+
+  @override
+  String get writerSave => 'খসড়া সংরক্ষণ করুন';
+
+  @override
+  String get writerOpen => 'সংরক্ষিত খসড়া খুলুন';
+
+  @override
+  String get writerSaved => 'এই ডিভাইসে খসড়া সংরক্ষিত হয়েছে';
+
+  @override
+  String get writerMissing => 'এই ডিভাইসে খসড়া নেই';
+
+  @override
+  String get writerReplace => 'এই ডিভাইসের সংরক্ষিত খসড়া বদলাবেন?';
+
+  @override
+  String get writerError => 'সংরক্ষিত খসড়া খোলা বা লেখা যায়নি।';
+
+  @override
+  String get writerReview => 'প্রকাশের আগে তথ্য ও উৎস যাচাই করুন।';
+
+  @override
+  String get writingGenerate => 'তৈরি করুন';
+
+  @override
+  String get writingInput => 'লেখা বা নির্দেশনা';
+
+  @override
+  String get writingAudience => 'পাঠক (ঐচ্ছিক)';
+
+  @override
+  String get writingContext => 'প্রসঙ্গ (ঐচ্ছিক)';
+
+  @override
+  String get writingTone => 'লেখার ভঙ্গি';
+
+  @override
+  String get writingLength => 'দৈর্ঘ্য';
+
+  @override
+  String get writingNeutral => 'নিরপেক্ষ';
+
+  @override
+  String get writingFormal => 'আনুষ্ঠানিক';
+
+  @override
+  String get writingFriendly => 'বন্ধুত্বপূর্ণ';
+
+  @override
+  String get writingProfessional => 'পেশাদার';
+
+  @override
+  String get writingShort => 'ছোট';
+
+  @override
+  String get writingMedium => 'মাঝারি';
+
+  @override
+  String get writingLong => 'বড়';
+
+  @override
+  String get writingFailed =>
+      'ফলাফল নিশ্চিত হয়নি। দুবার চার্জ এড়াতে পরিবর্তন ছাড়াই আবার চেষ্টা করুন।';
+
+  @override
+  String get writingDuplicate => 'আগেই সম্পন্ন হয়েছে। অতিরিক্ত চার্জ নেই।';
+
+  @override
+  String get writingLimit => 'ক্রেডিট বা অনুরোধের সীমা শেষ।';
+
+  @override
+  String get writingInvalid => 'লেখা বা বিকল্প যাচাই করে ছোট করুন।';
+
+  @override
+  String get writingPreview => 'ডেভেলপমেন্ট প্রিভিউ';
+
+  @override
+  String get writingUsed => 'ব্যবহৃত ক্রেডিট';
+
+  @override
+  String get writingSuggestions => 'পরামর্শ';
+
+  @override
+  String get writingTitle => 'এআই রাইটিং ল্যাব';
+
+  @override
+  String get writingHero => 'প্রথম ভাবনা থেকে চূড়ান্ত খসড়া';
+
+  @override
+  String get writingIntro => 'লেখা, সম্পাদনা ও অনুবাদের ২০টি টুল দেখুন।';
+
+  @override
+  String get writingEditing => 'লেখা ও সম্পাদনা';
+
+  @override
+  String get writingCommunication => 'যোগাযোগ';
+
+  @override
+  String get writingMarketing => 'সামাজিক মাধ্যম ও বিপণন';
+
+  @override
+  String get writingCreative => 'ভাষা ও সৃজনশীল লেখা';
+
+  @override
+  String get writingBalance => 'এআই ক্রেডিট';
+
+  @override
+  String get writingOffline => 'ব্যালেন্স দেখা যাচ্ছে না';
+
+  @override
+  String get writingLogin => 'এআই ক্রেডিট দেখতে সাইন ইন করুন';
+
+  @override
+  String get writingSearch => 'লেখার টুল খুঁজুন';
+
+  @override
+  String get writingAll => 'সব';
+
+  @override
+  String get writingSoon => 'শীঘ্রই আসছে';
+
+  @override
+  String get writingEstimate => 'আনুমানিক ক্রেডিট';
+
+  @override
+  String get writingRecent => 'সাম্প্রতিক কাজ';
+
+  @override
+  String get writingEmpty => 'আপনার লেখার কাজ এখানে দেখা যাবে।';
+
+  @override
+  String get writingNone => 'কোনো টুল পাওয়া যায়নি';
+
+  @override
+  String get writingReset => 'ফিল্টার মুছুন';
+
+  @override
+  String get writingContentWriter => 'এআই কনটেন্ট লেখক';
+
+  @override
+  String get writingContentWriterHint =>
+      'সংক্ষিপ্ত নির্দেশনা থেকে নিবন্ধ লিখুন।';
+
+  @override
+  String get writingGrammarCorrector => 'ব্যাকরণ ও বানান সংশোধক';
+
+  @override
+  String get writingGrammarCorrectorHint =>
+      'ব্যাকরণ, বানান ও যতিচিহ্ন ঠিক করুন।';
+
+  @override
+  String get writingTextRewriter => 'পুনর্লিখন ও বাক্য পুনর্গঠন';
+
+  @override
+  String get writingTextRewriterHint => 'অর্থ বজায় রেখে নতুনভাবে লিখুন।';
+
+  @override
+  String get writingTextSummarizer => 'সারাংশ লেখক';
+
+  @override
+  String get writingTextSummarizerHint => 'লেখার মূল ভাব তুলে ধরুন।';
+
+  @override
+  String get writingTextResizer => 'লেখা বড় বা ছোট করুন';
+
+  @override
+  String get writingTextResizerHint =>
+      'বিস্তারিত যোগ করুন বা খসড়া সংক্ষিপ্ত করুন।';
+
+  @override
+  String get writingToneChanger => 'লেখার ভঙ্গি বদলান';
+
+  @override
+  String get writingToneChangerHint => 'পাঠক অনুযায়ী লেখার ধরন বদলান।';
+
+  @override
+  String get writingEmailWriter => 'এআই ইমেল লেখক';
+
+  @override
+  String get writingEmailWriterHint => 'নোট থেকে পরিপাটি ইমেল লিখুন।';
+
+  @override
+  String get writingLetterWriter => 'চিঠি ও আবেদনপত্র লেখক';
+
+  @override
+  String get writingLetterWriterHint => 'আনুষ্ঠানিক চিঠি বা আবেদন লিখুন।';
+
+  @override
+  String get writingReplyGenerator => 'এআই উত্তর নির্মাতা';
+
+  @override
+  String get writingReplyGeneratorHint => 'কথোপকথন অনুযায়ী উত্তর লিখুন।';
+
+  @override
+  String get writingProfessionalMessage => 'পেশাগত বার্তা লেখক';
+
+  @override
+  String get writingProfessionalMessageHint => 'কাজের খবর স্পষ্টভাবে লিখুন।';
+
+  @override
+  String get writingCaptionGenerator => 'ক্যাপশন নির্মাতা';
+
+  @override
+  String get writingCaptionGeneratorHint => 'সামাজিক পোস্টের ক্যাপশন লিখুন।';
+
+  @override
+  String get writingHashtagGenerator => 'হ্যাশট্যাগ নির্মাতা';
+
+  @override
+  String get writingHashtagGeneratorHint => 'বিষয় অনুযায়ী ট্যাগ খুঁজুন।';
+
+  @override
+  String get writingProductDescription => 'পণ্যের বিবরণ নির্মাতা';
+
+  @override
+  String get writingProductDescriptionHint =>
+      'পণ্যের বৈশিষ্ট্য থেকে সুবিধা তুলে ধরুন।';
+
+  @override
+  String get writingAdCopy => 'বিজ্ঞাপন লেখক';
+
+  @override
+  String get writingAdCopyHint => 'শিরোনাম ও আহ্বান লিখুন।';
+
+  @override
+  String get writingBlogOutline => 'ব্লগের শিরোনাম ও রূপরেখা';
+
+  @override
+  String get writingBlogOutlineHint => 'বিষয়টি ব্লগের বিভিন্ন ভাগে সাজান।';
+
+  @override
+  String get writingYoutubeMetadata => 'YouTube শিরোনাম ও বিবরণ';
+
+  @override
+  String get writingYoutubeMetadataHint => 'দর্শকদের কাছে ভিডিওর পরিচয় দিন।';
+
+  @override
+  String get writingTranslator => 'এআই অনুবাদক';
+
+  @override
+  String get writingTranslatorHint => 'অন্য ভাষায় লেখা অনুবাদ করুন।';
+
+  @override
+  String get writingStoryScript => 'গল্প ও চিত্রনাট্য লেখক';
+
+  @override
+  String get writingStoryScriptHint => 'ভাবনা থেকে দৃশ্য তৈরি করুন।';
+
+  @override
+  String get writingSpeechPresentation => 'বক্তৃতা ও উপস্থাপনা লেখক';
+
+  @override
+  String get writingSpeechPresentationHint =>
+      'মূল বিষয়গুলি দিয়ে বক্তৃতা সাজান।';
+
+  @override
+  String get writingBioGenerator => 'জীবনী ও নিজের পরিচয়';
+
+  @override
+  String get writingBioGeneratorHint => 'সংক্ষেপে নিজের পরিচয় লিখুন।';
+
+  @override
   String get appName => 'TechHub+';
 
   @override

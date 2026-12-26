@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/widgets/techhub_bottom_nav_shell.dart';
+import 'package:techhub_app/features/ai_writing_lab/presentation/screens/writing_dashboard_screen.dart';
+import 'package:techhub_app/features/ai_writing_lab/presentation/screens/writing_history_screen.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_chat_pdf_screen.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_assignment_helper_screen.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/screens/ai_cover_letter_screen.dart';
@@ -298,6 +300,18 @@ GoRouter createAppRouter({
           quoteId: state.pathParameters['id'] ?? '',
           initialQuote: state.extra is Quote ? state.extra as Quote : null,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.aiWritingHistory,
+        name: 'aiWritingHistory',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const WritingHistoryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiWritingLab,
+        name: 'aiWritingLab',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const WritingDashboardScreen(),
       ),
       GoRoute(
         path: AppRoutes.aiDocumentLab,

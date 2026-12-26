@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:techhub_app/core/network/api_exceptions.dart';
 import 'package:techhub_app/core/network/network_providers.dart';
 import 'package:techhub_app/core/providers/shared_preferences_provider.dart';
 import 'package:techhub_app/features/daily_vibe/data/datasources/daily_vibe_local_datasource.dart';
@@ -260,7 +261,7 @@ class DailyVibeFeedController extends Notifier<DailyVibeFeedState> {
       state = state.copyWith(
         isLoading: false,
         isLoadingMore: false,
-        errorMessage: error.toString(),
+        errorMessage: ApiException.fromObject(error).message,
       );
     }
   }
@@ -295,7 +296,7 @@ class DailyVibeFeedController extends Notifier<DailyVibeFeedState> {
       if (!ref.mounted) return;
       state = state.copyWith(
         isLoadingMore: false,
-        errorMessage: error.toString(),
+        errorMessage: ApiException.fromObject(error).message,
       );
     }
   }
@@ -505,7 +506,9 @@ class DailyVibeGenerationController extends Notifier<DailyVibeGenerationState> {
       state = DailyVibeGenerationState(lastResult: result);
     } catch (error) {
       if (!ref.mounted) return;
-      state = DailyVibeGenerationState(errorMessage: error.toString());
+      state = DailyVibeGenerationState(
+        errorMessage: ApiException.fromObject(error).message,
+      );
     }
   }
 

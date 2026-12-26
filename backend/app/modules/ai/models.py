@@ -44,4 +44,5 @@ class AIUsageLog(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     input_chars: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     output_chars: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     credits_charged: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    writing_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)
     estimated_cost_usd: Mapped[float] = mapped_column(Numeric(10, 6), default=0.0, nullable=False)

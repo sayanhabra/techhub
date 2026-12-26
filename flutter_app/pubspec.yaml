@@ -60,6 +60,7 @@ dependencies:
   gal: ^3.0.2
   flutter_svg: ^2.6.0
   pdf: ^3.14.0
+  archive: 4.7.1
   pdfrx: ^2.4.8
   ffi: ^2.2.0
   pdfium_dart: ^0.2.5

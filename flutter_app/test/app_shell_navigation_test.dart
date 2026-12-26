@@ -13,6 +13,7 @@ import 'package:techhub_app/core/network/network_providers.dart';
 import 'package:techhub_app/core/providers/shared_preferences_provider.dart';
 import 'package:techhub_app/core/routing/app_router.dart';
 import 'package:techhub_app/features/catalog/presentation/screens/tool_detail_screen.dart';
+import 'package:techhub_app/features/explore/presentation/explore_screen.dart';
 import 'package:techhub_app/features/favorites/presentation/favorites_screen.dart';
 import 'package:techhub_app/features/home/presentation/home_screen.dart';
 import 'package:techhub_app/features/profile/presentation/profile_screen.dart';
@@ -257,6 +258,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('No results'), findsOneWidget);
 
+      await tester.ensureVisible(find.text('Clear Filters').last);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Clear Filters').last);
       await tester.pumpAndSettle();
       expect(find.text('Merge PDF'), findsOneWidget);
@@ -274,7 +277,7 @@ void main() {
 
     await tester.tap(find.text('Browse Tools'));
     await tester.pumpAndSettle();
-    expect(find.text('Explore Tools'), findsOneWidget);
+    expect(find.byType(ExploreScreen), findsOneWidget);
   });
 
   testWidgets(

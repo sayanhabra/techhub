@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:techhub_app/features/ai_writing_lab/presentation/widgets/summary_entry.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
@@ -496,6 +497,19 @@ class _DigitalNotesWorkspaceState extends ConsumerState<DigitalNotesWorkspace> {
                   maxLines: 8,
                   decoration: InputDecoration(hintText: l10n.noteContentHint),
                 ),
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _contentController,
+                builder: (context, value, _) => Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.auto_awesome_outlined),
+                    label: Text(l10n.summarySend),
+                    onPressed: value.text.trim().isEmpty
+                        ? null
+                        : () => openSummaryEditor(context, ref, value.text),
+                  ),
+                ),
+              ),
               const SizedBox(height: AppSpacing.sm),
               ExpansionTile(
                 tilePadding: EdgeInsets.zero,

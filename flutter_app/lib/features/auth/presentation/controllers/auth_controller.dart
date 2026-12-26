@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:techhub_app/core/network/api_exceptions.dart';
 import 'package:techhub_app/core/network/network_providers.dart';
 import 'package:techhub_app/core/storage/database_providers.dart';
+import 'package:techhub_app/core/storage/writing_draft_storage.dart';
 import 'package:techhub_app/features/auth/domain/auth_repository.dart';
 import 'package:techhub_app/features/auth/domain/auth_state.dart';
 import 'package:techhub_app/features/auth/domain/auth_user.dart';
@@ -176,6 +177,11 @@ class AuthController extends _$AuthController {
           await ref.read(appDatabaseProvider).purgeOwnerData(deletedUserId);
         } catch (_) {
           // Best-effort cleanup; DB may be absent or disposed in isolated auth unit tests.
+        }
+        try {
+          await ContentDraft.purge(deletedUserId);
+        } catch (_) {
+          // Secure storage cleanup must not reverse a successful account deletion.
         }
       }
       if (!ref.mounted) return false;

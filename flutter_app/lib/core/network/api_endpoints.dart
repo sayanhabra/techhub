@@ -55,6 +55,8 @@ abstract final class ApiEndpoints {
 
   // AI Utilities (/api/v1/ai)
   static const String aiCredits = '/ai/credits';
+  static const String aiWritingFeatures = '/ai/writing/features';
+  static const String aiWritingGenerate = '/ai/writing/generate';
   static const String aiSummarize = '/ai/summarize';
   static const String aiTranslate = '/ai/translate';
   static const String aiGrammar = '/ai/grammar';

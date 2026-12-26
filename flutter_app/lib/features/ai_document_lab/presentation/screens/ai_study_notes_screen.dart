@@ -124,7 +124,8 @@ class _AiStudyNotesScreenState extends ConsumerState<AiStudyNotesScreen> {
           .recordSuccess(
             slug: 'ai-doc-notes-generator',
             toolName: 'AI Notes Generator',
-            summary: (note.title) + ' — ' + ('Generated ${note.noteStyle} study notes'),
+            summary:
+                '${note.title} — Generated ${note.noteStyle} study notes',
           );
     } on DioException catch (err) {
       if (!mounted) return;

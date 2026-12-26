@@ -131,21 +131,31 @@ class CompressionOptionsCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Quality (JPEG / WebP)',
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: anySupportsLossy ? null : colors.textSecondary,
+              Expanded(
+                child: Text(
+                  'Quality (JPEG / WebP)',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: anySupportsLossy ? null : colors.textSecondary,
+                  ),
                 ),
               ),
-              Text(
-                anySupportsLossy
-                    ? '$effectiveSliderQuality%'
-                    : 'Lossless / N/A',
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: anySupportsLossy
-                      ? theme.colorScheme.primary
-                      : colors.textSecondary,
-                  fontWeight: FontWeight.w700,
+              const SizedBox(width: AppSpacing.xs),
+              Flexible(
+                child: Text(
+                  anySupportsLossy
+                      ? '$effectiveSliderQuality%'
+                      : 'Lossless / N/A',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.end,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: anySupportsLossy
+                        ? theme.colorScheme.primary
+                        : colors.textSecondary,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],

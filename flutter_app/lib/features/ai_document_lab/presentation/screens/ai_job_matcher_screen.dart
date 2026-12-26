@@ -117,9 +117,8 @@ class _AiJobMatcherScreenState extends ConsumerState<AiJobMatcherScreen> {
           .recordSuccess(
             slug: 'ai-doc-job-matcher',
             toolName: 'Job Description Matcher',
-            summary: (res.targetRole ?? res.sourceName) + ' — ' + (res.estimatedRelevanceScore != null
-                ? 'Estimated relevance: ${res.estimatedRelevanceScore}/100'
-                : 'Completed job description comparison'),
+            summary:
+                '${res.targetRole ?? res.sourceName} — ${res.estimatedRelevanceScore != null ? 'Estimated relevance: ${res.estimatedRelevanceScore}/100' : 'Completed job description comparison'}',
           );
     } on DioException catch (err) {
       if (!mounted) return;

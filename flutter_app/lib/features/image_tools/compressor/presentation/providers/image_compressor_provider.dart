@@ -395,7 +395,21 @@ class ImageCompressorController extends Notifier<ImageCompressorState> {
       return;
     }
 
+    // Transition synchronously to `processing` before awaiting stream cleanup
+    // so rapid double-taps cannot start duplicate compression runs.
+    state = state.copyWith(
+      config: effectiveConfig,
+      status: ImageProcessingStatus.processing,
+      clearBatchResult: true,
+      clearError: true,
+      clearFeedback: true,
+      keptOutputPaths: const {},
+      discardedOutputPaths: const {},
+      showOriginalPreview: false,
+    );
+
     await _progressSub?.cancel();
+    if (!ref.mounted) return;
     final repo = ref.read(imageToolsRepositoryProvider);
     final handle = repo.compressImages(
       files: state.selectedImages,
@@ -405,8 +419,6 @@ class ImageCompressorController extends Notifier<ImageCompressorState> {
     _activeOperationId = handle.operationId;
 
     state = state.copyWith(
-      config: effectiveConfig,
-      status: ImageProcessingStatus.processing,
       activeOperationId: handle.operationId,
       progress: ImageProcessingProgress(
         operationId: handle.operationId,
@@ -416,12 +428,6 @@ class ImageCompressorController extends Notifier<ImageCompressorState> {
         percentage: 0,
         message: 'Preparing compression...',
       ),
-      clearBatchResult: true,
-      clearError: true,
-      clearFeedback: true,
-      keptOutputPaths: const {},
-      discardedOutputPaths: const {},
-      showOriginalPreview: false,
     );
 
     _progressSub = handle.progressStream.listen((snapshot) {

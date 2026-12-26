@@ -6,8 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:pdf/pdf.dart';
-import 'package:pdf/widgets.dart' as pw;
+import 'package:techhub_app/core/storage/text_pdf.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/network/api_exceptions.dart';
@@ -107,7 +106,8 @@ class _AiCoverLetterScreenState extends ConsumerState<AiCoverLetterScreen> {
           .recordSuccess(
             slug: 'ai-doc-cover-letter',
             toolName: 'AI Cover Letter Generator',
-            summary: ('${_roleC.text.trim()} @ ${_companyC.text.trim()}') + ' — ' + ('Generated ${_tone.apiValue} cover letter'),
+            summary:
+                '${_roleC.text.trim()} @ ${_companyC.text.trim()} — Generated ${_tone.apiValue} cover letter',
           );
     } on DioException catch (err) {
       if (!mounted) return;
@@ -130,27 +130,12 @@ class _AiCoverLetterScreenState extends ConsumerState<AiCoverLetterScreen> {
   Future<void> _exportPdf() async {
     final text = _outputC.text.trim();
     if (text.isEmpty) return;
-    final doc = pw.Document();
-    doc.addPage(
-      pw.MultiPage(
-        pageFormat: PdfPageFormat.a4,
-        margin: const pw.EdgeInsets.all(48),
-        build: (_) => [
-          if (_result?.subjectLine.isNotEmpty ?? false)
-            pw.Text(
-              _result!.subjectLine,
-              style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold),
-            ),
-          pw.SizedBox(height: 16),
-          pw.Text(text, style: const pw.TextStyle(fontSize: 11, lineSpacing: 3)),
-        ],
-      ),
-    );
+    final bytes = await buildTextPdf(text, heading: _result?.subjectLine);
     final dir = await getTemporaryDirectory();
     final file = File(
       '${dir.path}/cover_letter_${DateTime.now().millisecondsSinceEpoch}.pdf',
     );
-    await file.writeAsBytes(await doc.save(), flush: true);
+    await file.writeAsBytes(bytes, flush: true);
     await SharePlus.instance.share(
       ShareParams(files: [XFile(file.path)], text: _result?.subjectLine ?? ''),
     );

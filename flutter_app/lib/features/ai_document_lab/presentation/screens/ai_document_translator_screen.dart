@@ -112,7 +112,8 @@ class _AiDocumentTranslatorScreenState
           .recordSuccess(
             slug: 'ai-doc-translator',
             toolName: 'AI Document Translator',
-            summary: (res.sourceName) + ' — ' + ('${res.detectedSourceLanguage} → ${res.targetLanguage}'),
+            summary:
+                '${res.sourceName} — ${res.detectedSourceLanguage} → ${res.targetLanguage}',
           );
     } on DioException catch (err) {
       if (!mounted) return;

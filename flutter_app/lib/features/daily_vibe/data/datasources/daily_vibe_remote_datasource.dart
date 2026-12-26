@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:techhub_app/core/network/api_endpoints.dart';
+import 'package:techhub_app/core/network/retry_interceptor.dart';
 import 'package:techhub_app/features/daily_vibe/domain/entities/quote_entity.dart';
 import 'package:techhub_app/features/daily_vibe/domain/entities/quote_interaction_entity.dart';
 import 'package:techhub_app/features/daily_vibe/domain/enums/daily_vibe_enums.dart';
@@ -81,6 +82,11 @@ class DailyVibeRemoteDatasource {
     final response = await _dio.post<Map<String, dynamic>>(
       ApiEndpoints.dailyVibeGenerate,
       data: request.toJson(),
+      options: Options(
+        receiveTimeout: const Duration(seconds: 45),
+        sendTimeout: const Duration(seconds: 30),
+        extra: const {RetryInterceptor.disableRetryExtra: true},
+      ),
     );
     return QuoteGenerationResult.fromJson(response.data ?? const {});
   }

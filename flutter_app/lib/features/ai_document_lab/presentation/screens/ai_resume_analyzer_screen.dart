@@ -115,9 +115,8 @@ class _AiResumeAnalyzerScreenState
           .recordSuccess(
             slug: 'ai-doc-resume-analyzer',
             toolName: 'AI Resume Analyzer',
-            summary: (res.sourceName) + ' — ' + (res.approximateReviewScore != null
-                ? 'Approx. review score: ${res.approximateReviewScore}/100'
-                : 'Completed structured resume review'),
+            summary:
+                '${res.sourceName} — ${res.approximateReviewScore != null ? 'Approx. review score: ${res.approximateReviewScore}/100' : 'Completed structured resume review'}',
           );
     } on DioException catch (err) {
       if (!mounted) return;

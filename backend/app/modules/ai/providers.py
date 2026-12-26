@@ -15,10 +15,21 @@ class AIProviderResult:
     provider: str
     model_name: str
     estimated_cost_usd: float
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    finish_reason: str | None = None
+    truncated: bool = False
 
 
 class AIProvider(Protocol):
-    async def complete(self, *, system_prompt: str, user_prompt: str) -> AIProviderResult:
+    async def complete(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int = 2048,
+        temperature: float = 0.4,
+    ) -> AIProviderResult:
         """Run a text completion request."""
 
 
@@ -28,7 +39,14 @@ class StubAIProvider:
     def __init__(self, model_name: str = "techhub-stub-v1") -> None:
         self.model_name = model_name
 
-    async def complete(self, *, system_prompt: str, user_prompt: str) -> AIProviderResult:
+    async def complete(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int = 2048,
+        temperature: float = 0.4,
+    ) -> AIProviderResult:
         excerpt = " ".join(user_prompt.strip().split())[:220]
         return AIProviderResult(
             output_text=f"[{system_prompt.split('.')[0]}] {excerpt}",
@@ -44,7 +62,14 @@ class OpenAICompatibleProvider:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
 
-    async def complete(self, *, system_prompt: str, user_prompt: str) -> AIProviderResult:
+    async def complete(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int = 2048,
+        temperature: float = 0.4,
+    ) -> AIProviderResult:
         if not self._settings.ai_api_key:
             raise ExternalServiceError("AI provider API key is not configured")
 
@@ -59,8 +84,8 @@ class OpenAICompatibleProvider:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            "temperature": 0.4,
-            "max_tokens": 2048,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
         }
 
         try:
@@ -78,7 +103,8 @@ class OpenAICompatibleProvider:
         text = str(choices[0]["message"].get("content", "")).strip()
         if not text:
             raise ExternalServiceError("AI provider returned empty output")
-        if len(text) > self._settings.ai_max_input_chars:
+        truncated=len(text)>self._settings.ai_max_input_chars
+        if truncated:
             text = text[: self._settings.ai_max_input_chars]
         usage = data.get("usage") or {}
         total_tokens = int(usage.get("total_tokens") or 0)
@@ -89,6 +115,10 @@ class OpenAICompatibleProvider:
             provider="openai_compatible",
             model_name=self._settings.ai_default_model,
             estimated_cost_usd=estimated_cost,
+            truncated=truncated,
+            prompt_tokens=usage.get("prompt_tokens"),
+            completion_tokens=usage.get("completion_tokens"),
+            finish_reason=choices[0].get("finish_reason"),
         )
 
 

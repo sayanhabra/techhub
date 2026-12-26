@@ -55,6 +55,8 @@ CatalogTool _catalogPdfTool(
 Widget _wrapWorkspace(Widget child, {ThemeData? theme}) {
   return ProviderScope(
     child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: theme ?? AppTheme.light(const Locale('en')),
       home: Scaffold(
         body: SingleChildScrollView(
@@ -310,6 +312,7 @@ void main() {
             final slug = entry.$1;
             await tester.pumpWidget(
               ProviderScope(
+                key: ValueKey(slug),
                 overrides: [
                   sharedPreferencesProvider.overrideWithValue(prefs),
                   catalogBootstrapControllerProvider.overrideWith(

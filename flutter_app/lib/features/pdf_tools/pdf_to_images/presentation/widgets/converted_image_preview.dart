@@ -143,25 +143,34 @@ class ConvertedImagePreviewCard extends StatelessWidget {
                 ),
               ),
               Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  IconButton(
-                    tooltip: 'Open Preview',
-                    visualDensity: VisualDensity.compact,
-                    onPressed: onPreview,
-                    icon: const TechHubIcon(AppIcons.externalLink, size: 17),
+                  Expanded(
+                    child: IconButton(
+                      tooltip: 'Open Preview',
+                      padding: EdgeInsets.zero,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: onPreview,
+                      icon: const TechHubIcon(AppIcons.externalLink, size: 17),
+                    ),
                   ),
-                  IconButton(
-                    tooltip: 'Save to Gallery',
-                    visualDensity: VisualDensity.compact,
-                    onPressed: isExporting ? null : onSave,
-                    icon: const TechHubIcon(AppIcons.download, size: 17),
+                  Expanded(
+                    child: IconButton(
+                      tooltip: 'Save to Gallery',
+                      padding: EdgeInsets.zero,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: isExporting ? null : onSave,
+                      icon: const TechHubIcon(AppIcons.download, size: 17),
+                    ),
                   ),
-                  IconButton(
-                    tooltip: 'Share Image',
-                    visualDensity: VisualDensity.compact,
-                    onPressed: isExporting ? null : onShare,
-                    icon: const TechHubIcon(AppIcons.share, size: 17),
+                  Expanded(
+                    child: IconButton(
+                      tooltip: 'Share Image',
+                      padding: EdgeInsets.zero,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: isExporting ? null : onShare,
+                      icon: const TechHubIcon(AppIcons.share, size: 17),
+                    ),
                   ),
                 ],
               ),

@@ -101,7 +101,7 @@ class _AiAssignmentHelperScreenState
           .recordSuccess(
             slug: 'ai-doc-assignment-helper',
             toolName: 'AI Assignment Helper',
-            summary: (res.title) + ' — ' + ('Mode: ${_mode.apiValue}'),
+            summary: '${res.title} — Mode: ${_mode.apiValue}',
           );
     } on DioException catch (err) {
       if (!mounted) return;

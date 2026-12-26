@@ -3,6 +3,771 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
+class $WritingRecordsTable extends WritingRecords
+    with TableInfo<$WritingRecordsTable, WritingRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WritingRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerUserIdMeta = const VerificationMeta(
+    'ownerUserId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerUserId = GeneratedColumn<String>(
+    'owner_user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _toolIdMeta = const VerificationMeta('toolId');
+  @override
+  late final GeneratedColumn<String> toolId = GeneratedColumn<String>(
+    'tool_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _inputTextMeta = const VerificationMeta(
+    'inputText',
+  );
+  @override
+  late final GeneratedColumn<String> inputText = GeneratedColumn<String>(
+    'input_text',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _outputTextMeta = const VerificationMeta(
+    'outputText',
+  );
+  @override
+  late final GeneratedColumn<String> outputText = GeneratedColumn<String>(
+    'output_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _languageMeta = const VerificationMeta(
+    'language',
+  );
+  @override
+  late final GeneratedColumn<String> language = GeneratedColumn<String>(
+    'language',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _toneMeta = const VerificationMeta('tone');
+  @override
+  late final GeneratedColumn<String> tone = GeneratedColumn<String>(
+    'tone',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lengthSettingMeta = const VerificationMeta(
+    'lengthSetting',
+  );
+  @override
+  late final GeneratedColumn<String> lengthSetting = GeneratedColumn<String>(
+    'length_setting',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _optionsJsonMeta = const VerificationMeta(
+    'optionsJson',
+  );
+  @override
+  late final GeneratedColumn<String> optionsJson = GeneratedColumn<String>(
+    'options_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _favoriteMeta = const VerificationMeta(
+    'favorite',
+  );
+  @override
+  late final GeneratedColumn<bool> favorite = GeneratedColumn<bool>(
+    'favorite',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("favorite" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerUserId,
+    id,
+    toolId,
+    title,
+    inputText,
+    outputText,
+    language,
+    tone,
+    lengthSetting,
+    optionsJson,
+    favorite,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'writing_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WritingRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_user_id')) {
+      context.handle(
+        _ownerUserIdMeta,
+        ownerUserId.isAcceptableOrUnknown(
+          data['owner_user_id']!,
+          _ownerUserIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerUserIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('tool_id')) {
+      context.handle(
+        _toolIdMeta,
+        toolId.isAcceptableOrUnknown(data['tool_id']!, _toolIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_toolIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('input_text')) {
+      context.handle(
+        _inputTextMeta,
+        inputText.isAcceptableOrUnknown(data['input_text']!, _inputTextMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_inputTextMeta);
+    }
+    if (data.containsKey('output_text')) {
+      context.handle(
+        _outputTextMeta,
+        outputText.isAcceptableOrUnknown(data['output_text']!, _outputTextMeta),
+      );
+    }
+    if (data.containsKey('language')) {
+      context.handle(
+        _languageMeta,
+        language.isAcceptableOrUnknown(data['language']!, _languageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_languageMeta);
+    }
+    if (data.containsKey('tone')) {
+      context.handle(
+        _toneMeta,
+        tone.isAcceptableOrUnknown(data['tone']!, _toneMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_toneMeta);
+    }
+    if (data.containsKey('length_setting')) {
+      context.handle(
+        _lengthSettingMeta,
+        lengthSetting.isAcceptableOrUnknown(
+          data['length_setting']!,
+          _lengthSettingMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_lengthSettingMeta);
+    }
+    if (data.containsKey('options_json')) {
+      context.handle(
+        _optionsJsonMeta,
+        optionsJson.isAcceptableOrUnknown(
+          data['options_json']!,
+          _optionsJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_optionsJsonMeta);
+    }
+    if (data.containsKey('favorite')) {
+      context.handle(
+        _favoriteMeta,
+        favorite.isAcceptableOrUnknown(data['favorite']!, _favoriteMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerUserId, id};
+  @override
+  WritingRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WritingRecord(
+      ownerUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_user_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      toolId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tool_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      inputText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}input_text'],
+      )!,
+      outputText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}output_text'],
+      ),
+      language: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}language'],
+      )!,
+      tone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tone'],
+      )!,
+      lengthSetting: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}length_setting'],
+      )!,
+      optionsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}options_json'],
+      )!,
+      favorite: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}favorite'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WritingRecordsTable createAlias(String alias) {
+    return $WritingRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class WritingRecord extends DataClass implements Insertable<WritingRecord> {
+  final String ownerUserId;
+  final String id;
+  final String toolId;
+  final String title;
+  final String inputText;
+  final String? outputText;
+  final String language;
+  final String tone;
+  final String lengthSetting;
+  final String optionsJson;
+  final bool favorite;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const WritingRecord({
+    required this.ownerUserId,
+    required this.id,
+    required this.toolId,
+    required this.title,
+    required this.inputText,
+    this.outputText,
+    required this.language,
+    required this.tone,
+    required this.lengthSetting,
+    required this.optionsJson,
+    required this.favorite,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_user_id'] = Variable<String>(ownerUserId);
+    map['id'] = Variable<String>(id);
+    map['tool_id'] = Variable<String>(toolId);
+    map['title'] = Variable<String>(title);
+    map['input_text'] = Variable<String>(inputText);
+    if (!nullToAbsent || outputText != null) {
+      map['output_text'] = Variable<String>(outputText);
+    }
+    map['language'] = Variable<String>(language);
+    map['tone'] = Variable<String>(tone);
+    map['length_setting'] = Variable<String>(lengthSetting);
+    map['options_json'] = Variable<String>(optionsJson);
+    map['favorite'] = Variable<bool>(favorite);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  WritingRecordsCompanion toCompanion(bool nullToAbsent) {
+    return WritingRecordsCompanion(
+      ownerUserId: Value(ownerUserId),
+      id: Value(id),
+      toolId: Value(toolId),
+      title: Value(title),
+      inputText: Value(inputText),
+      outputText: outputText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(outputText),
+      language: Value(language),
+      tone: Value(tone),
+      lengthSetting: Value(lengthSetting),
+      optionsJson: Value(optionsJson),
+      favorite: Value(favorite),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory WritingRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WritingRecord(
+      ownerUserId: serializer.fromJson<String>(json['ownerUserId']),
+      id: serializer.fromJson<String>(json['id']),
+      toolId: serializer.fromJson<String>(json['toolId']),
+      title: serializer.fromJson<String>(json['title']),
+      inputText: serializer.fromJson<String>(json['inputText']),
+      outputText: serializer.fromJson<String?>(json['outputText']),
+      language: serializer.fromJson<String>(json['language']),
+      tone: serializer.fromJson<String>(json['tone']),
+      lengthSetting: serializer.fromJson<String>(json['lengthSetting']),
+      optionsJson: serializer.fromJson<String>(json['optionsJson']),
+      favorite: serializer.fromJson<bool>(json['favorite']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerUserId': serializer.toJson<String>(ownerUserId),
+      'id': serializer.toJson<String>(id),
+      'toolId': serializer.toJson<String>(toolId),
+      'title': serializer.toJson<String>(title),
+      'inputText': serializer.toJson<String>(inputText),
+      'outputText': serializer.toJson<String?>(outputText),
+      'language': serializer.toJson<String>(language),
+      'tone': serializer.toJson<String>(tone),
+      'lengthSetting': serializer.toJson<String>(lengthSetting),
+      'optionsJson': serializer.toJson<String>(optionsJson),
+      'favorite': serializer.toJson<bool>(favorite),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  WritingRecord copyWith({
+    String? ownerUserId,
+    String? id,
+    String? toolId,
+    String? title,
+    String? inputText,
+    Value<String?> outputText = const Value.absent(),
+    String? language,
+    String? tone,
+    String? lengthSetting,
+    String? optionsJson,
+    bool? favorite,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => WritingRecord(
+    ownerUserId: ownerUserId ?? this.ownerUserId,
+    id: id ?? this.id,
+    toolId: toolId ?? this.toolId,
+    title: title ?? this.title,
+    inputText: inputText ?? this.inputText,
+    outputText: outputText.present ? outputText.value : this.outputText,
+    language: language ?? this.language,
+    tone: tone ?? this.tone,
+    lengthSetting: lengthSetting ?? this.lengthSetting,
+    optionsJson: optionsJson ?? this.optionsJson,
+    favorite: favorite ?? this.favorite,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  WritingRecord copyWithCompanion(WritingRecordsCompanion data) {
+    return WritingRecord(
+      ownerUserId: data.ownerUserId.present
+          ? data.ownerUserId.value
+          : this.ownerUserId,
+      id: data.id.present ? data.id.value : this.id,
+      toolId: data.toolId.present ? data.toolId.value : this.toolId,
+      title: data.title.present ? data.title.value : this.title,
+      inputText: data.inputText.present ? data.inputText.value : this.inputText,
+      outputText: data.outputText.present
+          ? data.outputText.value
+          : this.outputText,
+      language: data.language.present ? data.language.value : this.language,
+      tone: data.tone.present ? data.tone.value : this.tone,
+      lengthSetting: data.lengthSetting.present
+          ? data.lengthSetting.value
+          : this.lengthSetting,
+      optionsJson: data.optionsJson.present
+          ? data.optionsJson.value
+          : this.optionsJson,
+      favorite: data.favorite.present ? data.favorite.value : this.favorite,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WritingRecord(')
+          ..write('ownerUserId: $ownerUserId, ')
+          ..write('id: $id, ')
+          ..write('toolId: $toolId, ')
+          ..write('title: $title, ')
+          ..write('inputText: $inputText, ')
+          ..write('outputText: $outputText, ')
+          ..write('language: $language, ')
+          ..write('tone: $tone, ')
+          ..write('lengthSetting: $lengthSetting, ')
+          ..write('optionsJson: $optionsJson, ')
+          ..write('favorite: $favorite, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    ownerUserId,
+    id,
+    toolId,
+    title,
+    inputText,
+    outputText,
+    language,
+    tone,
+    lengthSetting,
+    optionsJson,
+    favorite,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WritingRecord &&
+          other.ownerUserId == this.ownerUserId &&
+          other.id == this.id &&
+          other.toolId == this.toolId &&
+          other.title == this.title &&
+          other.inputText == this.inputText &&
+          other.outputText == this.outputText &&
+          other.language == this.language &&
+          other.tone == this.tone &&
+          other.lengthSetting == this.lengthSetting &&
+          other.optionsJson == this.optionsJson &&
+          other.favorite == this.favorite &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class WritingRecordsCompanion extends UpdateCompanion<WritingRecord> {
+  final Value<String> ownerUserId;
+  final Value<String> id;
+  final Value<String> toolId;
+  final Value<String> title;
+  final Value<String> inputText;
+  final Value<String?> outputText;
+  final Value<String> language;
+  final Value<String> tone;
+  final Value<String> lengthSetting;
+  final Value<String> optionsJson;
+  final Value<bool> favorite;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const WritingRecordsCompanion({
+    this.ownerUserId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.toolId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.inputText = const Value.absent(),
+    this.outputText = const Value.absent(),
+    this.language = const Value.absent(),
+    this.tone = const Value.absent(),
+    this.lengthSetting = const Value.absent(),
+    this.optionsJson = const Value.absent(),
+    this.favorite = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WritingRecordsCompanion.insert({
+    required String ownerUserId,
+    required String id,
+    required String toolId,
+    required String title,
+    required String inputText,
+    this.outputText = const Value.absent(),
+    required String language,
+    required String tone,
+    required String lengthSetting,
+    required String optionsJson,
+    this.favorite = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : ownerUserId = Value(ownerUserId),
+       id = Value(id),
+       toolId = Value(toolId),
+       title = Value(title),
+       inputText = Value(inputText),
+       language = Value(language),
+       tone = Value(tone),
+       lengthSetting = Value(lengthSetting),
+       optionsJson = Value(optionsJson),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<WritingRecord> custom({
+    Expression<String>? ownerUserId,
+    Expression<String>? id,
+    Expression<String>? toolId,
+    Expression<String>? title,
+    Expression<String>? inputText,
+    Expression<String>? outputText,
+    Expression<String>? language,
+    Expression<String>? tone,
+    Expression<String>? lengthSetting,
+    Expression<String>? optionsJson,
+    Expression<bool>? favorite,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerUserId != null) 'owner_user_id': ownerUserId,
+      if (id != null) 'id': id,
+      if (toolId != null) 'tool_id': toolId,
+      if (title != null) 'title': title,
+      if (inputText != null) 'input_text': inputText,
+      if (outputText != null) 'output_text': outputText,
+      if (language != null) 'language': language,
+      if (tone != null) 'tone': tone,
+      if (lengthSetting != null) 'length_setting': lengthSetting,
+      if (optionsJson != null) 'options_json': optionsJson,
+      if (favorite != null) 'favorite': favorite,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WritingRecordsCompanion copyWith({
+    Value<String>? ownerUserId,
+    Value<String>? id,
+    Value<String>? toolId,
+    Value<String>? title,
+    Value<String>? inputText,
+    Value<String?>? outputText,
+    Value<String>? language,
+    Value<String>? tone,
+    Value<String>? lengthSetting,
+    Value<String>? optionsJson,
+    Value<bool>? favorite,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return WritingRecordsCompanion(
+      ownerUserId: ownerUserId ?? this.ownerUserId,
+      id: id ?? this.id,
+      toolId: toolId ?? this.toolId,
+      title: title ?? this.title,
+      inputText: inputText ?? this.inputText,
+      outputText: outputText ?? this.outputText,
+      language: language ?? this.language,
+      tone: tone ?? this.tone,
+      lengthSetting: lengthSetting ?? this.lengthSetting,
+      optionsJson: optionsJson ?? this.optionsJson,
+      favorite: favorite ?? this.favorite,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerUserId.present) {
+      map['owner_user_id'] = Variable<String>(ownerUserId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (toolId.present) {
+      map['tool_id'] = Variable<String>(toolId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (inputText.present) {
+      map['input_text'] = Variable<String>(inputText.value);
+    }
+    if (outputText.present) {
+      map['output_text'] = Variable<String>(outputText.value);
+    }
+    if (language.present) {
+      map['language'] = Variable<String>(language.value);
+    }
+    if (tone.present) {
+      map['tone'] = Variable<String>(tone.value);
+    }
+    if (lengthSetting.present) {
+      map['length_setting'] = Variable<String>(lengthSetting.value);
+    }
+    if (optionsJson.present) {
+      map['options_json'] = Variable<String>(optionsJson.value);
+    }
+    if (favorite.present) {
+      map['favorite'] = Variable<bool>(favorite.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WritingRecordsCompanion(')
+          ..write('ownerUserId: $ownerUserId, ')
+          ..write('id: $id, ')
+          ..write('toolId: $toolId, ')
+          ..write('title: $title, ')
+          ..write('inputText: $inputText, ')
+          ..write('outputText: $outputText, ')
+          ..write('language: $language, ')
+          ..write('tone: $tone, ')
+          ..write('lengthSetting: $lengthSetting, ')
+          ..write('optionsJson: $optionsJson, ')
+          ..write('favorite: $favorite, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $FavoriteToolsTable extends FavoriteTools
     with TableInfo<$FavoriteToolsTable, FavoriteTool> {
   @override
@@ -5903,6 +6668,7 @@ class GuideReadingStatesCompanion extends UpdateCompanion<GuideReadingState> {
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $WritingRecordsTable writingRecords = $WritingRecordsTable(this);
   late final $FavoriteToolsTable favoriteTools = $FavoriteToolsTable(this);
   late final $RecentToolsTable recentTools = $RecentToolsTable(this);
   late final $ToolExecutionLogsTable toolExecutionLogs =
@@ -5914,6 +6680,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $GuideBookmarksTable guideBookmarks = $GuideBookmarksTable(this);
   late final $GuideReadingStatesTable guideReadingStates =
       $GuideReadingStatesTable(this);
+  late final Index idxWritingOwnerUpdated = Index(
+    'idx_writing_owner_updated',
+    'CREATE INDEX idx_writing_owner_updated ON writing_records (owner_user_id, updated_at)',
+  );
   late final Index idxFavoritesOwnerCreated = Index(
     'idx_favorites_owner_created',
     'CREATE INDEX idx_favorites_owner_created ON favorite_tools (owner_user_id, created_at)',
@@ -5959,6 +6729,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
+    writingRecords,
     favoriteTools,
     recentTools,
     toolExecutionLogs,
@@ -5968,6 +6739,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     cachedGuides,
     guideBookmarks,
     guideReadingStates,
+    idxWritingOwnerUpdated,
     idxFavoritesOwnerCreated,
     idxRecentToolsOwnerLastUsed,
     idxExecLogsOwnerExecuted,
@@ -5981,6 +6753,377 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ];
 }
 
+typedef $$WritingRecordsTableCreateCompanionBuilder =
+    WritingRecordsCompanion Function({
+      required String ownerUserId,
+      required String id,
+      required String toolId,
+      required String title,
+      required String inputText,
+      Value<String?> outputText,
+      required String language,
+      required String tone,
+      required String lengthSetting,
+      required String optionsJson,
+      Value<bool> favorite,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$WritingRecordsTableUpdateCompanionBuilder =
+    WritingRecordsCompanion Function({
+      Value<String> ownerUserId,
+      Value<String> id,
+      Value<String> toolId,
+      Value<String> title,
+      Value<String> inputText,
+      Value<String?> outputText,
+      Value<String> language,
+      Value<String> tone,
+      Value<String> lengthSetting,
+      Value<String> optionsJson,
+      Value<bool> favorite,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$WritingRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $WritingRecordsTable> {
+  $$WritingRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerUserId => $composableBuilder(
+    column: $table.ownerUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get toolId => $composableBuilder(
+    column: $table.toolId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get inputText => $composableBuilder(
+    column: $table.inputText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get outputText => $composableBuilder(
+    column: $table.outputText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tone => $composableBuilder(
+    column: $table.tone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lengthSetting => $composableBuilder(
+    column: $table.lengthSetting,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get optionsJson => $composableBuilder(
+    column: $table.optionsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get favorite => $composableBuilder(
+    column: $table.favorite,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WritingRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WritingRecordsTable> {
+  $$WritingRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerUserId => $composableBuilder(
+    column: $table.ownerUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get toolId => $composableBuilder(
+    column: $table.toolId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get inputText => $composableBuilder(
+    column: $table.inputText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outputText => $composableBuilder(
+    column: $table.outputText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tone => $composableBuilder(
+    column: $table.tone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lengthSetting => $composableBuilder(
+    column: $table.lengthSetting,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get optionsJson => $composableBuilder(
+    column: $table.optionsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get favorite => $composableBuilder(
+    column: $table.favorite,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WritingRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WritingRecordsTable> {
+  $$WritingRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerUserId => $composableBuilder(
+    column: $table.ownerUserId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get toolId =>
+      $composableBuilder(column: $table.toolId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get inputText =>
+      $composableBuilder(column: $table.inputText, builder: (column) => column);
+
+  GeneratedColumn<String> get outputText => $composableBuilder(
+    column: $table.outputText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get language =>
+      $composableBuilder(column: $table.language, builder: (column) => column);
+
+  GeneratedColumn<String> get tone =>
+      $composableBuilder(column: $table.tone, builder: (column) => column);
+
+  GeneratedColumn<String> get lengthSetting => $composableBuilder(
+    column: $table.lengthSetting,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get optionsJson => $composableBuilder(
+    column: $table.optionsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get favorite =>
+      $composableBuilder(column: $table.favorite, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$WritingRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WritingRecordsTable,
+          WritingRecord,
+          $$WritingRecordsTableFilterComposer,
+          $$WritingRecordsTableOrderingComposer,
+          $$WritingRecordsTableAnnotationComposer,
+          $$WritingRecordsTableCreateCompanionBuilder,
+          $$WritingRecordsTableUpdateCompanionBuilder,
+          (
+            WritingRecord,
+            BaseReferences<_$AppDatabase, $WritingRecordsTable, WritingRecord>,
+          ),
+          WritingRecord,
+          PrefetchHooks Function()
+        > {
+  $$WritingRecordsTableTableManager(
+    _$AppDatabase db,
+    $WritingRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WritingRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WritingRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WritingRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerUserId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> toolId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> inputText = const Value.absent(),
+                Value<String?> outputText = const Value.absent(),
+                Value<String> language = const Value.absent(),
+                Value<String> tone = const Value.absent(),
+                Value<String> lengthSetting = const Value.absent(),
+                Value<String> optionsJson = const Value.absent(),
+                Value<bool> favorite = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WritingRecordsCompanion(
+                ownerUserId: ownerUserId,
+                id: id,
+                toolId: toolId,
+                title: title,
+                inputText: inputText,
+                outputText: outputText,
+                language: language,
+                tone: tone,
+                lengthSetting: lengthSetting,
+                optionsJson: optionsJson,
+                favorite: favorite,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerUserId,
+                required String id,
+                required String toolId,
+                required String title,
+                required String inputText,
+                Value<String?> outputText = const Value.absent(),
+                required String language,
+                required String tone,
+                required String lengthSetting,
+                required String optionsJson,
+                Value<bool> favorite = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WritingRecordsCompanion.insert(
+                ownerUserId: ownerUserId,
+                id: id,
+                toolId: toolId,
+                title: title,
+                inputText: inputText,
+                outputText: outputText,
+                language: language,
+                tone: tone,
+                lengthSetting: lengthSetting,
+                optionsJson: optionsJson,
+                favorite: favorite,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WritingRecordsTable, WritingRecord>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WritingRecordsTable,
+                    WritingRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WritingRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WritingRecordsTable,
+      WritingRecord,
+      $$WritingRecordsTableFilterComposer,
+      $$WritingRecordsTableOrderingComposer,
+      $$WritingRecordsTableAnnotationComposer,
+      $$WritingRecordsTableCreateCompanionBuilder,
+      $$WritingRecordsTableUpdateCompanionBuilder,
+      (
+        WritingRecord,
+        BaseReferences<_$AppDatabase, $WritingRecordsTable, WritingRecord>,
+      ),
+      WritingRecord,
+      PrefetchHooks Function()
+    >;
 typedef $$FavoriteToolsTableCreateCompanionBuilder =
     FavoriteToolsCompanion Function({
       Value<String> ownerUserId,
@@ -8915,6 +10058,8 @@ typedef $$GuideReadingStatesTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
+  $$WritingRecordsTableTableManager get writingRecords =>
+      $$WritingRecordsTableTableManager(_db, _db.writingRecords);
   $$FavoriteToolsTableTableManager get favoriteTools =>
       $$FavoriteToolsTableTableManager(_db, _db.favoriteTools);
   $$RecentToolsTableTableManager get recentTools =>

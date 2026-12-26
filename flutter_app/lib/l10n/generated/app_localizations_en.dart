@@ -9,6 +9,941 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get libraryTitle => 'Writing history';
+
+  @override
+  String get libraryHistory => 'History';
+
+  @override
+  String get libraryDrafts => 'Drafts';
+
+  @override
+  String get librarySearch => 'Search saved writing';
+
+  @override
+  String get libraryEmpty => 'No saved writing here yet';
+
+  @override
+  String get libraryNone => 'No matching entries';
+
+  @override
+  String get libraryLogin => 'Sign in to access your writing library';
+
+  @override
+  String get libraryDelete =>
+      'Delete this entry from this device? This cannot be undone.';
+
+  @override
+  String get libraryExport => 'Export';
+
+  @override
+  String get libraryPdf =>
+      'PDF supports basic Latin text here. Use DOCX or TXT for other scripts.';
+
+  @override
+  String get libraryError =>
+      'Could not complete this action. Please try again.';
+
+  @override
+  String get libraryFailed =>
+      'Generated successfully, but history could not be saved. Copy the result before leaving.';
+
+  @override
+  String get librarySave => 'Save input draft';
+
+  @override
+  String get libraryOpen => 'Open in tool';
+
+  @override
+  String get libraryLocal => 'Saved on this device';
+
+  @override
+  String get libraryInput => 'Original input';
+
+  @override
+  String get libraryOutput => 'Generated output';
+
+  @override
+  String get libraryFilter => 'Filter by tool';
+
+  @override
+  String get librarySaved => 'File saved';
+
+  @override
+  String get libraryOutputDraft => 'Saved result';
+
+  @override
+  String get creativeSource => 'Source language';
+
+  @override
+  String get creativeTarget => 'Target language';
+
+  @override
+  String get creativeAuto => 'Detect automatically';
+
+  @override
+  String get creativeDifferent => 'Choose a different target language.';
+
+  @override
+  String get creativeExplain => 'Explain difficult expressions';
+
+  @override
+  String get creativeTranslation => 'Translated text';
+
+  @override
+  String get creativeAlternative => 'Alternative phrasing';
+
+  @override
+  String get creativeExplanation => 'Expression notes';
+
+  @override
+  String get creativeNotice =>
+      'AI translation for reference only. It is not certified or legally authoritative.';
+
+  @override
+  String get creativeGenre => 'Genre';
+
+  @override
+  String get creativeShort => 'Short story';
+
+  @override
+  String get creativeVideo => 'Video script';
+
+  @override
+  String get creativeDialogue => 'Dialogue';
+
+  @override
+  String get creativeEducational => 'Educational script';
+
+  @override
+  String get creativeStorytelling => 'Creative storytelling';
+
+  @override
+  String get creativeStory => 'Story or script';
+
+  @override
+  String get creativeMotivational => 'Motivational speech';
+
+  @override
+  String get creativeSchool => 'School speech';
+
+  @override
+  String get creativeOffice => 'Office presentation';
+
+  @override
+  String get creativeEvent => 'Event speech';
+
+  @override
+  String get creativeOutline => 'Presentation outline';
+
+  @override
+  String get creativeOpening => 'Opening';
+
+  @override
+  String get creativePoints => 'Main points';
+
+  @override
+  String get creativeClosing => 'Closing';
+
+  @override
+  String get creativeProfessional => 'Professional bio';
+
+  @override
+  String get creativeSocial => 'Social media bio';
+
+  @override
+  String get creativeFreelancer => 'Freelancer bio';
+
+  @override
+  String get creativeBusiness => 'Business introduction';
+
+  @override
+  String get creativeAbout => 'About Me';
+
+  @override
+  String get creativeFacts => 'Facts about you or your business';
+
+  @override
+  String get creativeBio => 'Profile';
+
+  @override
+  String get creativeCheck =>
+      'Check that every detail matches the facts you supplied.';
+
+  @override
+  String get creatorName => 'Product name';
+
+  @override
+  String get creatorCategory => 'Product category';
+
+  @override
+  String get creatorFeatures => 'Product features';
+
+  @override
+  String get creatorSpecs => 'Material or specifications (optional)';
+
+  @override
+  String get creatorPlatform => 'Selling platform';
+
+  @override
+  String get creatorBlog => 'Blog topic';
+
+  @override
+  String get creatorVideo => 'Video topic';
+
+  @override
+  String get creatorStyle => 'Content style';
+
+  @override
+  String get creatorVideoStyle => 'Video style';
+
+  @override
+  String get creatorHow => 'How-to guide';
+
+  @override
+  String get creatorEducational => 'Educational';
+
+  @override
+  String get creatorList => 'List article';
+
+  @override
+  String get creatorOpinion => 'Opinion';
+
+  @override
+  String get creatorStory => 'Storytelling';
+
+  @override
+  String get creatorTutorial => 'Tutorial';
+
+  @override
+  String get creatorVlog => 'Vlog';
+
+  @override
+  String get creatorReview => 'Review';
+
+  @override
+  String get creatorExplainer => 'Explainer';
+
+  @override
+  String get creatorInterview => 'Interview';
+
+  @override
+  String get creatorTitle => 'Product title';
+
+  @override
+  String get creatorShort => 'Short description';
+
+  @override
+  String get creatorDetailed => 'Detailed description';
+
+  @override
+  String get creatorKey => 'Key features';
+
+  @override
+  String get creatorKeywords => 'Suggested search keywords';
+
+  @override
+  String get creatorSuggestion => 'Title idea';
+
+  @override
+  String get creatorIntro => 'Introduction idea';
+
+  @override
+  String get creatorOutline => 'Heading outline';
+
+  @override
+  String get creatorFaq => 'Suggested FAQs';
+
+  @override
+  String get creatorDescription => 'Video description';
+
+  @override
+  String get creatorChapters => 'Suggested chapters';
+
+  @override
+  String get creatorTags => 'Tags';
+
+  @override
+  String get creatorProductNotice =>
+      'Check all claims against the product specifications before publishing.';
+
+  @override
+  String get creatorBlogNotice =>
+      'These ideas do not use verified search volume or ranking data.';
+
+  @override
+  String get creatorVideoNotice =>
+      'Review chapters against your video. Views are not guaranteed.';
+
+  @override
+  String get marketPlatform => 'Platform';
+
+  @override
+  String get marketEmoji => 'Emoji preference';
+
+  @override
+  String get marketNone => 'No emojis';
+
+  @override
+  String get marketLight => 'One or two';
+
+  @override
+  String get marketExpressive => 'Expressive';
+
+  @override
+  String get marketCount => 'Number of hashtags';
+
+  @override
+  String get marketTopic => 'Topic or caption';
+
+  @override
+  String get marketProduct => 'Product or service';
+
+  @override
+  String get marketAudience => 'Target audience';
+
+  @override
+  String get marketBenefit => 'Main benefit';
+
+  @override
+  String get marketCta => 'Call to action';
+
+  @override
+  String get marketOptional => 'Call to action (optional)';
+
+  @override
+  String get marketVariation => 'Caption';
+
+  @override
+  String get marketGeneral => 'Topic';
+
+  @override
+  String get marketNiche => 'Specialized tags';
+
+  @override
+  String get marketTags => 'Copy hashtags';
+
+  @override
+  String get marketHeadline => 'Headline';
+
+  @override
+  String get marketPrimary => 'Primary copy';
+
+  @override
+  String get marketAlternative => 'Short alternative';
+
+  @override
+  String get marketNotice =>
+      'Suggestions are based on your topic. Live trends have not been checked.';
+
+  @override
+  String get marketReview =>
+      'Check that you can support every claim before publishing.';
+
+  @override
+  String get commType => 'Format';
+
+  @override
+  String get commRecipient => 'Recipient role (optional)';
+
+  @override
+  String get commPurpose => 'Purpose';
+
+  @override
+  String get commPoints => 'Key points (optional)';
+
+  @override
+  String get commIncoming => 'Paste a message or email';
+
+  @override
+  String get commGuidance => 'What should the reply say? (optional)';
+
+  @override
+  String get commPrivacy =>
+      'Only the text you provide is used. Nothing is sent to recipients.';
+
+  @override
+  String get commJob => 'Job application';
+
+  @override
+  String get commLeave => 'Leave request';
+
+  @override
+  String get commFollow => 'Follow-up';
+
+  @override
+  String get commComplaint => 'Complaint';
+
+  @override
+  String get commSupport => 'Customer support';
+
+  @override
+  String get commSales => 'Sales email';
+
+  @override
+  String get commThanks => 'Thank-you email';
+
+  @override
+  String get commFormal => 'Formal letter';
+
+  @override
+  String get commApplication => 'Leave application';
+
+  @override
+  String get commEducation => 'School or college application';
+
+  @override
+  String get commOffice => 'Office application';
+
+  @override
+  String get commComplaintLetter => 'Complaint letter';
+
+  @override
+  String get commRequest => 'Request letter';
+
+  @override
+  String get commPolite => 'Polite';
+
+  @override
+  String get commWhatsapp => 'WhatsApp business message';
+
+  @override
+  String get commCustomer => 'Customer response';
+
+  @override
+  String get commTeam => 'Team announcement';
+
+  @override
+  String get commMeeting => 'Meeting request';
+
+  @override
+  String get commSender => 'Your name (optional)';
+
+  @override
+  String get commAddress => 'Your address (optional)';
+
+  @override
+  String get commDestination => 'Recipient address (optional)';
+
+  @override
+  String get commDate => 'Letter date (optional)';
+
+  @override
+  String get commSubject => 'Subject';
+
+  @override
+  String get commAlternative => 'Alternative subject';
+
+  @override
+  String get commBody => 'Body';
+
+  @override
+  String get commCopySubject => 'Copy subject';
+
+  @override
+  String get commCopyBody => 'Copy body';
+
+  @override
+  String get commReview =>
+      'Check details and replace any placeholders before sharing.';
+
+  @override
+  String get commDraft => 'Prepare a draft';
+
+  @override
+  String get summaryFormat => 'Summary format';
+
+  @override
+  String get summaryShort => 'Short summary';
+
+  @override
+  String get summaryDetailed => 'Detailed summary';
+
+  @override
+  String get summaryBullets => 'Bullet points';
+
+  @override
+  String get summaryTakeaways => 'Key takeaways';
+
+  @override
+  String get summaryExecutive => 'Executive summary';
+
+  @override
+  String get summaryStudent => 'Student-friendly summary';
+
+  @override
+  String get summarySource => 'Source type';
+
+  @override
+  String get summarySentence => 'Sentence';
+
+  @override
+  String get summaryNotes => 'Notes';
+
+  @override
+  String get summaryOutline => 'Outline';
+
+  @override
+  String get summaryMessage => 'Message';
+
+  @override
+  String get summaryCaption => 'Social caption';
+
+  @override
+  String get summaryParagraph => 'Long paragraph';
+
+  @override
+  String get summaryTarget => 'Approximate length';
+
+  @override
+  String get summaryTitle => 'Title';
+
+  @override
+  String get summaryBody => 'Summary';
+
+  @override
+  String get summaryPoints => 'Key points';
+
+  @override
+  String get summaryActions => 'Suggested actions';
+
+  @override
+  String get summaryCopy => 'Copy all';
+
+  @override
+  String get summaryCheck =>
+      'AI summary based on the supplied text. Check details against the original.';
+
+  @override
+  String get summarySend => 'Summarize in Writing Lab';
+
+  @override
+  String get summaryPrivacy =>
+      'Review or paste text here. Text is sent only when you generate.';
+
+  @override
+  String get improvePrevious =>
+      'Previous result. Generate again to apply the current text and settings.';
+
+  @override
+  String get improveUndo => 'Undo';
+
+  @override
+  String get improveOriginal => 'Original text';
+
+  @override
+  String get improveCharacters => 'Characters';
+
+  @override
+  String get improveWords => 'Words';
+
+  @override
+  String get improvePreference => 'Correction preference';
+
+  @override
+  String get improveMinimal => 'Minimal';
+
+  @override
+  String get improveStandard => 'Standard';
+
+  @override
+  String get improveThorough => 'Thorough';
+
+  @override
+  String get improveStyle => 'Rewrite style';
+
+  @override
+  String get improveSimple => 'Simple';
+
+  @override
+  String get improveCreative => 'Creative';
+
+  @override
+  String get improveAcademic => 'Academic';
+
+  @override
+  String get improveShorter => 'Shorter';
+
+  @override
+  String get improveDetailed => 'More detailed';
+
+  @override
+  String get improveCasual => 'Casual';
+
+  @override
+  String get improvePersuasive => 'Persuasive';
+
+  @override
+  String get improveEmpathetic => 'Empathetic';
+
+  @override
+  String get improveConfident => 'Confident';
+
+  @override
+  String get improveExpand => 'Expand';
+
+  @override
+  String get improveShorten => 'Shorten';
+
+  @override
+  String get improveBefore => 'Before';
+
+  @override
+  String get improveAfter => 'After';
+
+  @override
+  String get improveReplace => 'Replace original';
+
+  @override
+  String get improveCheck =>
+      'Review the meaning and details before replacing your original.';
+
+  @override
+  String get improveCorrections => 'Important corrections';
+
+  @override
+  String get improveReadability => 'Readability suggestions';
+
+  @override
+  String get improveUnchanged => 'No changes suggested';
+
+  @override
+  String get improveDiscard => 'Discard your edits and generate again?';
+
+  @override
+  String get improveReplaced => 'Original text replaced';
+
+  @override
+  String get improveLimit =>
+      'Leave room for expansion by entering fewer than 4,000 characters.';
+
+  @override
+  String get writerTopic => 'Topic';
+
+  @override
+  String get writerType => 'Content type';
+
+  @override
+  String get writerArticle => 'Article';
+
+  @override
+  String get writerParagraph => 'Paragraph';
+
+  @override
+  String get writerIntroduction => 'Introduction';
+
+  @override
+  String get writerConclusion => 'Conclusion';
+
+  @override
+  String get writerProduct => 'Product content';
+
+  @override
+  String get writerWebsite => 'Website content';
+
+  @override
+  String get writerInfo => 'Informational content';
+
+  @override
+  String get writerPromo => 'Promotional content';
+
+  @override
+  String get writerKeywords => 'Keywords (optional)';
+
+  @override
+  String get writerInstructions => 'Additional instructions (optional)';
+
+  @override
+  String get writerBrief => 'Plan your draft';
+
+  @override
+  String get writerCost => 'Credits per generation';
+
+  @override
+  String get writerRetry => 'Regenerate';
+
+  @override
+  String get writerAlternate => 'Alternative title';
+
+  @override
+  String get writerTitle => 'Suggested title';
+
+  @override
+  String get writerBody => 'Generated content';
+
+  @override
+  String get writerEdit => 'Edit result';
+
+  @override
+  String get writerPreview => 'Preview';
+
+  @override
+  String get writerSave => 'Save draft';
+
+  @override
+  String get writerOpen => 'Open saved draft';
+
+  @override
+  String get writerSaved => 'Draft saved on this device';
+
+  @override
+  String get writerMissing => 'No draft saved on this device';
+
+  @override
+  String get writerReplace => 'Replace the saved draft on this device?';
+
+  @override
+  String get writerError => 'Could not access the saved draft.';
+
+  @override
+  String get writerReview => 'Check facts and sources before publishing.';
+
+  @override
+  String get writingGenerate => 'Generate';
+
+  @override
+  String get writingInput => 'Text or brief';
+
+  @override
+  String get writingAudience => 'Audience (optional)';
+
+  @override
+  String get writingContext => 'Context (optional)';
+
+  @override
+  String get writingTone => 'Tone';
+
+  @override
+  String get writingLength => 'Length';
+
+  @override
+  String get writingNeutral => 'Neutral';
+
+  @override
+  String get writingFormal => 'Formal';
+
+  @override
+  String get writingFriendly => 'Friendly';
+
+  @override
+  String get writingProfessional => 'Professional';
+
+  @override
+  String get writingShort => 'Short';
+
+  @override
+  String get writingMedium => 'Medium';
+
+  @override
+  String get writingLong => 'Long';
+
+  @override
+  String get writingFailed =>
+      'Could not confirm generation. Retry unchanged to avoid a second charge.';
+
+  @override
+  String get writingDuplicate => 'Already completed. No additional charge.';
+
+  @override
+  String get writingLimit => 'Credit or request limit reached.';
+
+  @override
+  String get writingInvalid =>
+      'Check your input and shorten the text or options.';
+
+  @override
+  String get writingPreview => 'Development preview';
+
+  @override
+  String get writingUsed => 'Credits used';
+
+  @override
+  String get writingSuggestions => 'Suggestions';
+
+  @override
+  String get writingTitle => 'AI Writing Lab';
+
+  @override
+  String get writingHero => 'From first idea to final draft';
+
+  @override
+  String get writingIntro =>
+      'Explore 20 tools for writing, editing and translation.';
+
+  @override
+  String get writingEditing => 'Writing & Editing';
+
+  @override
+  String get writingCommunication => 'Communication';
+
+  @override
+  String get writingMarketing => 'Social Media & Marketing';
+
+  @override
+  String get writingCreative => 'Language & Creative Writing';
+
+  @override
+  String get writingBalance => 'AI credits';
+
+  @override
+  String get writingOffline => 'Balance unavailable';
+
+  @override
+  String get writingLogin => 'Sign in to see your AI credits';
+
+  @override
+  String get writingSearch => 'Search writing tools';
+
+  @override
+  String get writingAll => 'All';
+
+  @override
+  String get writingSoon => 'Coming soon';
+
+  @override
+  String get writingEstimate => 'Estimated credits';
+
+  @override
+  String get writingRecent => 'Recent activity';
+
+  @override
+  String get writingEmpty => 'Your writing activity will appear here.';
+
+  @override
+  String get writingNone => 'No matching tools';
+
+  @override
+  String get writingReset => 'Clear filters';
+
+  @override
+  String get writingContentWriter => 'AI Content Writer';
+
+  @override
+  String get writingContentWriterHint => 'Draft an article from a brief.';
+
+  @override
+  String get writingGrammarCorrector => 'Grammar & Spelling Corrector';
+
+  @override
+  String get writingGrammarCorrectorHint =>
+      'Fix grammar, spelling and punctuation.';
+
+  @override
+  String get writingTextRewriter => 'Text Rewriter & Paraphraser';
+
+  @override
+  String get writingTextRewriterHint =>
+      'Rephrase text while keeping its meaning.';
+
+  @override
+  String get writingTextSummarizer => 'Text Summarizer';
+
+  @override
+  String get writingTextSummarizerHint =>
+      'Extract the main ideas from a passage.';
+
+  @override
+  String get writingTextResizer => 'Text Expander & Shortener';
+
+  @override
+  String get writingTextResizerHint => 'Add detail or trim a draft.';
+
+  @override
+  String get writingToneChanger => 'Tone Changer';
+
+  @override
+  String get writingToneChangerHint => 'Adapt your voice to your audience.';
+
+  @override
+  String get writingEmailWriter => 'AI Email Writer';
+
+  @override
+  String get writingEmailWriterHint => 'Turn notes into a polished email.';
+
+  @override
+  String get writingLetterWriter => 'Letter & Application Writer';
+
+  @override
+  String get writingLetterWriterHint =>
+      'Prepare a formal letter or application.';
+
+  @override
+  String get writingReplyGenerator => 'AI Reply Generator';
+
+  @override
+  String get writingReplyGeneratorHint =>
+      'Draft a reply that fits the conversation.';
+
+  @override
+  String get writingProfessionalMessage => 'Professional Message Writer';
+
+  @override
+  String get writingProfessionalMessageHint => 'Write clear workplace updates.';
+
+  @override
+  String get writingCaptionGenerator => 'Caption Generator';
+
+  @override
+  String get writingCaptionGeneratorHint => 'Write captions for social posts.';
+
+  @override
+  String get writingHashtagGenerator => 'Hashtag Generator';
+
+  @override
+  String get writingHashtagGeneratorHint => 'Find relevant tags for a topic.';
+
+  @override
+  String get writingProductDescription => 'Product Description Generator';
+
+  @override
+  String get writingProductDescriptionHint =>
+      'Turn features into buyer benefits.';
+
+  @override
+  String get writingAdCopy => 'Advertisement Copy Generator';
+
+  @override
+  String get writingAdCopyHint => 'Draft a headline and call to action.';
+
+  @override
+  String get writingBlogOutline => 'Blog Title & Outline Generator';
+
+  @override
+  String get writingBlogOutlineHint => 'Organize a topic into blog sections.';
+
+  @override
+  String get writingYoutubeMetadata => 'YouTube Title & Description Generator';
+
+  @override
+  String get writingYoutubeMetadataHint => 'Introduce a video to viewers.';
+
+  @override
+  String get writingTranslator => 'AI Translator';
+
+  @override
+  String get writingTranslatorHint => 'Translate text across languages.';
+
+  @override
+  String get writingStoryScript => 'Story & Script Writer';
+
+  @override
+  String get writingStoryScriptHint => 'Develop a premise into scenes.';
+
+  @override
+  String get writingSpeechPresentation => 'Speech & Presentation Writer';
+
+  @override
+  String get writingSpeechPresentationHint =>
+      'Shape talking points into a speech.';
+
+  @override
+  String get writingBioGenerator => 'Bio & About Me Generator';
+
+  @override
+  String get writingBioGeneratorHint =>
+      'Introduce yourself in a short profile.';
+
+  @override
   String get appName => 'TechHub+';
 
   @override

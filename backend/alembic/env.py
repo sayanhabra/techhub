@@ -4,7 +4,7 @@ import asyncio
 from logging.config import fileConfig
 from typing import Any
 
-from sqlalchemy import pool
+from sqlalchemy import inspect, pool, text
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
@@ -18,12 +18,76 @@ from app.core.db_url import (
 from app.shared import model_registry  # noqa: F401
 from app.shared.models import Base
 
+# Existing deployed revisions include:
+# - '0003_sync_idempotency_and_versions' (34 chars)
+# - '0004_guides_multilingual_and_progress' (37 chars)
+# Both exceed Alembic's default PostgreSQL VARCHAR(32) alembic_version column.
+ALEMBIC_VERSION_NUM_LENGTH = 128
+_READ_ONLY_ALEMBIC_COMMANDS = frozenset(
+    {"current", "heads", "branches", "show", "history", "check"}
+)
+
 config = context.config
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 target_metadata = Base.metadata
+
+
+def _is_read_only_command() -> bool:
+    """Return True when Alembic is invoked with a read-only CLI command."""
+    cmd_opts = getattr(config, "cmd_opts", None)
+    cmd = getattr(cmd_opts, "cmd", None)
+    if isinstance(cmd, tuple) and cmd:
+        return getattr(cmd[0], "__name__", None) in _READ_ONLY_ALEMBIC_COMMANDS
+    return False
+
+
+def ensure_version_table_width(
+    connection: Connection,
+    min_length: int = ALEMBIC_VERSION_NUM_LENGTH,
+) -> None:
+    """Ensure PostgreSQL alembic_version.version_num can store long revision IDs.
+
+    Idempotently creates alembic_version with VARCHAR(128) on fresh databases
+    and widens legacy VARCHAR(32) columns on existing databases before Alembic
+    writes revision IDs. Safe no-op on SQLite and already-widened databases.
+    """
+    if connection.dialect.name != "postgresql":
+        return
+    if _is_read_only_command():
+        return
+
+    inspector = inspect(connection)
+    if not inspector.has_table("alembic_version"):
+        connection.execute(
+            text(
+                f"CREATE TABLE IF NOT EXISTS alembic_version ("
+                f"version_num VARCHAR({min_length}) NOT NULL, "
+                f"CONSTRAINT alembic_version_pkc PRIMARY KEY (version_num)"
+                f")"
+            )
+        )
+        return
+
+    current_length = connection.execute(
+        text(
+            "SELECT character_maximum_length "
+            "FROM information_schema.columns "
+            "WHERE table_schema = current_schema() "
+            "AND table_name = 'alembic_version' "
+            "AND column_name = 'version_num'"
+        )
+    ).scalar_one_or_none()
+
+    if current_length is not None and current_length < min_length:
+        connection.execute(
+            text(
+                f"ALTER TABLE alembic_version "
+                f"ALTER COLUMN version_num TYPE VARCHAR({min_length})"
+            )
+        )
 
 
 def get_database_config() -> NormalizedDatabaseConfig:
@@ -72,6 +136,7 @@ def do_run_migrations(connection: Connection) -> None:
     )
 
     with context.begin_transaction():
+        ensure_version_table_width(connection)
         context.run_migrations()
 
 

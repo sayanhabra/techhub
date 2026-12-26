@@ -159,12 +159,14 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
     @app.exception_handler(RequestValidationError)
-    async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+    async def handle_validation_error(
+        request: Request, exc: RequestValidationError
+    ) -> JSONResponse:
         return _error_response(
             getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
             "VALIDATION_ERROR",
             "Request validation failed",
-            details=exc.errors(),
+            details=[] if request.url.path.endswith("/ai/writing/generate") else exc.errors(),
         )
 
     @app.exception_handler(Exception)

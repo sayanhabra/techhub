@@ -20,6 +20,7 @@ class DioLogger extends Interceptor {
     this.maxBodyCharacters = 16000,
   }) : _logSink = logSink ?? debugPrint;
 
+  static const privatePayload = 'privatePayload';
   static const String _startTimeExtra = '_dioLoggerStartMicros';
   static const String _redacted = '[REDACTED]';
 
@@ -71,6 +72,7 @@ class DioLogger extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    if (options.extra[privatePayload] == true) return handler.next(options);
     options.extra[_startTimeExtra] = DateTime.now().microsecondsSinceEpoch;
     final attempt =
         (options.extra[RetryInterceptor.retryAttemptExtra] as int?) ?? 0;
@@ -112,6 +114,7 @@ class DioLogger extends Interceptor {
     ResponseInterceptorHandler handler,
   ) {
     final options = response.requestOptions;
+    if (options.extra[privatePayload] == true) return handler.next(response);
     final elapsedMs = _elapsedMs(options);
     final requestId = response.headers.value('x-request-id') ?? '-';
 
@@ -143,6 +146,9 @@ class DioLogger extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
+    if (err.requestOptions.extra[privatePayload] == true) {
+      return handler.next(err);
+    }
     if (!error) {
       handler.next(err);
       return;

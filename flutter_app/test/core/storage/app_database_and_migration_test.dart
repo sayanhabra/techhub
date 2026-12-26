@@ -16,7 +16,7 @@ void main() {
       final db = AppDatabase.inMemory();
       addTearDown(db.close);
 
-      expect(db.schemaVersion, 5);
+      expect(db.schemaVersion, 6);
 
       final fkRows = await db.customSelect('PRAGMA foreign_keys').get();
       expect(fkRows.single.data['foreign_keys'], 1);
@@ -81,7 +81,7 @@ void main() {
           );
       final snapshotJson = await db.exportSafeMetadataSnapshot();
       final decoded = jsonDecode(snapshotJson) as Map<String, dynamic>;
-      expect(decoded['schema_version'], 5);
+      expect(decoded['schema_version'], 6);
       expect((decoded['favorites'] as List), hasLength(1));
       expect(snapshotJson, isNot(contains('Private user text')));
     });
@@ -317,7 +317,7 @@ void main() {
         );
         addTearDown(upgraded.close);
 
-        expect(upgraded.schemaVersion, 5);
+        expect(upgraded.schemaVersion, 6);
         final favs = await upgraded.select(upgraded.favoriteTools).get();
         final notes = await upgraded.select(upgraded.localNotes).get();
         expect(favs, hasLength(1));
@@ -512,7 +512,7 @@ void main() {
         );
         addTearDown(upgraded.close);
 
-        expect(upgraded.schemaVersion, 5);
+        expect(upgraded.schemaVersion, 6);
         final op = await upgraded.select(upgraded.syncOperations).getSingle();
         expect(op.lastAttemptAt, isNull);
         final note = await upgraded.select(upgraded.localNotes).getSingle();
@@ -663,7 +663,7 @@ void main() {
         );
         addTearDown(upgraded.close);
 
-        expect(upgraded.schemaVersion, 5);
+        expect(upgraded.schemaVersion, 6);
         final rowsBefore = await upgraded.select(upgraded.cachedGuides).get();
         expect(rowsBefore, hasLength(1));
         expect(rowsBefore.single.actualLanguage, 'en');

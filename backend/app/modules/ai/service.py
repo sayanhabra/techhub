@@ -111,10 +111,12 @@ async def reserve_ai_credits(
     *,
     credit_cost: int = 1,
     settings: Settings | None = None,
+    in_transaction: bool = False,
 ) -> int:
-    """Atomically reserve AI credits and return remaining total available."""
+    """In transaction mode the caller must refresh first and own commit/rollback."""
     cfg = settings or get_settings()
-    await get_or_refresh_credits(db, user, settings=cfg)
+    if not in_transaction:
+        await get_or_refresh_credits(db, user, settings=cfg)
 
     deduct_free = case(
         (AICreditBalance.free_daily_remaining >= credit_cost, credit_cost),
@@ -137,7 +139,8 @@ async def reserve_ai_credits(
             .returning(AICreditBalance.free_daily_remaining, AICreditBalance.paid_credits)
         )
     ).first()
-    await db.commit()
+    if not in_transaction:
+        await db.commit()
 
     if reserved is None:
         raise QuotaExceededError("Insufficient AI credits. Try again tomorrow or add credits.")

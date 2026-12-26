@@ -47,6 +47,28 @@ Copy-Item .env.example .env
    - Swagger UI (non-production only): http://127.0.0.1:8000/docs
    - Health probes: `/health/live` and `/health/ready`
 
+## Database Migrations & Deployment Procedure
+
+Alembic revision IDs such as `0003_sync_idempotency_and_versions` (34 chars) and
+`0004_guides_multilingual_and_progress` (37 chars) exceed Alembic's default
+PostgreSQL `VARCHAR(32)` limit on `alembic_version.version_num`.
+
+[alembic/env.py](file:///d:/TechHub/backend/alembic/env.py) handles this automatically and idempotently via `ensure_version_table_width()` on every mutating PostgreSQL migration:
+
+- **Fresh PostgreSQL databases:** creates `alembic_version` with `version_num VARCHAR(128)` before applying revisions.
+- **Older PostgreSQL databases (e.g., at `0001_initial_schema` or `0002_notification_reads`):** widens `alembic_version.version_num` from `VARCHAR(32)` to `VARCHAR(128)` before upgrading.
+- **Already-widened databases (e.g., production Neon at `VARCHAR(128)`):** no-op; existing revision history and data are untouched.
+- **Read-only commands (`current`, `heads`, `history`, etc.):** skipped without modifying the database.
+- **Revision naming rule:** keep new revision IDs concise (`<= 32` chars) going forward; do not rename already-deployed revisions.
+
+Standard upgrade & seed workflow (always use the direct non-pooled PostgreSQL URL via `MIGRATION_DATABASE_URL` on Neon):
+
+```powershell
+alembic upgrade head
+alembic current
+python -m scripts.seed
+```
+
 ## Verification Commands
 
 ```powershell

@@ -1,10 +1,10 @@
 """Application configuration using pydantic-settings."""
 
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import Request
-from pydantic import Field, model_validator
+from pydantic import Field, HttpUrl, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -73,6 +73,44 @@ class Settings(BaseSettings):
     ai_default_model: str = "gpt-4o-mini"
     ai_free_daily_credits: int = Field(default=5, ge=0, le=1000)
     ai_max_input_chars: int = Field(default=8000, ge=100, le=50000)
+    ai_writing_enabled_tools: set[str] = Field(
+        default_factory=lambda: {
+            "content_writer",
+            "grammar_corrector",
+            "text_rewriter",
+            "tone_changer",
+            "text_resizer",
+            "text_summarizer",
+            "email_writer",
+            "letter_writer",
+            "reply_generator",
+            "professional_message",
+            "caption_generator",
+            "hashtag_generator",
+            "ad_copy",
+            "product_description",
+            "blog_outline",
+            "youtube_metadata",
+            "translator",
+            "story_script",
+            "speech_presentation",
+            "bio_generator",
+        }
+    )
+    # Shared TechHub+ purchase destinations. No checkout is assumed to exist.
+    subscription_upgrade_url: HttpUrl | None = None
+    ai_credit_packs_url: HttpUrl | None = None
+    ai_writing_costs: dict[str, Annotated[int, Field(ge=1, le=10000)]] = Field(
+        default_factory=dict
+    )
+    ai_writing_short_rewrite_chars: int = Field(default=500, ge=1, le=4000)
+    ai_writing_max_input_chars: int = Field(default=8000, ge=1, le=8000)
+    ai_writing_max_output_tokens: int = Field(default=2048, ge=1, le=16384)
+    ai_writing_daily_generations: int | None = Field(default=None, ge=0)
+    ai_writing_premium_daily_generations: int | None = Field(default=None, ge=0)
+    ai_writing_daily_regenerations: int | None = Field(default=None, ge=0)
+    ai_writing_premium_options: set[str] = Field(default_factory=set)
+
     ai_document_lab_enabled: bool = True
     ai_pdf_summary_max_file_mb: int = Field(default=10, ge=1, le=50)
     ai_pdf_summary_max_pages: int = Field(default=30, ge=1, le=200)
