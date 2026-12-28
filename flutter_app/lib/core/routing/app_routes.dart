@@ -26,6 +26,7 @@ abstract final class AppRoutes {
   static const String aboutTechHub = '/profile/about';
 
   // Deep-link utility & preview routes
+  static const String categoryDetailPattern = '/categories/:slug';
   static const String toolDetailPattern = '/tools/:slug';
   static const String qrHistory = '/qr-history';
   static const String dailyVibe = '/daily-vibe';
@@ -71,6 +72,8 @@ abstract final class AppRoutes {
   static const String guideCategoryPattern = '/guides/category/:platform';
   static const String guideDetailPattern = '/guides/:slug';
   static const String designSystem = '/design-system';
+
+  static String categoryDetailPath(String slug) => '/categories/$slug';
 
   static String toolDetailPath(String slug) => '/tools/$slug';
 

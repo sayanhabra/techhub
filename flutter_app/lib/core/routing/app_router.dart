@@ -32,6 +32,7 @@ import 'package:techhub_app/features/auth/presentation/screens/account_screen.da
 import 'package:techhub_app/features/auth/presentation/screens/auth_gate_screen.dart';
 import 'package:techhub_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:techhub_app/features/auth/presentation/screens/register_screen.dart';
+import 'package:techhub_app/features/catalog/presentation/screens/category_details_screen.dart';
 import 'package:techhub_app/features/catalog/presentation/screens/tool_detail_screen.dart';
 import 'package:techhub_app/features/daily_vibe/domain/entities/quote_entity.dart';
 import 'package:techhub_app/features/daily_vibe/presentation/screens/daily_vibe_ai_generator_screen.dart';
@@ -243,6 +244,14 @@ GoRouter createAppRouter({
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.categoryDetailPattern,
+        name: 'categoryDetail',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => CategoryDetailsScreen(
+          slug: state.pathParameters['slug'] ?? '',
+        ),
       ),
       GoRoute(
         path: AppRoutes.toolDetailPattern,

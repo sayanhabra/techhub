@@ -1770,5 +1770,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "exploreToolsHeading": "Explore Tools",
+  "quickAccessTitle": "Quick Access",
+  "categoryDetailsTitle": "Category Details",
+  "availableToolsCount": "Available Tools",
+  "categoryNotFound": "This category is unavailable or has no tools.",
+  "aiLabsTitle": "AI Labs",
+  "toolUnavailableMessage": "This tool is no longer available."
 }

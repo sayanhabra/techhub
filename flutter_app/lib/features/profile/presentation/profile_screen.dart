@@ -9,6 +9,7 @@ import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/theme/theme_controller.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
 import 'package:techhub_app/features/sync/presentation/sync_status_widget.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 import 'package:techhub_app/techhub_icons/app_icons.dart';
@@ -181,6 +182,125 @@ class ProfileScreen extends ConsumerWidget {
                       onTap: () => _confirmLogout(context, ref),
                     ),
                   ],
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sectionGap),
+
+            // Quick Access Shortcuts (moved from Home)
+            TechHubSectionHeader(title: l10n.quickAccessTitle),
+            const SizedBox(height: AppSpacing.xs),
+            TechHubCard(
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  _ProfileNavTile(
+                    svgIcon: AppIcons.search,
+                    title: l10n.searchToolsHint,
+                    onTap: () => context.go('${AppRoutes.explore}?focus=1'),
+                  ),
+                  const Divider(),
+                  _ProfileNavTile(
+                    svgIcon: AppIcons.history,
+                    title: l10n.recentlyUsed,
+                    onTap: () => context.push(AppRoutes.executionHistory),
+                  ),
+                  const Divider(),
+                  _ProfileNavTile(
+                    svgIcon: AppIcons.favorites,
+                    title: l10n.favorites,
+                    onTap: () => context.go(AppRoutes.favorites),
+                  ),
+                  const Divider(),
+                  _ProfileNavTile(
+                    svgIcon: AppIcons.aiAssistant,
+                    title: 'DailyVibe',
+                    onTap: () => context.push(AppRoutes.dailyVibe),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+
+            // Featured & Popular Tools Shortcuts (hidden automatically when empty)
+            if (ref.watch(catalogBootstrapControllerProvider).asData?.value
+                case final bootstrap?) ...[
+              if (bootstrap.featuredTools.isNotEmpty) ...[
+                TechHubSectionHeader(title: l10n.featuredTools),
+                const SizedBox(height: AppSpacing.xs),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final tool in bootstrap.featuredTools)
+                        Padding(
+                          padding: const EdgeInsets.only(right: AppSpacing.xs),
+                          child: ActionChip(
+                            label: Text(tool.name),
+                            onPressed: () => context.push(
+                              AppRoutes.toolDetailPath(tool.slug),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+              ],
+              if (bootstrap.popularOrderedTools.isNotEmpty) ...[
+                TechHubSectionHeader(title: l10n.popularTools),
+                const SizedBox(height: AppSpacing.xs),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final tool in bootstrap.popularOrderedTools.take(8))
+                        Padding(
+                          padding: const EdgeInsets.only(right: AppSpacing.xs),
+                          child: ActionChip(
+                            label: Text(tool.name),
+                            onPressed: () => context.push(
+                              AppRoutes.toolDetailPath(tool.slug),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+              ],
+            ],
+
+            // AI Labs Shortcuts
+            TechHubSectionHeader(title: l10n.aiLabsTitle),
+            const SizedBox(height: AppSpacing.xs),
+            TechHubCard(
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  _ProfileNavTile(
+                    svgIcon: AppIcons.aiDocumentAssistant,
+                    title: l10n.aiDocLabTitle,
+                    onTap: () => context.push(AppRoutes.aiDocumentLab),
+                  ),
+                  const Divider(),
+                  _ProfileNavTile(
+                    svgIcon: AppIcons.aiWriting,
+                    title: l10n.writingTitle,
+                    onTap: () => context.push(AppRoutes.aiWritingLab),
+                  ),
+                  const Divider(),
+                  _ProfileNavTile(
+                    svgIcon: AppIcons.aiImageTools,
+                    title: l10n.visionTitle,
+                    onTap: () => context.push(AppRoutes.aiVisionStudio),
+                  ),
+                  const Divider(),
+                  _ProfileNavTile(
+                    svgIcon: AppIcons.aiAssistant,
+                    title: l10n.productivityTitle,
+                    onTap: () => context.push(AppRoutes.aiProductivityLab),
+                  ),
                 ],
               ),
             ),

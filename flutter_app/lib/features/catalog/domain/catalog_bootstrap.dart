@@ -34,6 +34,34 @@ abstract class CatalogBootstrap with _$CatalogBootstrap {
     return tools.where((tool) => tool.categoryId == categoryId).length;
   }
 
+  /// Active, non-removed categories that contain at least one available tool,
+  /// preserving catalog sort order.
+  List<CatalogCategory> get availableCategories {
+    return categories
+        .where(
+          (c) =>
+              c.isActive &&
+              !removedCategorySlugs.contains(c.slug) &&
+              toolCountForCategory(c.id) > 0,
+        )
+        .toList(growable: false)
+      ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+  }
+
+  CatalogCategory? categoryBySlug(String slug) {
+    for (final cat in availableCategories) {
+      if (cat.slug == slug) return cat;
+    }
+    return null;
+  }
+
+  List<CatalogTool> toolsForCategory(String categoryId) {
+    return tools
+        .where((tool) => tool.categoryId == categoryId && tool.isActive)
+        .toList(growable: false)
+      ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+  }
+
   CatalogCategory? categoryById(String categoryId) {
     for (final cat in categories) {
       if (cat.id == categoryId) return cat;
@@ -48,19 +76,41 @@ abstract class CatalogBootstrap with _$CatalogBootstrap {
     return null;
   }
 
-  factory CatalogBootstrap.fromDto(CatalogBootstrapDto dto) => CatalogBootstrap(
-    categories: dto.categories
-        .where((c) => c.isActive)
+  /// Permanently removed categories (excluded even from older backends/caches).
+  static const Set<String> removedCategorySlugs = {
+    'recovery-assistant',
+    'entertainment',
+    'offers-recharge',
+  };
+
+  /// Permanently removed standalone tool slugs (preserves PDF/Document/Writing labs).
+  static const Set<String> removedToolSlugs = {
+    'ai-summarizer',
+  };
+
+  factory CatalogBootstrap.fromDto(CatalogBootstrapDto dto) {
+    final activeCategories = dto.categories
+        .where((c) => c.isActive && !removedCategorySlugs.contains(c.slug))
         .map(CatalogCategory.fromDto)
-        .toList(growable: false),
-    tools: dto.tools
-        .where((t) => t.isActive)
+        .toList(growable: false);
+    final allowedCategoryIds = activeCategories.map((c) => c.id).toSet();
+    final activeTools = dto.tools
+        .where(
+          (t) =>
+              t.isActive &&
+              !removedToolSlugs.contains(t.slug) &&
+              allowedCategoryIds.contains(t.categoryId),
+        )
         .map(CatalogTool.fromDto)
-        .toList(growable: false),
-    featureFlags: {
-      for (final entry in dto.featureFlags.entries)
-        entry.key: entry.value.isEnabled,
-    },
-    themePalette: dto.themePalette,
-  );
+        .toList(growable: false);
+    return CatalogBootstrap(
+      categories: activeCategories,
+      tools: activeTools,
+      featureFlags: {
+        for (final entry in dto.featureFlags.entries)
+          entry.key: entry.value.isEnabled,
+      },
+      themePalette: dto.themePalette,
+    );
+  }
 }

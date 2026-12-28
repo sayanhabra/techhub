@@ -216,7 +216,7 @@ class AiDocumentLabDashboardScreen extends ConsumerWidget {
                       crossAxisCount: categoryColumns,
                       crossAxisSpacing: AppSpacing.sm,
                       mainAxisSpacing: AppSpacing.sm,
-                      mainAxisExtent: width >= 840 ? 128 : 124,
+                      mainAxisExtent: width >= 840 ? 140 : 136,
                     ),
                     itemBuilder: (context, index) {
                       final cat = categories[index];

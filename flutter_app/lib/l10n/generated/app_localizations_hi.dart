@@ -4927,4 +4927,26 @@ class AppLocalizationsHi extends AppLocalizations {
   String labDateRange(int limit) {
     return 'आज (UTC) से $limit दिनों के भीतर की योजना तिथि चुनें।';
   }
+
+  @override
+  String get exploreToolsHeading => 'टूल्स एक्सप्लोर करें';
+
+  @override
+  String get quickAccessTitle => 'त्वरित पहुँच';
+
+  @override
+  String get categoryDetailsTitle => 'श्रेणी विवरण';
+
+  @override
+  String get availableToolsCount => 'उपलब्ध टूल्स';
+
+  @override
+  String get categoryNotFound =>
+      'यह श्रेणी उपलब्ध नहीं है या इसमें कोई टूल नहीं है।';
+
+  @override
+  String get aiLabsTitle => 'AI लैब्स';
+
+  @override
+  String get toolUnavailableMessage => 'यह टूल अब उपलब्ध नहीं है।';
 }

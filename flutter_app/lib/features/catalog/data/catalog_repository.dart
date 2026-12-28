@@ -115,7 +115,11 @@ class CatalogRepository implements CatalogRepositoryContract {
       () => _api.getCategories(cancelToken: cancelToken),
     );
     return dtos
-        .where((c) => c.isActive)
+        .where(
+          (c) =>
+              c.isActive &&
+              !CatalogBootstrap.removedCategorySlugs.contains(c.slug),
+        )
         .map(CatalogCategory.fromDto)
         .toList(growable: false);
   }
@@ -134,7 +138,9 @@ class CatalogRepository implements CatalogRepositoryContract {
       cancelToken: cancelToken,
     );
     return dtos
-        .where((t) => t.isActive)
+        .where(
+          (t) => t.isActive && !CatalogBootstrap.removedToolSlugs.contains(t.slug),
+        )
         .map(CatalogTool.fromDto)
         .toList(growable: false);
   }

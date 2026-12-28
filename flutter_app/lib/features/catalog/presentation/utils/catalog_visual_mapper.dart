@@ -24,12 +24,6 @@ abstract final class CatalogVisualMapper {
         return filled ? AppIcons.qrGeneratorFilled : AppIcons.qrGenerator;
       case 'everyday-tools':
         return filled ? AppIcons.gstCalculatorFilled : AppIcons.gstCalculator;
-      case 'recovery-assistant':
-        return filled ? AppIcons.backupRestoreFilled : AppIcons.backupRestore;
-      case 'entertainment':
-        return filled ? AppIcons.musicLicensedFilled : AppIcons.musicLicensed;
-      case 'offers-recharge':
-        return filled ? AppIcons.offersFilled : AppIcons.offers;
       case 'ai-utilities':
         return filled ? AppIcons.aiAssistantFilled : AppIcons.aiAssistant;
     }
@@ -45,9 +39,6 @@ abstract final class CatalogVisualMapper {
       'image-tools' => AppIllustrations.featureImage,
       'qr-barcode' => AppIllustrations.featureQr,
       'everyday-tools' => AppIllustrations.featureCalculators,
-      'recovery-assistant' => AppIllustrations.featureRecovery,
-      'entertainment' => AppIllustrations.featureMedia,
-      'offers-recharge' => AppIllustrations.featureOffers,
       'ai-utilities' => AppIllustrations.featureAi,
       _ => null,
     };
@@ -165,8 +156,6 @@ abstract final class CatalogVisualMapper {
       // AI tools
       case 'ai-assistant':
         return filled ? AppIcons.aiAssistantFilled : AppIcons.aiAssistant;
-      case 'ai-summarizer':
-        return filled ? AppIcons.aiSummarizerFilled : AppIcons.aiSummarizer;
       case 'ai-writing':
       case 'ai-grammar':
       case 'ai-email-writer':
@@ -180,26 +169,6 @@ abstract final class CatalogVisualMapper {
         return filled
             ? AppIcons.aiDocumentAssistantFilled
             : AppIcons.aiDocumentAssistant;
-
-      // Recovery
-      case 'whatsapp-recovery':
-        return filled
-            ? AppIcons.whatsappRecoveryFilled
-            : AppIcons.whatsappRecovery;
-      case 'google-drive-recovery':
-        return filled
-            ? AppIcons.googleDriveRecoveryFilled
-            : AppIcons.googleDriveRecovery;
-      case 'photo-recovery':
-        return filled ? AppIcons.photoRecoveryFilled : AppIcons.photoRecovery;
-      case 'file-recovery':
-        return filled ? AppIcons.fileRecoveryFilled : AppIcons.fileRecovery;
-      case 'account-recovery':
-        return filled
-            ? AppIcons.accountRecoveryFilled
-            : AppIcons.accountRecovery;
-      case 'backup-restore':
-        return filled ? AppIcons.backupRestoreFilled : AppIcons.backupRestore;
     }
     return _svgFromIconName(iconName, filled: filled);
   }

@@ -47,36 +47,12 @@ SEED_CATEGORIES = [
         "sort_order": 4,
     },
     {
-        "slug": "recovery-assistant",
-        "name": "Recovery Assistant",
-        "description": "Official Android & app backup restoration guides",
-        "icon_name": "restore",
-        "accent_hex": "#2563EB",
-        "sort_order": 5,
-    },
-    {
-        "slug": "entertainment",
-        "name": "Entertainment",
-        "description": "Licensed ringtones, alarm tones, and HD wallpapers",
-        "icon_name": "music_note",
-        "accent_hex": "#22D3EE",
-        "sort_order": 6,
-    },
-    {
-        "slug": "offers-recharge",
-        "name": "Offers & Recharge",
-        "description": "Verified mobile recharge deals and coupons",
-        "icon_name": "local_offer",
-        "accent_hex": "#F59E0B",
-        "sort_order": 7,
-    },
-    {
         "slug": "ai-utilities",
         "name": "AI Utilities",
         "description": "Optional credit-based AI text & productivity tools",
         "icon_name": "auto_awesome",
         "accent_hex": "#2563EB",
-        "sort_order": 8,
+        "sort_order": 5,
     },
 ]
 
@@ -155,15 +131,6 @@ SEED_TOOLS = [
         False,
         2,
     ),
-    (
-        "ai-utilities",
-        "ai-summarizer",
-        "AI Text Summarizer",
-        "Summarize long articles using AI credits",
-        "online",
-        False,
-        1,
-    ),
 ]
 
 
@@ -200,7 +167,6 @@ async def run_seed() -> None:
         default_flags = [
             ("ai_utilities_enabled", True, "Toggle optional AI Utilities module"),
             ("daily_vibe_enabled", True, "Toggle DailyVibe quotes and status studio module"),
-            ("offers_module_enabled", True, "Toggle Offers & Recharge module"),
             ("ads_enabled", False, "Enable non-intrusive ads via remote config"),
         ]
         for key, enabled, desc in default_flags:

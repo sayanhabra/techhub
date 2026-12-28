@@ -4944,4 +4944,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String labDateRange(int limit) {
     return 'Choose a planning date within $limit days of today (UTC).';
   }
+
+  @override
+  String get exploreToolsHeading => 'Explore Tools';
+
+  @override
+  String get quickAccessTitle => 'Quick Access';
+
+  @override
+  String get categoryDetailsTitle => 'Category Details';
+
+  @override
+  String get availableToolsCount => 'Available Tools';
+
+  @override
+  String get categoryNotFound =>
+      'This category is unavailable or has no tools.';
+
+  @override
+  String get aiLabsTitle => 'AI Labs';
+
+  @override
+  String get toolUnavailableMessage => 'This tool is no longer available.';
 }

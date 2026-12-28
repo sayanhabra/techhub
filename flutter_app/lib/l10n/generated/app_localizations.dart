@@ -9357,6 +9357,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a planning date within {limit} days of today (UTC).'**
   String labDateRange(int limit);
+
+  /// No description provided for @exploreToolsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Tools'**
+  String get exploreToolsHeading;
+
+  /// No description provided for @quickAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Access'**
+  String get quickAccessTitle;
+
+  /// No description provided for @categoryDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Details'**
+  String get categoryDetailsTitle;
+
+  /// No description provided for @availableToolsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Tools'**
+  String get availableToolsCount;
+
+  /// No description provided for @categoryNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This category is unavailable or has no tools.'**
+  String get categoryNotFound;
+
+  /// No description provided for @aiLabsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Labs'**
+  String get aiLabsTitle;
+
+  /// No description provided for @toolUnavailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This tool is no longer available.'**
+  String get toolUnavailableMessage;
 }
 
 class _AppLocalizationsDelegate
