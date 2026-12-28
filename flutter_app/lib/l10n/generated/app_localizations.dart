@@ -7401,6 +7401,1962 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edited Image'**
   String get visionTypeEdited;
+
+  /// No description provided for @productivityPlanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning & Goals'**
+  String get productivityPlanning;
+
+  /// No description provided for @productivityDailyPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Planner'**
+  String get productivityDailyPlanner;
+
+  /// No description provided for @productivityWeeklyPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Planner'**
+  String get productivityWeeklyPlanner;
+
+  /// No description provided for @productivityGoalPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal Planner'**
+  String get productivityGoalPlanner;
+
+  /// No description provided for @productivityProjectPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Planner'**
+  String get productivityProjectPlanner;
+
+  /// No description provided for @productivityTaskBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Breakdown'**
+  String get productivityTaskBreakdown;
+
+  /// No description provided for @productivityMeetings.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting Assistant'**
+  String get productivityMeetings;
+
+  /// No description provided for @productivityMeetingAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting Agenda'**
+  String get productivityMeetingAgenda;
+
+  /// No description provided for @productivityMeetingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting Summary'**
+  String get productivityMeetingSummary;
+
+  /// No description provided for @productivityActionItemExtractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Action Item Extractor'**
+  String get productivityActionItemExtractor;
+
+  /// No description provided for @productivityMeetingFollowupPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting Follow-up Planner'**
+  String get productivityMeetingFollowupPlanner;
+
+  /// No description provided for @productivityDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision & Problem Solving'**
+  String get productivityDecisions;
+
+  /// No description provided for @productivityDecisionMatrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision Matrix'**
+  String get productivityDecisionMatrix;
+
+  /// No description provided for @productivityProsConsAnalyzer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pros & Cons Analyzer'**
+  String get productivityProsConsAnalyzer;
+
+  /// No description provided for @productivitySwotAnalyzer.
+  ///
+  /// In en, this message translates to:
+  /// **'SWOT Analyzer'**
+  String get productivitySwotAnalyzer;
+
+  /// No description provided for @productivityRootCauseAnalyzer.
+  ///
+  /// In en, this message translates to:
+  /// **'Root Cause Analyzer'**
+  String get productivityRootCauseAnalyzer;
+
+  /// No description provided for @productivityExecution.
+  ///
+  /// In en, this message translates to:
+  /// **'Execution & Focus'**
+  String get productivityExecution;
+
+  /// No description provided for @productivityPriorityMatrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority Matrix'**
+  String get productivityPriorityMatrix;
+
+  /// No description provided for @productivityTimeBlockPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Time Block Planner'**
+  String get productivityTimeBlockPlanner;
+
+  /// No description provided for @productivityFocusSessionPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus Session Planner'**
+  String get productivityFocusSessionPlanner;
+
+  /// No description provided for @productivitySopGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'SOP Generator'**
+  String get productivitySopGenerator;
+
+  /// No description provided for @productivityChecklistGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist Generator'**
+  String get productivityChecklistGenerator;
+
+  /// No description provided for @productivityWorkflowOptimizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Workflow Optimizer'**
+  String get productivityWorkflowOptimizer;
+
+  /// No description provided for @productivityHabitPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit Planner'**
+  String get productivityHabitPlanner;
+
+  /// No description provided for @productivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Productivity Lab'**
+  String get productivityTitle;
+
+  /// No description provided for @productivityIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your week, organize meetings and make decisions.'**
+  String get productivityIntro;
+
+  /// No description provided for @productivitySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools are in development. Save favorites now. No credits will be used.'**
+  String get productivitySoon;
+
+  /// No description provided for @productivityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed tasks will appear here.'**
+  String get productivityEmpty;
+
+  /// No description provided for @productivityError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this section.'**
+  String get productivityError;
+
+  /// No description provided for @productivitySaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save favorites.'**
+  String get productivitySaveError;
+
+  /// No description provided for @productivityRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get productivityRecent;
+
+  /// No description provided for @productivityOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the offline catalog. Connect to refresh availability.'**
+  String get productivityOffline;
+
+  /// No description provided for @productivityPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to favorites'**
+  String get productivityPin;
+
+  /// No description provided for @productivityUnpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get productivityUnpin;
+
+  /// No description provided for @planDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get planDate;
+
+  /// No description provided for @planStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get planStart;
+
+  /// No description provided for @planEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End time'**
+  String get planEnd;
+
+  /// No description provided for @planTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks and priorities'**
+  String get planTasks;
+
+  /// No description provided for @planPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Work or study preferences'**
+  String get planPreferences;
+
+  /// No description provided for @planBreakMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Break time in minutes'**
+  String get planBreakMinutes;
+
+  /// No description provided for @planBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy times'**
+  String get planBusy;
+
+  /// No description provided for @planConstraints.
+  ///
+  /// In en, this message translates to:
+  /// **'Constraints'**
+  String get planConstraints;
+
+  /// No description provided for @planWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week starting'**
+  String get planWeek;
+
+  /// No description provided for @planGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly goals'**
+  String get planGoals;
+
+  /// No description provided for @planHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Free hours after commitments · 0 for rest'**
+  String get planHours;
+
+  /// No description provided for @planCommitments.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing commitments'**
+  String get planCommitments;
+
+  /// No description provided for @planGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your goal'**
+  String get planGoal;
+
+  /// No description provided for @planTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date'**
+  String get planTarget;
+
+  /// No description provided for @planProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Current progress'**
+  String get planProgress;
+
+  /// No description provided for @planResources.
+  ///
+  /// In en, this message translates to:
+  /// **'Available resources'**
+  String get planResources;
+
+  /// No description provided for @planName.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get planName;
+
+  /// No description provided for @planObjective.
+  ///
+  /// In en, this message translates to:
+  /// **'Objective'**
+  String get planObjective;
+
+  /// No description provided for @planScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Scope'**
+  String get planScope;
+
+  /// No description provided for @planTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team size · 1 for solo'**
+  String get planTeam;
+
+  /// No description provided for @planDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get planDeadline;
+
+  /// No description provided for @planBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get planBudget;
+
+  /// No description provided for @planDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Task or feature'**
+  String get planDescription;
+
+  /// No description provided for @planGranularity.
+  ///
+  /// In en, this message translates to:
+  /// **'Level of detail'**
+  String get planGranularity;
+
+  /// No description provided for @planStack.
+  ///
+  /// In en, this message translates to:
+  /// **'Technology stack'**
+  String get planStack;
+
+  /// No description provided for @planCoarse.
+  ///
+  /// In en, this message translates to:
+  /// **'High level'**
+  String get planCoarse;
+
+  /// No description provided for @planStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get planStandard;
+
+  /// No description provided for @planFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed'**
+  String get planFine;
+
+  /// No description provided for @planSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get planSchedule;
+
+  /// No description provided for @planPriorities.
+  ///
+  /// In en, this message translates to:
+  /// **'Priorities'**
+  String get planPriorities;
+
+  /// No description provided for @planBreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended breaks'**
+  String get planBreaks;
+
+  /// No description provided for @planWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Workload warnings'**
+  String get planWarnings;
+
+  /// No description provided for @planChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion checklist'**
+  String get planChecklist;
+
+  /// No description provided for @planDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven-day plan'**
+  String get planDays;
+
+  /// No description provided for @planMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get planMilestones;
+
+  /// No description provided for @planReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly review'**
+  String get planReview;
+
+  /// No description provided for @planStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal statement'**
+  String get planStatement;
+
+  /// No description provided for @planActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Action plan'**
+  String get planActions;
+
+  /// No description provided for @planMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Success metrics'**
+  String get planMetrics;
+
+  /// No description provided for @planMitigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Risks and mitigation'**
+  String get planMitigation;
+
+  /// No description provided for @planNextAction.
+  ///
+  /// In en, this message translates to:
+  /// **'First next action'**
+  String get planNextAction;
+
+  /// No description provided for @planPhases.
+  ///
+  /// In en, this message translates to:
+  /// **'Project phases'**
+  String get planPhases;
+
+  /// No description provided for @planWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks and estimates'**
+  String get planWork;
+
+  /// No description provided for @planRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles'**
+  String get planRoles;
+
+  /// No description provided for @planRisks.
+  ///
+  /// In en, this message translates to:
+  /// **'Risks'**
+  String get planRisks;
+
+  /// No description provided for @planDeliverables.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliverables'**
+  String get planDeliverables;
+
+  /// No description provided for @planParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent task'**
+  String get planParent;
+
+  /// No description provided for @planSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered subtasks'**
+  String get planSubtasks;
+
+  /// No description provided for @planDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Definition of done'**
+  String get planDone;
+
+  /// No description provided for @planDependsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on'**
+  String get planDependsOn;
+
+  /// No description provided for @planAcceptance.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptance criteria'**
+  String get planAcceptance;
+
+  /// No description provided for @planMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get planMinutes;
+
+  /// No description provided for @planEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit inputs'**
+  String get planEdit;
+
+  /// No description provided for @planAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get planAgain;
+
+  /// No description provided for @planOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get planOptional;
+
+  /// No description provided for @planInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check required fields, dates and time limits.'**
+  String get planInvalid;
+
+  /// No description provided for @planOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for overlapping times or insufficient availability.'**
+  String get planOverlap;
+
+  /// No description provided for @planFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No usable result. Check credits and activity before retrying.'**
+  String get planFailed;
+
+  /// No description provided for @planDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already processed or price changed. Refresh activity and credits.'**
+  String get planDuplicate;
+
+  /// No description provided for @planLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit or request limit reached.'**
+  String get planLimit;
+
+  /// No description provided for @planUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation unavailable. Refresh to check availability.'**
+  String get planUnavailable;
+
+  /// No description provided for @planHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved plans on this device · latest 20'**
+  String get planHistory;
+
+  /// No description provided for @planSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan saved'**
+  String get planSaved;
+
+  /// No description provided for @planInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Review estimates before acting. Each generation uses the displayed credits.'**
+  String get planInfo;
+
+  /// No description provided for @planNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get planNone;
+
+  /// No description provided for @planUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits used'**
+  String get planUsed;
+
+  /// No description provided for @planRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get planRemaining;
+
+  /// No description provided for @planExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get planExport;
+
+  /// No description provided for @planTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorten your inputs to fit the server limit.'**
+  String get planTooLong;
+
+  /// No description provided for @meetingLabParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants and roles'**
+  String get meetingLabParticipants;
+
+  /// No description provided for @meetingLabDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration in minutes (5–480)'**
+  String get meetingLabDuration;
+
+  /// No description provided for @meetingLabTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get meetingLabTopics;
+
+  /// No description provided for @meetingLabOutcomes.
+  ///
+  /// In en, this message translates to:
+  /// **'Desired outcomes'**
+  String get meetingLabOutcomes;
+
+  /// No description provided for @meetingLabMeetingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting title'**
+  String get meetingLabMeetingTitle;
+
+  /// No description provided for @meetingLabMeetingDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting date'**
+  String get meetingLabMeetingDate;
+
+  /// No description provided for @meetingLabAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed agenda'**
+  String get meetingLabAgenda;
+
+  /// No description provided for @meetingLabDiscussion.
+  ///
+  /// In en, this message translates to:
+  /// **'Discussion points'**
+  String get meetingLabDiscussion;
+
+  /// No description provided for @meetingLabPreparation.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation'**
+  String get meetingLabPreparation;
+
+  /// No description provided for @meetingLabExpectedDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected decisions'**
+  String get meetingLabExpectedDecisions;
+
+  /// No description provided for @meetingLabClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing actions'**
+  String get meetingLabClosing;
+
+  /// No description provided for @meetingLabNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting notes, transcript or task discussion'**
+  String get meetingLabNotes;
+
+  /// No description provided for @meetingLabDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary detail'**
+  String get meetingLabDetail;
+
+  /// No description provided for @meetingLabBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'Brief'**
+  String get meetingLabBrief;
+
+  /// No description provided for @meetingLabDetailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed'**
+  String get meetingLabDetailed;
+
+  /// No description provided for @meetingLabLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Output language'**
+  String get meetingLabLanguage;
+
+  /// No description provided for @meetingLabExecutive.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive summary'**
+  String get meetingLabExecutive;
+
+  /// No description provided for @meetingLabDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions made'**
+  String get meetingLabDecisions;
+
+  /// No description provided for @meetingLabQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Open questions'**
+  String get meetingLabQuestions;
+
+  /// No description provided for @meetingLabActionItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Action items'**
+  String get meetingLabActionItems;
+
+  /// No description provided for @meetingLabNextTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Next meeting topics'**
+  String get meetingLabNextTopics;
+
+  /// No description provided for @meetingLabOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to'**
+  String get meetingLabOwner;
+
+  /// No description provided for @meetingLabDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get meetingLabDue;
+
+  /// No description provided for @meetingLabPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get meetingLabPriority;
+
+  /// No description provided for @meetingLabHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get meetingLabHigh;
+
+  /// No description provided for @meetingLabMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get meetingLabMedium;
+
+  /// No description provided for @meetingLabLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get meetingLabLow;
+
+  /// No description provided for @meetingLabUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get meetingLabUnknown;
+
+  /// No description provided for @meetingLabEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Source excerpt'**
+  String get meetingLabEvidence;
+
+  /// No description provided for @meetingLabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting summary'**
+  String get meetingLabSummary;
+
+  /// No description provided for @meetingLabTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested timeline'**
+  String get meetingLabTimeline;
+
+  /// No description provided for @meetingLabReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested reminders'**
+  String get meetingLabReminders;
+
+  /// No description provided for @meetingLabPendingDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending decisions'**
+  String get meetingLabPendingDecisions;
+
+  /// No description provided for @meetingLabCheckpoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Review checkpoints'**
+  String get meetingLabCheckpoints;
+
+  /// No description provided for @meetingLabPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating sends your text to the AI provider. Only submit notes you have permission to share. Remove sensitive details. Inputs are not saved in history. Saved results omit source excerpts. Copy, share and export include visible excerpts.'**
+  String get meetingLabPrivacy;
+
+  /// No description provided for @meetingLabReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Check assignments and decisions against the original notes. No messages or calendar events are created.'**
+  String get meetingLabReviewNote;
+
+  /// No description provided for @meetingLabSavedMeetings.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved meeting results on this device'**
+  String get meetingLabSavedMeetings;
+
+  /// No description provided for @decisionLabAlternatives.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternatives'**
+  String get decisionLabAlternatives;
+
+  /// No description provided for @decisionLabCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'Criteria'**
+  String get decisionLabCriteria;
+
+  /// No description provided for @decisionLabWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get decisionLabWeight;
+
+  /// No description provided for @decisionLabScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score'**
+  String get decisionLabScore;
+
+  /// No description provided for @decisionLabTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighted mean'**
+  String get decisionLabTotal;
+
+  /// No description provided for @decisionLabMatrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison matrix'**
+  String get decisionLabMatrix;
+
+  /// No description provided for @decisionLabRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a score to edit it. Use 0–10, with 10 best. Weights are 1–100 and default to 1. The weighted mean is the sum of score × weight divided by total weight. Missing scores leave the mean blank.'**
+  String get decisionLabRule;
+
+  /// No description provided for @decisionLabManual.
+  ///
+  /// In en, this message translates to:
+  /// **'User ratings only. Local edits update the calculation, not the AI commentary.'**
+  String get decisionLabManual;
+
+  /// No description provided for @decisionLabUnique.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter distinct names for all alternatives and criteria.'**
+  String get decisionLabUnique;
+
+  /// No description provided for @decisionLabAdvantages.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible advantages'**
+  String get decisionLabAdvantages;
+
+  /// No description provided for @decisionLabAssumptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Assumptions to verify'**
+  String get decisionLabAssumptions;
+
+  /// No description provided for @decisionLabSituation.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision or situation'**
+  String get decisionLabSituation;
+
+  /// No description provided for @decisionLabPros.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible benefits'**
+  String get decisionLabPros;
+
+  /// No description provided for @decisionLabCons.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible drawbacks'**
+  String get decisionLabCons;
+
+  /// No description provided for @decisionLabShortTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Short-term implications'**
+  String get decisionLabShortTerm;
+
+  /// No description provided for @decisionLabLongTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-term implications'**
+  String get decisionLabLongTerm;
+
+  /// No description provided for @decisionLabTradeoffs.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade-offs'**
+  String get decisionLabTradeoffs;
+
+  /// No description provided for @decisionLabMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing information'**
+  String get decisionLabMissing;
+
+  /// No description provided for @decisionLabSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Business, product, project or idea'**
+  String get decisionLabSubject;
+
+  /// No description provided for @decisionLabStrengths.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal strengths'**
+  String get decisionLabStrengths;
+
+  /// No description provided for @decisionLabWeaknesses.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal weaknesses'**
+  String get decisionLabWeaknesses;
+
+  /// No description provided for @decisionLabOpportunities.
+  ///
+  /// In en, this message translates to:
+  /// **'External opportunities'**
+  String get decisionLabOpportunities;
+
+  /// No description provided for @decisionLabThreats.
+  ///
+  /// In en, this message translates to:
+  /// **'External threats'**
+  String get decisionLabThreats;
+
+  /// No description provided for @decisionLabMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Market context'**
+  String get decisionLabMarket;
+
+  /// No description provided for @decisionLabStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategic actions'**
+  String get decisionLabStrategy;
+
+  /// No description provided for @decisionLabSupplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Provided by you'**
+  String get decisionLabSupplied;
+
+  /// No description provided for @decisionLabInferred.
+  ///
+  /// In en, this message translates to:
+  /// **'Inferred · verify before use'**
+  String get decisionLabInferred;
+
+  /// No description provided for @decisionLabProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem description'**
+  String get decisionLabProblem;
+
+  /// No description provided for @decisionLabSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get decisionLabSymptoms;
+
+  /// No description provided for @decisionLabFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Facts supplied by you'**
+  String get decisionLabFacts;
+
+  /// No description provided for @decisionLabIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident timeline'**
+  String get decisionLabIncident;
+
+  /// No description provided for @decisionLabFactors.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible contributing factors'**
+  String get decisionLabFactors;
+
+  /// No description provided for @decisionLabProblemStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem statement'**
+  String get decisionLabProblemStatement;
+
+  /// No description provided for @decisionLabWhys.
+  ///
+  /// In en, this message translates to:
+  /// **'Five Whys · hypotheses'**
+  String get decisionLabWhys;
+
+  /// No description provided for @decisionLabHypotheses.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible causes · unconfirmed'**
+  String get decisionLabHypotheses;
+
+  /// No description provided for @decisionLabGaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence gaps'**
+  String get decisionLabGaps;
+
+  /// No description provided for @decisionLabCorrective.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrective actions'**
+  String get decisionLabCorrective;
+
+  /// No description provided for @decisionLabPreventive.
+  ///
+  /// In en, this message translates to:
+  /// **'Preventive actions'**
+  String get decisionLabPreventive;
+
+  /// No description provided for @decisionLabSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested next step'**
+  String get decisionLabSuggested;
+
+  /// No description provided for @decisionLabNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision support only. These suggestions are uncertain and are not professional advice. No external research was performed.'**
+  String get decisionLabNotice;
+
+  /// No description provided for @decisionLabEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited locally'**
+  String get decisionLabEdited;
+
+  /// No description provided for @decisionLabEditResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit result'**
+  String get decisionLabEditResult;
+
+  /// No description provided for @decisionLabSavedResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved analyses on this device'**
+  String get decisionLabSavedResults;
+
+  /// No description provided for @decisionLabSavedAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis saved'**
+  String get decisionLabSavedAnalysis;
+
+  /// No description provided for @decisionLabAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get decisionLabAdd;
+
+  /// No description provided for @decisionLabRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get decisionLabRemove;
+
+  /// No description provided for @decisionLabClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear score'**
+  String get decisionLabClear;
+
+  /// No description provided for @executionTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get executionTask;
+
+  /// No description provided for @executionImportance.
+  ///
+  /// In en, this message translates to:
+  /// **'Importance'**
+  String get executionImportance;
+
+  /// No description provided for @executionEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'Effort in minutes'**
+  String get executionEffort;
+
+  /// No description provided for @executionDoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent and important'**
+  String get executionDoNow;
+
+  /// No description provided for @executionPlanLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Important, not urgent'**
+  String get executionPlanLater;
+
+  /// No description provided for @executionDelegate.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent, lower value'**
+  String get executionDelegate;
+
+  /// No description provided for @executionDefer.
+  ///
+  /// In en, this message translates to:
+  /// **'Defer or eliminate'**
+  String get executionDefer;
+
+  /// No description provided for @executionRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked next actions'**
+  String get executionRanked;
+
+  /// No description provided for @executionMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move task'**
+  String get executionMove;
+
+  /// No description provided for @executionUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get executionUp;
+
+  /// No description provided for @executionDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get executionDown;
+
+  /// No description provided for @executionEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy and focus preferences'**
+  String get executionEnergy;
+
+  /// No description provided for @executionBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Time blocks'**
+  String get executionBlocks;
+
+  /// No description provided for @executionPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get executionPause;
+
+  /// No description provided for @executionFocusBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get executionFocusBlock;
+
+  /// No description provided for @executionWorkBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get executionWorkBlock;
+
+  /// No description provided for @executionOverflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for unfinished work'**
+  String get executionOverflow;
+
+  /// No description provided for @executionDurationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Available minutes (5–480)'**
+  String get executionDurationMinutes;
+
+  /// No description provided for @executionFocusMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus interval in minutes (5–180)'**
+  String get executionFocusMinutes;
+
+  /// No description provided for @executionRestMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Break in minutes (0–60)'**
+  String get executionRestMinutes;
+
+  /// No description provided for @executionIntervals.
+  ///
+  /// In en, this message translates to:
+  /// **'Session timeline'**
+  String get executionIntervals;
+
+  /// No description provided for @executionDistractions.
+  ///
+  /// In en, this message translates to:
+  /// **'Managing distractions'**
+  String get executionDistractions;
+
+  /// No description provided for @executionCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion criteria'**
+  String get executionCompletion;
+
+  /// No description provided for @executionProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Process name'**
+  String get executionProcess;
+
+  /// No description provided for @executionRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible role'**
+  String get executionRole;
+
+  /// No description provided for @executionResourcesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools or resources'**
+  String get executionResourcesLabel;
+
+  /// No description provided for @executionProcessNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing process notes'**
+  String get executionProcessNotes;
+
+  /// No description provided for @executionPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get executionPurpose;
+
+  /// No description provided for @executionPrerequisites.
+  ///
+  /// In en, this message translates to:
+  /// **'Prerequisites'**
+  String get executionPrerequisites;
+
+  /// No description provided for @executionProcedure.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedure'**
+  String get executionProcedure;
+
+  /// No description provided for @executionQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality checks'**
+  String get executionQuality;
+
+  /// No description provided for @executionExceptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Handling exceptions'**
+  String get executionExceptions;
+
+  /// No description provided for @executionChecklistType.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist type'**
+  String get executionChecklistType;
+
+  /// No description provided for @executionDetailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level of detail'**
+  String get executionDetailLabel;
+
+  /// No description provided for @executionContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional context'**
+  String get executionContext;
+
+  /// No description provided for @executionGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get executionGroups;
+
+  /// No description provided for @executionRequiredItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get executionRequiredItem;
+
+  /// No description provided for @executionLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edits and checkmarks are free. Save to keep changes on this device.'**
+  String get executionLocal;
+
+  /// No description provided for @executionSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'The last interval may be shorter to fit the available time.'**
+  String get executionSessions;
+
+  /// No description provided for @executionPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft only. Verify local procedures and policies before adoption.'**
+  String get executionPolicy;
+
+  /// No description provided for @executionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device'**
+  String get executionSaved;
+
+  /// No description provided for @executionBreakTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total break minutes (0–720)'**
+  String get executionBreakTotal;
+
+  /// No description provided for @executionBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing commitments'**
+  String get executionBlocked;
+
+  /// No description provided for @executionTaskList.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks to schedule'**
+  String get executionTaskList;
+
+  /// No description provided for @executionRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number in range.'**
+  String get executionRange;
+
+  /// No description provided for @labWorkflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Current workflow'**
+  String get labWorkflow;
+
+  /// No description provided for @labDependencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps and dependencies'**
+  String get labDependencies;
+
+  /// No description provided for @labBottlenecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Where work slows down'**
+  String get labBottlenecks;
+
+  /// No description provided for @labOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Desired outcome'**
+  String get labOutcome;
+
+  /// No description provided for @labLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Time and cost constraints'**
+  String get labLimits;
+
+  /// No description provided for @labOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Current workflow summary'**
+  String get labOverview;
+
+  /// No description provided for @labObstacles.
+  ///
+  /// In en, this message translates to:
+  /// **'Identified bottlenecks'**
+  String get labObstacles;
+
+  /// No description provided for @labRedundant.
+  ///
+  /// In en, this message translates to:
+  /// **'Potentially redundant steps'**
+  String get labRedundant;
+
+  /// No description provided for @labOptimized.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested workflow'**
+  String get labOptimized;
+
+  /// No description provided for @labImplementation.
+  ///
+  /// In en, this message translates to:
+  /// **'Implementation plan'**
+  String get labImplementation;
+
+  /// No description provided for @labEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated benefits · not guaranteed'**
+  String get labEstimates;
+
+  /// No description provided for @labManualActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual next actions'**
+  String get labManualActions;
+
+  /// No description provided for @labDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Available days'**
+  String get labDays;
+
+  /// No description provided for @labAvailableMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes per selected day (1–720)'**
+  String get labAvailableMinutes;
+
+  /// No description provided for @labPreferred.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred schedule'**
+  String get labPreferred;
+
+  /// No description provided for @labRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing routine'**
+  String get labRoutine;
+
+  /// No description provided for @labStartingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Small first step'**
+  String get labStartingAction;
+
+  /// No description provided for @labHabitSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested habit schedule'**
+  String get labHabitSchedule;
+
+  /// No description provided for @labProgression.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexible weekly progression'**
+  String get labProgression;
+
+  /// No description provided for @labHabitChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion checklist'**
+  String get labHabitChecks;
+
+  /// No description provided for @labRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'After a missed day'**
+  String get labRecovery;
+
+  /// No description provided for @labChooseDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one day.'**
+  String get labChooseDay;
+
+  /// No description provided for @labWeekNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get labWeekNumber;
+
+  /// No description provided for @labLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Local completion log'**
+  String get labLog;
+
+  /// No description provided for @labMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark complete'**
+  String get labMark;
+
+  /// No description provided for @labUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo completion'**
+  String get labUndo;
+
+  /// No description provided for @labGentle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume whenever you’re ready. Reminders are suggestions only.'**
+  String get labGentle;
+
+  /// No description provided for @labManualOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions only. No external actions are performed.'**
+  String get labManualOnly;
+
+  /// No description provided for @labSavedTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved results on this device'**
+  String get labSavedTools;
+
+  /// No description provided for @labUiDailyPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit tasks and breaks around your commitments.'**
+  String get labUiDailyPlanner;
+
+  /// No description provided for @labUiWeeklyPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance goals, commitments and rest across seven days.'**
+  String get labUiWeeklyPlanner;
+
+  /// No description provided for @labUiGoalPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn a goal into milestones and a first step.'**
+  String get labUiGoalPlanner;
+
+  /// No description provided for @labUiProjectPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Map phases, responsibilities and effort for your team.'**
+  String get labUiProjectPlanner;
+
+  /// No description provided for @labUiTaskBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Split a task into steps with dependencies and acceptance criteria.'**
+  String get labUiTaskBreakdown;
+
+  /// No description provided for @labUiMeetingAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate time for discussion, decisions and closing actions.'**
+  String get labUiMeetingAgenda;
+
+  /// No description provided for @labUiMeetingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Find decisions, open questions and actions in your notes.'**
+  String get labUiMeetingSummary;
+
+  /// No description provided for @labUiActionItemExtractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify tasks and any stated owners or deadlines.'**
+  String get labUiActionItemExtractor;
+
+  /// No description provided for @labUiMeetingFollowupPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan follow-ups and review points without sending messages.'**
+  String get labUiMeetingFollowupPlanner;
+
+  /// No description provided for @labUiDecisionMatrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare alternatives using your criteria, scores and weights.'**
+  String get labUiDecisionMatrix;
+
+  /// No description provided for @labUiProsConsAnalyzer.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore trade-offs and short- and long-term effects.'**
+  String get labUiProsConsAnalyzer;
+
+  /// No description provided for @labUiSwotAnalyzer.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate known factors from assumptions in four areas.'**
+  String get labUiSwotAnalyzer;
+
+  /// No description provided for @labUiRootCauseAnalyzer.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore five whys and the evidence you still need.'**
+  String get labUiRootCauseAnalyzer;
+
+  /// No description provided for @labUiPriorityMatrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort tasks by urgency and importance, then rank them.'**
+  String get labUiPriorityMatrix;
+
+  /// No description provided for @labUiTimeBlockPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve time for focused work, breaks and commitments.'**
+  String get labUiTimeBlockPlanner;
+
+  /// No description provided for @labUiFocusSessionPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Divide the time you have into work and rest intervals.'**
+  String get labUiFocusSessionPlanner;
+
+  /// No description provided for @labUiSopGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft a procedure with checks and exception handling.'**
+  String get labUiSopGenerator;
+
+  /// No description provided for @labUiChecklistGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Group required and optional items and track completion.'**
+  String get labUiChecklistGenerator;
+
+  /// No description provided for @labUiWorkflowOptimizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Find bottlenecks and plan practical changes.'**
+  String get labUiWorkflowOptimizer;
+
+  /// No description provided for @labUiHabitPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Start small with a flexible routine and a local log.'**
+  String get labUiHabitPlanner;
+
+  /// No description provided for @labUiAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced options'**
+  String get labUiAdvanced;
+
+  /// No description provided for @labUiSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent saved plans'**
+  String get labUiSaved;
+
+  /// No description provided for @labUiEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a result to reopen it here.'**
+  String get labUiEmpty;
+
+  /// No description provided for @labUiLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating your result…'**
+  String get labUiLoading;
+
+  /// No description provided for @labUiRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh tools and credits'**
+  String get labUiRefresh;
+
+  /// No description provided for @labUiClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get labUiClear;
+
+  /// No description provided for @labUiInputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get labUiInputs;
+
+  /// No description provided for @labUiResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result'**
+  String get labUiResult;
+
+  /// No description provided for @labUiBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to results'**
+  String get labUiBack;
+
+  /// No description provided for @labUiNoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'No action items were identified in these notes.'**
+  String get labUiNoAction;
+
+  /// No description provided for @labUiEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get labUiEn;
+
+  /// No description provided for @labUiBn.
+  ///
+  /// In en, this message translates to:
+  /// **'Bengali'**
+  String get labUiBn;
+
+  /// No description provided for @labUiHi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi'**
+  String get labUiHi;
+
+  /// No description provided for @labUiSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate'**
+  String get labUiSubmit;
+
+  /// No description provided for @labUiCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the highlighted fields.'**
+  String get labUiCheck;
+
+  /// No description provided for @labUiCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Result copied'**
+  String get labUiCopied;
+
+  /// No description provided for @labUiSaveBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Save edits before generating a new result.'**
+  String get labUiSaveBefore;
+
+  /// No description provided for @labUiCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare scores'**
+  String get labUiCompare;
+
+  /// No description provided for @labStoreFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Search titles and content'**
+  String get labStoreFind;
+
+  /// No description provided for @labStoreTools.
+  ///
+  /// In en, this message translates to:
+  /// **'All tools'**
+  String get labStoreTools;
+
+  /// No description provided for @labStoreOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get labStoreOld;
+
+  /// No description provided for @labStoreNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get labStoreNew;
+
+  /// No description provided for @labStoreClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all saved plans and their favorites for this account on this device? Drafts and server activity will remain.'**
+  String get labStoreClear;
+
+  /// No description provided for @labStoreDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this saved plan?'**
+  String get labStoreDelete;
+
+  /// No description provided for @labStoreSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save planning draft'**
+  String get labStoreSaveDraft;
+
+  /// No description provided for @labStoreRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore draft'**
+  String get labStoreRestore;
+
+  /// No description provided for @labStoreRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete draft'**
+  String get labStoreRemove;
+
+  /// No description provided for @labStoreDraftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save these inputs in secure storage on this device? This replaces the previous draft for this tool.'**
+  String get labStoreDraftHint;
+
+  /// No description provided for @labStoreReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the current input?'**
+  String get labStoreReplace;
+
+  /// No description provided for @labStoreDraftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved on this device.'**
+  String get labStoreDraftSaved;
+
+  /// No description provided for @labStoreDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste copied Document Lab meeting notes'**
+  String get labStoreDocs;
+
+  /// No description provided for @labStoreWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste copied Writing Lab text'**
+  String get labStoreWriting;
+
+  /// No description provided for @labStoreVision.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste copied Vision Studio OCR text'**
+  String get labStoreVision;
+
+  /// No description provided for @labStoreReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review before generating. Only Generate sends this text to the provider.'**
+  String get labStoreReview;
+
+  /// No description provided for @labStorePasteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy plain text within the field limit and try again.'**
+  String get labStorePasteError;
+
+  /// No description provided for @labStoreLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to keep changes on this device. The latest 20 saved plans are retained, including favorites.'**
+  String get labStoreLocal;
+
+  /// No description provided for @labStoreStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite plan'**
+  String get labStoreStar;
+
+  /// No description provided for @labStoreUnstar.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove plan from favorites'**
+  String get labStoreUnstar;
+
+  /// No description provided for @labStoreOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated result'**
+  String get labStoreOriginal;
+
+  /// No description provided for @labStoreStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure storage unavailable or unreadable. No new result was saved.'**
+  String get labStoreStorage;
+
+  /// No description provided for @labStoreEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan'**
+  String get labStoreEdit;
+
+  /// No description provided for @labInputSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorten the input. The limit including field names and formatting is {limit} characters.'**
+  String labInputSize(int limit);
+
+  /// No description provided for @labFieldSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at most {limit} characters in this field.'**
+  String labFieldSize(int limit);
+
+  /// No description provided for @labTaskLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at most {limit} nonempty task lines.'**
+  String labTaskLines(int limit);
+
+  /// No description provided for @labDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a planning date within {limit} days of today (UTC).'**
+  String labDateRange(int limit);
 }
 
 class _AppLocalizationsDelegate

@@ -3900,4 +3900,1031 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get visionTypeEdited => 'संपादित इमेज';
+
+  @override
+  String get productivityPlanning => 'योजना और लक्ष्य';
+
+  @override
+  String get productivityDailyPlanner => 'दैनिक योजना';
+
+  @override
+  String get productivityWeeklyPlanner => 'साप्ताहिक योजना';
+
+  @override
+  String get productivityGoalPlanner => 'लक्ष्य योजना';
+
+  @override
+  String get productivityProjectPlanner => 'परियोजना योजना';
+
+  @override
+  String get productivityTaskBreakdown => 'कार्य विभाजन';
+
+  @override
+  String get productivityMeetings => 'बैठक सहायक';
+
+  @override
+  String get productivityMeetingAgenda => 'बैठक का एजेंडा';
+
+  @override
+  String get productivityMeetingSummary => 'बैठक का सारांश';
+
+  @override
+  String get productivityActionItemExtractor => 'कार्रवाई के बिंदु';
+
+  @override
+  String get productivityMeetingFollowupPlanner => 'बैठक के बाद की योजना';
+
+  @override
+  String get productivityDecisions => 'निर्णय और समस्या समाधान';
+
+  @override
+  String get productivityDecisionMatrix => 'निर्णय मैट्रिक्स';
+
+  @override
+  String get productivityProsConsAnalyzer => 'फ़ायदे और नुकसान का विश्लेषण';
+
+  @override
+  String get productivitySwotAnalyzer => 'SWOT विश्लेषण';
+
+  @override
+  String get productivityRootCauseAnalyzer => 'मूल कारण का विश्लेषण';
+
+  @override
+  String get productivityExecution => 'कार्यान्वयन और एकाग्रता';
+
+  @override
+  String get productivityPriorityMatrix => 'प्राथमिकता मैट्रिक्स';
+
+  @override
+  String get productivityTimeBlockPlanner => 'समय खंड योजना';
+
+  @override
+  String get productivityFocusSessionPlanner => 'एकाग्रता सत्र की योजना';
+
+  @override
+  String get productivitySopGenerator => 'मानक संचालन प्रक्रिया बनाएँ';
+
+  @override
+  String get productivityChecklistGenerator => 'चेकलिस्ट बनाएँ';
+
+  @override
+  String get productivityWorkflowOptimizer => 'कार्यप्रवाह सुधार';
+
+  @override
+  String get productivityHabitPlanner => 'आदतों की योजना';
+
+  @override
+  String get productivityTitle => 'एआई प्रोडक्टिविटी लैब';
+
+  @override
+  String get productivityIntro =>
+      'अपने सप्ताह की योजना बनाएँ, बैठकें व्यवस्थित करें और निर्णय लें।';
+
+  @override
+  String get productivitySoon =>
+      'टूल तैयार हो रहे हैं। अभी पसंदीदा में सहेजें। कोई क्रेडिट नहीं कटेगा।';
+
+  @override
+  String get productivityEmpty => 'पूरे किए गए काम यहाँ दिखेंगे।';
+
+  @override
+  String get productivityError => 'यह अनुभाग लोड नहीं हुआ।';
+
+  @override
+  String get productivitySaveError => 'पसंदीदा सहेजे नहीं गए।';
+
+  @override
+  String get productivityRecent => 'हाल की गतिविधि';
+
+  @override
+  String get productivityOffline =>
+      'ऑफ़लाइन सूची दिखाई जा रही है। उपलब्धता देखने के लिए कनेक्ट करें।';
+
+  @override
+  String get productivityPin => 'पसंदीदा में सहेजें';
+
+  @override
+  String get productivityUnpin => 'पसंदीदा से हटाएँ';
+
+  @override
+  String get planDate => 'तारीख';
+
+  @override
+  String get planStart => 'शुरू होने का समय';
+
+  @override
+  String get planEnd => 'समाप्ति समय';
+
+  @override
+  String get planTasks => 'काम और प्राथमिकताएँ';
+
+  @override
+  String get planPreferences => 'काम या पढ़ाई की पसंद';
+
+  @override
+  String get planBreakMinutes => 'विराम के मिनट';
+
+  @override
+  String get planBusy => 'व्यस्त समय';
+
+  @override
+  String get planConstraints => 'बाधाएँ';
+
+  @override
+  String get planWeek => 'सप्ताह की शुरुआत';
+
+  @override
+  String get planGoals => 'साप्ताहिक लक्ष्य';
+
+  @override
+  String get planHours => 'अन्य काम के बाद खाली घंटे · आराम के लिए 0';
+
+  @override
+  String get planCommitments => 'पहले से तय काम';
+
+  @override
+  String get planGoal => 'अपना लक्ष्य बताएँ';
+
+  @override
+  String get planTarget => 'लक्ष्य की तारीख';
+
+  @override
+  String get planProgress => 'वर्तमान प्रगति';
+
+  @override
+  String get planResources => 'उपलब्ध संसाधन';
+
+  @override
+  String get planName => 'परियोजना का नाम';
+
+  @override
+  String get planObjective => 'उद्देश्य';
+
+  @override
+  String get planScope => 'कार्य क्षेत्र';
+
+  @override
+  String get planTeam => 'टीम का आकार · अकेले के लिए 1';
+
+  @override
+  String get planDeadline => 'समय सीमा';
+
+  @override
+  String get planBudget => 'बजट';
+
+  @override
+  String get planDescription => 'कार्य या सुविधा';
+
+  @override
+  String get planGranularity => 'विस्तार का स्तर';
+
+  @override
+  String get planStack => 'तकनीकी स्टैक';
+
+  @override
+  String get planCoarse => 'संक्षिप्त';
+
+  @override
+  String get planStandard => 'सामान्य';
+
+  @override
+  String get planFine => 'विस्तृत';
+
+  @override
+  String get planSchedule => 'समय-सारणी';
+
+  @override
+  String get planPriorities => 'प्राथमिकताएँ';
+
+  @override
+  String get planBreaks => 'सुझाए गए विराम';
+
+  @override
+  String get planWarnings => 'कार्यभार की चेतावनी';
+
+  @override
+  String get planChecklist => 'पूर्णता सूची';
+
+  @override
+  String get planDays => 'सात दिन की योजना';
+
+  @override
+  String get planMilestones => 'प्रमुख पड़ाव';
+
+  @override
+  String get planReview => 'साप्ताहिक समीक्षा';
+
+  @override
+  String get planStatement => 'लक्ष्य कथन';
+
+  @override
+  String get planActions => 'कार्य योजना';
+
+  @override
+  String get planMetrics => 'सफलता के मापदंड';
+
+  @override
+  String get planMitigation => 'जोखिम और उपाय';
+
+  @override
+  String get planNextAction => 'पहला कदम';
+
+  @override
+  String get planPhases => 'परियोजना चरण';
+
+  @override
+  String get planWork => 'कार्य और अनुमान';
+
+  @override
+  String get planRoles => 'भूमिकाएँ';
+
+  @override
+  String get planRisks => 'जोखिम';
+
+  @override
+  String get planDeliverables => 'प्रदेय परिणाम';
+
+  @override
+  String get planParent => 'मुख्य कार्य';
+
+  @override
+  String get planSubtasks => 'क्रमबद्ध उपकार्य';
+
+  @override
+  String get planDone => 'पूर्णता की शर्तें';
+
+  @override
+  String get planDependsOn => 'निर्भरता';
+
+  @override
+  String get planAcceptance => 'स्वीकृति मानदंड';
+
+  @override
+  String get planMinutes => 'मिनट';
+
+  @override
+  String get planEdit => 'इनपुट बदलें';
+
+  @override
+  String get planAgain => 'दोबारा बनाएँ';
+
+  @override
+  String get planOptional => 'वैकल्पिक';
+
+  @override
+  String get planInvalid => 'ज़रूरी जानकारी, तारीख और समय जाँचें।';
+
+  @override
+  String get planOverlap => 'समय का टकराव या अपर्याप्त समय जाँचें।';
+
+  @override
+  String get planFailed =>
+      'परिणाम नहीं मिला। फिर प्रयास से पहले क्रेडिट और गतिविधि देखें।';
+
+  @override
+  String get planDuplicate =>
+      'पहले से संसाधित या कीमत बदली। गतिविधि और क्रेडिट देखें।';
+
+  @override
+  String get planLimit => 'क्रेडिट या अनुरोध सीमा पूरी।';
+
+  @override
+  String get planUnavailable => 'अभी उपलब्ध नहीं। रीफ़्रेश करें।';
+
+  @override
+  String get planHistory => 'इस डिवाइस पर सहेजी गई अंतिम 20 योजनाएँ';
+
+  @override
+  String get planSaved => 'योजना सहेजी गई';
+
+  @override
+  String get planInfo => 'अनुमान जाँचें। हर बार दिखाए गए क्रेडिट लगेंगे।';
+
+  @override
+  String get planNone => 'कोई नहीं';
+
+  @override
+  String get planUsed => 'खर्च किए गए क्रेडिट';
+
+  @override
+  String get planRemaining => 'शेष';
+
+  @override
+  String get planExport => 'निर्यात';
+
+  @override
+  String get planTooLong => 'सर्वर सीमा के अनुसार इनपुट छोटा करें।';
+
+  @override
+  String get meetingLabParticipants => 'प्रतिभागी और भूमिकाएँ';
+
+  @override
+  String get meetingLabDuration => 'अवधि मिनटों में (5–480)';
+
+  @override
+  String get meetingLabTopics => 'विषय';
+
+  @override
+  String get meetingLabOutcomes => 'अपेक्षित परिणाम';
+
+  @override
+  String get meetingLabMeetingTitle => 'बैठक का शीर्षक';
+
+  @override
+  String get meetingLabMeetingDate => 'बैठक की तारीख';
+
+  @override
+  String get meetingLabAgenda => 'समयबद्ध एजेंडा';
+
+  @override
+  String get meetingLabDiscussion => 'चर्चा के बिंदु';
+
+  @override
+  String get meetingLabPreparation => 'तैयारी';
+
+  @override
+  String get meetingLabExpectedDecisions => 'अपेक्षित निर्णय';
+
+  @override
+  String get meetingLabClosing => 'समापन कार्य';
+
+  @override
+  String get meetingLabNotes => 'बैठक के नोट्स, प्रतिलिपि या काम की चर्चा';
+
+  @override
+  String get meetingLabDetail => 'सारांश का विस्तार';
+
+  @override
+  String get meetingLabBrief => 'संक्षिप्त';
+
+  @override
+  String get meetingLabDetailed => 'विस्तृत';
+
+  @override
+  String get meetingLabLanguage => 'परिणाम की भाषा';
+
+  @override
+  String get meetingLabExecutive => 'कार्यकारी सारांश';
+
+  @override
+  String get meetingLabDecisions => 'लिए गए निर्णय';
+
+  @override
+  String get meetingLabQuestions => 'अनसुलझे प्रश्न';
+
+  @override
+  String get meetingLabActionItems => 'कार्रवाई के बिंदु';
+
+  @override
+  String get meetingLabNextTopics => 'अगली बैठक के विषय';
+
+  @override
+  String get meetingLabOwner => 'ज़िम्मेदार व्यक्ति';
+
+  @override
+  String get meetingLabDue => 'नियत तारीख';
+
+  @override
+  String get meetingLabPriority => 'प्राथमिकता';
+
+  @override
+  String get meetingLabHigh => 'उच्च';
+
+  @override
+  String get meetingLabMedium => 'मध्यम';
+
+  @override
+  String get meetingLabLow => 'कम';
+
+  @override
+  String get meetingLabUnknown => 'अज्ञात';
+
+  @override
+  String get meetingLabEvidence => 'स्रोत अंश';
+
+  @override
+  String get meetingLabSummary => 'बैठक का सारांश';
+
+  @override
+  String get meetingLabTimeline => 'सुझाई गई समयरेखा';
+
+  @override
+  String get meetingLabReminders => 'सुझाए गए रिमाइंडर';
+
+  @override
+  String get meetingLabPendingDecisions => 'लंबित निर्णय';
+
+  @override
+  String get meetingLabCheckpoints => 'समीक्षा के चरण';
+
+  @override
+  String get meetingLabPrivacy =>
+      'बनाने पर आपका पाठ एआई सेवा को भेजा जाता है। केवल अनुमति वाले नोट्स दें। संवेदनशील जानकारी हटाएँ। इनपुट इतिहास में नहीं सहेजा जाता। सहेजे गए परिणाम में स्रोत अंश नहीं होते। कॉपी, शेयर और निर्यात में दिखाई देने वाले अंश शामिल हैं।';
+
+  @override
+  String get meetingLabReviewNote =>
+      'मूल नोट्स से ज़िम्मेदारियाँ और निर्णय मिलाएँ। कोई संदेश या कैलेंडर इवेंट नहीं बनाया जाता।';
+
+  @override
+  String get meetingLabSavedMeetings => 'इस डिवाइस पर सहेजे गए बैठक के परिणाम';
+
+  @override
+  String get decisionLabAlternatives => 'विकल्प';
+
+  @override
+  String get decisionLabCriteria => 'मानदंड';
+
+  @override
+  String get decisionLabWeight => 'भार';
+
+  @override
+  String get decisionLabScore => 'आपका अंक';
+
+  @override
+  String get decisionLabTotal => 'भारित औसत';
+
+  @override
+  String get decisionLabMatrix => 'तुलना तालिका';
+
+  @override
+  String get decisionLabRule =>
+      'अंक बदलने के लिए टैप करें। 0–10 दें, 10 सर्वोत्तम है। भार 1–100 है, डिफ़ॉल्ट 1 है। अंक × भार के योग को कुल भार से भाग दें। कोई अंक खाली है तो औसत खाली रहेगा।';
+
+  @override
+  String get decisionLabManual =>
+      'केवल उपयोगकर्ता के अंक। बदलाव से गणना बदलती है, एआई की टिप्पणी नहीं।';
+
+  @override
+  String get decisionLabUnique => 'सभी विकल्पों और मानदंडों के अलग नाम दें।';
+
+  @override
+  String get decisionLabAdvantages => 'संभावित लाभ';
+
+  @override
+  String get decisionLabAssumptions => 'जाँचने योग्य धारणाएँ';
+
+  @override
+  String get decisionLabSituation => 'निर्णय या स्थिति';
+
+  @override
+  String get decisionLabPros => 'संभावित फ़ायदे';
+
+  @override
+  String get decisionLabCons => 'संभावित नुकसान';
+
+  @override
+  String get decisionLabShortTerm => 'अल्पकालिक प्रभाव';
+
+  @override
+  String get decisionLabLongTerm => 'दीर्घकालिक प्रभाव';
+
+  @override
+  String get decisionLabTradeoffs => 'समझौते';
+
+  @override
+  String get decisionLabMissing => 'गुम जानकारी';
+
+  @override
+  String get decisionLabSubject => 'व्यवसाय, उत्पाद, परियोजना या विचार';
+
+  @override
+  String get decisionLabStrengths => 'आंतरिक खूबियाँ';
+
+  @override
+  String get decisionLabWeaknesses => 'आंतरिक कमज़ोरियाँ';
+
+  @override
+  String get decisionLabOpportunities => 'बाहरी अवसर';
+
+  @override
+  String get decisionLabThreats => 'बाहरी खतरे';
+
+  @override
+  String get decisionLabMarket => 'बाज़ार का संदर्भ';
+
+  @override
+  String get decisionLabStrategy => 'रणनीतिक कदम';
+
+  @override
+  String get decisionLabSupplied => 'आपकी दी हुई जानकारी';
+
+  @override
+  String get decisionLabInferred => 'अनुमान · पहले जाँचें';
+
+  @override
+  String get decisionLabProblem => 'समस्या का विवरण';
+
+  @override
+  String get decisionLabSymptoms => 'लक्षण';
+
+  @override
+  String get decisionLabFacts => 'आपके दिए तथ्य';
+
+  @override
+  String get decisionLabIncident => 'घटनाक्रम';
+
+  @override
+  String get decisionLabFactors => 'संभावित कारक';
+
+  @override
+  String get decisionLabProblemStatement => 'समस्या का सार';
+
+  @override
+  String get decisionLabWhys => 'पाँच क्यों · परिकल्पनाएँ';
+
+  @override
+  String get decisionLabHypotheses => 'संभावित कारण · अपुष्ट';
+
+  @override
+  String get decisionLabGaps => 'साक्ष्य में कमी';
+
+  @override
+  String get decisionLabCorrective => 'सुधारात्मक कदम';
+
+  @override
+  String get decisionLabPreventive => 'निवारक कदम';
+
+  @override
+  String get decisionLabSuggested => 'सुझाया गया अगला कदम';
+
+  @override
+  String get decisionLabNotice =>
+      'केवल निर्णय में सहायता के लिए। सुझाव अनिश्चित हैं और पेशेवर सलाह नहीं हैं। कोई बाहरी शोध नहीं हुआ।';
+
+  @override
+  String get decisionLabEdited => 'स्थानीय रूप से संपादित';
+
+  @override
+  String get decisionLabEditResult => 'परिणाम संपादित करें';
+
+  @override
+  String get decisionLabSavedResults => 'इस डिवाइस पर सहेजे गए विश्लेषण';
+
+  @override
+  String get decisionLabSavedAnalysis => 'विश्लेषण सहेजा गया';
+
+  @override
+  String get decisionLabAdd => 'जोड़ें';
+
+  @override
+  String get decisionLabRemove => 'हटाएँ';
+
+  @override
+  String get decisionLabClear => 'अंक हटाएँ';
+
+  @override
+  String get executionTask => 'कार्य';
+
+  @override
+  String get executionImportance => 'महत्त्व';
+
+  @override
+  String get executionEffort => 'अनुमानित मिनट';
+
+  @override
+  String get executionDoNow => 'ज़रूरी और महत्त्वपूर्ण';
+
+  @override
+  String get executionPlanLater => 'महत्त्वपूर्ण, कम तात्कालिक';
+
+  @override
+  String get executionDelegate => 'ज़रूरी, कम महत्त्वपूर्ण';
+
+  @override
+  String get executionDefer => 'टालें या हटाएँ';
+
+  @override
+  String get executionRanked => 'प्राथमिकता के क्रम में अगले कार्य';
+
+  @override
+  String get executionMove => 'कार्य स्थानांतरित करें';
+
+  @override
+  String get executionUp => 'ऊपर करें';
+
+  @override
+  String get executionDown => 'नीचे करें';
+
+  @override
+  String get executionEnergy => 'ऊर्जा और एकाग्रता की पसंद';
+
+  @override
+  String get executionBlocks => 'समय खंड';
+
+  @override
+  String get executionPause => 'विराम';
+
+  @override
+  String get executionFocusBlock => 'एकाग्रता';
+
+  @override
+  String get executionWorkBlock => 'काम';
+
+  @override
+  String get executionOverflow => 'अधूरे काम के विकल्प';
+
+  @override
+  String get executionDurationMinutes => 'उपलब्ध मिनट (5–480)';
+
+  @override
+  String get executionFocusMinutes => 'एकाग्रता अंतराल मिनटों में (5–180)';
+
+  @override
+  String get executionRestMinutes => 'विराम मिनटों में (0–60)';
+
+  @override
+  String get executionIntervals => 'सत्र की समयरेखा';
+
+  @override
+  String get executionDistractions => 'ध्यान भटकने से बचने के उपाय';
+
+  @override
+  String get executionCompletion => 'पूर्णता के मानदंड';
+
+  @override
+  String get executionProcess => 'प्रक्रिया का नाम';
+
+  @override
+  String get executionRole => 'ज़िम्मेदार भूमिका';
+
+  @override
+  String get executionResourcesLabel => 'उपकरण या संसाधन';
+
+  @override
+  String get executionProcessNotes => 'मौजूदा प्रक्रिया के नोट्स';
+
+  @override
+  String get executionPurpose => 'उद्देश्य';
+
+  @override
+  String get executionPrerequisites => 'पूर्वापेक्षाएँ';
+
+  @override
+  String get executionProcedure => 'प्रक्रिया के चरण';
+
+  @override
+  String get executionQuality => 'गुणवत्ता जाँच';
+
+  @override
+  String get executionExceptions => 'अपवादों का प्रबंधन';
+
+  @override
+  String get executionChecklistType => 'चेकलिस्ट का प्रकार';
+
+  @override
+  String get executionDetailLabel => 'विस्तार का स्तर';
+
+  @override
+  String get executionContext => 'अतिरिक्त संदर्भ';
+
+  @override
+  String get executionGroups => 'जाँच सूची';
+
+  @override
+  String get executionRequiredItem => 'अनिवार्य';
+
+  @override
+  String get executionLocal =>
+      'बदलाव और टिक के लिए क्रेडिट नहीं लगते। इस डिवाइस पर रखने के लिए सहेजें।';
+
+  @override
+  String get executionSessions =>
+      'उपलब्ध समय के अनुसार अंतिम अंतराल छोटा हो सकता है।';
+
+  @override
+  String get executionPolicy =>
+      'यह मसौदा है। अपनाने से पहले स्थानीय प्रक्रिया और नीति जाँचें।';
+
+  @override
+  String get executionSaved => 'इस डिवाइस पर सहेजा गया';
+
+  @override
+  String get executionBreakTotal => 'कुल विराम मिनट (0–720)';
+
+  @override
+  String get executionBlocked => 'पहले से तय काम';
+
+  @override
+  String get executionTaskList => 'निर्धारित किए जाने वाले कार्य';
+
+  @override
+  String get executionRange => 'सीमा के भीतर पूर्ण संख्या भरें।';
+
+  @override
+  String get labWorkflow => 'मौजूदा कार्यप्रवाह';
+
+  @override
+  String get labDependencies => 'चरण और निर्भरताएँ';
+
+  @override
+  String get labBottlenecks => 'काम कहाँ धीमा होता है';
+
+  @override
+  String get labOutcome => 'इच्छित परिणाम';
+
+  @override
+  String get labLimits => 'समय और लागत की सीमाएँ';
+
+  @override
+  String get labOverview => 'वर्तमान कार्यप्रवाह का सारांश';
+
+  @override
+  String get labObstacles => 'पहचानी गई बाधाएँ';
+
+  @override
+  String get labRedundant => 'संभवतः अनावश्यक चरण';
+
+  @override
+  String get labOptimized => 'सुझाया गया कार्यप्रवाह';
+
+  @override
+  String get labImplementation => 'कार्यान्वयन योजना';
+
+  @override
+  String get labEstimates => 'अनुमानित लाभ · गारंटी नहीं';
+
+  @override
+  String get labManualActions => 'अगले काम जो आपको करने हैं';
+
+  @override
+  String get labDays => 'उपलब्ध दिन';
+
+  @override
+  String get labAvailableMinutes => 'हर चुने हुए दिन के मिनट (1–720)';
+
+  @override
+  String get labPreferred => 'पसंदीदा समय';
+
+  @override
+  String get labRoutine => 'मौजूदा दिनचर्या';
+
+  @override
+  String get labStartingAction => 'छोटा पहला कदम';
+
+  @override
+  String get labHabitSchedule => 'आदत का सुझाया समय';
+
+  @override
+  String get labProgression => 'साप्ताहिक लचीली प्रगति';
+
+  @override
+  String get labHabitChecks => 'पूर्णता सूची';
+
+  @override
+  String get labRecovery => 'एक दिन छूट जाने पर';
+
+  @override
+  String get labChooseDay => 'कम से कम एक दिन चुनें।';
+
+  @override
+  String get labWeekNumber => 'सप्ताह';
+
+  @override
+  String get labLog => 'डिवाइस पर प्रगति का रिकॉर्ड';
+
+  @override
+  String get labMark => 'पूरा चिह्नित करें';
+
+  @override
+  String get labUndo => 'पूर्णता चिह्न हटाएँ';
+
+  @override
+  String get labGentle =>
+      'तैयार होने पर फिर शुरू करें। रिमाइंडर केवल सुझाव हैं।';
+
+  @override
+  String get labManualOnly => 'केवल सुझाव। कोई बाहरी कार्रवाई नहीं होती।';
+
+  @override
+  String get labSavedTools => 'इस डिवाइस पर सहेजे गए परिणाम';
+
+  @override
+  String get labUiDailyPlanner =>
+      'तय कामों के बीच कार्य और विराम की योजना बनाएँ।';
+
+  @override
+  String get labUiWeeklyPlanner =>
+      'सात दिनों में लक्ष्य, ज़िम्मेदारियाँ और आराम संतुलित करें।';
+
+  @override
+  String get labUiGoalPlanner => 'लक्ष्य के पड़ाव और पहला कदम तय करें।';
+
+  @override
+  String get labUiProjectPlanner =>
+      'टीम के चरण, ज़िम्मेदारियाँ और मेहनत तय करें।';
+
+  @override
+  String get labUiTaskBreakdown =>
+      'काम को निर्भरता और स्वीकृति मानदंड सहित चरणों में बाँटें।';
+
+  @override
+  String get labUiMeetingAgenda => 'चर्चा, निर्णय और समापन के लिए समय बाँटें।';
+
+  @override
+  String get labUiMeetingSummary =>
+      'नोट्स से निर्णय, अनसुलझे प्रश्न और काम निकालें।';
+
+  @override
+  String get labUiActionItemExtractor =>
+      'काम और बताई गई ज़िम्मेदारियाँ या समय सीमाएँ पहचानें।';
+
+  @override
+  String get labUiMeetingFollowupPlanner =>
+      'बिना संदेश भेजे अगले काम और समीक्षा की योजना बनाएँ।';
+
+  @override
+  String get labUiDecisionMatrix =>
+      'अपने मानदंडों, अंकों और भार से विकल्पों की तुलना करें।';
+
+  @override
+  String get labUiProsConsAnalyzer =>
+      'समझौतों और कम व लंबे समय के प्रभावों को समझें।';
+
+  @override
+  String get labUiSwotAnalyzer =>
+      'चार क्षेत्रों में ज्ञात जानकारी को अनुमानों से अलग करें।';
+
+  @override
+  String get labUiRootCauseAnalyzer =>
+      'पाँच क्यों और ज़रूरी साक्ष्य पर विचार करें।';
+
+  @override
+  String get labUiPriorityMatrix =>
+      'कामों को तात्कालिकता और महत्त्व से बाँटकर क्रम दें।';
+
+  @override
+  String get labUiTimeBlockPlanner =>
+      'एकाग्र काम, विराम और तय कामों के लिए समय रखें।';
+
+  @override
+  String get labUiFocusSessionPlanner =>
+      'उपलब्ध समय को काम और आराम में बाँटें।';
+
+  @override
+  String get labUiSopGenerator =>
+      'जाँच और अपवादों के साथ प्रक्रिया का मसौदा बनाएँ।';
+
+  @override
+  String get labUiChecklistGenerator =>
+      'अनिवार्य और वैकल्पिक काम बाँटें और प्रगति देखें।';
+
+  @override
+  String get labUiWorkflowOptimizer =>
+      'अड़चनें पहचानें और व्यावहारिक बदलाव तय करें।';
+
+  @override
+  String get labUiHabitPlanner =>
+      'लचीली दिनचर्या और स्थानीय रिकॉर्ड के साथ छोटी शुरुआत करें।';
+
+  @override
+  String get labUiAdvanced => 'अतिरिक्त विकल्प';
+
+  @override
+  String get labUiSaved => 'हाल में सहेजी योजनाएँ';
+
+  @override
+  String get labUiEmpty => 'यहाँ दोबारा खोलने के लिए परिणाम सहेजें।';
+
+  @override
+  String get labUiLoading => 'परिणाम बन रहा है…';
+
+  @override
+  String get labUiRefresh => 'टूल और क्रेडिट रीफ़्रेश करें';
+
+  @override
+  String get labUiClear => 'फ़िल्टर हटाएँ';
+
+  @override
+  String get labUiInputs => 'आपकी जानकारी';
+
+  @override
+  String get labUiResult => 'आपका परिणाम';
+
+  @override
+  String get labUiBack => 'परिणाम पर लौटें';
+
+  @override
+  String get labUiNoAction => 'इन नोट्स में कोई काम नहीं मिला।';
+
+  @override
+  String get labUiEn => 'अंग्रेज़ी';
+
+  @override
+  String get labUiBn => 'बांग्ला';
+
+  @override
+  String get labUiHi => 'हिन्दी';
+
+  @override
+  String get labUiSubmit => 'बनाएँ';
+
+  @override
+  String get labUiCheck => 'चिह्नित फ़ील्ड जाँचें।';
+
+  @override
+  String get labUiCopied => 'परिणाम कॉपी हुआ';
+
+  @override
+  String get labUiSaveBefore => 'नया परिणाम बनाने से पहले बदलाव सहेजें।';
+
+  @override
+  String get labUiCompare => 'अंकों की तुलना करें';
+
+  @override
+  String get labStoreFind => 'शीर्षक और सामग्री खोजें';
+
+  @override
+  String get labStoreTools => 'सभी टूल';
+
+  @override
+  String get labStoreOld => 'सबसे पुराने पहले';
+
+  @override
+  String get labStoreNew => 'सबसे नए पहले';
+
+  @override
+  String get labStoreClear =>
+      'इस डिवाइस पर इस खाते की सभी सहेजी गई योजनाएँ और उनके पसंदीदा चिह्न हटाएँ? ड्राफ़्ट और सर्वर गतिविधि बनी रहेगी।';
+
+  @override
+  String get labStoreDelete => 'यह सहेजी गई योजना हटाएँ?';
+
+  @override
+  String get labStoreSaveDraft => 'योजना का ड्राफ़्ट सहेजें';
+
+  @override
+  String get labStoreRestore => 'ड्राफ़्ट वापस लाएँ';
+
+  @override
+  String get labStoreRemove => 'ड्राफ़्ट हटाएँ';
+
+  @override
+  String get labStoreDraftHint =>
+      'इन इनपुट को इस डिवाइस पर सुरक्षित रूप से सहेजें? इस टूल का पिछला ड्राफ़्ट बदल जाएगा।';
+
+  @override
+  String get labStoreReplace => 'मौजूदा इनपुट बदलें?';
+
+  @override
+  String get labStoreDraftSaved => 'ड्राफ़्ट इस डिवाइस पर सहेजा गया।';
+
+  @override
+  String get labStoreDocs =>
+      'Document Lab से कॉपी किए गए मीटिंग नोट्स पेस्ट करें';
+
+  @override
+  String get labStoreWriting =>
+      'Writing Lab से कॉपी किया गया टेक्स्ट पेस्ट करें';
+
+  @override
+  String get labStoreVision =>
+      'Vision Studio से कॉपी किया गया OCR टेक्स्ट पेस्ट करें';
+
+  @override
+  String get labStoreReview =>
+      'बनाने से पहले जाँचें। केवल बनाएँ दबाने पर यह टेक्स्ट प्रदाता को भेजा जाएगा।';
+
+  @override
+  String get labStorePasteError =>
+      'फ़ील्ड की सीमा के भीतर सादा टेक्स्ट कॉपी करके फिर कोशिश करें।';
+
+  @override
+  String get labStoreLocal =>
+      'इस डिवाइस पर बदलाव रखने के लिए सहेजें। पसंदीदा सहित आखिरी 20 सहेजी गई योजनाएँ रहती हैं।';
+
+  @override
+  String get labStoreStar => 'योजना को पसंदीदा बनाएँ';
+
+  @override
+  String get labStoreUnstar => 'योजना को पसंदीदा से हटाएँ';
+
+  @override
+  String get labStoreOriginal => 'बनाया गया परिणाम';
+
+  @override
+  String get labStoreStorage =>
+      'सुरक्षित संग्रह उपलब्ध नहीं है या पढ़ा नहीं जा सका। नया परिणाम नहीं सहेजा गया।';
+
+  @override
+  String get labStoreEdit => 'योजना बदलें';
+
+  @override
+  String labInputSize(int limit) {
+    return 'इनपुट छोटा करें। फ़ील्ड नामों और स्वरूप सहित सीमा $limit अक्षर है।';
+  }
+
+  @override
+  String labFieldSize(int limit) {
+    return 'इस फ़ील्ड में अधिकतम $limit अक्षर लिखें।';
+  }
+
+  @override
+  String labTaskLines(int limit) {
+    return 'कामों की सूची में अधिकतम $limit गैर-खाली पंक्तियाँ रखें।';
+  }
+
+  @override
+  String labDateRange(int limit) {
+    return 'आज (UTC) से $limit दिनों के भीतर की योजना तिथि चुनें।';
+  }
 }

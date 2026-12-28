@@ -18,6 +18,7 @@ from app.core.rate_limit import InMemorySlidingWindowLimiter
 from app.modules.admin.router import router as admin_router
 from app.modules.ai.router import router as ai_router
 from app.modules.ai_document_lab.router import router as ai_document_lab_router
+from app.modules.ai_productivity_lab.router import router as ai_productivity_lab_router
 from app.modules.ai_vision_studio.router import router as ai_vision_studio_router
 from app.modules.ai_writing_lab.router import router as ai_writing_lab_router
 from app.modules.auth.router import router as auth_router
@@ -118,6 +119,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api_v1.include_router(notifications_router)
     api_v1.include_router(ai_router)
     api_v1.include_router(ai_document_lab_router)
+    api_v1.include_router(ai_productivity_lab_router)
     api_v1.include_router(ai_vision_studio_router)
     api_v1.include_router(ai_writing_lab_router)
     api_v1.include_router(admin_router)

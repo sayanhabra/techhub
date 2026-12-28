@@ -37,6 +37,9 @@ abstract final class AppRoutes {
   static const String dailyVibeQuoteDetailPattern = '/daily-vibe/quotes/:id';
   static const String aiWritingLab = '/ai-writing-lab';
   static const String aiWritingHistory = '/ai-writing-lab/history';
+  static const String aiProductivityLab = '/ai-productivity-lab';
+  static const String aiProductivityTool = '$aiProductivityLab/:tool';
+  static String productivityToolPath(String id) => '$aiProductivityLab/$id';
   static const String aiVisionStudio = '/ai-vision-studio';
   static const String aiVisionHistory = '/ai-vision-studio/history';
   static const String aiVisionFavorites = '/ai-vision-studio/favorites';

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class ContentDraft {
@@ -56,4 +57,46 @@ class ContentDraft {
       if (alternativeSubject != null) 'alternative_subject': alternativeSubject,
     }),
   );
+}
+
+/// Use the same platform vault as Writing Lab, with independent account keys.
+/// Serialize read-modify-write operations, including account cleanup.
+abstract final class ProductivitySlots {
+  static Future<void> _pending = Future.value();
+  static Future<T> exclusive<T>(Future<T> Function() task) {
+    final result = _pending.then((_) => task());
+    _pending = result.then<void>((_) {}, onError: (Object _, StackTrace _) {});
+    return result;
+  }
+
+  static String legacy(String owner) => 'productivity.history.v1.$owner';
+  static String _key(String owner, bool drafts) =>
+      'productivity.${drafts ? 'drafts' : 'history'}.v2.$owner';
+  static Future<String?> read(String owner, {bool drafts = false}) =>
+      ContentDraft._storage.read(key: _key(owner, drafts));
+  static Future<void> write(
+    String owner,
+    String? value, {
+    bool drafts = false,
+  }) async {
+    final key = _key(owner, drafts);
+    if (value == null) {
+      await ContentDraft._storage.delete(key: key);
+    } else {
+      await ContentDraft._storage.write(key: key, value: value);
+    }
+    if (await read(owner, drafts: drafts) != value) {
+      throw StateError('Secure storage write failed');
+    }
+  }
+
+  static Future<void> purge(String owner) => exclusive(() async {
+    final prefs = await SharedPreferences.getInstance();
+    await Future.wait<void>([
+      write(owner, null),
+      write(owner, null, drafts: true),
+      prefs.remove(legacy(owner)).then<void>((_) {}),
+      prefs.remove('productivity.favorites.v1.$owner').then<void>((_) {}),
+    ]);
+  });
 }

@@ -1,4 +1,5 @@
 from app.core.config import Settings
+from app.modules.ai.purchase_links import destination
 
 from .communication import FORMATS
 from .creative import TOOLS
@@ -45,11 +46,6 @@ def catalog_for(settings: Settings) -> WritingCatalog:
     }
     if settings.environment == "production" and settings.ai_provider == "stub":
         enabled = set()
-    def destination(url):
-        if url and url.scheme == "https" and not (url.username or url.password):
-            return str(url)
-        return None
-
     def configured(item:WritingFeature)->WritingFeature:
         overrides=settings.ai_writing_costs
         base=overrides.get(item.id,item.estimated_credits)

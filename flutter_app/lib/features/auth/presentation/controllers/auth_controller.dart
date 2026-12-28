@@ -179,7 +179,10 @@ class AuthController extends _$AuthController {
           // Best-effort cleanup; DB may be absent or disposed in isolated auth unit tests.
         }
         try {
-          await ContentDraft.purge(deletedUserId);
+          await Future.wait([
+            ContentDraft.purge(deletedUserId),
+            ProductivitySlots.purge(deletedUserId),
+          ]);
         } catch (_) {
           // Secure storage cleanup must not reverse a successful account deletion.
         }

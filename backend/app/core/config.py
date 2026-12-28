@@ -100,6 +100,10 @@ class Settings(BaseSettings):
     # Shared TechHub+ purchase destinations. No checkout is assumed to exist.
     subscription_upgrade_url: HttpUrl | None = None
     ai_credit_packs_url: HttpUrl | None = None
+    ai_productivity_costs: dict[str, Annotated[int, Field(strict=True, ge=1, le=3)]] = Field(
+        default_factory=dict
+    )
+    ai_productivity_premium_tools: set[str] = Field(default_factory=set)
     ai_writing_costs: dict[str, Annotated[int, Field(ge=1, le=10000)]] = Field(
         default_factory=dict
     )

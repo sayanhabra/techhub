@@ -166,7 +166,13 @@ def register_exception_handlers(app: FastAPI) -> None:
             getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
             "VALIDATION_ERROR",
             "Request validation failed",
-            details=[] if request.url.path.endswith("/ai/writing/generate") else exc.errors(),
+            details=(
+                []
+                if request.url.path.rstrip("/").endswith(
+                    ("/ai/writing/generate", "/ai/productivity/generate")
+                )
+                else exc.errors()
+            ),
         )
 
     @app.exception_handler(Exception)

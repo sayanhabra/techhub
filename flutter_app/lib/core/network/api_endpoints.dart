@@ -57,6 +57,9 @@ abstract final class ApiEndpoints {
   static const String aiCredits = '/ai/credits';
   static const String aiWritingFeatures = '/ai/writing/features';
   static const String aiWritingGenerate = '/ai/writing/generate';
+  static const String productivityFeatures = '/ai/productivity/features';
+  static const String productivityRecent = '/ai/productivity/recent';
+  static const String productivityGenerate = '/ai/productivity/generate';
   static const String aiVisionFeatures = '/ai/vision/features';
   static const String aiVisionPricing = '/ai/vision/pricing';
   static const String aiVisionAnalyze = '/ai/vision/analyze';

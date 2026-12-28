@@ -3913,4 +3913,1035 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visionTypeEdited => 'Edited Image';
+
+  @override
+  String get productivityPlanning => 'Planning & Goals';
+
+  @override
+  String get productivityDailyPlanner => 'Daily Planner';
+
+  @override
+  String get productivityWeeklyPlanner => 'Weekly Planner';
+
+  @override
+  String get productivityGoalPlanner => 'Goal Planner';
+
+  @override
+  String get productivityProjectPlanner => 'Project Planner';
+
+  @override
+  String get productivityTaskBreakdown => 'Task Breakdown';
+
+  @override
+  String get productivityMeetings => 'Meeting Assistant';
+
+  @override
+  String get productivityMeetingAgenda => 'Meeting Agenda';
+
+  @override
+  String get productivityMeetingSummary => 'Meeting Summary';
+
+  @override
+  String get productivityActionItemExtractor => 'Action Item Extractor';
+
+  @override
+  String get productivityMeetingFollowupPlanner => 'Meeting Follow-up Planner';
+
+  @override
+  String get productivityDecisions => 'Decision & Problem Solving';
+
+  @override
+  String get productivityDecisionMatrix => 'Decision Matrix';
+
+  @override
+  String get productivityProsConsAnalyzer => 'Pros & Cons Analyzer';
+
+  @override
+  String get productivitySwotAnalyzer => 'SWOT Analyzer';
+
+  @override
+  String get productivityRootCauseAnalyzer => 'Root Cause Analyzer';
+
+  @override
+  String get productivityExecution => 'Execution & Focus';
+
+  @override
+  String get productivityPriorityMatrix => 'Priority Matrix';
+
+  @override
+  String get productivityTimeBlockPlanner => 'Time Block Planner';
+
+  @override
+  String get productivityFocusSessionPlanner => 'Focus Session Planner';
+
+  @override
+  String get productivitySopGenerator => 'SOP Generator';
+
+  @override
+  String get productivityChecklistGenerator => 'Checklist Generator';
+
+  @override
+  String get productivityWorkflowOptimizer => 'Workflow Optimizer';
+
+  @override
+  String get productivityHabitPlanner => 'Habit Planner';
+
+  @override
+  String get productivityTitle => 'AI Productivity Lab';
+
+  @override
+  String get productivityIntro =>
+      'Plan your week, organize meetings and make decisions.';
+
+  @override
+  String get productivitySoon =>
+      'Tools are in development. Save favorites now. No credits will be used.';
+
+  @override
+  String get productivityEmpty => 'Completed tasks will appear here.';
+
+  @override
+  String get productivityError => 'Couldn’t load this section.';
+
+  @override
+  String get productivitySaveError => 'Couldn’t save favorites.';
+
+  @override
+  String get productivityRecent => 'Recent activity';
+
+  @override
+  String get productivityOffline =>
+      'Showing the offline catalog. Connect to refresh availability.';
+
+  @override
+  String get productivityPin => 'Save to favorites';
+
+  @override
+  String get productivityUnpin => 'Remove from favorites';
+
+  @override
+  String get planDate => 'Date';
+
+  @override
+  String get planStart => 'Start time';
+
+  @override
+  String get planEnd => 'End time';
+
+  @override
+  String get planTasks => 'Tasks and priorities';
+
+  @override
+  String get planPreferences => 'Work or study preferences';
+
+  @override
+  String get planBreakMinutes => 'Break time in minutes';
+
+  @override
+  String get planBusy => 'Busy times';
+
+  @override
+  String get planConstraints => 'Constraints';
+
+  @override
+  String get planWeek => 'Week starting';
+
+  @override
+  String get planGoals => 'Weekly goals';
+
+  @override
+  String get planHours => 'Free hours after commitments · 0 for rest';
+
+  @override
+  String get planCommitments => 'Existing commitments';
+
+  @override
+  String get planGoal => 'Describe your goal';
+
+  @override
+  String get planTarget => 'Target date';
+
+  @override
+  String get planProgress => 'Current progress';
+
+  @override
+  String get planResources => 'Available resources';
+
+  @override
+  String get planName => 'Project name';
+
+  @override
+  String get planObjective => 'Objective';
+
+  @override
+  String get planScope => 'Scope';
+
+  @override
+  String get planTeam => 'Team size · 1 for solo';
+
+  @override
+  String get planDeadline => 'Deadline';
+
+  @override
+  String get planBudget => 'Budget';
+
+  @override
+  String get planDescription => 'Task or feature';
+
+  @override
+  String get planGranularity => 'Level of detail';
+
+  @override
+  String get planStack => 'Technology stack';
+
+  @override
+  String get planCoarse => 'High level';
+
+  @override
+  String get planStandard => 'Standard';
+
+  @override
+  String get planFine => 'Detailed';
+
+  @override
+  String get planSchedule => 'Schedule';
+
+  @override
+  String get planPriorities => 'Priorities';
+
+  @override
+  String get planBreaks => 'Recommended breaks';
+
+  @override
+  String get planWarnings => 'Workload warnings';
+
+  @override
+  String get planChecklist => 'Completion checklist';
+
+  @override
+  String get planDays => 'Seven-day plan';
+
+  @override
+  String get planMilestones => 'Milestones';
+
+  @override
+  String get planReview => 'Weekly review';
+
+  @override
+  String get planStatement => 'Goal statement';
+
+  @override
+  String get planActions => 'Action plan';
+
+  @override
+  String get planMetrics => 'Success metrics';
+
+  @override
+  String get planMitigation => 'Risks and mitigation';
+
+  @override
+  String get planNextAction => 'First next action';
+
+  @override
+  String get planPhases => 'Project phases';
+
+  @override
+  String get planWork => 'Tasks and estimates';
+
+  @override
+  String get planRoles => 'Roles';
+
+  @override
+  String get planRisks => 'Risks';
+
+  @override
+  String get planDeliverables => 'Deliverables';
+
+  @override
+  String get planParent => 'Parent task';
+
+  @override
+  String get planSubtasks => 'Ordered subtasks';
+
+  @override
+  String get planDone => 'Definition of done';
+
+  @override
+  String get planDependsOn => 'Depends on';
+
+  @override
+  String get planAcceptance => 'Acceptance criteria';
+
+  @override
+  String get planMinutes => 'min';
+
+  @override
+  String get planEdit => 'Edit inputs';
+
+  @override
+  String get planAgain => 'Regenerate';
+
+  @override
+  String get planOptional => 'Optional';
+
+  @override
+  String get planInvalid => 'Check required fields, dates and time limits.';
+
+  @override
+  String get planOverlap =>
+      'Check for overlapping times or insufficient availability.';
+
+  @override
+  String get planFailed =>
+      'No usable result. Check credits and activity before retrying.';
+
+  @override
+  String get planDuplicate =>
+      'Already processed or price changed. Refresh activity and credits.';
+
+  @override
+  String get planLimit => 'Credit or request limit reached.';
+
+  @override
+  String get planUnavailable =>
+      'Generation unavailable. Refresh to check availability.';
+
+  @override
+  String get planHistory => 'Saved plans on this device · latest 20';
+
+  @override
+  String get planSaved => 'Plan saved';
+
+  @override
+  String get planInfo =>
+      'Review estimates before acting. Each generation uses the displayed credits.';
+
+  @override
+  String get planNone => 'None';
+
+  @override
+  String get planUsed => 'Credits used';
+
+  @override
+  String get planRemaining => 'Remaining';
+
+  @override
+  String get planExport => 'Export';
+
+  @override
+  String get planTooLong => 'Shorten your inputs to fit the server limit.';
+
+  @override
+  String get meetingLabParticipants => 'Participants and roles';
+
+  @override
+  String get meetingLabDuration => 'Duration in minutes (5–480)';
+
+  @override
+  String get meetingLabTopics => 'Topics';
+
+  @override
+  String get meetingLabOutcomes => 'Desired outcomes';
+
+  @override
+  String get meetingLabMeetingTitle => 'Meeting title';
+
+  @override
+  String get meetingLabMeetingDate => 'Meeting date';
+
+  @override
+  String get meetingLabAgenda => 'Timed agenda';
+
+  @override
+  String get meetingLabDiscussion => 'Discussion points';
+
+  @override
+  String get meetingLabPreparation => 'Preparation';
+
+  @override
+  String get meetingLabExpectedDecisions => 'Expected decisions';
+
+  @override
+  String get meetingLabClosing => 'Closing actions';
+
+  @override
+  String get meetingLabNotes => 'Meeting notes, transcript or task discussion';
+
+  @override
+  String get meetingLabDetail => 'Summary detail';
+
+  @override
+  String get meetingLabBrief => 'Brief';
+
+  @override
+  String get meetingLabDetailed => 'Detailed';
+
+  @override
+  String get meetingLabLanguage => 'Output language';
+
+  @override
+  String get meetingLabExecutive => 'Executive summary';
+
+  @override
+  String get meetingLabDecisions => 'Decisions made';
+
+  @override
+  String get meetingLabQuestions => 'Open questions';
+
+  @override
+  String get meetingLabActionItems => 'Action items';
+
+  @override
+  String get meetingLabNextTopics => 'Next meeting topics';
+
+  @override
+  String get meetingLabOwner => 'Assigned to';
+
+  @override
+  String get meetingLabDue => 'Due date';
+
+  @override
+  String get meetingLabPriority => 'Priority';
+
+  @override
+  String get meetingLabHigh => 'High';
+
+  @override
+  String get meetingLabMedium => 'Medium';
+
+  @override
+  String get meetingLabLow => 'Low';
+
+  @override
+  String get meetingLabUnknown => 'Unknown';
+
+  @override
+  String get meetingLabEvidence => 'Source excerpt';
+
+  @override
+  String get meetingLabSummary => 'Meeting summary';
+
+  @override
+  String get meetingLabTimeline => 'Suggested timeline';
+
+  @override
+  String get meetingLabReminders => 'Suggested reminders';
+
+  @override
+  String get meetingLabPendingDecisions => 'Pending decisions';
+
+  @override
+  String get meetingLabCheckpoints => 'Review checkpoints';
+
+  @override
+  String get meetingLabPrivacy =>
+      'Generating sends your text to the AI provider. Only submit notes you have permission to share. Remove sensitive details. Inputs are not saved in history. Saved results omit source excerpts. Copy, share and export include visible excerpts.';
+
+  @override
+  String get meetingLabReviewNote =>
+      'Check assignments and decisions against the original notes. No messages or calendar events are created.';
+
+  @override
+  String get meetingLabSavedMeetings => 'Saved meeting results on this device';
+
+  @override
+  String get decisionLabAlternatives => 'Alternatives';
+
+  @override
+  String get decisionLabCriteria => 'Criteria';
+
+  @override
+  String get decisionLabWeight => 'Weight';
+
+  @override
+  String get decisionLabScore => 'Your score';
+
+  @override
+  String get decisionLabTotal => 'Weighted mean';
+
+  @override
+  String get decisionLabMatrix => 'Comparison matrix';
+
+  @override
+  String get decisionLabRule =>
+      'Tap a score to edit it. Use 0–10, with 10 best. Weights are 1–100 and default to 1. The weighted mean is the sum of score × weight divided by total weight. Missing scores leave the mean blank.';
+
+  @override
+  String get decisionLabManual =>
+      'User ratings only. Local edits update the calculation, not the AI commentary.';
+
+  @override
+  String get decisionLabUnique =>
+      'Enter distinct names for all alternatives and criteria.';
+
+  @override
+  String get decisionLabAdvantages => 'Possible advantages';
+
+  @override
+  String get decisionLabAssumptions => 'Assumptions to verify';
+
+  @override
+  String get decisionLabSituation => 'Decision or situation';
+
+  @override
+  String get decisionLabPros => 'Possible benefits';
+
+  @override
+  String get decisionLabCons => 'Possible drawbacks';
+
+  @override
+  String get decisionLabShortTerm => 'Short-term implications';
+
+  @override
+  String get decisionLabLongTerm => 'Long-term implications';
+
+  @override
+  String get decisionLabTradeoffs => 'Trade-offs';
+
+  @override
+  String get decisionLabMissing => 'Missing information';
+
+  @override
+  String get decisionLabSubject => 'Business, product, project or idea';
+
+  @override
+  String get decisionLabStrengths => 'Internal strengths';
+
+  @override
+  String get decisionLabWeaknesses => 'Internal weaknesses';
+
+  @override
+  String get decisionLabOpportunities => 'External opportunities';
+
+  @override
+  String get decisionLabThreats => 'External threats';
+
+  @override
+  String get decisionLabMarket => 'Market context';
+
+  @override
+  String get decisionLabStrategy => 'Strategic actions';
+
+  @override
+  String get decisionLabSupplied => 'Provided by you';
+
+  @override
+  String get decisionLabInferred => 'Inferred · verify before use';
+
+  @override
+  String get decisionLabProblem => 'Problem description';
+
+  @override
+  String get decisionLabSymptoms => 'Symptoms';
+
+  @override
+  String get decisionLabFacts => 'Facts supplied by you';
+
+  @override
+  String get decisionLabIncident => 'Incident timeline';
+
+  @override
+  String get decisionLabFactors => 'Possible contributing factors';
+
+  @override
+  String get decisionLabProblemStatement => 'Problem statement';
+
+  @override
+  String get decisionLabWhys => 'Five Whys · hypotheses';
+
+  @override
+  String get decisionLabHypotheses => 'Possible causes · unconfirmed';
+
+  @override
+  String get decisionLabGaps => 'Evidence gaps';
+
+  @override
+  String get decisionLabCorrective => 'Corrective actions';
+
+  @override
+  String get decisionLabPreventive => 'Preventive actions';
+
+  @override
+  String get decisionLabSuggested => 'Suggested next step';
+
+  @override
+  String get decisionLabNotice =>
+      'Decision support only. These suggestions are uncertain and are not professional advice. No external research was performed.';
+
+  @override
+  String get decisionLabEdited => 'Edited locally';
+
+  @override
+  String get decisionLabEditResult => 'Edit result';
+
+  @override
+  String get decisionLabSavedResults => 'Saved analyses on this device';
+
+  @override
+  String get decisionLabSavedAnalysis => 'Analysis saved';
+
+  @override
+  String get decisionLabAdd => 'Add';
+
+  @override
+  String get decisionLabRemove => 'Remove';
+
+  @override
+  String get decisionLabClear => 'Clear score';
+
+  @override
+  String get executionTask => 'Task';
+
+  @override
+  String get executionImportance => 'Importance';
+
+  @override
+  String get executionEffort => 'Effort in minutes';
+
+  @override
+  String get executionDoNow => 'Urgent and important';
+
+  @override
+  String get executionPlanLater => 'Important, not urgent';
+
+  @override
+  String get executionDelegate => 'Urgent, lower value';
+
+  @override
+  String get executionDefer => 'Defer or eliminate';
+
+  @override
+  String get executionRanked => 'Ranked next actions';
+
+  @override
+  String get executionMove => 'Move task';
+
+  @override
+  String get executionUp => 'Move up';
+
+  @override
+  String get executionDown => 'Move down';
+
+  @override
+  String get executionEnergy => 'Energy and focus preferences';
+
+  @override
+  String get executionBlocks => 'Time blocks';
+
+  @override
+  String get executionPause => 'Break';
+
+  @override
+  String get executionFocusBlock => 'Focus';
+
+  @override
+  String get executionWorkBlock => 'Work';
+
+  @override
+  String get executionOverflow => 'Options for unfinished work';
+
+  @override
+  String get executionDurationMinutes => 'Available minutes (5–480)';
+
+  @override
+  String get executionFocusMinutes => 'Focus interval in minutes (5–180)';
+
+  @override
+  String get executionRestMinutes => 'Break in minutes (0–60)';
+
+  @override
+  String get executionIntervals => 'Session timeline';
+
+  @override
+  String get executionDistractions => 'Managing distractions';
+
+  @override
+  String get executionCompletion => 'Completion criteria';
+
+  @override
+  String get executionProcess => 'Process name';
+
+  @override
+  String get executionRole => 'Responsible role';
+
+  @override
+  String get executionResourcesLabel => 'Tools or resources';
+
+  @override
+  String get executionProcessNotes => 'Existing process notes';
+
+  @override
+  String get executionPurpose => 'Purpose';
+
+  @override
+  String get executionPrerequisites => 'Prerequisites';
+
+  @override
+  String get executionProcedure => 'Procedure';
+
+  @override
+  String get executionQuality => 'Quality checks';
+
+  @override
+  String get executionExceptions => 'Handling exceptions';
+
+  @override
+  String get executionChecklistType => 'Checklist type';
+
+  @override
+  String get executionDetailLabel => 'Level of detail';
+
+  @override
+  String get executionContext => 'Additional context';
+
+  @override
+  String get executionGroups => 'Checklist';
+
+  @override
+  String get executionRequiredItem => 'Required';
+
+  @override
+  String get executionLocal =>
+      'Edits and checkmarks are free. Save to keep changes on this device.';
+
+  @override
+  String get executionSessions =>
+      'The last interval may be shorter to fit the available time.';
+
+  @override
+  String get executionPolicy =>
+      'Draft only. Verify local procedures and policies before adoption.';
+
+  @override
+  String get executionSaved => 'Saved on this device';
+
+  @override
+  String get executionBreakTotal => 'Total break minutes (0–720)';
+
+  @override
+  String get executionBlocked => 'Existing commitments';
+
+  @override
+  String get executionTaskList => 'Tasks to schedule';
+
+  @override
+  String get executionRange => 'Enter a whole number in range.';
+
+  @override
+  String get labWorkflow => 'Current workflow';
+
+  @override
+  String get labDependencies => 'Steps and dependencies';
+
+  @override
+  String get labBottlenecks => 'Where work slows down';
+
+  @override
+  String get labOutcome => 'Desired outcome';
+
+  @override
+  String get labLimits => 'Time and cost constraints';
+
+  @override
+  String get labOverview => 'Current workflow summary';
+
+  @override
+  String get labObstacles => 'Identified bottlenecks';
+
+  @override
+  String get labRedundant => 'Potentially redundant steps';
+
+  @override
+  String get labOptimized => 'Suggested workflow';
+
+  @override
+  String get labImplementation => 'Implementation plan';
+
+  @override
+  String get labEstimates => 'Estimated benefits · not guaranteed';
+
+  @override
+  String get labManualActions => 'Manual next actions';
+
+  @override
+  String get labDays => 'Available days';
+
+  @override
+  String get labAvailableMinutes => 'Minutes per selected day (1–720)';
+
+  @override
+  String get labPreferred => 'Preferred schedule';
+
+  @override
+  String get labRoutine => 'Existing routine';
+
+  @override
+  String get labStartingAction => 'Small first step';
+
+  @override
+  String get labHabitSchedule => 'Suggested habit schedule';
+
+  @override
+  String get labProgression => 'Flexible weekly progression';
+
+  @override
+  String get labHabitChecks => 'Completion checklist';
+
+  @override
+  String get labRecovery => 'After a missed day';
+
+  @override
+  String get labChooseDay => 'Select at least one day.';
+
+  @override
+  String get labWeekNumber => 'Week';
+
+  @override
+  String get labLog => 'Local completion log';
+
+  @override
+  String get labMark => 'Mark complete';
+
+  @override
+  String get labUndo => 'Undo completion';
+
+  @override
+  String get labGentle =>
+      'Resume whenever you’re ready. Reminders are suggestions only.';
+
+  @override
+  String get labManualOnly =>
+      'Suggestions only. No external actions are performed.';
+
+  @override
+  String get labSavedTools => 'Saved results on this device';
+
+  @override
+  String get labUiDailyPlanner =>
+      'Fit tasks and breaks around your commitments.';
+
+  @override
+  String get labUiWeeklyPlanner =>
+      'Balance goals, commitments and rest across seven days.';
+
+  @override
+  String get labUiGoalPlanner =>
+      'Turn a goal into milestones and a first step.';
+
+  @override
+  String get labUiProjectPlanner =>
+      'Map phases, responsibilities and effort for your team.';
+
+  @override
+  String get labUiTaskBreakdown =>
+      'Split a task into steps with dependencies and acceptance criteria.';
+
+  @override
+  String get labUiMeetingAgenda =>
+      'Allocate time for discussion, decisions and closing actions.';
+
+  @override
+  String get labUiMeetingSummary =>
+      'Find decisions, open questions and actions in your notes.';
+
+  @override
+  String get labUiActionItemExtractor =>
+      'Identify tasks and any stated owners or deadlines.';
+
+  @override
+  String get labUiMeetingFollowupPlanner =>
+      'Plan follow-ups and review points without sending messages.';
+
+  @override
+  String get labUiDecisionMatrix =>
+      'Compare alternatives using your criteria, scores and weights.';
+
+  @override
+  String get labUiProsConsAnalyzer =>
+      'Explore trade-offs and short- and long-term effects.';
+
+  @override
+  String get labUiSwotAnalyzer =>
+      'Separate known factors from assumptions in four areas.';
+
+  @override
+  String get labUiRootCauseAnalyzer =>
+      'Explore five whys and the evidence you still need.';
+
+  @override
+  String get labUiPriorityMatrix =>
+      'Sort tasks by urgency and importance, then rank them.';
+
+  @override
+  String get labUiTimeBlockPlanner =>
+      'Reserve time for focused work, breaks and commitments.';
+
+  @override
+  String get labUiFocusSessionPlanner =>
+      'Divide the time you have into work and rest intervals.';
+
+  @override
+  String get labUiSopGenerator =>
+      'Draft a procedure with checks and exception handling.';
+
+  @override
+  String get labUiChecklistGenerator =>
+      'Group required and optional items and track completion.';
+
+  @override
+  String get labUiWorkflowOptimizer =>
+      'Find bottlenecks and plan practical changes.';
+
+  @override
+  String get labUiHabitPlanner =>
+      'Start small with a flexible routine and a local log.';
+
+  @override
+  String get labUiAdvanced => 'Advanced options';
+
+  @override
+  String get labUiSaved => 'Recent saved plans';
+
+  @override
+  String get labUiEmpty => 'Save a result to reopen it here.';
+
+  @override
+  String get labUiLoading => 'Generating your result…';
+
+  @override
+  String get labUiRefresh => 'Refresh tools and credits';
+
+  @override
+  String get labUiClear => 'Clear filters';
+
+  @override
+  String get labUiInputs => 'Your details';
+
+  @override
+  String get labUiResult => 'Your result';
+
+  @override
+  String get labUiBack => 'Back to results';
+
+  @override
+  String get labUiNoAction => 'No action items were identified in these notes.';
+
+  @override
+  String get labUiEn => 'English';
+
+  @override
+  String get labUiBn => 'Bengali';
+
+  @override
+  String get labUiHi => 'Hindi';
+
+  @override
+  String get labUiSubmit => 'Generate';
+
+  @override
+  String get labUiCheck => 'Check the highlighted fields.';
+
+  @override
+  String get labUiCopied => 'Result copied';
+
+  @override
+  String get labUiSaveBefore => 'Save edits before generating a new result.';
+
+  @override
+  String get labUiCompare => 'Compare scores';
+
+  @override
+  String get labStoreFind => 'Search titles and content';
+
+  @override
+  String get labStoreTools => 'All tools';
+
+  @override
+  String get labStoreOld => 'Oldest first';
+
+  @override
+  String get labStoreNew => 'Newest first';
+
+  @override
+  String get labStoreClear =>
+      'Delete all saved plans and their favorites for this account on this device? Drafts and server activity will remain.';
+
+  @override
+  String get labStoreDelete => 'Delete this saved plan?';
+
+  @override
+  String get labStoreSaveDraft => 'Save planning draft';
+
+  @override
+  String get labStoreRestore => 'Restore draft';
+
+  @override
+  String get labStoreRemove => 'Delete draft';
+
+  @override
+  String get labStoreDraftHint =>
+      'Save these inputs in secure storage on this device? This replaces the previous draft for this tool.';
+
+  @override
+  String get labStoreReplace => 'Replace the current input?';
+
+  @override
+  String get labStoreDraftSaved => 'Draft saved on this device.';
+
+  @override
+  String get labStoreDocs => 'Paste copied Document Lab meeting notes';
+
+  @override
+  String get labStoreWriting => 'Paste copied Writing Lab text';
+
+  @override
+  String get labStoreVision => 'Paste copied Vision Studio OCR text';
+
+  @override
+  String get labStoreReview =>
+      'Review before generating. Only Generate sends this text to the provider.';
+
+  @override
+  String get labStorePasteError =>
+      'Copy plain text within the field limit and try again.';
+
+  @override
+  String get labStoreLocal =>
+      'Save to keep changes on this device. The latest 20 saved plans are retained, including favorites.';
+
+  @override
+  String get labStoreStar => 'Favorite plan';
+
+  @override
+  String get labStoreUnstar => 'Remove plan from favorites';
+
+  @override
+  String get labStoreOriginal => 'Generated result';
+
+  @override
+  String get labStoreStorage =>
+      'Secure storage unavailable or unreadable. No new result was saved.';
+
+  @override
+  String get labStoreEdit => 'Edit plan';
+
+  @override
+  String labInputSize(int limit) {
+    return 'Shorten the input. The limit including field names and formatting is $limit characters.';
+  }
+
+  @override
+  String labFieldSize(int limit) {
+    return 'Use at most $limit characters in this field.';
+  }
+
+  @override
+  String labTaskLines(int limit) {
+    return 'Use at most $limit nonempty task lines.';
+  }
+
+  @override
+  String labDateRange(int limit) {
+    return 'Choose a planning date within $limit days of today (UTC).';
+  }
 }
