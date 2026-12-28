@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:techhub_app/core/entitlements/entitlement_service.dart';
 import 'package:techhub_app/core/network/network_providers.dart';
 import 'package:techhub_app/features/ai_document_lab/data/datasources/document_lab_local_catalog.dart';
 import 'package:techhub_app/features/ai_document_lab/data/datasources/document_lab_remote_datasource.dart';
@@ -35,19 +36,21 @@ final documentLabModuleEnabledProvider = Provider<bool>((ref) {
   return flags[DocumentLabLocalCatalog.moduleFlagKey] ?? true;
 });
 
-/// Read-only subscription/premium readiness derived from existing auth & flags.
+/// Read-only subscription/premium readiness derived from central [entitlementProvider]
+/// (which resolves active internal testers, existing subscriptions, and free users).
 ///
 /// Zero hardcoded prices or duplicate subscription state.
 final documentLabPremiumInfoProvider =
     Provider<({bool isPremiumUser, bool subscriptionsEnabled})>((ref) {
-      final isPremiumUser = ref.watch(
+      final entitlement = ref.watch(entitlementProvider);
+      final userIsPremium = ref.watch(
         authControllerProvider.select((s) => s.user?.isPremium ?? false),
       );
       final flags =
           ref.watch(catalogBootstrapControllerProvider).value?.featureFlags ??
           const <String, bool>{};
       return (
-        isPremiumUser: isPremiumUser,
+        isPremiumUser: entitlement.premiumEnabled || userIsPremium,
         subscriptionsEnabled: flags['subscriptions_enabled'] ?? false,
       );
     });

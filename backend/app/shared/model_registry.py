@@ -10,6 +10,7 @@ from app.modules.daily_vibe.models import (
     QuotePreference,
     QuoteReport,
 )
+from app.modules.entitlements.models import InternalTester
 from app.modules.guides.models import GuideBookmark, GuideProgress, RecoveryGuide
 from app.modules.media.models import MediaCategory, MediaItem
 from app.modules.notifications.models import DeviceToken, NotificationLog, NotificationRead
@@ -25,6 +26,7 @@ __all__ = [
     "FeatureFlag",
     "GuideBookmark",
     "GuideProgress",
+    "InternalTester",
     "MediaCategory",
     "MediaItem",
     "Note",

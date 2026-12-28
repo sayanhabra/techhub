@@ -73,6 +73,12 @@ class Settings(BaseSettings):
     ai_default_model: str = "gpt-4o-mini"
     ai_free_daily_credits: int = Field(default=5, ge=0, le=1000)
     ai_max_input_chars: int = Field(default=8000, ge=100, le=50000)
+
+    # Internal Tester Mode (disabled by default in production)
+    internal_tester_entitlements_enabled: bool = False
+    internal_tester_ai_monthly_credits: int = Field(default=100, ge=0, le=10000)
+    internal_tester_daily_ai_request_limit: int = Field(default=15, ge=1, le=500)
+    internal_tester_default_expiry_days: int = Field(default=30, ge=1, le=365)
     ai_writing_enabled_tools: set[str] = Field(
         default_factory=lambda: {
             "content_writer",

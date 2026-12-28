@@ -14,6 +14,7 @@ abstract final class ApiEndpoints {
   // Users & Preferences (/api/v1/users)
   static const String currentUser = '/users/me';
   static const String userPreferences = '/users/me/preferences';
+  static const String accountEntitlements = '/account/entitlements';
 
   // Dynamic Catalog (/api/v1/catalog)
   static const String catalogBootstrap = '/catalog/bootstrap';

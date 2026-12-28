@@ -15,12 +15,17 @@ enum AppEnvironment {
   }
 }
 
-/// Centralized, immutable runtime configuration for networking and logging.
+/// Centralized, immutable runtime configuration for networking, branding, and logging.
+///
+/// SECURITY RULE: `internalTesting` (`--dart-define=INTERNAL_TESTING=true`)
+/// ONLY controls build presentation, diagnostics, and environment tagging.
+/// It must NEVER independently unlock premium features or backend privileges.
 @immutable
 class AppConfig {
   const AppConfig({
     required this.environment,
     required this.apiBaseUrl,
+    this.internalTesting = false,
     this.connectTimeout = const Duration(seconds: 20),
     this.receiveTimeout = const Duration(seconds: 30),
     this.sendTimeout = const Duration(seconds: 30),
@@ -28,6 +33,12 @@ class AppConfig {
     this.firstRequestReceiveTimeout = const Duration(seconds: 90),
     this.enableHttpLogging = false,
   });
+
+  /// Compile-time build flag (always defaults to `false` / production).
+  static const bool defaultInternalTesting = bool.fromEnvironment(
+    'INTERNAL_TESTING',
+    defaultValue: false,
+  );
 
   /// Default hosted development API base URL on Render.
   static const String defaultDevApiBaseUrl =
@@ -42,12 +53,24 @@ class AppConfig {
 
   final AppEnvironment environment;
   final String apiBaseUrl;
+  final bool internalTesting;
   final Duration connectTimeout;
   final Duration receiveTimeout;
   final Duration sendTimeout;
   final Duration firstRequestConnectTimeout;
   final Duration firstRequestReceiveTimeout;
   final bool enableHttpLogging;
+
+  bool get isInternalBuild => internalTesting;
+  bool get isProductionBuild => !internalTesting && environment == AppEnvironment.prod;
+  String get environmentName => internalTesting ? 'internal' : environment.name;
+  String get appDisplayName => internalTesting ? 'TechHub+ Beta' : 'TechHub+';
+  /// Default build-level ad switch; always gated further by server entitlement.
+  bool get enableAds => !internalTesting;
+  bool get enableInternalDiagnostics => internalTesting || kDebugMode;
+  String get firebaseEnvironment => environmentName;
+  String get crashlyticsEnvironment => environmentName;
+  String get analyticsEnvironment => environmentName;
 
   /// Root host URL without `/api/v1`, used for root endpoints like `/health/live`.
   String get rootBaseUrl {
@@ -61,17 +84,20 @@ class AppConfig {
   /// Resolves compile-time environment values from `--dart-define`.
   ///
   /// - `APP_ENV`: `dev` (default), `staging`, or `prod`.
+  /// - `INTERNAL_TESTING`: `false` (default) or `true` (internal beta build only).
   /// - `API_BASE_URL`: Explicit base URL (e.g. physical-device LAN IP in dev,
   ///   or required HTTPS URL in production).
   factory AppConfig.fromEnvironment({
     String? environmentOverride,
     String? apiBaseUrlOverride,
+    bool? internalTestingOverride,
   }) {
     const envRaw = String.fromEnvironment('APP_ENV', defaultValue: 'dev');
     const urlRaw = String.fromEnvironment('API_BASE_URL', defaultValue: '');
 
     final env = AppEnvironment.fromString(environmentOverride ?? envRaw);
     final configuredUrl = (apiBaseUrlOverride ?? urlRaw).trim();
+    final isInternal = internalTestingOverride ?? defaultInternalTesting;
 
     if (env == AppEnvironment.prod) {
       if (configuredUrl.isEmpty) {
@@ -98,6 +124,7 @@ class AppConfig {
       return AppConfig(
         environment: env,
         apiBaseUrl: normalizedUrl,
+        internalTesting: isInternal,
         enableHttpLogging: false,
       );
     }
@@ -109,6 +136,7 @@ class AppConfig {
     return AppConfig(
       environment: env,
       apiBaseUrl: resolvedUrl,
+      internalTesting: isInternal,
       enableHttpLogging: kDebugMode,
     );
   }

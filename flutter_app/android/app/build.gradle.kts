@@ -55,6 +55,24 @@ android {
         versionName = flutter.versionName
     }
 
+    buildFeatures {
+        resValues = true
+    }
+
+    flavorDimensions += "env"
+    productFlavors {
+        create("production") {
+            dimension = "env"
+            isDefault = true
+            resValue("string", "app_name", "TechHub+")
+        }
+        create("internal") {
+            dimension = "env"
+            applicationIdSuffix = ".internal"
+            resValue("string", "app_name", "TechHub+ Beta")
+        }
+    }
+
     signingConfigs {
         create("release") {
             if (hasReleaseSigningConfig) {
@@ -80,11 +98,11 @@ android {
 gradle.taskGraph.whenReady {
     val releaseBuildRequested = allTasks.any { task ->
         task.project == project &&
-            (task.name == "assembleRelease" ||
-                task.name == "bundleRelease" ||
-                task.name == "packageRelease" ||
-                task.name == "packageReleaseBundle" ||
-                task.name == "validateSigningRelease")
+            task.name.contains("Release") &&
+            (task.name.startsWith("assemble") ||
+                task.name.startsWith("bundle") ||
+                task.name.startsWith("package") ||
+                task.name.startsWith("validateSigning"))
     }
     if (releaseBuildRequested && !hasReleaseSigningConfig) {
         val storeHint =

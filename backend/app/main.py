@@ -24,6 +24,12 @@ from app.modules.ai_writing_lab.router import router as ai_writing_lab_router
 from app.modules.auth.router import router as auth_router
 from app.modules.catalog.router import router as catalog_router
 from app.modules.daily_vibe.router import router as daily_vibe_router
+from app.modules.entitlements.router import (
+    account_router as entitlements_account_router,
+)
+from app.modules.entitlements.router import (
+    admin_router as entitlements_admin_router,
+)
 from app.modules.guides.router import router as guides_router
 from app.modules.health.router import router as health_router
 from app.modules.media.router import router as media_router
@@ -123,6 +129,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api_v1.include_router(ai_vision_studio_router)
     api_v1.include_router(ai_writing_lab_router)
     api_v1.include_router(admin_router)
+    api_v1.include_router(entitlements_account_router)
+    api_v1.include_router(entitlements_admin_router)
     app.include_router(api_v1)
 
     return app
