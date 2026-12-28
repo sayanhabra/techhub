@@ -46,6 +46,27 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> _openToolViaCategory(
+  WidgetTester tester,
+  String categoryName,
+  String toolName,
+) async {
+  final catFinder = find.text(categoryName).first;
+  await tester.scrollUntilVisible(
+    catFinder,
+    250,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await _tapVisible(tester, catFinder);
+  final toolFinder = find.text(toolName).first;
+  await tester.scrollUntilVisible(
+    toolFinder,
+    250,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await _tapVisible(tester, toolFinder);
+}
+
 Map<String, dynamic> _seededPhase7Catalog() {
   return {
     'categories': [
@@ -300,9 +321,8 @@ void main() {
         // Disable network completely from here onward.
         networkEnabled = false;
 
-        // Open GST Calculator from Home Featured Tools.
-        await tester.tap(find.text('GST Calculator').first);
-        await tester.pumpAndSettle();
+        // Open GST Calculator via Everyday Tools category.
+        await _openToolViaCategory(tester, 'Everyday Tools', 'GST Calculator');
 
         expect(find.text('Works Offline'), findsOneWidget);
 
@@ -329,18 +349,24 @@ void main() {
         await _tapVisible(tester, find.text('Reset'));
         expect(find.text('₹1180.00'), findsNothing);
 
-        // Return to HomeScreen and verify Recently Used recorded and clears cleanly.
+        // Return to Home -> Profile -> Recently Used and verify history recorded and clears cleanly.
         await tester.pageBack();
+        await tester.pumpAndSettle();
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Profile'));
         await tester.pumpAndSettle();
 
         await tester.scrollUntilVisible(
-          find.text('Clear'),
+          find.text('Recently Used'),
           250,
           scrollable: find.byType(Scrollable).first,
         );
+        await _tapVisible(tester, find.text('Recently Used'));
         expect(find.textContaining('GST 18% • ₹1180.00'), findsOneWidget);
 
         await _tapVisible(tester, find.text('Clear'));
+        await _tapVisible(tester, find.text('Clear').last);
         expect(find.textContaining('GST 18% • ₹1180.00'), findsNothing);
         expect(offlineHttpAttempts, 0);
       },
@@ -360,12 +386,7 @@ void main() {
         networkEnabled = false;
 
         // Navigate to UPI QR Generator.
-        await tester.scrollUntilVisible(
-          find.text('UPI QR Generator'),
-          200,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await _tapVisible(tester, find.text('UPI QR Generator').first);
+        await _openToolViaCategory(tester, 'QR & Barcode', 'UPI QR Generator');
 
         await _tapVisible(tester, find.text('Generate QR Code'));
         expect(
@@ -385,7 +406,7 @@ void main() {
         await tester.pageBack();
         await tester.pumpAndSettle();
 
-        // Navigate to Wi-Fi QR Generator via Popular Tools section.
+        // Already inside QR & Barcode CategoryDetailsScreen after pageBack().
         await tester.scrollUntilVisible(
           find.text('Wi-Fi QR Generator'),
           250,
@@ -420,12 +441,7 @@ void main() {
         );
         networkEnabled = false;
 
-        await tester.scrollUntilVisible(
-          find.text('Digital Notes'),
-          250,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await _tapVisible(tester, find.text('Digital Notes').first);
+        await _openToolViaCategory(tester, 'Everyday Tools', 'Digital Notes');
 
         final notesL10n = AppLocalizations.of(
           tester.element(find.byType(Scaffold).last),
@@ -491,12 +507,7 @@ void main() {
         );
         networkEnabled = false;
 
-        await tester.scrollUntilVisible(
-          find.text('Image Compressor'),
-          250,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await _tapVisible(tester, find.text('Image Compressor').first);
+        await _openToolViaCategory(tester, 'Image Tools', 'Image Compressor');
 
         await tester.ensureVisible(find.text('Pick image'));
         await tester.pumpAndSettle();
@@ -608,12 +619,7 @@ void main() {
           ],
         );
 
-        await tester.scrollUntilVisible(
-          find.text('Image Compressor'),
-          250,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await _tapVisible(tester, find.text('Image Compressor').first);
+        await _openToolViaCategory(tester, 'Image Tools', 'Image Compressor');
         await tester.ensureVisible(find.text('Pick image'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Pick image'));
@@ -745,12 +751,7 @@ void main() {
         networkEnabled = false;
 
         // Open deferred offline tool (`pdf-merge`).
-        await tester.scrollUntilVisible(
-          find.text('PDF Merge'),
-          250,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await _tapVisible(tester, find.text('PDF Merge').first);
+        await _openToolViaCategory(tester, 'PDF Tools', 'PDF Merge');
 
         final pdfL10n = AppLocalizations.of(
           tester.element(find.byType(Scaffold).last),
@@ -762,20 +763,16 @@ void main() {
         await tester.pageBack();
         await tester.pumpAndSettle();
 
-        // Open online/backend tool (`ai-summarizer`).
-        await tester.scrollUntilVisible(
-          find.text('AI Summarizer'),
-          250,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await _tapVisible(tester, find.text('AI Summarizer').first);
-
-        final detailL10n = AppLocalizations.of(
-          tester.element(find.byType(Scaffold).last),
-        );
-        expect(find.text(detailL10n.previewNoticeTitle), findsOneWidget);
-        expect(find.text(detailL10n.onlineRequired), findsWidgets);
-        expect(find.text(detailL10n.localExecutionReadyBadge), findsNothing);
+        // Verify removed standalone tool (`ai-summarizer`) is NOT shown in Explore.
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Explore'));
+        await tester.pumpAndSettle();
+        expect(find.text('AI Summarizer'), findsNothing);
+        // Drain exponential backoff retry timers started when Explore opened offline.
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pump(const Duration(seconds: 10));
+        await tester.pumpAndSettle();
       },
     );
 
@@ -793,8 +790,7 @@ void main() {
           );
           networkEnabled = false;
 
-          await tester.tap(find.text('GST Calculator').first);
-          await tester.pumpAndSettle();
+          await _openToolViaCategory(tester, 'Everyday Tools', 'GST Calculator');
 
           final context = tester.element(find.byType(Scaffold).last);
           final l10n = AppLocalizations.of(context);

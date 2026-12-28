@@ -248,7 +248,7 @@ class _VisionStudioDashboardScreenState
                       crossAxisCount: categoryColumns,
                       crossAxisSpacing: AppSpacing.sm,
                       mainAxisSpacing: AppSpacing.sm,
-                      mainAxisExtent: 108,
+                      mainAxisExtent: 120,
                     ),
                     itemBuilder: (context, index) {
                       final cat = VisionCategory.values[index];

@@ -6,6 +6,7 @@ import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/network/api_exceptions.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/tool_detail_controller.dart';
@@ -144,170 +145,185 @@ class ToolDetailScreen extends ConsumerWidget {
               registry: registry,
             );
 
-            return ListView(
-              padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
-              children: [
-                TechHubCard(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Hero(
-                        tag: effectiveHeroTag,
-                        child: Container(
-                          width: 60,
-                          height: 60,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: accentColor.withValues(alpha: 0.14),
-                            borderRadius: AppRadii.card,
-                          ),
-                          child: Builder(
-                            builder: (_) {
-                              final svg = CatalogVisualMapper.svgAssetForTool(
-                                slug: tool.slug,
-                                iconName: tool.iconName,
-                              );
-                              if (svg != null) {
-                                return TechHubIcon(
-                                  svg,
-                                  size: 30,
-                                  color: accentColor,
-                                );
-                              }
-                              return Icon(
-                                CatalogVisualMapper.iconFromName(tool.iconName),
-                                size: 30,
-                                color: accentColor,
-                              );
-                            },
-                          ),
-                        ),
+            return Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 920),
+                child: ListView(
+                  padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
+                  children: [
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: AppRadii.largeCard,
+                        boxShadow: AppShadows.card(theme.brightness),
                       ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: Column(
+                      child: TechHubCard(
+                        backgroundColor: colors.elevatedSurface,
+                        borderColor: colors.border,
+                        child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(tool.name, style: theme.textTheme.titleLarge),
-                            if (tool.shortDescription.isNotEmpty) ...[
-                              const SizedBox(height: AppSpacing.xxs),
-                              Text(
-                                tool.shortDescription,
-                                style: theme.textTheme.bodyMedium,
-                              ),
-                            ],
-                            const SizedBox(height: AppSpacing.xs),
-                            Wrap(
-                              spacing: AppSpacing.xs,
-                              runSpacing: AppSpacing.xxs,
-                              children: [
-                                if (category != null)
-                                  Chip(
-                                    avatar: () {
-                                      final catSvg =
-                                          CatalogVisualMapper.svgAssetForCategory(
-                                            slug: category.slug,
-                                            iconName: category.iconName,
-                                          );
-                                      return catSvg != null
-                                          ? TechHubIcon(
-                                              catSvg,
-                                              size: 16,
-                                              color: accentColor,
-                                            )
-                                          : null;
-                                    }(),
-                                    label: Text(category.name),
+                            Hero(
+                              tag: effectiveHeroTag,
+                              child: Container(
+                                width: 60,
+                                height: 60,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: accentColor.withValues(
+                                    alpha: theme.brightness == Brightness.dark
+                                        ? 0.22
+                                        : 0.12,
                                   ),
-                                Chip(
-                                  avatar: TechHubIcon(
-                                    tool.isOfflineCapable
-                                        ? AppIcons.offline
-                                        : AppIcons.online,
-                                    size: 16,
-                                    color: tool.isOfflineCapable
-                                        ? colors.success
-                                        : colors.accent,
-                                  ),
-                                  label: Text(executionLabel),
+                                  borderRadius: AppRadii.card,
                                 ),
-                                if (capability == ToolCapabilityKind.local ||
-                                    capability == ToolCapabilityKind.hybrid)
-                                  Chip(
-                                    avatar: TechHubIcon(
-                                      AppIcons.success,
-                                      size: 16,
-                                      color: colors.success,
+                                child: Builder(
+                                  builder: (_) {
+                                    final svg =
+                                        CatalogVisualMapper.svgAssetForTool(
+                                          slug: tool.slug,
+                                          iconName: tool.iconName,
+                                        );
+                                    if (svg != null) {
+                                      return TechHubIcon(
+                                        svg,
+                                        size: 30,
+                                        color: accentColor,
+                                      );
+                                    }
+                                    return Icon(
+                                      CatalogVisualMapper.iconFromName(
+                                        tool.iconName,
+                                      ),
+                                      size: 30,
+                                      color: accentColor,
+                                    );
+                                  },
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    tool.name,
+                                    style: theme.textTheme.titleLarge?.copyWith(
+                                      fontWeight: FontWeight.w700,
                                     ),
-                                    label: Text(l10n.localExecutionReadyBadge),
                                   ),
-                                if (tool.isFeatured)
-                                  Chip(
-                                    avatar: TechHubIcon(
-                                      AppIcons.premiumFilled,
-                                      size: 16,
-                                      color: colors.accent,
+                                  if (tool.shortDescription.isNotEmpty) ...[
+                                    const SizedBox(height: AppSpacing.xxs),
+                                    Text(
+                                      tool.shortDescription,
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(
+                                            color: colors.textSecondary,
+                                          ),
                                     ),
-                                    label: Text(l10n.featuredTagLabel),
+                                  ],
+                                  const SizedBox(height: AppSpacing.sm),
+                                  Wrap(
+                                    spacing: AppSpacing.xs,
+                                    runSpacing: AppSpacing.xxs,
+                                    children: [
+                                      if (category != null)
+                                        TechHubBadge(
+                                          label: category.name,
+                                          variant: TechHubBadgeVariant.neutral,
+                                        ),
+                                      TechHubBadge(
+                                        label: executionLabel,
+                                        variant: tool.isOfflineCapable
+                                            ? TechHubBadgeVariant.success
+                                            : TechHubBadgeVariant.warning,
+                                        icon: tool.isOfflineCapable
+                                            ? Icons.offline_bolt_outlined
+                                            : Icons.cloud_outlined,
+                                      ),
+                                      if (capability ==
+                                              ToolCapabilityKind.local ||
+                                          capability ==
+                                              ToolCapabilityKind.hybrid)
+                                        TechHubBadge(
+                                          label: l10n.localExecutionReadyBadge,
+                                          variant: TechHubBadgeVariant.success,
+                                          icon: Icons.check_circle_outline,
+                                        ),
+                                      if (tool.isFeatured)
+                                        TechHubBadge(
+                                          label: l10n.featuredTagLabel,
+                                          variant: TechHubBadgeVariant.info,
+                                          icon: Icons.star_outline_rounded,
+                                        ),
+                                      if (tool.isPremium)
+                                        TechHubBadge(
+                                          label: l10n.premiumLabel,
+                                          variant: TechHubBadgeVariant.premium,
+                                          icon: Icons.workspace_premium_rounded,
+                                        ),
+                                    ],
                                   ),
-                                if (tool.isPremium)
-                                  Chip(
-                                    avatar: TechHubIcon(
-                                      AppIcons.premium,
-                                      size: 16,
-                                      color: colors.accent,
-                                    ),
-                                    label: Text(l10n.premiumLabel),
-                                  ),
-                              ],
+                                ],
+                              ),
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                if (workspace != null)
-                  workspace
-                else ...[
-                  TechHubCard(
-                    child: Column(
-                      children: [
-                        _MetadataRow(
-                          label: l10n.executionModeLabel,
-                          value: executionLabel,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    if (workspace != null)
+                      workspace
+                    else ...[
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: AppRadii.card,
+                          boxShadow: AppShadows.card(theme.brightness),
                         ),
-                        const Divider(),
-                        _MetadataRow(
-                          label: l10n.minAppVersionLabel,
-                          value: tool.minAppVersion,
-                        ),
-                        for (final entry in tool.configJson.entries) ...[
-                          const Divider(),
-                          _MetadataRow(
-                            label: entry.key,
-                            value: '${entry.value}',
+                        child: TechHubCard(
+                          backgroundColor: colors.elevatedSurface,
+                          borderColor: colors.border,
+                          child: Column(
+                            children: [
+                              _MetadataRow(
+                                label: l10n.executionModeLabel,
+                                value: executionLabel,
+                              ),
+                              const Divider(),
+                              _MetadataRow(
+                                label: l10n.minAppVersionLabel,
+                                value: tool.minAppVersion,
+                              ),
+                              for (final entry in tool.configJson.entries) ...[
+                                const Divider(),
+                                _MetadataRow(
+                                  label: entry.key,
+                                  value: '${entry.value}',
+                                ),
+                              ],
+                            ],
                           ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  TechHubCard(
-                    backgroundColor: colors.surfaceVariant,
-                    child: TechHubEmptyState(
-                      icon: Icons.construction_rounded,
-                      svgIcon: AppIcons.information,
-                      illustration: CatalogVisualMapper.illustrationForCategory(
-                        category?.slug,
+                        ),
                       ),
-                      title: l10n.previewNoticeTitle,
-                      subtitle: l10n.previewNoticeSubtitle,
-                    ),
-                  ),
-                ],
-              ],
+                      const SizedBox(height: AppSpacing.md),
+                      TechHubCard(
+                        backgroundColor: colors.surfaceVariant,
+                        child: TechHubEmptyState(
+                          icon: Icons.construction_rounded,
+                          svgIcon: AppIcons.information,
+                          illustration:
+                              CatalogVisualMapper.illustrationForCategory(
+                                category?.slug,
+                              ),
+                          title: l10n.previewNoticeTitle,
+                          subtitle: l10n.previewNoticeSubtitle,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
             );
           },
         ),

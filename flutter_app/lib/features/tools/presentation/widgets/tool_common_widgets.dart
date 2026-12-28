@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/tools/data/image_export_service.dart';
 import 'package:techhub_app/features/tools/domain/tool_capability.dart';
@@ -437,37 +438,48 @@ class ToolResultCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = context.techHubColors;
 
-    return TechHubCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.resultLabel,
-                  style: theme.textTheme.titleMedium,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(theme.brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.border,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.resultLabel,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
-              ),
-              if (onCopy != null)
-                TextButton.icon(
-                  onPressed: onCopy,
-                  icon: const TechHubIcon(AppIcons.copy, size: 18),
-                  label: Text(l10n.copyAction),
-                ),
-              if (onShare != null)
-                TextButton.icon(
-                  onPressed: onShare,
-                  icon: const TechHubIcon(AppIcons.share, size: 18),
-                  label: Text(l10n.shareAction),
-                ),
-            ],
-          ),
-          const Divider(),
-          const SizedBox(height: AppSpacing.sm),
-          child,
-        ],
+                if (onCopy != null)
+                  TextButton.icon(
+                    onPressed: onCopy,
+                    icon: const TechHubIcon(AppIcons.copy, size: 18),
+                    label: Text(l10n.copyAction),
+                  ),
+                if (onShare != null)
+                  TextButton.icon(
+                    onPressed: onShare,
+                    icon: const TechHubIcon(AppIcons.share, size: 18),
+                    label: Text(l10n.shareAction),
+                  ),
+              ],
+            ),
+            const Divider(),
+            const SizedBox(height: AppSpacing.sm),
+            child,
+          ],
+        ),
       ),
     );
   }
@@ -720,6 +732,7 @@ class _QrCodeResultCardState extends ConsumerState<QrCodeResultCard> {
               border: Border.all(
                 color: theme.colorScheme.outline.withValues(alpha: 0.2),
               ),
+              boxShadow: AppShadows.card(theme.brightness),
             ),
             child: Semantics(
               label: '${widget.title} QR code',

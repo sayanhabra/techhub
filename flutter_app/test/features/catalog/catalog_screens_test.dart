@@ -15,6 +15,7 @@ import 'package:techhub_app/core/network/network_providers.dart';
 import 'package:techhub_app/core/providers/shared_preferences_provider.dart';
 import 'package:techhub_app/core/routing/app_router.dart';
 import 'package:techhub_app/core/theme/theme_controller.dart';
+import 'package:techhub_app/core/widgets/techhub_skeleton.dart';
 import 'package:techhub_app/features/catalog/data/catalog_local_cache.dart';
 import 'package:techhub_app/features/catalog/data/catalog_models.dart';
 import 'package:techhub_app/features/catalog/presentation/screens/tool_detail_screen.dart';
@@ -189,24 +190,17 @@ void main() {
         );
         await tester.pump();
 
-        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        expect(find.byType(TechHubSkeleton), findsWidgets);
 
         completer.complete(_json(_sampleCatalog(), 200));
         await tester.pumpAndSettle();
 
-        expect(find.text('Welcome back, Arjun'), findsOneWidget);
-        expect(find.text('Featured Tools'), findsOneWidget);
-        expect(find.text('Merge PDF'), findsOneWidget);
-        expect(find.text('Popular Tools'), findsOneWidget);
-        expect(find.text('Image Resizer'), findsOneWidget);
-
-        await tester.scrollUntilVisible(
-          find.text('Tool Categories'),
-          250,
-          scrollable: find.byType(Scrollable).first,
-        );
+        expect(find.text('Explore Tools'), findsOneWidget);
         expect(find.text('PDF Tools'), findsOneWidget);
-        expect(find.text('1 tools'), findsWidgets);
+        expect(find.text('Image Tools'), findsOneWidget);
+        expect(find.text('1 Available Tools'), findsWidgets);
+        expect(find.text('Featured Tools'), findsNothing);
+        expect(find.text('Popular Tools'), findsNothing);
       },
     );
 
@@ -244,7 +238,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Retry'));
         await tester.pumpAndSettle();
-        expect(find.text('Merge PDF'), findsOneWidget);
+        expect(find.text('PDF Tools'), findsOneWidget);
       },
     );
 
@@ -369,7 +363,7 @@ void main() {
       );
 
       expect(find.byType(HomeScreen), findsOneWidget);
-      expect(find.text('বিশেষ টুলসমূহ'), findsOneWidget);
+      expect(find.text('টুলস এক্সপ্লোর করুন'), findsOneWidget);
       expect(
         Theme.of(tester.element(find.byType(Scaffold).first)).brightness,
         Brightness.dark,
@@ -382,7 +376,7 @@ void main() {
         themeMode: ThemeMode.light,
       );
 
-      expect(find.text('फ़ीचर्ड टूल्स'), findsOneWidget);
+      expect(find.text('टूल्स एक्सप्लोर करें'), findsOneWidget);
       expect(
         Theme.of(tester.element(find.byType(Scaffold).first)).brightness,
         Brightness.light,
@@ -439,16 +433,15 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Merge PDF'), findsOneWidget);
-        expect(find.text('Showing saved catalog'), findsOneWidget);
-        expect(find.text('Retry'), findsOneWidget);
+        expect(find.text('PDF Tools'), findsOneWidget);
+        expect(find.text('Image Tools'), findsOneWidget);
 
         offline = false;
-        await tester.tap(find.text('Retry'));
+        // Refresh cached catalog via pull-to-refresh or navigation.
+        await tester.fling(find.byType(Scrollable).first, const Offset(0, 400), 1000);
         await tester.pumpAndSettle();
 
-        expect(find.text('Showing saved catalog'), findsNothing);
-        expect(find.text('Merge PDF'), findsOneWidget);
+        expect(find.text('PDF Tools'), findsOneWidget);
       },
     );
   });

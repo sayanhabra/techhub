@@ -2,8 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
@@ -95,33 +98,52 @@ class VisionResultView extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
         ],
         if (isLoading)
-          const TechHubCard(
-            child: Center(
-              child: Padding(
-                padding: EdgeInsets.all(AppSpacing.md),
-                child: CircularProgressIndicator(),
-              ),
+          TechHubCard(
+            backgroundColor: colors.elevatedSurface,
+            borderColor: colors.border,
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TechHubSkeleton(height: 16, width: 140),
+                SizedBox(height: AppSpacing.xs),
+                TechHubSkeleton(height: 12),
+                SizedBox(height: AppSpacing.xs),
+                FractionallySizedBox(
+                  widthFactor: 0.72,
+                  child: TechHubSkeleton(height: 12),
+                ),
+              ],
             ),
           )
         else ...[
           for (final section in sections) ...[
-            TechHubCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    section.label,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: theme.colorScheme.primary,
-                      fontWeight: FontWeight.w700,
+            DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: AppRadii.card,
+                boxShadow: AppShadows.card(theme.brightness),
+              ),
+              child: TechHubCard(
+                backgroundColor: colors.elevatedSurface,
+                borderColor: colors.border,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      section.label,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: AppModuleColors.of(
+                          AppModule.visionStudio,
+                        ).primary,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.xxs),
-                  SelectableText(
-                    section.body,
-                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
-                  ),
-                ],
+                    const SizedBox(height: AppSpacing.xxs),
+                    SelectableText(
+                      section.body,
+                      style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.sm),

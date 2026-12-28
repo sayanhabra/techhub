@@ -9,6 +9,8 @@ import 'package:techhub_app/core/network/api_endpoints.dart';
 import 'package:techhub_app/core/network/network_providers.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/features/daily_vibe/data/services/daily_vibe_analytics.dart';
@@ -106,6 +108,7 @@ class _DailyVibeAiGeneratorScreenState
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = context.techHubColors;
+    final accent = AppModuleColors.of(AppModule.dailyVibe);
     final auth = ref.watch(authControllerProvider);
     final genState = ref.watch(dailyVibeGenerationProvider);
     final generatedQuote = genState.lastResult?.quote;
@@ -161,42 +164,66 @@ class _DailyVibeAiGeneratorScreenState
             )
           else ...[
             // Credit balance pill
-            TechHubCard(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
+            DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: AppRadii.card,
+                boxShadow: AppShadows.card(theme.brightness),
               ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.auto_awesome_rounded,
-                    color: theme.colorScheme.primary,
-                    size: 20,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  Expanded(
-                    child: Text(
-                      _creditsAvailable != null
-                          ? _pick(
-                              en: 'Available AI credits: $_creditsAvailable',
-                              bn: 'উপলব্ধ AI ক্রেডিট: $_creditsAvailable',
-                              hi: 'उपलब्ध AI क्रेडिट: $_creditsAvailable',
-                            )
-                          : _pick(
-                              en: '1 AI credit per successful generation (refunded on failure)',
-                              bn: 'প্রতি সফল তৈরিতে ১টি ক্রেডিট (ব্যর্থ হলে ফেরত)',
-                              hi: 'प्रति सफल जनरेशन 1 क्रेडिट (विफल होने पर वापस)',
-                            ),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w600,
+              child: TechHubCard(
+                backgroundColor: colors.elevatedSurface,
+                borderColor: colors.border,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.md,
+                  vertical: AppSpacing.sm,
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: accent.iconBackground(theme.brightness),
+                        borderRadius: AppRadii.button,
+                      ),
+                      child: Icon(
+                        Icons.auto_awesome_rounded,
+                        color: accent.primary,
+                        size: 20,
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        _creditsAvailable != null
+                            ? _pick(
+                                en: 'Available AI credits: $_creditsAvailable',
+                                bn: 'উপলব্ধ AI ক্রেডিট: $_creditsAvailable',
+                                hi: 'उपलब्ध AI क्रेडिट: $_creditsAvailable',
+                              )
+                            : _pick(
+                                en: '1 AI credit per successful generation (refunded on failure)',
+                                bn: 'প্রতি সফল তৈরিতে ১টি ক্রেডিট (ব্যর্থ হলে ফেরত)',
+                                hi: 'प्रति सफल जनरेशन 1 क्रेडिट (विफल होने पर वापस)',
+                              ),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            TechHubCard(
+            DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: AppRadii.card,
+                boxShadow: AppShadows.card(theme.brightness),
+              ),
+              child: TechHubCard(
+                backgroundColor: colors.elevatedSurface,
+                borderColor: colors.border,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -327,8 +354,20 @@ class _DailyVibeAiGeneratorScreenState
                             ),
                     ),
                   ),
+                  if (genState.isGenerating) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    ClipRRect(
+                      borderRadius: AppRadii.chip,
+                      child: LinearProgressIndicator(
+                        minHeight: 4,
+                        color: accent.primary,
+                        backgroundColor: colors.surfaceVariant,
+                      ),
+                    ),
+                  ],
                 ],
               ),
+            ),
             ),
             if (genState.errorMessage != null) ...[
               const SizedBox(height: AppSpacing.md),
@@ -348,25 +387,37 @@ class _DailyVibeAiGeneratorScreenState
             ],
             if (generatedQuote != null) ...[
               const SizedBox(height: AppSpacing.md),
-              TechHubCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Chip(
-                      label: Text(
-                        _pick(
-                          en: 'AI-Generated Original (Unattributed)',
-                          bn: 'AI-তৈরি মৌলিক উক্তি',
-                          hi: 'AI-निर्मित मौलिक विचार',
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: AppRadii.largeCard,
+                  boxShadow: AppShadows.card(theme.brightness),
+                ),
+                child: TechHubCard(
+                  backgroundColor: colors.elevatedSurface,
+                  borderColor: accent.border(theme.brightness),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TechHubBadge(
+                          label: _pick(
+                            en: 'AI-Generated Original (Unattributed)',
+                            bn: 'AI-তৈরি মৌলিক উক্তি',
+                            hi: 'AI-निर्मित मौलिक विचार',
+                          ),
+                          variant: TechHubBadgeVariant.module,
+                          module: AppModule.dailyVibe,
                         ),
                       ),
-                      visualDensity: VisualDensity.compact,
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    SelectableText(
-                      generatedQuote.text,
-                      style: theme.textTheme.titleMedium?.copyWith(height: 1.5),
-                    ),
+                      const SizedBox(height: AppSpacing.md),
+                      SelectableText(
+                        generatedQuote.text,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          height: 1.55,
+                        ),
+                      ),
                     const SizedBox(height: AppSpacing.md),
                     Wrap(
                       spacing: AppSpacing.xs,
@@ -408,6 +459,7 @@ class _DailyVibeAiGeneratorScreenState
                     ),
                   ],
                 ),
+              ),
               ),
             ],
           ],

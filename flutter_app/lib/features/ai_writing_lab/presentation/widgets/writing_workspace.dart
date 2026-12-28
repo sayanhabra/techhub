@@ -4,7 +4,11 @@ import '../../data/writing_library.dart';
 import 'save_input_draft.dart';
 import 'saved_generation_actions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
+import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/providers/document_lab_providers.dart'
     show documentLabCreditBalanceProvider;
@@ -16,6 +20,7 @@ import '../providers/writing_generation_controller.dart';
 import 'content_preview.dart';
 import 'marketing_preview.dart';
 import 'creator_fields.dart';
+import 'writing_loading_card.dart';
 
 Map<String, String> communicationFormats(String id, AppLocalizations l) =>
     switch (id) {
@@ -307,69 +312,106 @@ class _WorkspaceState extends ConsumerState<WritingWorkspace> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (hasDraft)
-                      Container(
-                        padding: const EdgeInsets.all(AppSpacing.lg),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          gradient: LinearGradient(
-                            colors: [
-                              Theme.of(context).colorScheme.primaryContainer,
-                              Theme.of(context).colorScheme.tertiaryContainer,
-                            ],
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Icon(
-                              widget.tool.icon,
-                              size: 32,
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onPrimaryContainer,
+                      Builder(
+                        builder: (context) {
+                          final accent = AppModuleColors.of(
+                            AppModule.writingLab,
+                          );
+                          return Container(
+                            padding: const EdgeInsets.all(AppSpacing.lg),
+                            decoration: BoxDecoration(
+                              borderRadius: AppRadii.largeCard,
+                              gradient: accent.gradient,
+                              boxShadow: AppShadows.heroGlow(
+                                accent.primary,
+                                Theme.of(context).brightness,
+                              ),
                             ),
-                            const SizedBox(height: AppSpacing.sm),
-                            Text(
-                              communication || marketing
-                                  ? l.commDraft
-                                  : l.writerBrief,
-                              style: Theme.of(context).textTheme.headlineSmall
-                                  ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onPrimaryContainer,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(AppSpacing.xs),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.18),
+                                    borderRadius: AppRadii.button,
                                   ),
+                                  child: Icon(
+                                    widget.tool.icon,
+                                    size: 28,
+                                    color: accent.foregroundOnGradient,
+                                  ),
+                                ),
+                                const SizedBox(height: AppSpacing.sm),
+                                Text(
+                                  communication || marketing
+                                      ? l.commDraft
+                                      : l.writerBrief,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineSmall
+                                      ?.copyWith(
+                                        color: accent.foregroundOnGradient,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                ),
+                                const SizedBox(height: AppSpacing.xs),
+                                Text(
+                                  '${l.writerCost} · ${widget.tool.estimatedCredits}',
+                                  style: TextStyle(
+                                    color: accent.foregroundOnGradient
+                                        .withValues(alpha: 0.92),
+                                  ),
+                                ),
+                                Text(
+                                  !signedIn
+                                      ? l.writingLogin
+                                      : balance == null
+                                      ? l.writingOffline
+                                      : '${l.writingBalance} · $balance',
+                                  style: TextStyle(
+                                    color: accent.foregroundOnGradient
+                                        .withValues(alpha: 0.92),
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: AppSpacing.xs),
-                            Text(
-                              '${l.writerCost} · ${widget.tool.estimatedCredits}',
-                              style: TextStyle(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onPrimaryContainer,
-                              ),
-                            ),
-                            Text(
-                              !signedIn
-                                  ? l.writingLogin
-                                  : balance == null
-                                  ? l.writingOffline
-                                  : '${l.writingBalance} · $balance',
-                              style: TextStyle(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onPrimaryContainer,
-                              ),
-                            ),
-                          ],
-                        ),
+                          );
+                        },
                       )
                     else
-                      TechHubCard(
-                        child: Text(
-                          !signedIn
-                              ? l.writingLogin
-                              : '${balance == null ? l.writingOffline : "${l.writingBalance} · $balance"}   •   ${l.writingEstimate} · ${widget.tool.estimatedCredits}',
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: AppRadii.card,
+                          boxShadow: AppShadows.card(
+                            Theme.of(context).brightness,
+                          ),
+                        ),
+                        child: TechHubCard(
+                          backgroundColor: context.techHubColors.elevatedSurface,
+                          borderColor: context.techHubColors.border,
+                          child: Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.xs,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                !signedIn
+                                    ? l.writingLogin
+                                    : balance == null
+                                    ? l.writingOffline
+                                    : '${l.writingBalance} · $balance',
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(fontWeight: FontWeight.w600),
+                              ),
+                              TechHubBadge(
+                                label:
+                                    '${l.writingEstimate} · ${widget.tool.estimatedCredits ?? '—'}',
+                                variant: TechHubBadgeVariant.module,
+                                module: AppModule.writingLab,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     const SizedBox(height: AppSpacing.md),
@@ -624,7 +666,7 @@ class _WorkspaceState extends ConsumerState<WritingWorkspace> {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    if (busy) const LinearProgressIndicator(),
+                    if (busy) WritingLoadingCard(title: l.writingGenerate),
                     if (!busy &&
                         ref
                             .read(writingGenerationProvider.notifier)
@@ -706,29 +748,58 @@ class WritingResultCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return TechHubCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (result.isMock)
-            Text(
-              l.writingPreview,
-              style: Theme.of(context).textTheme.titleMedium,
+    final theme = Theme.of(context);
+    final colors = context.techHubColors;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(theme.brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.border,
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (result.isMock) ...[
+              TechHubBadge(
+                label: l.writingPreview,
+                variant: TechHubBadgeVariant.warning,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+            ],
+            SelectableText(
+              result.result,
+              style: theme.textTheme.bodyLarge?.copyWith(height: 1.6),
             ),
-          SelectableText(result.result),
-          if (result.suggestions.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.md),
+            if (result.suggestions.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                l.writingSuggestions,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              for (final s in result.suggestions)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.xxs),
+                  child: SelectableText(
+                    '• $s',
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+                  ),
+                ),
+            ],
+            const Divider(height: AppSpacing.lg),
             Text(
-              l.writingSuggestions,
-              style: Theme.of(context).textTheme.titleMedium,
+              '${l.writingUsed} · ${result.creditsUsed}   •   ${l.writingBalance} · ${result.remainingCredits}',
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: colors.textSecondary,
+              ),
             ),
-            for (final s in result.suggestions) SelectableText('• $s'),
           ],
-          const Divider(),
-          Text(
-            '${l.writingUsed} · ${result.creditsUsed}   •   ${l.writingBalance} · ${result.remainingCredits}',
-          ),
-        ],
+        ),
       ),
     );
   }

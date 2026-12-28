@@ -140,11 +140,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Welcome back'), findsOneWidget);
-      expect(
-        find.text('Fast, privacy-first tools ready on your device'),
-        findsOneWidget,
-      );
+      expect(find.text('Explore Tools'), findsOneWidget);
+      expect(find.text('No tools available'), findsOneWidget);
 
       final element = tester.element(find.byType(Scaffold).first);
       final container = ProviderScope.containerOf(element);
@@ -154,22 +151,16 @@ void main() {
           .setLocale(const Locale('bn'));
       await tester.pumpAndSettle();
 
-      expect(find.text('স্বাগতম'), findsOneWidget);
-      expect(
-        find.text('আপনার ডিভাইসেই দ্রুত ও প্রাইভেসি-সুরক্ষিত টুল'),
-        findsOneWidget,
-      );
+      expect(find.text('টুলস এক্সপ্লোর করুন'), findsOneWidget);
+      expect(find.text('কোনো টুল পাওয়া যায়নি'), findsOneWidget);
 
       await container
           .read(localeControllerProvider.notifier)
           .setLocale(const Locale('hi'));
       await tester.pumpAndSettle();
 
-      expect(find.text('वापसी पर स्वागत है'), findsOneWidget);
-      expect(
-        find.text('आपके डिवाइस पर तेज़ और प्राइवेसी-सुरक्षित टूल्स'),
-        findsOneWidget,
-      );
+      expect(find.text('टूल्स एक्सप्लोर करें'), findsOneWidget);
+      expect(find.text('कोई टूल उपलब्ध नहीं है'), findsOneWidget);
 
       await container
           .read(themeControllerProvider.notifier)

@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
+import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 import '../domain/productivity.dart';
@@ -13,6 +17,8 @@ class PlanSections extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = context.techHubColors;
+    final accent = AppModuleColors.of(AppModule.productivityLab);
     return SelectionArea(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -20,19 +26,27 @@ class PlanSections extends StatelessWidget {
           for (final entry in result.sections.entries)
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.sm),
-              child: TechHubCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        l.field(entry.key),
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: theme.colorScheme.primary,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: AppRadii.card,
+                  boxShadow: AppShadows.card(theme.brightness),
+                ),
+                child: TechHubCard(
+                  backgroundColor: colors.elevatedSurface,
+                  borderColor: colors.border,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          l.field(entry.key),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: accent.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
-                    ),
                     for (final (i, row) in entry.value.indexed)
                       Padding(
                         padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -90,7 +104,8 @@ class PlanSections extends StatelessWidget {
                                   ),
                         },
                       ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -108,12 +123,13 @@ class _TimelineEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
+    final accent = AppModuleColors.of(AppModule.productivityLab);
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.xs),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: t.colorScheme.primary),
+          Icon(icon, size: 20, color: accent.primary),
           const SizedBox(width: AppSpacing.xs),
           Expanded(
             child: Column(

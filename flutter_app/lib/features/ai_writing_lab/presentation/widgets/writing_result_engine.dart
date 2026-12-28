@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
@@ -90,8 +92,15 @@ class _WritingResultEngineState extends State<WritingResultEngine> {
     final colors = context.techHubColors;
     final activeText = _activeText;
 
-    return TechHubCard(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(theme.brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.border,
+        padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -120,7 +129,7 @@ class _WritingResultEngineState extends State<WritingResultEngine> {
               margin: const EdgeInsets.only(bottom: AppSpacing.sm),
               decoration: BoxDecoration(
                 color: colors.warning.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadii.button,
                 border: Border.all(
                   color: colors.warning.withValues(alpha: 0.4),
                 ),
@@ -162,7 +171,7 @@ class _WritingResultEngineState extends State<WritingResultEngine> {
               margin: const EdgeInsets.only(bottom: AppSpacing.sm),
               decoration: BoxDecoration(
                 color: colors.surfaceVariant,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppRadii.card,
                 border: Border.all(color: colors.border),
               ),
               child: SelectableText(
@@ -292,6 +301,7 @@ class _WritingResultEngineState extends State<WritingResultEngine> {
             ],
           ),
         ],
+      ),
       ),
     );
   }

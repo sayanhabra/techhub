@@ -6,6 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
+import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/core/storage/app_database.dart'
     show guestOwnerUserId;
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
@@ -650,8 +654,14 @@ class _PlanningState extends ConsumerState<PlanningForm> {
           if (run.isLoading)
             Semantics(liveRegion: true, child: Text(l.labUiLoading)),
           if (run.isLoading || catalogState.isLoading)
-            LinearProgressIndicator(
-              semanticsLabel: run.isLoading ? l.labUiLoading : l.loading,
+            ClipRRect(
+              borderRadius: AppRadii.chip,
+              child: LinearProgressIndicator(
+                minHeight: 5,
+                color: AppModuleColors.of(AppModule.productivityLab).primary,
+                backgroundColor: context.techHubColors.surfaceVariant,
+                semanticsLabel: run.isLoading ? l.labUiLoading : l.loading,
+              ),
             )
           else if (guest)
             FilledButton(
@@ -672,12 +682,14 @@ class _PlanningState extends ConsumerState<PlanningForm> {
             const SizedBox(height: 8),
             Wrap(
               spacing: 12,
-              runSpacing: 4,
+              runSpacing: 6,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text(
-                  '${l.visionEstimateLabel} · $cost',
-                  style: Theme.of(context).textTheme.titleMedium,
+                TechHubBadge(
+                  label: '${l.visionEstimateLabel} · $cost',
+                  variant: TechHubBadgeVariant.module,
+                  module: AppModule.productivityLab,
+                  icon: Icons.bolt_rounded,
                 ),
                 if (availableBalance != null)
                   Text(
@@ -685,7 +697,7 @@ class _PlanningState extends ConsumerState<PlanningForm> {
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: insufficientCredits
                           ? Theme.of(context).colorScheme.error
-                          : Theme.of(context).colorScheme.onSurfaceVariant,
+                          : context.techHubColors.textSecondary,
                     ),
                   ),
               ],

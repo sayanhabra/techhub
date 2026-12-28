@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/features/ai_document_lab/domain/entities/key_points_entities.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
@@ -101,20 +102,24 @@ class ExtractedCategorySectionCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final colors = context.techHubColors;
     final accent = KeyPointsModeVisuals.accentFor(category.mode, colorScheme);
     final title = KeyPointsModeVisuals.labelFor(l10n, category.mode);
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLow,
+        color: colors.elevatedSurface,
         borderRadius: AppRadii.card,
-        border: Border.all(color: colorScheme.outlineVariant),
+        border: Border.all(color: colors.border),
+        boxShadow: AppShadows.card(theme.brightness),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Theme(
-        data: theme.copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
+      child: Material(
+        color: Colors.transparent,
+        child: Theme(
+          data: theme.copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
           initiallyExpanded: !category.isEmpty,
           leading: Container(
             width: 34,
@@ -197,6 +202,7 @@ class ExtractedCategorySectionCard extends StatelessWidget {
             ],
           ],
         ),
+      ),
       ),
     );
   }

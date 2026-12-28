@@ -229,6 +229,12 @@ void main() {
         await _pumpSyncApp(tester, db: db, adapter: adapter, storage: storage);
 
         await tester.scrollUntilVisible(
+          find.text('Cloud Synchronization'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
           find.text('Retry Sync'),
           250,
           scrollable: find.byType(Scrollable).first,

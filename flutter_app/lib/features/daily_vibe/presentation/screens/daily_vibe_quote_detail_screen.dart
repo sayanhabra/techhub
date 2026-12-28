@@ -3,9 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/daily_vibe/domain/entities/quote_entity.dart';
 import 'package:techhub_app/features/daily_vibe/domain/entities/quote_interaction_entity.dart';
@@ -203,33 +206,51 @@ class _DailyVibeQuoteDetailScreenState
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
         children: [
-          TechHubCard(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: AppSpacing.xs,
-                  children: [
-                    Chip(label: Text(quote.categoryName)),
-                    Chip(label: Text(quote.language.nativeLabel)),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                SelectableText(
-                  quote.text,
-                  style: theme.textTheme.headlineSmall?.copyWith(height: 1.5),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  hasAuthor
-                      ? '— ${quote.authorName!.trim()}'
-                      : s.unattributedLabel,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colors.textSecondary,
+          DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: AppRadii.largeCard,
+              boxShadow: AppShadows.card(theme.brightness),
+            ),
+            child: TechHubCard(
+              backgroundColor: colors.elevatedSurface,
+              borderColor: AppModuleColors.of(
+                AppModule.dailyVibe,
+              ).border(theme.brightness),
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: AppSpacing.xs,
+                    runSpacing: AppSpacing.xxs,
+                    children: [
+                      TechHubBadge(
+                        label: quote.categoryName,
+                        variant: TechHubBadgeVariant.module,
+                        module: AppModule.dailyVibe,
+                      ),
+                      TechHubBadge(
+                        label: quote.language.nativeLabel,
+                        variant: TechHubBadgeVariant.neutral,
+                      ),
+                    ],
                   ),
-                ),
-              ],
+                  const SizedBox(height: AppSpacing.lg),
+                  SelectableText(
+                    quote.text,
+                    style: theme.textTheme.headlineSmall?.copyWith(height: 1.55),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    hasAuthor
+                        ? '— ${quote.authorName!.trim()}'
+                        : s.unattributedLabel,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.md),

@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:techhub_app/core/constants/app_radii.dart';
-import 'package:techhub_app/core/constants/app_spacing.dart';
-import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/widgets/techhub_badge.dart';
 import 'package:techhub_app/features/ai_document_lab/domain/entities/document_lab_catalog.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 
-/// Compact semantic badge showing tool availability or Pro entitlement metadata.
+/// Compact semantic badge showing tool availability metadata.
 class DocumentLabAvailabilityBadge extends StatelessWidget {
   const DocumentLabAvailabilityBadge({
     super.key,
@@ -17,48 +15,28 @@ class DocumentLabAvailabilityBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = context.techHubColors;
-
-    final (label, color) = switch (availability) {
+    final (label, variant) = switch (availability) {
       DocumentLabAvailability.available => (
         l10n.aiDocLabAvailableBadge,
-        colors.success,
+        TechHubBadgeVariant.success,
       ),
       DocumentLabAvailability.comingSoon => (
         l10n.aiDocLabComingSoonBadge,
-        theme.colorScheme.primary,
+        TechHubBadgeVariant.info,
       ),
       DocumentLabAvailability.maintenance => (
         l10n.aiDocLabMaintenanceBadge,
-        colors.warning,
+        TechHubBadgeVariant.warning,
       ),
       DocumentLabAvailability.disabled => (
         l10n.aiDocLabDisabledBadge,
-        theme.colorScheme.error,
+        TechHubBadgeVariant.error,
       ),
     };
 
     return Semantics(
       label: label,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.xs,
-          vertical: 3,
-        ),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
-          borderRadius: AppRadii.chip,
-          border: Border.all(color: color.withValues(alpha: 0.25)),
-        ),
-        child: Text(
-          label,
-          style: theme.textTheme.labelSmall?.copyWith(
-            color: color,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
+      child: TechHubBadge(label: label, variant: variant),
     );
   }
 }
@@ -70,37 +48,12 @@ class DocumentLabPremiumBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final accent = context.techHubColors.accent;
-
     return Semantics(
       label: l10n.aiDocLabPremiumBadge,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.xs,
-          vertical: 3,
-        ),
-        decoration: BoxDecoration(
-          color: accent.withValues(alpha: 0.14),
-          borderRadius: AppRadii.chip,
-          border: Border.all(color: accent.withValues(alpha: 0.35)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.workspace_premium_rounded, size: 12, color: accent),
-            const SizedBox(width: 3),
-            Text(
-              l10n.aiDocLabPremiumBadge,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: theme.brightness == Brightness.dark
-                    ? accent
-                    : AppColors.lightTextPrimary,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
+      child: TechHubBadge(
+        label: l10n.aiDocLabPremiumBadge,
+        variant: TechHubBadgeVariant.premium,
+        icon: Icons.workspace_premium_rounded,
       ),
     );
   }

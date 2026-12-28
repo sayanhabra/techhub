@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/ai_document_lab/domain/entities/document_lab_catalog.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/controllers/document_lab_dashboard_controller.dart';
@@ -128,15 +129,19 @@ class AiDocumentLabDashboardScreen extends ConsumerWidget {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.refresh,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.screenHorizontal,
-              AppSpacing.sm,
-              AppSpacing.screenHorizontal,
-              AppSpacing.xxl,
-            ),
-            children: [
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1120),
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.screenHorizontal,
+                  AppSpacing.sm,
+                  AppSpacing.screenHorizontal,
+                  AppSpacing.xxl,
+                ),
+                children: [
               if (state.isLoading && catalog == null)
                 const DocumentLabDashboardSkeleton()
               else if (!state.moduleEnabled)
@@ -286,7 +291,9 @@ class AiDocumentLabDashboardScreen extends ConsumerWidget {
                   subscriptionsEnabled: premiumInfo.subscriptionsEnabled,
                 ),
               ],
-            ],
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -310,40 +317,77 @@ class _CategoryToolsGroup extends StatelessWidget {
     if (tools.isEmpty) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final accent = DocumentLabVisuals.parseAccent(category.accentHex);
+    final colors = context.techHubColors;
+    final accent = DocumentLabVisuals.parseAccent(
+      category.accentHex,
+      fallback: AppModuleColors.of(AppModule.documentLab).primary,
+    );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                DocumentLabVisuals.resolveText(l10n, category.titleKey),
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: accent,
-                  fontWeight: FontWeight.w700,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = constraints.maxWidth >= 840 ? 2 : 1;
+        final rowCount = (tools.length / columns).ceil();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    DocumentLabVisuals.resolveText(l10n, category.titleKey),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: accent,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    DocumentLabVisuals.resolveText(
+                      l10n,
+                      category.descriptionKey,
+                    ),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            for (var row = 0; row < rowCount; row++) ...[
+              if (columns == 1)
+                DocumentLabToolCard(
+                  tool: tools[row],
+                  accentColor: accent,
+                  onTap: () => onToolTap(tools[row]),
+                )
+              else
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var col = 0; col < columns; col++) ...[
+                        if (col > 0) const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: (row * columns + col) < tools.length
+                              ? DocumentLabToolCard(
+                                  tool: tools[row * columns + col],
+                                  accentColor: accent,
+                                  onTap: () =>
+                                      onToolTap(tools[row * columns + col]),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                DocumentLabVisuals.resolveText(l10n, category.descriptionKey),
-                style: theme.textTheme.bodySmall,
-              ),
+              if (row < rowCount - 1) const SizedBox(height: AppSpacing.sm),
             ],
-          ),
-        ),
-        for (var i = 0; i < tools.length; i++) ...[
-          DocumentLabToolCard(
-            tool: tools[i],
-            accentColor: accent,
-            onTap: () => onToolTap(tools[i]),
-          ),
-          if (i < tools.length - 1) const SizedBox(height: AppSpacing.sm),
-        ],
-      ],
+          ],
+        );
+      },
     );
   }
 }

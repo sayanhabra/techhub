@@ -3,7 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import '../../data/writing_library.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
+import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/providers/document_lab_providers.dart'
     show documentLabCreditBalanceProvider;
@@ -33,6 +37,9 @@ class _WritingDashboardState extends ConsumerState<WritingDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final colors = context.techHubColors;
+    final brightness = Theme.of(context).brightness;
+    final accent = AppModuleColors.of(AppModule.writingLab);
     final owner = ref.watch(writingOwnerProvider);
     final recent = owner == null
         ? null
@@ -166,34 +173,63 @@ class _WritingDashboardState extends ConsumerState<WritingDashboardScreen> {
                       ],
                     ),
                   ),
+                if (featuresAsync.isLoading && features == null) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  const TechHubSkeleton(
+                    height: 92,
+                    borderRadius: AppRadii.card,
+                  ),
+                ],
                 for (final group in WritingCategory.values)
                   if (tools.any((t) => t.category == group))
                     WritingCategorySection(
                       title: categories[group]!,
                       tools: tools.where((t) => t.category == group).toList(),
                     ),
-                const SizedBox(height: AppSpacing.xl),
+                const SizedBox(height: AppSpacing.sectionGap),
                 Text(
                   l.writingRecent,
-                  style: Theme.of(context).textTheme.titleLarge,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                TechHubCard(
-                  onTap: history,
-                  child: Row(
-                    children: [
-                      const Icon(Icons.history),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                        child: Text(
-                          recent?.title ??
-                              (signedIn ? l.writingEmpty : l.libraryLogin),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: AppRadii.card,
+                    boxShadow: AppShadows.card(brightness),
+                  ),
+                  child: TechHubCard(
+                    backgroundColor: colors.elevatedSurface,
+                    borderColor: colors.border,
+                    onTap: history,
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: accent.iconBackground(brightness),
+                            borderRadius: AppRadii.button,
+                          ),
+                          child: Icon(Icons.history, color: accent.primary),
                         ),
-                      ),
-                      const Icon(Icons.chevron_right),
-                    ],
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Text(
+                            recent?.title ??
+                                (signedIn ? l.writingEmpty : l.libraryLogin),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          color: colors.textMuted,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                   const SizedBox(height: AppSpacing.xl),

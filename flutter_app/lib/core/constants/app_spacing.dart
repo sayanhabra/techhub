@@ -8,6 +8,7 @@ abstract final class AppSpacing {
   static const double xl = 24;
   static const double xxl = 32;
   static const double xxxl = 40;
+  static const double xxxxl = 48;
 
   static const double screenHorizontal = 16;
   static const double cardPadding = 16;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/techhub_card.dart';
 import 'package:techhub_app/techhub_icons/app_icons.dart';
 import 'package:techhub_app/techhub_icons/techhub_icon.dart';
@@ -45,10 +46,17 @@ class TechHubToolCard extends StatelessWidget {
     final colors = context.techHubColors;
     final badgeColor = isOfflineCapable ? colors.success : colors.accent;
 
-    return TechHubCard(
-      onTap: onTap,
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: Row(
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(theme.brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.border,
+        onTap: onTap,
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Hero(
@@ -121,6 +129,7 @@ class TechHubToolCard extends StatelessWidget {
               ),
             ),
         ],
+      ),
       ),
     );
   }

@@ -374,7 +374,7 @@ void main() {
       },
     );
 
-    testWidgets('HomeScreen navigates to Recovery Guides via /guides card', (
+    testWidgets('Profile navigates to Recovery Guides via /guides tile', (
       tester,
     ) async {
       final adapter = MockHttpClientAdapter((options, _) async {
@@ -390,10 +390,10 @@ void main() {
       await _pumpGuidesApp(
         tester,
         adapter: adapter,
-        initialLocation: AppRoutes.home,
+        initialLocation: AppRoutes.profile,
       );
 
-      final guidesFinder = find.text('Browse Guides');
+      final guidesFinder = find.text('Recovery Guides');
       await tester.scrollUntilVisible(
         guidesFinder,
         250,

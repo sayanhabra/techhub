@@ -1,8 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/ai_vision_studio/domain/models/vision_image_input.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
@@ -84,52 +87,85 @@ class VisionImageInputWorkspace extends StatelessWidget {
             ),
           )
         else if (images.isEmpty)
-          TechHubCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Icon(
-                  Icons.add_photo_alternate_outlined,
-                  size: 40,
-                  color: theme.colorScheme.primary,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  children: [
-                    FilledButton.icon(
-                      onPressed: onPickGallery,
-                      icon: const Icon(Icons.photo_library_outlined),
-                      label: Text(l10n.visionPickGallery),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: AppRadii.largeCard,
+              boxShadow: AppShadows.card(theme.brightness),
+            ),
+            child: TechHubCard(
+              backgroundColor: colors.elevatedSurface,
+              borderColor: AppModuleColors.of(
+                AppModule.visionStudio,
+              ).border(theme.brightness),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 64,
+                      height: 64,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: AppModuleColors.of(
+                          AppModule.visionStudio,
+                        ).iconBackground(theme.brightness),
+                        borderRadius: AppRadii.card,
+                      ),
+                      child: Icon(
+                        Icons.add_photo_alternate_outlined,
+                        size: 32,
+                        color: AppModuleColors.of(
+                          AppModule.visionStudio,
+                        ).primary,
+                      ),
                     ),
-                    OutlinedButton.icon(
-                      onPressed: onTakePhoto,
-                      icon: const Icon(Icons.camera_alt_outlined),
-                      label: Text(l10n.visionTakePhoto),
-                    ),
-                  ],
-                ),
-              ],
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: [
+                      FilledButton.icon(
+                        onPressed: onPickGallery,
+                        icon: const Icon(Icons.photo_library_outlined),
+                        label: Text(l10n.visionPickGallery),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: onTakePhoto,
+                        icon: const Icon(Icons.camera_alt_outlined),
+                        label: Text(l10n.visionTakePhoto),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           )
         else
           for (final image in images) ...[
-            TechHubCard(
-              padding: const EdgeInsets.all(AppSpacing.sm),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.file(
-                      File(image.processedPath),
-                      height: 180,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
+            DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: AppRadii.card,
+                boxShadow: AppShadows.card(theme.brightness),
+              ),
+              child: TechHubCard(
+                backgroundColor: colors.elevatedSurface,
+                borderColor: colors.border,
+                padding: const EdgeInsets.all(AppSpacing.sm),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ClipRRect(
+                      borderRadius: AppRadii.button,
+                      child: Image.file(
+                        File(image.processedPath),
+                        height: 180,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                      ),
                     ),
-                  ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
                     image.fileName,
@@ -167,6 +203,7 @@ class VisionImageInputWorkspace extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
             ),
             const SizedBox(height: AppSpacing.sm),
           ],

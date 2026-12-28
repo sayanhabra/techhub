@@ -186,13 +186,20 @@ void main() {
 
         await _pumpPersistenceApp(tester, db: db);
 
-        // Toggle favorite on first Home featured card (GST Calculator).
+        // Open Everyday Tools -> GST Calculator -> toggle favorite from ToolDetail AppBar.
+        await _tapVisible(tester, find.text('Everyday Tools').first);
+        await _tapVisible(tester, find.text('GST Calculator').first);
         await _tapVisible(
           tester,
           find.byIcon(Icons.favorite_border_rounded).first,
         );
         expect(find.text('Added to favorites'), findsOneWidget);
         expect(find.byIcon(Icons.favorite_rounded), findsWidgets);
+
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        await tester.pageBack();
+        await tester.pumpAndSettle();
 
         // Switch to Favorites tab -> both GST Calculator (newest) & Retired Utility show.
         await tester.tap(find.text('Favorites'));
@@ -231,7 +238,8 @@ void main() {
       (WidgetTester tester) async {
         await _pumpPersistenceApp(tester);
 
-        // Open GST Calculator.
+        // Open GST Calculator via Everyday Tools category.
+        await _tapVisible(tester, find.text('Everyday Tools').first);
         await _tapVisible(tester, find.text('GST Calculator').first);
 
         // Trigger a validation failure first -> must NOT create a Recent Tool entry.
@@ -243,23 +251,20 @@ void main() {
         await _tapVisible(tester, find.text('Calculate'));
         await _tapVisible(tester, find.text('Calculate'));
 
-        // Go back to HomeScreen -> Recently Used shows 2x used.
+        // Go back to Home -> Profile -> Recently Used -> ExecutionHistoryScreen.
         await tester.pageBack();
+        await tester.pumpAndSettle();
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Profile'));
         await tester.pumpAndSettle();
 
         await tester.scrollUntilVisible(
-          find.text('History Log'),
+          find.text('Recently Used'),
           250,
           scrollable: find.byType(Scrollable).first,
         );
-        expect(find.text('2× used'), findsOneWidget);
-        expect(
-          find.text('Everyday Tools • GST 18% • ₹1180.00'),
-          findsOneWidget,
-        );
-
-        // Open ExecutionHistoryScreen via History Log button.
-        await _tapVisible(tester, find.text('History Log'));
+        await _tapVisible(tester, find.text('Recently Used'));
         expect(find.text('Execution History'), findsOneWidget);
         expect(find.text('Success'), findsNWidgets(2));
         expect(find.text('Failed'), findsOneWidget);
@@ -277,6 +282,7 @@ void main() {
       (WidgetTester tester) async {
         await _pumpPersistenceApp(tester);
 
+        await _tapVisible(tester, find.text('Everyday Tools').first);
         await tester.scrollUntilVisible(
           find.text('Digital Notes'),
           250,

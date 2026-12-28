@@ -1,62 +1,64 @@
 import 'package:flutter/material.dart';
-import 'package:techhub_app/core/constants/app_durations.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
-import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/widgets/techhub_skeleton.dart';
 
-/// Subtle, reduced-motion-safe skeleton displayed during initial catalog loading.
+/// Reduced-motion-safe skeleton displayed during initial Document Lab catalog loading.
 class DocumentLabDashboardSkeleton extends StatelessWidget {
   const DocumentLabDashboardSkeleton({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.techHubColors;
-    final disableMotion = MediaQuery.disableAnimationsOf(context);
-    final baseColor = colors.surfaceVariant;
-
-    Widget block({double height = 16, double? width, BorderRadius? radius}) {
-      return AnimatedOpacity(
-        duration: AppDurations.resolve(context, AppDurations.normal),
-        opacity: disableMotion ? 0.85 : 0.72,
-        child: Container(
-          height: height,
-          width: width,
-          decoration: BoxDecoration(
-            color: baseColor,
-            borderRadius: radius ?? AppRadii.button,
-          ),
-        ),
-      );
-    }
-
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        block(height: 156, radius: AppRadii.card),
-        const SizedBox(height: AppSpacing.lg),
-        block(height: 20, width: 120),
-        const SizedBox(height: AppSpacing.sm),
+        TechHubSkeleton(height: 164, borderRadius: AppRadii.hero),
+        SizedBox(height: AppSpacing.lg),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TechHubSkeleton(
+            height: 20,
+            width: 140,
+            borderRadius: AppRadii.button,
+          ),
+        ),
+        SizedBox(height: AppSpacing.sm),
         Row(
           children: [
-            Expanded(child: block(height: 112, radius: AppRadii.card)),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(child: block(height: 112, radius: AppRadii.card)),
+            Expanded(
+              child: TechHubSkeleton(height: 120, borderRadius: AppRadii.card),
+            ),
+            SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: TechHubSkeleton(height: 120, borderRadius: AppRadii.card),
+            ),
           ],
         ),
-        const SizedBox(height: AppSpacing.sm),
+        SizedBox(height: AppSpacing.sm),
         Row(
           children: [
-            Expanded(child: block(height: 112, radius: AppRadii.card)),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(child: block(height: 112, radius: AppRadii.card)),
+            Expanded(
+              child: TechHubSkeleton(height: 120, borderRadius: AppRadii.card),
+            ),
+            SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: TechHubSkeleton(height: 120, borderRadius: AppRadii.card),
+            ),
           ],
         ),
-        const SizedBox(height: AppSpacing.lg),
-        block(height: 20, width: 140),
-        const SizedBox(height: AppSpacing.sm),
-        block(height: 88, radius: AppRadii.card),
-        const SizedBox(height: AppSpacing.sm),
-        block(height: 88, radius: AppRadii.card),
+        SizedBox(height: AppSpacing.lg),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TechHubSkeleton(
+            height: 20,
+            width: 160,
+            borderRadius: AppRadii.button,
+          ),
+        ),
+        SizedBox(height: AppSpacing.sm),
+        TechHubSkeleton(height: 92, borderRadius: AppRadii.card),
+        SizedBox(height: AppSpacing.sm),
+        TechHubSkeleton(height: 92, borderRadius: AppRadii.card),
       ],
     );
   }

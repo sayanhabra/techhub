@@ -2,6 +2,8 @@ import 'plan_view.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,29 +23,56 @@ class ProductivityEntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return TechHubCard(
-      onTap: () => context.push(AppRoutes.aiProductivityLab),
-      child: Row(
-        children: [
-          Icon(
-            Icons.dashboard_customize_outlined,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l.productivityTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                Text(l.productivityIntro),
-              ],
+    final colors = context.techHubColors;
+    final brightness = Theme.of(context).brightness;
+    final accent = AppModuleColors.of(AppModule.productivityLab);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.border,
+        onTap: () => context.push(AppRoutes.aiProductivityLab),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: accent.iconBackground(brightness),
+                borderRadius: AppRadii.button,
+              ),
+              child: Icon(
+                Icons.dashboard_customize_outlined,
+                color: accent.primary,
+              ),
             ),
-          ),
-          const Icon(Icons.chevron_right),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.productivityTitle,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    l.productivityIntro,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right_rounded, color: colors.textMuted),
+          ],
+        ),
       ),
     );
   }
@@ -167,8 +196,13 @@ class _DashboardState extends ConsumerState<ProductivityDashboard> {
                       ),
                   ],
                 ),
-                if (remote.isLoading)
-                  LinearProgressIndicator(semanticsLabel: l.productivityTitle),
+                if (remote.isLoading) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  const TechHubSkeleton(
+                    height: 88,
+                    borderRadius: AppRadii.card,
+                  ),
+                ],
                 if (remote.hasError)
                   _Retry(
                     l.productivityOffline,
@@ -210,7 +244,12 @@ class _DashboardState extends ConsumerState<ProductivityDashboard> {
                         header: true,
                         child: Text(
                           l.categoryLabel(c),
-                          style: theme.textTheme.titleLarge,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: AppModuleColors.of(
+                              AppModule.productivityLab,
+                            ).primary,
+                          ),
                         ),
                       ),
                     ),
@@ -237,7 +276,7 @@ class _HeroPanel extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final accent = AppModuleColors.of(AppModule.productivityLab);
     final l = AppLocalizations.of(context);
     final balance = owner == guestOwnerUserId
         ? null
@@ -245,56 +284,76 @@ class _HeroPanel extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppRadii.xxl),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.primaryDark, AppColors.primary],
-        ),
+        borderRadius: AppRadii.hero,
+        gradient: accent.gradient,
+        boxShadow: AppShadows.heroGlow(accent.primary, theme.brightness),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.dashboard_customize_outlined,
-            size: 32,
-            color: AppColors.accent,
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.xs),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.18),
+              borderRadius: AppRadii.button,
+            ),
+            child: Icon(
+              Icons.dashboard_customize_outlined,
+              size: 28,
+              color: accent.foregroundOnGradient,
+            ),
           ),
           const SizedBox(height: 14),
           Text(
             l.productivityIntro,
             style: theme.textTheme.headlineSmall?.copyWith(
-              color: Colors.white,
+              color: accent.foregroundOnGradient,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 8),
-          Text(l.planInfo, style: TextStyle(color: Colors.white)),
+          Text(
+            l.planInfo,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: accent.foregroundOnGradient.withValues(alpha: 0.92),
+            ),
+          ),
           const SizedBox(height: 18),
-          DecoratedBox(
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: colors.surface,
-              borderRadius: AppRadii.input,
+              color: Colors.white.withValues(alpha: 0.16),
+              borderRadius: AppRadii.button,
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.24),
+              ),
             ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              child:
-                  balance?.when(
-                    data: (n) => Text(
-                      '${l.visionCreditsLabel} · $n',
-                      style: theme.textTheme.titleSmall,
+            child:
+                balance?.when(
+                  data: (n) => Text(
+                    '${l.visionCreditsLabel} · $n',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: accent.foregroundOnGradient,
+                      fontWeight: FontWeight.w600,
                     ),
-                    loading: () => SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(
-                        semanticsLabel: l.visionCreditsLabel,
-                        strokeWidth: 2,
-                      ),
+                  ),
+                  loading: () => SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(
+                      semanticsLabel: l.visionCreditsLabel,
+                      strokeWidth: 2,
+                      color: accent.foregroundOnGradient,
                     ),
-                    error: (_, _) => Text(l.visionCreditsOffline),
-                  ) ??
-                  Text(l.visionCreditsSignIn),
-            ),
+                  ),
+                  error: (_, _) => Text(
+                    l.visionCreditsOffline,
+                    style: TextStyle(color: accent.foregroundOnGradient),
+                  ),
+                ) ??
+                Text(
+                  l.visionCreditsSignIn,
+                  style: TextStyle(color: accent.foregroundOnGradient),
+                ),
           ),
         ],
       ),
@@ -310,6 +369,9 @@ class _ToolGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = context.techHubColors;
+    final brightness = theme.brightness;
+    final accent = AppModuleColors.of(AppModule.productivityLab);
     return LayoutBuilder(
       builder: (context, box) {
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
@@ -325,53 +387,79 @@ class _ToolGrid extends StatelessWidget {
             for (final item in items)
               SizedBox(
                 width: width,
-                child: TechHubCard(
-                  onTap: () => context.push(
-                    AppRoutes.productivityToolPath(item.tool.id),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: AppRadii.card,
+                    boxShadow: AppShadows.card(brightness),
                   ),
-                  padding: const EdgeInsets.fromLTRB(14, 12, 6, 14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            backgroundColor:
-                                theme.colorScheme.secondaryContainer,
-                            foregroundColor:
-                                theme.colorScheme.onSecondaryContainer,
-                            child: Icon(item.tool.icon),
-                          ),
-                          const Spacer(),
-                          FavoriteButton(item.tool),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        l.toolLabel(item.tool),
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        l.toolDescription(item.tool),
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      Text(
-                        loading
-                            ? l.loading
-                            : item.available &&
-                                  item.credits != null &&
-                                  implementedWorkspaces.contains(item.tool)
-                            ? '${l.visionEstimateLabel} · ${item.credits}'
-                            : implementedWorkspaces.contains(item.tool)
-                            ? l.planUnavailable
-                            : l.visionComingSoon,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
+                  child: TechHubCard(
+                    backgroundColor: colors.elevatedSurface,
+                    borderColor: colors.border,
+                    onTap: () => context.push(
+                      AppRoutes.productivityToolPath(item.tool.id),
+                    ),
+                    padding: const EdgeInsets.fromLTRB(14, 12, 6, 14),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              width: 42,
+                              height: 42,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: accent.iconBackground(brightness),
+                                borderRadius: AppRadii.button,
+                              ),
+                              child: Icon(
+                                item.tool.icon,
+                                color: accent.primary,
+                                size: 22,
+                              ),
+                            ),
+                            const Spacer(),
+                            FavoriteButton(item.tool),
+                          ],
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 12),
+                        Text(
+                          l.toolLabel(item.tool),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            height: 1.2,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          l.toolDescription(item.tool),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.textSecondary,
+                            height: 1.35,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        TechHubBadge(
+                          label: loading
+                              ? l.loading
+                              : item.available &&
+                                    item.credits != null &&
+                                    implementedWorkspaces.contains(item.tool)
+                              ? '${l.visionEstimateLabel} · ${item.credits}'
+                              : implementedWorkspaces.contains(item.tool)
+                              ? l.planUnavailable
+                              : l.visionComingSoon,
+                          variant:
+                              !loading &&
+                                  item.available &&
+                                  implementedWorkspaces.contains(item.tool)
+                              ? TechHubBadgeVariant.module
+                              : TechHubBadgeVariant.neutral,
+                          module: AppModule.productivityLab,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/techhub_card.dart';
 import 'package:techhub_app/features/ai_document_lab/domain/entities/pdf_summary_entities.dart';
 import 'package:techhub_app/features/pdf_tools/utils/pdf_size_utils.dart';
@@ -25,73 +27,82 @@ class PdfUploadDropZoneCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = context.techHubColors;
+    final docAccent = AppModuleColors.of(AppModule.documentLab);
 
     return Semantics(
       button: true,
       label: '${l10n.aiPdfSumUploadTitle}. ${l10n.aiPdfSumChooseAction}',
-      child: Material(
-        color: colors.surfaceVariant,
-        borderRadius: AppRadii.card,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: isBusy ? null : onPick,
-          borderRadius: AppRadii.card,
-          child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.xxl,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.card,
-              border: Border.all(
-                color: theme.colorScheme.primary.withValues(alpha: 0.35),
-                width: 1.5,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: AppRadii.largeCard,
+          boxShadow: AppShadows.card(theme.brightness),
+        ),
+        child: Material(
+          color: colors.elevatedSurface,
+          borderRadius: AppRadii.largeCard,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: isBusy ? null : onPick,
+            borderRadius: AppRadii.largeCard,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.xxl,
               ),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 64,
-                  height: 64,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(AppRadii.lg),
+              decoration: BoxDecoration(
+                borderRadius: AppRadii.largeCard,
+                border: Border.all(
+                  color: docAccent.border(theme.brightness),
+                  width: 1.5,
+                ),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 64,
+                    height: 64,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: docAccent.iconBackground(theme.brightness),
+                      borderRadius: BorderRadius.circular(AppRadii.lg),
+                    ),
+                    child: isBusy
+                        ? const SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator(strokeWidth: 2.5),
+                          )
+                        : TechHubIcon(
+                            AppIcons.pdfTools,
+                            size: 30,
+                            color: docAccent.primary,
+                          ),
                   ),
-                  child: isBusy
-                      ? const SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CircularProgressIndicator(strokeWidth: 2.5),
-                        )
-                      : TechHubIcon(
-                          AppIcons.pdfTools,
-                          size: 30,
-                          color: theme.colorScheme.primary,
-                        ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  l10n.aiPdfSumUploadTitle,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    l10n.aiPdfSumUploadTitle,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  l10n.aiPdfSumUploadSubtitle,
-                  style: theme.textTheme.bodySmall,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: AppSpacing.md),
-                FilledButton.tonalIcon(
-                  onPressed: isBusy ? null : onPick,
-                  icon: const Icon(Icons.upload_file_rounded, size: 18),
-                  label: Text(l10n.aiPdfSumChooseAction),
-                ),
-              ],
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    l10n.aiPdfSumUploadSubtitle,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  FilledButton.tonalIcon(
+                    onPressed: isBusy ? null : onPick,
+                    icon: const Icon(Icons.upload_file_rounded, size: 18),
+                    label: Text(l10n.aiPdfSumChooseAction),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -125,10 +136,16 @@ class SelectedPdfInfoCard extends StatelessWidget {
         ? l10n.aiPdfSumPagesLabel(document.pageCount!)
         : l10n.aiPdfSumPagesUnknown;
 
-    return TechHubCard(
-      borderColor: document.isEncrypted
-          ? theme.colorScheme.error.withValues(alpha: 0.45)
-          : colors.border,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(theme.brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: document.isEncrypted
+            ? theme.colorScheme.error.withValues(alpha: 0.45)
+            : colors.border,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -200,6 +217,7 @@ class SelectedPdfInfoCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }

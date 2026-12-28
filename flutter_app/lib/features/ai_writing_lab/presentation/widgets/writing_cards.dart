@@ -1,43 +1,71 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
-import 'writing_workspace.dart';
-import 'improvement_workspace.dart';
 import 'package:go_router/go_router.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
+import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
+import 'package:techhub_app/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 import '../../domain/entities/writing_tool.dart';
+import 'improvement_workspace.dart';
+import 'writing_workspace.dart';
 
 class WritingLabEntryCard extends StatelessWidget {
   const WritingLabEntryCard({super.key});
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return TechHubCard(
-      onTap: () => context.push(AppRoutes.aiWritingLab),
-      child: Row(
-        children: [
-          Icon(
-            Icons.draw_outlined,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l.writingTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                Text(l.writingIntro),
-              ],
+    final colors = context.techHubColors;
+    final brightness = Theme.of(context).brightness;
+    final accent = AppModuleColors.of(AppModule.writingLab);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.border,
+        onTap: () => context.push(AppRoutes.aiWritingLab),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: accent.iconBackground(brightness),
+                borderRadius: AppRadii.button,
+              ),
+              child: Icon(Icons.draw_outlined, color: accent.primary),
             ),
-          ),
-          const Icon(Icons.chevron_right),
-        ],
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.writingTitle,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    l.writingIntro,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right_rounded, color: colors.textMuted),
+          ],
+        ),
       ),
     );
   }
@@ -55,34 +83,24 @@ class WritingHero extends StatelessWidget {
   final int totalToolsCount;
   final int? availableToolsCount;
 
-  static const Color _accentViolet = Color(0xFF4C1D95);
-  static const Color _accentPurple = Color(0xFF7C3AED);
-  static const Color _accentPink = Color(0xFFDB2777);
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final accent = AppModuleColors.of(AppModule.writingLab);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [_accentViolet, _accentPurple, _accentPink],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: _accentPurple.withValues(alpha: 0.28),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        borderRadius: AppRadii.hero,
+        gradient: accent.gradient,
+        boxShadow: AppShadows.heroGlow(accent.primary, theme.brightness),
       ),
       child: DefaultTextStyle(
-        style: theme.textTheme.bodyMedium!.copyWith(color: Colors.white),
+        style: theme.textTheme.bodyMedium!.copyWith(
+          color: accent.foregroundOnGradient,
+        ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -91,12 +109,12 @@ class WritingHero extends StatelessWidget {
                   padding: const EdgeInsets.all(AppSpacing.xs),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: AppRadii.button,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.draw_outlined,
-                    size: 28,
-                    color: Colors.white,
+                    size: 26,
+                    color: accent.foregroundOnGradient,
                   ),
                 ),
                 const Spacer(),
@@ -107,14 +125,14 @@ class WritingHero extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: AppRadii.chip,
                   ),
                   child: Text(
                     availableToolsCount != null
                         ? '$availableToolsCount / $totalToolsCount'
                         : '$totalToolsCount',
                     style: theme.textTheme.labelMedium?.copyWith(
-                      color: Colors.white,
+                      color: accent.foregroundOnGradient,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -125,15 +143,15 @@ class WritingHero extends StatelessWidget {
             Text(
               l.writingHero,
               style: theme.textTheme.headlineSmall?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
+                color: accent.foregroundOnGradient,
+                fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
               l.writingIntro,
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: Colors.white.withValues(alpha: 0.92),
+                color: accent.foregroundOnGradient.withValues(alpha: 0.92),
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -144,20 +162,24 @@ class WritingHero extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: AppRadii.button,
                 border: Border.all(
                   color: Colors.white.withValues(alpha: 0.24),
                 ),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.auto_awesome, color: Colors.white, size: 18),
+                  Icon(
+                    Icons.auto_awesome,
+                    color: accent.foregroundOnGradient,
+                    size: 18,
+                  ),
                   const SizedBox(width: AppSpacing.xs),
                   Expanded(
                     child: Text(
                       balance,
                       style: theme.textTheme.labelLarge?.copyWith(
-                        color: Colors.white,
+                        color: accent.foregroundOnGradient,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -179,87 +201,121 @@ class WritingToolCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = context.techHubColors;
+    final brightness = theme.brightness;
+    final accent = AppModuleColors.of(AppModule.writingLab);
+    final isAvailable = tool.availability == ToolAvailability.available;
     final status = switch (tool.availability) {
       ToolAvailability.comingSoon => l.writingSoon,
       ToolAvailability.available => l.writingGenerate,
     };
-    return TechHubCard(
-      onTap: () {
-        if (tool.availability == ToolAvailability.available) {
-          showDialog<void>(
-            context: context,
-            barrierDismissible: false,
-            builder: (_) => Dialog.fullscreen(
-              child: improvementIds.contains(tool.id)
-                  ? Consumer(
-                      builder: (_, ref, _) {
-                        final userId = ref.watch(
-                          authControllerProvider.select((s) => s.user?.id),
-                        );
-                        return ImprovementWorkspace(
-                          key: ValueKey(userId),
-                          tool: tool,
-                        );
-                      },
-                    )
-                  : Consumer(
-                      builder: (_, ref, _) {
-                        final userId = ref.watch(
-                          authControllerProvider.select((s) => s.user?.id),
-                        );
-                        return WritingWorkspace(
-                          key: ValueKey(userId),
-                          tool: tool,
-                        );
-                      },
-                    ),
-            ),
-          );
-          return;
-        }
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              content: Text('${tool.title} · $status'),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
-      },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                backgroundColor: theme.colorScheme.primaryContainer,
-                foregroundColor: theme.colorScheme.onPrimaryContainer,
-                child: Icon(tool.icon),
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.border,
+        semanticLabel: '${tool.title}. ${tool.description}',
+        onTap: () {
+          if (isAvailable) {
+            showDialog<void>(
+              context: context,
+              barrierDismissible: false,
+              builder: (_) => Dialog.fullscreen(
+                child: improvementIds.contains(tool.id)
+                    ? Consumer(
+                        builder: (_, ref, _) {
+                          final userId = ref.watch(
+                            authControllerProvider.select((s) => s.user?.id),
+                          );
+                          return ImprovementWorkspace(
+                            key: ValueKey(userId),
+                            tool: tool,
+                          );
+                        },
+                      )
+                    : Consumer(
+                        builder: (_, ref, _) {
+                          final userId = ref.watch(
+                            authControllerProvider.select((s) => s.user?.id),
+                          );
+                          return WritingWorkspace(
+                            key: ValueKey(userId),
+                            tool: tool,
+                          );
+                        },
+                      ),
               ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  status,
-                  textAlign: TextAlign.end,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: theme.colorScheme.primary,
+            );
+            return;
+          }
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text('${tool.title} · $status'),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+        },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: accent.iconBackground(brightness),
+                    borderRadius: AppRadii.button,
                   ),
+                  child: Icon(tool.icon, color: accent.primary, size: 22),
                 ),
+                const SizedBox(width: AppSpacing.sm),
+                const Spacer(),
+                TechHubBadge(
+                  label: status,
+                  variant: isAvailable
+                      ? TechHubBadgeVariant.module
+                      : TechHubBadgeVariant.neutral,
+                  module: AppModule.writingLab,
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              tool.title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                height: 1.2,
               ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(tool.title, style: theme.textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.xxs),
-          Text(tool.description),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            tool.estimatedCredits != null
-                ? '${l.writingEstimate} · ${tool.estimatedCredits}'
-                : '${l.writingEstimate} · —',
-            style: theme.textTheme.labelMedium,
-          ),
-        ],
+            ),
+            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              tool.description,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textSecondary,
+                height: 1.35,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              tool.estimatedCredits != null
+                  ? '${l.writingEstimate} · ${tool.estimatedCredits}'
+                  : '${l.writingEstimate} · —',
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: colors.textMuted,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -274,29 +330,38 @@ class WritingCategorySection extends StatelessWidget {
   final String title;
   final List<WritingTool> tools;
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      const SizedBox(height: AppSpacing.xl),
-      Text(title, style: Theme.of(context).textTheme.titleLarge),
-      const SizedBox(height: AppSpacing.sm),
-      LayoutBuilder(
-        builder: (context, c) {
-          final columns = (c.maxWidth / 310).floor().clamp(1, 3);
-          final width = (c.maxWidth - AppSpacing.sm * (columns - 1)) / columns;
-          return Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final tool in tools)
-                SizedBox(
-                  width: width,
-                  child: WritingToolCard(tool: tool),
-                ),
-            ],
-          );
-        },
-      ),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final accent = AppModuleColors.of(AppModule.writingLab);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: AppSpacing.sectionGap),
+        Text(
+          title,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: accent.primary,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        LayoutBuilder(
+          builder: (context, c) {
+            final columns = (c.maxWidth / 310).floor().clamp(1, 3);
+            final width = (c.maxWidth - AppSpacing.sm * (columns - 1)) / columns;
+            return Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                for (final tool in tools)
+                  SizedBox(
+                    width: width,
+                    child: WritingToolCard(tool: tool),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
 }

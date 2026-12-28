@@ -250,7 +250,54 @@ void main() {
     expect(find.text('Recently Used'), findsOneWidget);
     expect(find.text('Favorites'), findsOneWidget);
     expect(find.text('DailyVibe'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('AI Labs'), 200);
+    await tester.scrollUntilVisible(
+      find.text('AI Labs'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('AI Labs'), findsOneWidget);
+  });
+
+  testWidgets('Home renders cleanly in dark mode with 1.5x text scale without overflow', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final bootstrap = _sampleBootstrap();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          catalogBootstrapControllerProvider.overrideWith(
+            () => _FakeBootstrapController(bootstrap),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.dark(const Locale('en')),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: const TextScaler.linear(1.5),
+            ),
+            child: child!,
+          ),
+          home: const HomeScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Explore Tools'), findsOneWidget);
+    expect(find.text('PDF Tools'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('AI Labs'), 200);
+    expect(find.text('AI Document Lab'), findsOneWidget);
+    expect(find.text('AI Writing Lab'), findsOneWidget);
+    expect(find.text('AI Vision Studio'), findsOneWidget);
+    expect(find.text('AI Productivity Lab'), findsOneWidget);
+    await tester.scrollUntilVisible(find.byType(DailyVibePromoCard), 200);
+    expect(find.byType(DailyVibePromoCard), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
-import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
 import 'package:techhub_app/techhub_icons/app_icons.dart';
 import 'package:techhub_app/techhub_icons/techhub_icon.dart';
@@ -23,40 +24,21 @@ class DocumentLabHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final accent = AppModuleColors.of(AppModule.documentLab);
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        borderRadius: AppRadii.card,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isDark
-              ? const [
-                  AppColors.primaryDark,
-                  Color(0xFF1E3A8A),
-                  Color(0xFF0F766E),
-                ]
-              : const [
-                  AppColors.primary,
-                  AppColors.primaryLight,
-                  Color(0xFF0D9488),
-                ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: isDark ? 0.30 : 0.18),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        borderRadius: AppRadii.hero,
+        gradient: accent.gradient,
+        boxShadow: AppShadows.heroGlow(accent.primary, theme.brightness),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Wrap(
@@ -76,16 +58,16 @@ class DocumentLabHeroCard extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.auto_awesome_rounded,
                             size: 13,
-                            color: Colors.white,
+                            color: accent.foregroundOnGradient,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             l10n.aiDocLabBadgeLabel,
                             style: theme.textTheme.labelSmall?.copyWith(
-                              color: Colors.white,
+                              color: accent.foregroundOnGradient,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -98,13 +80,15 @@ class DocumentLabHeroCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.18),
+                        color: Colors.black.withValues(alpha: 0.2),
                         borderRadius: AppRadii.chip,
                       ),
                       child: Text(
                         l10n.aiDocLabToolsCount(totalToolsCount),
                         style: theme.textTheme.labelSmall?.copyWith(
-                          color: Colors.white.withValues(alpha: 0.94),
+                          color: accent.foregroundOnGradient.withValues(
+                            alpha: 0.94,
+                          ),
                         ),
                       ),
                     ),
@@ -114,7 +98,7 @@ class DocumentLabHeroCard extends StatelessWidget {
                 Text(
                   l10n.aiDocLabTitle,
                   style: theme.textTheme.headlineSmall?.copyWith(
-                    color: Colors.white,
+                    color: accent.foregroundOnGradient,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -122,7 +106,7 @@ class DocumentLabHeroCard extends StatelessWidget {
                 Text(
                   l10n.aiDocLabSubtitle,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.90),
+                    color: accent.foregroundOnGradient.withValues(alpha: 0.90),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
@@ -135,7 +119,7 @@ class DocumentLabHeroCard extends StatelessWidget {
                     color: Colors.white.withValues(alpha: 0.14),
                     borderRadius: AppRadii.button,
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.18),
+                      color: Colors.white.withValues(alpha: 0.2),
                     ),
                   ),
                   child: Row(
@@ -155,7 +139,7 @@ class DocumentLabHeroCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.labelMedium?.copyWith(
-                            color: Colors.white,
+                            color: accent.foregroundOnGradient,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -168,17 +152,17 @@ class DocumentLabHeroCard extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.sm),
           Container(
-            width: 64,
-            height: 64,
-            padding: const EdgeInsets.all(10),
+            width: 60,
+            height: 60,
+            padding: const EdgeInsets.all(AppSpacing.xs),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(AppRadii.lg),
+              borderRadius: AppRadii.card,
               border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
             ),
             child: const TechHubIllustration(
               AppIllustrations.featureAi,
-              size: 44,
+              size: 42,
             ),
           ),
         ],

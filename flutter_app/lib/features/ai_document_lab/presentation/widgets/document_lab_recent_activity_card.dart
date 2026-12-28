@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/techhub_card.dart';
 import 'package:techhub_app/core/widgets/techhub_empty_state.dart';
 import 'package:techhub_app/features/ai_document_lab/domain/entities/document_lab_activity.dart';
@@ -18,13 +20,22 @@ class DocumentLabRecentActivityCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = context.techHubColors;
+    final brightness = theme.brightness;
 
     if (activities.isEmpty) {
-      return TechHubCard(
-        child: TechHubEmptyState(
-          icon: Icons.history_edu_outlined,
-          title: l10n.aiDocLabEmptyActivityTitle,
-          subtitle: l10n.aiDocLabEmptyActivitySubtitle,
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: AppRadii.card,
+          boxShadow: AppShadows.card(brightness),
+        ),
+        child: TechHubCard(
+          backgroundColor: colors.elevatedSurface,
+          borderColor: colors.border,
+          child: TechHubEmptyState(
+            icon: Icons.history_edu_outlined,
+            title: l10n.aiDocLabEmptyActivityTitle,
+            subtitle: l10n.aiDocLabEmptyActivitySubtitle,
+          ),
         ),
       );
     }
@@ -33,42 +44,56 @@ class DocumentLabRecentActivityCard extends StatelessWidget {
       Localizations.localeOf(context).languageCode,
     );
 
-    return TechHubCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          for (var i = 0; i < activities.length; i++) ...[
-            ListTile(
-              leading: CircleAvatar(
-                backgroundColor: colors.surfaceVariant,
-                child: Icon(
-                  Icons.description_outlined,
-                  size: 18,
-                  color: theme.colorScheme.primary,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.elevatedSurface,
+        borderRadius: AppRadii.card,
+        border: Border.all(color: colors.border),
+        boxShadow: AppShadows.card(brightness),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: AppRadii.card,
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          children: [
+            for (var i = 0; i < activities.length; i++) ...[
+              ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: colors.surfaceVariant,
+                  child: Icon(
+                    Icons.description_outlined,
+                    size: 18,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+                title: Text(
+                  activities[i].toolName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall,
+                ),
+                subtitle: Text(
+                  activities[i].lastSummary.isNotEmpty
+                      ? activities[i].lastSummary
+                      : formatter.format(activities[i].lastUsedAt),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.textSecondary,
+                  ),
+                ),
+                trailing: Text(
+                  formatter.format(activities[i].lastUsedAt),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: colors.textMuted,
+                  ),
                 ),
               ),
-              title: Text(
-                activities[i].toolName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall,
-              ),
-              subtitle: Text(
-                activities[i].lastSummary.isNotEmpty
-                    ? activities[i].lastSummary
-                    : formatter.format(activities[i].lastUsedAt),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall,
-              ),
-              trailing: Text(
-                formatter.format(activities[i].lastUsedAt),
-                style: theme.textTheme.labelSmall,
-              ),
-            ),
-            if (i < activities.length - 1) const Divider(height: 1),
+              if (i < activities.length - 1) const Divider(height: 1),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -90,58 +115,70 @@ class DocumentLabPremiumBanner extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = context.techHubColors;
+    final brightness = theme.brightness;
 
-    return TechHubCard(
-      backgroundColor: colors.surfaceVariant,
-      borderColor: colors.accent.withValues(alpha: 0.35),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 42,
-            height: 42,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: colors.accent.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              Icons.workspace_premium_rounded,
-              color: colors.accent,
-              size: 22,
-            ),
-          ),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.aiDocLabPremiumSectionTitle,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.accent.withValues(alpha: 0.35),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: colors.accent.withValues(
+                  alpha: brightness == Brightness.dark ? 0.22 : 0.14,
                 ),
-                const SizedBox(height: AppSpacing.xxs),
-                Text(
-                  isPremiumUser
-                      ? l10n.aiDocLabPremiumActiveSubtitle
-                      : l10n.aiDocLabPremiumInfoSubtitle,
-                  style: theme.textTheme.bodySmall,
-                ),
-                if (!subscriptionsEnabled && !isPremiumUser) ...[
-                  const SizedBox(height: AppSpacing.xs),
+                borderRadius: AppRadii.button,
+              ),
+              child: Icon(
+                Icons.workspace_premium_rounded,
+                color: colors.accent,
+                size: 22,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Text(
-                    l10n.aiDocLabPremiumUnavailableNote,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      fontStyle: FontStyle.italic,
+                    l10n.aiDocLabPremiumSectionTitle,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
+                  const SizedBox(height: AppSpacing.xxs),
+                  Text(
+                    isPremiumUser
+                        ? l10n.aiDocLabPremiumActiveSubtitle
+                        : l10n.aiDocLabPremiumInfoSubtitle,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                  if (!subscriptionsEnabled && !isPremiumUser) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      l10n.aiDocLabPremiumUnavailableNote,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        fontStyle: FontStyle.italic,
+                        color: colors.textMuted,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

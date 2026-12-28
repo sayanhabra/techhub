@@ -4,6 +4,8 @@ import 'package:intl/intl.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/features/ai_document_lab/domain/entities/chat_pdf_entities.dart';
 import 'package:techhub_app/features/ai_document_lab/domain/entities/pdf_summary_entities.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
@@ -26,14 +28,17 @@ class ChatPdfSelectedFileCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final colors = context.techHubColors;
+    final docAccent = AppModuleColors.of(AppModule.documentLab);
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLow,
+        color: colors.elevatedSurface,
         borderRadius: AppRadii.card,
-        border: Border.all(color: colorScheme.outlineVariant),
+        border: Border.all(color: colors.border),
+        boxShadow: AppShadows.card(theme.brightness),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,12 +49,12 @@ class ChatPdfSelectedFileCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.12),
+                  color: docAccent.iconBackground(theme.brightness),
                   borderRadius: BorderRadius.circular(AppRadii.md),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.picture_as_pdf_rounded,
-                  color: AppColors.primary,
+                  color: docAccent.primary,
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
@@ -274,6 +279,7 @@ class ChatPdfMessageBubble extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final colors = context.techHubColors;
     final isUser = message.role == ChatPdfMessageRole.user;
     final timeLabel = DateFormat.Hm().format(message.createdAt.toLocal());
 
@@ -291,16 +297,15 @@ class ChatPdfMessageBubble extends StatelessWidget {
                 ? (message.isFailed
                       ? colorScheme.errorContainer
                       : AppColors.primary)
-                : colorScheme.surfaceContainerLow,
+                : colors.elevatedSurface,
             borderRadius: BorderRadius.only(
               topLeft: const Radius.circular(AppRadii.lg),
               topRight: const Radius.circular(AppRadii.lg),
               bottomLeft: Radius.circular(isUser ? AppRadii.lg : 4.0),
               bottomRight: Radius.circular(isUser ? 4.0 : AppRadii.lg),
             ),
-            border: isUser
-                ? null
-                : Border.all(color: colorScheme.outlineVariant),
+            border: isUser ? null : Border.all(color: colors.border),
+            boxShadow: isUser ? AppShadows.none : AppShadows.card(theme.brightness),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

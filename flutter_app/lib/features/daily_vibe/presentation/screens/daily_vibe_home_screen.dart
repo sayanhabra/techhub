@@ -7,6 +7,8 @@ import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/daily_vibe/data/services/daily_vibe_analytics.dart';
 import 'package:techhub_app/features/daily_vibe/domain/entities/quote_design_entity.dart';
@@ -331,9 +333,14 @@ class _DailyVibeHomeScreenState extends ConsumerState<DailyVibeHomeScreen> {
             Text(s.recentQuotesLabel, style: theme.textTheme.titleMedium),
             const SizedBox(height: AppSpacing.sm),
             if (feed.isLoading && feed.items.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: AppSpacing.xl),
-                child: Center(child: CircularProgressIndicator()),
+              const Column(
+                children: [
+                  TechHubSkeleton(height: 168, borderRadius: AppRadii.hero),
+                  SizedBox(height: AppSpacing.sm),
+                  TechHubSkeleton(height: 112, borderRadius: AppRadii.card),
+                  SizedBox(height: AppSpacing.sm),
+                  TechHubSkeleton(height: 112, borderRadius: AppRadii.card),
+                ],
               )
             else if (feed.errorMessage != null && feed.items.isEmpty)
               TechHubCard(
@@ -440,102 +447,117 @@ class _DailyQuoteHeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final accent = AppModuleColors.of(AppModule.dailyVibe);
     final hasAuthor =
         quote.authorName != null && quote.authorName!.trim().isNotEmpty;
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: AppRadii.card,
-      child: Container(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        decoration: BoxDecoration(
-          borderRadius: AppRadii.card,
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.primaryDark, AppColors.primary],
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.hero,
+        gradient: accent.gradient,
+        boxShadow: AppShadows.heroGlow(accent.primary, theme.brightness),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: AppRadii.hero,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: AppRadii.hero,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Row(
+                  children: [
+                    Text(
+                      strings.todaysQuoteLabel,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: accent.foregroundOnGradient.withValues(
+                          alpha: 0.85,
+                        ),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const Spacer(),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.2),
+                        borderRadius: AppRadii.chip,
+                      ),
+                      child: Text(
+                        quote.categoryName,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: accent.foregroundOnGradient,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.md),
                 Text(
-                  strings.todaysQuoteLabel,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: Colors.white70,
+                  quote.text,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: accent.foregroundOnGradient,
+                    height: 1.5,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const Spacer(),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    quote.categoryName,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: Colors.white,
+                if (hasAuthor) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    '— ${quote.authorName!.trim()}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: accent.foregroundOnGradient.withValues(
+                        alpha: 0.88,
+                      ),
                     ),
                   ),
+                ],
+                const SizedBox(height: AppSpacing.md),
+                Row(
+                  children: [
+                    IconButton(
+                      onPressed: onFavorite,
+                      color: isFavorite
+                          ? const Color(0xFFFFE4E6)
+                          : accent.foregroundOnGradient,
+                      icon: Icon(
+                        isFavorite
+                            ? Icons.favorite_rounded
+                            : Icons.favorite_outline_rounded,
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: onCopy,
+                      color: accent.foregroundOnGradient,
+                      icon: const Icon(Icons.copy_rounded, size: 20),
+                    ),
+                    IconButton(
+                      onPressed: onShare,
+                      color: accent.foregroundOnGradient,
+                      icon: const Icon(Icons.share_rounded, size: 20),
+                    ),
+                    const Spacer(),
+                    TextButton.icon(
+                      onPressed: onDesign,
+                      style: TextButton.styleFrom(
+                        foregroundColor: accent.foregroundOnGradient,
+                      ),
+                      icon: const Icon(Icons.brush_outlined, size: 18),
+                      label: Text(strings.designerAction),
+                    ),
+                  ],
                 ),
               ],
             ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              quote.text,
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: Colors.white,
-                height: 1.48,
-              ),
-            ),
-            if (hasAuthor) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                '— ${quote.authorName!.trim()}',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: Colors.white70,
-                ),
-              ),
-            ],
-            const SizedBox(height: AppSpacing.md),
-            Row(
-              children: [
-                IconButton(
-                  onPressed: onFavorite,
-                  color: isFavorite ? const Color(0xFFF43F5E) : Colors.white,
-                  icon: Icon(
-                    isFavorite
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_outline_rounded,
-                  ),
-                ),
-                IconButton(
-                  onPressed: onCopy,
-                  color: Colors.white,
-                  icon: const Icon(Icons.copy_rounded, size: 20),
-                ),
-                IconButton(
-                  onPressed: onShare,
-                  color: Colors.white,
-                  icon: const Icon(Icons.share_rounded, size: 20),
-                ),
-                const Spacer(),
-                TextButton.icon(
-                  onPressed: onDesign,
-                  style: TextButton.styleFrom(foregroundColor: Colors.white),
-                  icon: const Icon(Icons.brush_outlined, size: 18),
-                  label: Text(strings.designerAction),
-                ),
-              ],
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -565,20 +587,26 @@ class _QuoteListCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = context.techHubColors;
+    final accent = AppModuleColors.of(AppModule.dailyVibe);
     final hasAuthor =
         quote.authorName != null && quote.authorName!.trim().isNotEmpty;
 
-    return TechHubCard(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: InkWell(
-        onTap: onTap,
+    return DecoratedBox(
+      decoration: BoxDecoration(
         borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(theme.brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.border,
+        padding: const EdgeInsets.all(AppSpacing.md),
+        onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               quote.text,
-              style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
+              style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
             ),
             if (hasAuthor) ...[
               const SizedBox(height: AppSpacing.xs),
@@ -592,9 +620,10 @@ class _QuoteListCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Row(
               children: [
-                Chip(
-                  label: Text(quote.categoryName),
-                  visualDensity: VisualDensity.compact,
+                TechHubBadge(
+                  label: quote.categoryName,
+                  variant: TechHubBadgeVariant.module,
+                  module: AppModule.dailyVibe,
                 ),
                 const Spacer(),
                 IconButton(
@@ -603,9 +632,7 @@ class _QuoteListCard extends StatelessWidget {
                     isFavorite
                         ? Icons.favorite_rounded
                         : Icons.favorite_outline_rounded,
-                    color: isFavorite
-                        ? const Color(0xFFF43F5E)
-                        : colors.textSecondary,
+                    color: isFavorite ? accent.secondary : colors.textSecondary,
                     size: 20,
                   ),
                 ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:techhub_app/features/ai_vision_studio/presentation/widgets/vision_result_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:techhub_app/core/widgets/techhub_skeleton.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:techhub_app/features/ai_vision_studio/data/vision_catalog.dart';
@@ -172,7 +173,7 @@ void main() {
     }
 
     await show(loading: true);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(TechHubSkeleton), findsWidgets);
     await show(error: 'timeout');
     expect(find.text('timeout'), findsOneWidget);
     await show();

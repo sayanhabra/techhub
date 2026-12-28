@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:techhub_app/core/constants/app_durations.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
+import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/ai_vision_studio/domain/models/vision_image_input.dart';
 import 'package:techhub_app/features/ai_vision_studio/presentation/widgets/vision_image_input_workspace.dart';
@@ -89,8 +94,9 @@ class VisionToolWorkspace extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = context.techHubColors;
+    final visionAccent = AppModuleColors.of(AppModule.visionStudio);
     final viewInsets = MediaQuery.viewInsetsOf(context);
-    final disableAnimations = MediaQuery.disableAnimationsOf(context);
 
     final hasResultActions =
         onCopyResult != null ||
@@ -134,16 +140,24 @@ class VisionToolWorkspace extends StatelessWidget {
 
                 if (promptController != null) ...[
                   const SizedBox(height: AppSpacing.md),
-                  TechHubCard(
-                    padding: const EdgeInsets.all(AppSpacing.sm),
-                    child: TextField(
-                      controller: promptController,
-                      minLines: 2,
-                      maxLines: promptMaxLines,
-                      textInputAction: TextInputAction.newline,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: promptHint ?? l10n.visionPromptHint,
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: AppRadii.card,
+                      boxShadow: AppShadows.card(theme.brightness),
+                    ),
+                    child: TechHubCard(
+                      backgroundColor: colors.elevatedSurface,
+                      borderColor: colors.border,
+                      padding: const EdgeInsets.all(AppSpacing.sm),
+                      child: TextField(
+                        controller: promptController,
+                        minLines: 2,
+                        maxLines: promptMaxLines,
+                        textInputAction: TextInputAction.newline,
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          hintText: promptHint ?? l10n.visionPromptHint,
+                        ),
                       ),
                     ),
                   ),
@@ -205,33 +219,11 @@ class VisionToolWorkspace extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     if (estimatedCredits != null)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.sm,
-                          vertical: AppSpacing.xs,
-                        ),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primaryContainer,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.bolt_rounded,
-                              size: 16,
-                              color: theme.colorScheme.onPrimaryContainer,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              '${l10n.visionEstimateLabel} · $estimatedCredits',
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                color: theme.colorScheme.onPrimaryContainer,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
+                      TechHubBadge(
+                        label: '${l10n.visionEstimateLabel} · $estimatedCredits',
+                        variant: TechHubBadgeVariant.module,
+                        module: AppModule.visionStudio,
+                        icon: Icons.bolt_rounded,
                       ),
                     if (isProcessing && onCancelAction != null)
                       OutlinedButton.icon(
@@ -255,15 +247,17 @@ class VisionToolWorkspace extends StatelessWidget {
                 ),
 
                 AnimatedSize(
-                  duration: disableAnimations
-                      ? Duration.zero
-                      : const Duration(milliseconds: 200),
+                  duration: AppDurations.resolve(context, AppDurations.fast),
                   child: isProcessing
-                      ? const Padding(
-                          padding: EdgeInsets.only(top: AppSpacing.md),
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: AppSpacing.md),
                           child: ClipRRect(
-                            borderRadius: BorderRadius.all(Radius.circular(99)),
-                            child: LinearProgressIndicator(minHeight: 6),
+                            borderRadius: AppRadii.chip,
+                            child: LinearProgressIndicator(
+                              minHeight: 5,
+                              color: visionAccent.primary,
+                              backgroundColor: colors.surfaceVariant,
+                            ),
                           ),
                         )
                       : const SizedBox.shrink(),

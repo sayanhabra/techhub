@@ -169,12 +169,7 @@ void main() {
 
       await tester.tap(find.text('Explore'));
       await tester.pumpAndSettle();
-      expect(
-        find.text(
-          'Connected to live catalog; search filters fetched tools by name and description.',
-        ),
-        findsOneWidget,
-      );
+      expect(find.byType(ExploreScreen), findsOneWidget);
 
       await tester.tap(find.text('Favorites'));
       await tester.pumpAndSettle();
@@ -206,29 +201,34 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Home screen sections and notification feedback work', (
+  testWidgets('Home screen displays approved 4-section architecture and navigates to Profile', (
     WidgetTester tester,
   ) async {
     await _pumpApp(tester);
 
     expect(find.text('TechHub+'), findsOneWidget);
-    expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Featured Tools'), findsOneWidget);
-    expect(find.text('Popular Tools'), findsOneWidget);
-
-    await tester.tap(find.byIcon(Icons.notifications_none_rounded));
-    await tester.pump();
-    expect(
-      find.text('Notifications will be available in a future release.'),
-      findsOneWidget,
-    );
+    expect(find.text('Explore Tools'), findsOneWidget);
+    expect(find.text('PDF Tools'), findsOneWidget);
+    expect(find.text('QR & Barcode'), findsOneWidget);
+    expect(find.text('Featured Tools'), findsNothing);
+    expect(find.text('Popular Tools'), findsNothing);
+    expect(find.text('Recently Used'), findsNothing);
 
     await tester.scrollUntilVisible(
-      find.text('Tool Categories'),
+      find.text('AI Labs'),
       250,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('Tool Categories'), findsOneWidget);
+    expect(find.text('AI Document Lab'), findsOneWidget);
+    expect(find.text('AI Writing Lab'), findsOneWidget);
+    expect(find.text('AI Vision Studio'), findsOneWidget);
+    expect(find.text('AI Productivity Lab'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('DailyVibe'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('DailyVibe'), findsOneWidget);
   });
 
   testWidgets(
@@ -289,14 +289,29 @@ void main() {
       await tester.pumpAndSettle();
 
       // Switch theme to Dark
+      await tester.scrollUntilVisible(
+        find.text('Dark'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('Dark'));
       await tester.pumpAndSettle();
       expect(prefs.getString('techhub_theme_mode'), 'dark');
 
       // Switch language to Hindi
+      await tester.scrollUntilVisible(
+        find.text('हिन्दी'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('हिन्दी'));
       await tester.pumpAndSettle();
       expect(prefs.getString('techhub_locale_code'), 'hi');
+      await tester.scrollUntilVisible(
+        find.text('अतिथि उपयोगकर्ता'),
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('अतिथि उपयोगकर्ता'), findsOneWidget);
 
       // Navigate to Privacy Policy & back

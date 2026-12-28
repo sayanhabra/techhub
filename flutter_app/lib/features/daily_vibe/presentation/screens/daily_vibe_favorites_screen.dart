@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/daily_vibe/domain/entities/quote_entity.dart';
 import 'package:techhub_app/features/daily_vibe/presentation/providers/daily_vibe_providers.dart';
@@ -133,26 +136,38 @@ class _DailyVibeFavoritesScreenState
                             const SizedBox(height: AppSpacing.xs),
                         itemBuilder: (_, idx) {
                           final q = filtered[idx];
-                          return TechHubCard(
-                            padding: EdgeInsets.zero,
-                            child: ListTile(
-                              onTap: () => _openQuote(q),
-                              title: Text(
-                                q.text,
-                                maxLines: 3,
-                                overflow: TextOverflow.ellipsis,
+                          return DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: AppRadii.card,
+                              boxShadow: AppShadows.card(
+                                Theme.of(context).brightness,
                               ),
-                              subtitle: Text(
-                                '${q.categoryName} • ${q.language.nativeLabel}',
-                              ),
-                              trailing: IconButton(
-                                icon: const Icon(
-                                  Icons.favorite_rounded,
-                                  color: Color(0xFFF43F5E),
+                            ),
+                            child: TechHubCard(
+                              backgroundColor: colors.elevatedSurface,
+                              borderColor: colors.border,
+                              padding: EdgeInsets.zero,
+                              child: ListTile(
+                                onTap: () => _openQuote(q),
+                                title: Text(
+                                  q.text,
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                                onPressed: () => ref
-                                    .read(dailyVibeFavoritesProvider.notifier)
-                                    .toggle(q),
+                                subtitle: Text(
+                                  '${q.categoryName} • ${q.language.nativeLabel}',
+                                ),
+                                trailing: IconButton(
+                                  icon: Icon(
+                                    Icons.favorite_rounded,
+                                    color: AppModuleColors.of(
+                                      AppModule.dailyVibe,
+                                    ).secondary,
+                                  ),
+                                  onPressed: () => ref
+                                      .read(dailyVibeFavoritesProvider.notifier)
+                                      .toggle(q),
+                                ),
                               ),
                             ),
                           );
@@ -199,23 +214,33 @@ class _DailyVibeFavoritesScreenState
                                   const SizedBox(height: AppSpacing.xs),
                               itemBuilder: (_, idx) {
                                 final h = filtered[idx];
-                                return TechHubCard(
-                                  padding: EdgeInsets.zero,
-                                  child: ListTile(
-                                    onTap: () => _openQuote(h.quote),
-                                    title: Text(
-                                      h.quote.text,
-                                      maxLines: 3,
-                                      overflow: TextOverflow.ellipsis,
+                                return DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    borderRadius: AppRadii.card,
+                                    boxShadow: AppShadows.card(
+                                      Theme.of(context).brightness,
                                     ),
-                                    subtitle: Text(h.quote.categoryName),
-                                    trailing: IconButton(
-                                      icon: const Icon(Icons.close_rounded),
-                                      onPressed: () => ref
-                                          .read(
-                                            dailyVibeHistoryProvider.notifier,
-                                          )
-                                          .removeEntry(h.quoteId),
+                                  ),
+                                  child: TechHubCard(
+                                    backgroundColor: colors.elevatedSurface,
+                                    borderColor: colors.border,
+                                    padding: EdgeInsets.zero,
+                                    child: ListTile(
+                                      onTap: () => _openQuote(h.quote),
+                                      title: Text(
+                                        h.quote.text,
+                                        maxLines: 3,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      subtitle: Text(h.quote.categoryName),
+                                      trailing: IconButton(
+                                        icon: const Icon(Icons.close_rounded),
+                                        onPressed: () => ref
+                                            .read(
+                                              dailyVibeHistoryProvider.notifier,
+                                            )
+                                            .removeEntry(h.quoteId),
+                                      ),
                                     ),
                                   ),
                                 );

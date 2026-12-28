@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_module_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
 import 'package:techhub_app/features/ai_vision_studio/data/vision_catalog.dart';
 import 'package:techhub_app/features/ai_vision_studio/domain/entities/vision_tool.dart';
@@ -14,29 +17,54 @@ class VisionStudioEntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return TechHubCard(
-      onTap: () => context.push(AppRoutes.aiVisionStudio),
-      child: Row(
-        children: [
-          Icon(
-            Icons.auto_awesome_outlined,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.visionTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                Text(l10n.visionEntrySubtitle),
-              ],
+    final colors = context.techHubColors;
+    final brightness = Theme.of(context).brightness;
+    final accent = AppModuleColors.of(AppModule.visionStudio);
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.border,
+        onTap: () => context.push(AppRoutes.aiVisionStudio),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: accent.iconBackground(brightness),
+                borderRadius: AppRadii.button,
+              ),
+              child: Icon(Icons.auto_awesome_outlined, color: accent.primary),
             ),
-          ),
-          const Icon(Icons.chevron_right),
-        ],
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.visionTitle,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    l10n.visionEntrySubtitle,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right_rounded, color: colors.textMuted),
+          ],
+        ),
       ),
     );
   }
@@ -52,34 +80,25 @@ class VisionStudioHero extends StatelessWidget {
   final String creditLabel;
   final VoidCallback onSelectImage;
 
-  static const Color _start = Color(0xFF0F766E);
-  static const Color _mid = Color(0xFF2563EB);
-  static const Color _end = Color(0xFF6D28D9);
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final accent = AppModuleColors.of(AppModule.visionStudio);
+
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [_start, _mid, _end],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: _mid.withValues(alpha: 0.28),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        borderRadius: AppRadii.hero,
+        gradient: accent.gradient,
+        boxShadow: AppShadows.heroGlow(accent.primary, theme.brightness),
       ),
       child: DefaultTextStyle(
-        style: theme.textTheme.bodyMedium!.copyWith(color: Colors.white),
+        style: theme.textTheme.bodyMedium!.copyWith(
+          color: accent.foregroundOnGradient,
+        ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -88,12 +107,12 @@ class VisionStudioHero extends StatelessWidget {
                   padding: const EdgeInsets.all(AppSpacing.xs),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: AppRadii.button,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.visibility_outlined,
-                    size: 28,
-                    color: Colors.white,
+                    size: 26,
+                    color: accent.foregroundOnGradient,
                   ),
                 ),
                 const Spacer(),
@@ -104,12 +123,12 @@ class VisionStudioHero extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: AppRadii.chip,
                   ),
                   child: Text(
                     l10n.visionComingSoon,
                     style: theme.textTheme.labelMedium?.copyWith(
-                      color: Colors.white,
+                      color: accent.foregroundOnGradient,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -120,15 +139,15 @@ class VisionStudioHero extends StatelessWidget {
             Text(
               l10n.visionHeroTitle,
               style: theme.textTheme.headlineSmall?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
+                color: accent.foregroundOnGradient,
+                fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
               l10n.visionHeroSubtitle,
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: Colors.white.withValues(alpha: 0.92),
+                color: accent.foregroundOnGradient.withValues(alpha: 0.92),
               ),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -140,7 +159,7 @@ class VisionStudioHero extends StatelessWidget {
                 FilledButton.icon(
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.white,
-                    foregroundColor: _mid,
+                    foregroundColor: accent.primary,
                   ),
                   onPressed: onSelectImage,
                   icon: const Icon(Icons.add_photo_alternate_outlined),
@@ -153,15 +172,15 @@ class VisionStudioHero extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: AppRadii.button,
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.bolt_rounded,
                         size: 16,
-                        color: Colors.white,
+                        color: accent.foregroundOnGradient,
                       ),
                       const SizedBox(width: 4),
                       Flexible(
@@ -170,7 +189,7 @@ class VisionStudioHero extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.labelMedium?.copyWith(
-                            color: Colors.white,
+                            color: accent.foregroundOnGradient,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -184,7 +203,7 @@ class VisionStudioHero extends StatelessWidget {
             Text(
               l10n.visionUploadLimits,
               style: theme.textTheme.labelSmall?.copyWith(
-                color: Colors.white.withValues(alpha: 0.85),
+                color: accent.foregroundOnGradient.withValues(alpha: 0.85),
               ),
             ),
           ],
@@ -213,39 +232,52 @@ class VisionCategoryCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = context.techHubColors;
-    return TechHubCard(
-      onTap: onTap,
-      backgroundColor: isSelected
-          ? theme.colorScheme.primaryContainer
-          : theme.colorScheme.surface,
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            visionCategoryIcon(category),
-            color: isSelected
-                ? theme.colorScheme.onPrimaryContainer
-                : theme.colorScheme.primary,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            visionCategoryLabel(l10n, category),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
+    final brightness = theme.brightness;
+    final accent = AppModuleColors.of(AppModule.visionStudio);
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: isSelected ? AppShadows.none : AppShadows.card(brightness),
+      ),
+      child: TechHubCard(
+        onTap: onTap,
+        backgroundColor: isSelected
+            ? accent.softBackground(brightness)
+            : colors.elevatedSurface,
+        borderColor: isSelected ? accent.primary : colors.border,
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              visionCategoryIcon(category),
+              color: accent.primary,
+              size: 22,
             ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            '$count',
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: colors.textSecondary,
+            const SizedBox(height: AppSpacing.xs),
+            Flexible(
+              child: Text(
+                visionCategoryLabel(l10n, category),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  height: 1.15,
+                ),
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 2),
+            Text(
+              '$count',
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: colors.textMuted,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -266,60 +298,80 @@ class VisionToolCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = context.techHubColors;
-    final badge = tool.availability == VisionAvailability.available
-        ? l10n.visionTitle
-        : l10n.visionComingSoon;
+    final brightness = theme.brightness;
+    final accent = AppModuleColors.of(AppModule.visionStudio);
+    final isAvailable = tool.availability == VisionAvailability.available;
+    final badge = isAvailable ? l10n.visionTitle : l10n.visionComingSoon;
 
-    return TechHubCard(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                backgroundColor: theme.colorScheme.primaryContainer,
-                foregroundColor: theme.colorScheme.onPrimaryContainer,
-                child: Icon(tool.icon, size: 20),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  badge,
-                  textAlign: TextAlign.end,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: colors.textSecondary,
-                    fontWeight: FontWeight.w600,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: AppShadows.card(brightness),
+      ),
+      child: TechHubCard(
+        backgroundColor: colors.elevatedSurface,
+        borderColor: colors.border,
+        semanticLabel: '${tool.title}. ${tool.description}',
+        onTap: onTap,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: accent.iconBackground(brightness),
+                    borderRadius: AppRadii.button,
+                  ),
+                  child: Icon(tool.icon, size: 22, color: accent.primary),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                const Spacer(),
+                Flexible(
+                  child: TechHubBadge(
+                    label: badge,
+                    variant: isAvailable
+                        ? TechHubBadgeVariant.module
+                        : TechHubBadgeVariant.neutral,
+                    module: AppModule.visionStudio,
                   ),
                 ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              tool.title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                height: 1.2,
               ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            tool.title,
-            style: theme.textTheme.titleMedium,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: AppSpacing.xxs),
-          Text(
-            tool.description,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colors.textSecondary,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            '${l10n.visionEstimateLabel} · ${tool.estimatedCredits}',
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: theme.colorScheme.primary,
-              fontWeight: FontWeight.w600,
+            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              tool.description,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textSecondary,
+                height: 1.35,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-          ),
-        ],
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              '${l10n.visionEstimateLabel} · ${tool.estimatedCredits}',
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: accent.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

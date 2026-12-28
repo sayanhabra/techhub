@@ -3,6 +3,7 @@ import 'package:techhub_app/core/constants/app_durations.dart';
 import 'package:techhub_app/core/constants/app_radii.dart';
 import 'package:techhub_app/core/constants/app_spacing.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
+import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/features/ai_document_lab/domain/entities/document_lab_catalog.dart';
 import 'package:techhub_app/features/ai_document_lab/presentation/utils/document_lab_visuals.dart';
 import 'package:techhub_app/l10n/generated/app_localizations.dart';
@@ -26,6 +27,7 @@ class DocumentLabCategoryCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = context.techHubColors;
+    final brightness = theme.brightness;
     final accent = DocumentLabVisuals.parseAccent(category.accentHex);
     final title = DocumentLabVisuals.resolveText(l10n, category.titleKey);
     final countText = l10n.aiDocLabToolsCount(category.toolCount);
@@ -39,13 +41,14 @@ class DocumentLabCategoryCard extends StatelessWidget {
         duration: AppDurations.resolve(context, AppDurations.fast),
         decoration: BoxDecoration(
           color: isSelected
-              ? accent.withValues(alpha: 0.12)
-              : theme.colorScheme.surface,
+              ? accent.withValues(alpha: brightness == Brightness.dark ? 0.2 : 0.1)
+              : colors.elevatedSurface,
           borderRadius: AppRadii.card,
           border: Border.all(
             color: isSelected ? accent : colors.border,
             width: isSelected ? 1.5 : 1,
           ),
+          boxShadow: isSelected ? AppShadows.none : AppShadows.card(brightness),
         ),
         child: Material(
           color: Colors.transparent,
@@ -64,11 +67,13 @@ class DocumentLabCategoryCard extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Container(
-                        width: 38,
-                        height: 38,
+                        width: 40,
+                        height: 40,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: accent.withValues(alpha: 0.14),
+                          color: accent.withValues(
+                            alpha: brightness == Brightness.dark ? 0.22 : 0.12,
+                          ),
                           borderRadius: AppRadii.button,
                         ),
                         child: svg != null
@@ -94,6 +99,7 @@ class DocumentLabCategoryCard extends StatelessWidget {
                           '${category.toolCount}',
                           style: theme.textTheme.labelSmall?.copyWith(
                             fontWeight: FontWeight.w700,
+                            color: colors.textSecondary,
                           ),
                         ),
                       ),
@@ -110,7 +116,7 @@ class DocumentLabCategoryCard extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w700,
                             height: 1.15,
                           ),
                         ),
@@ -119,7 +125,9 @@ class DocumentLabCategoryCard extends StatelessWidget {
                           countText,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.textMuted,
+                          ),
                         ),
                       ],
                     ),
