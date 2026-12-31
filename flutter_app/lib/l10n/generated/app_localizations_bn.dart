@@ -4941,4 +4941,146 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get toolUnavailableMessage => 'এই টুলটি আর উপলব্ধ নয়।';
+
+  @override
+  String get monetizationTitle => 'প্রিমিয়াম ও AI ক্রেডিট';
+
+  @override
+  String get monetizationFreePlan => 'ফ্রি প্ল্যান';
+
+  @override
+  String get monetizationPremiumPlan => 'TechHub+ প্রিমিয়াম';
+
+  @override
+  String get monetizationInternalTester => 'ইন্টারনাল টেস্টার';
+
+  @override
+  String get monetizationFreeSubtitle =>
+      'প্রিমিয়াম টুলের জন্য আপগ্রেড করুন বা যেকোনো সময় AI ক্রেডিট কিনুন।';
+
+  @override
+  String get monetizationPremiumSubtitle =>
+      'প্রিমিয়াম টুল ও মাসিক AI ক্রেডিট সক্রিয় রয়েছে।';
+
+  @override
+  String get monetizationTesterSubtitle =>
+      'সার্ভার-যাচাইকৃত টেস্টার অ্যাক্সেস সক্রিয়।';
+
+  @override
+  String monetizationAvailableCreditsLabel(int count) {
+    return '$countটি AI ক্রেডিট উপলব্ধ';
+  }
+
+  @override
+  String get monetizationPremiumPlansTitle => 'প্রিমিয়াম প্ল্যান';
+
+  @override
+  String get monetizationPremiumPlansSubtitle =>
+      'মাসিক ও বার্ষিক Google Play সাবস্ক্রিপশন';
+
+  @override
+  String get monetizationBuyCreditsTitle => 'AI ক্রেডিট কিনুন';
+
+  @override
+  String get monetizationBuyCreditsSubtitle =>
+      'এককালীন প্যাক — সাবস্ক্রিপশন জরুরি নয়';
+
+  @override
+  String get monetizationCreditHistoryTitle => 'ক্রেডিট ব্যবহারের ইতিহাস';
+
+  @override
+  String get monetizationCreditHistorySubtitle =>
+      'গ্র্যান্ট, AI ব্যবহার ও রিফান্ড দেখুন';
+
+  @override
+  String get monetizationPurchaseHistoryTitle => 'ক্রয়ের ইতিহাস';
+
+  @override
+  String get monetizationPurchaseHistorySubtitle =>
+      'আপনার AI ক্রেডিট রিচার্জ ক্রয় দেখুন';
+
+  @override
+  String get monetizationManageSubscriptionTitle =>
+      'সাবস্ক্রিপশন পরিচালনা করুন';
+
+  @override
+  String get monetizationManageSubscriptionSubtitle =>
+      'Google Play সাবস্ক্রিপশন সেটিংস খুলুন';
+
+  @override
+  String get monetizationNoCreditTransactions =>
+      'এখনও কোনো ক্রেডিট লেনদেন নেই।';
+
+  @override
+  String get monetizationNoPurchases => 'এখনও কোনো AI ক্রেডিট ক্রয় নেই।';
+
+  @override
+  String get monetizationUnableToLoadHistory =>
+      'এই মুহূর্তে ইতিহাস লোড করা যাচ্ছে না।';
+
+  @override
+  String get monetizationTxDailyReset => 'দৈনিক ফ্রি ক্রেডিট';
+
+  @override
+  String get monetizationTxGrant => 'ক্রেডিট গ্র্যান্ট';
+
+  @override
+  String get monetizationTxReserved => 'AI ক্রেডিট সংরক্ষিত';
+
+  @override
+  String get monetizationTxUsed => 'AI ক্রেডিট ব্যবহৃত';
+
+  @override
+  String get monetizationTxRefund => 'ক্রেডিট রিফান্ড';
+
+  @override
+  String get monetizationTxExpired => 'ক্রেডিট মেয়াদোত্তীর্ণ';
+
+  @override
+  String get monetizationTxActivity => 'ক্রেডিট কার্যক্রম';
+
+  @override
+  String get monetizationStatusCompleted => 'সম্পন্ন';
+
+  @override
+  String get monetizationStatusPending => 'যাচাইকরণ অপেক্ষমাণ';
+
+  @override
+  String get monetizationStatusProcessing => 'প্রক্রিয়াধীন';
+
+  @override
+  String get monetizationStatusCanceled => 'বাতিল';
+
+  @override
+  String get monetizationStatusRevoked => 'রিফান্ড / বাতিলকৃত';
+
+  @override
+  String get adsWatchAd => 'বিজ্ঞাপন দেখুন';
+
+  @override
+  String get adsEarnBonusCredits => 'বোনাস AI ক্রেডিট অর্জন করুন';
+
+  @override
+  String get adsRewardUnavailable =>
+      'রিওয়ার্ডেড ভিডিও বিজ্ঞাপন বর্তমানে উপলব্ধ নয়।';
+
+  @override
+  String get adsRewardOptionalHint =>
+      'একটি ঐচ্ছিক ভিডিও বিজ্ঞাপন দেখুন (সার্ভার-যাচাইকৃত)।';
+
+  @override
+  String get adsRewardVerificationPending =>
+      'সার্ভারে আপনার পুরস্কার যাচাই হচ্ছে…';
+
+  @override
+  String get adsRewardCredited => 'বোনাস AI ক্রেডিট যোগ হয়েছে।';
+
+  @override
+  String get adsRewardDailyLimit => 'দৈনিক পুরস্কারের সীমা পূর্ণ হয়েছে।';
+
+  @override
+  String get adsRewardExpired => 'পুরস্কারের প্রচেষ্টার মেয়াদ শেষ হয়েছে।';
+
+  @override
+  String get adsPrivacyOptions => 'গোপনীয়তা বিকল্প';
 }

@@ -6,6 +6,7 @@ from pathlib import Path
 
 os.environ["ENVIRONMENT"] = "test"
 os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///:memory:"
+os.environ.pop("MIGRATION_DATABASE_URL", None)
 
 import pytest
 import pytest_asyncio

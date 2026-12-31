@@ -79,6 +79,29 @@ class Settings(BaseSettings):
     internal_tester_ai_monthly_credits: int = Field(default=100, ge=0, le=10000)
     internal_tester_daily_ai_request_limit: int = Field(default=15, ge=1, le=500)
     internal_tester_default_expiry_days: int = Field(default=30, ge=1, le=365)
+
+    # Google Play Premium Subscriptions (Phase M.4)
+    google_play_subscription_provider: Literal["disabled", "google_play", "mock"] = "disabled"
+    google_play_package_name: str = "com.techhub.techhub_app"
+    google_play_service_account_json: str | None = None
+    subscription_token_encryption_key: str | None = None
+    subscription_token_key_id: str = "v1"
+    google_play_rtdn_enabled: bool = False
+    google_play_rtdn_package_name: str = "com.techhub.techhub_app"
+    google_play_pubsub_audience: str | None = None
+    google_play_pubsub_service_account_email: str | None = None
+    google_play_rtdn_timeout_seconds: int = Field(default=15, ge=5, le=60)
+    # Rewarded Ads SSV (Phase M.8 — provisional values, disabled by default)
+    ad_rewarded_enabled: bool = False
+    ad_rewarded_credit_amount: int = Field(default=2, ge=1, le=20)
+    ad_rewarded_daily_limit: int = Field(default=3, ge=1, le=20)
+    ad_rewarded_daily_credit_cap: int = Field(default=6, ge=1, le=100)
+    ad_rewarded_attempt_ttl_seconds: int = Field(default=600, ge=60, le=3600)
+    techhub_premium_product_id: str = "techhub_premium"
+    techhub_premium_monthly_base_plan_id: str = "monthly"
+    techhub_premium_yearly_base_plan_id: str = "yearly"
+    premium_monthly_ai_credits: int = Field(default=100, ge=0, le=10000)
+    premium_yearly_monthly_ai_credits: int = Field(default=100, ge=0, le=10000)
     ai_writing_enabled_tools: set[str] = Field(
         default_factory=lambda: {
             "content_writer",
@@ -173,6 +196,30 @@ class Settings(BaseSettings):
         for s3_url in (self.s3_endpoint_url, self.s3_public_base_url):
             if s3_url and ("localhost" in s3_url or "127.0.0.1" in s3_url):
                 raise ValueError("Localhost S3 URLs are forbidden in production.")
+
+        if self.google_play_subscription_provider == "mock":
+            raise ValueError("Mock Google Play subscription provider is forbidden in production.")
+        if self.google_play_subscription_provider == "google_play":
+            if not (self.google_play_service_account_json or "").strip():
+                raise ValueError(
+                    "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON is required in production "
+                    "when google_play subscription provider is enabled."
+                )
+            if not (self.subscription_token_encryption_key or "").strip():
+                raise ValueError(
+                    "SUBSCRIPTION_TOKEN_ENCRYPTION_KEY is required in production "
+                    "when google_play subscription provider is enabled."
+                )
+        if self.google_play_rtdn_enabled:
+            if not (self.google_play_pubsub_audience or "").strip():
+                raise ValueError(
+                    "GOOGLE_PLAY_PUBSUB_AUDIENCE is required in production when RTDN is enabled."
+                )
+            if not (self.google_play_pubsub_service_account_email or "").strip():
+                raise ValueError(
+                    "GOOGLE_PLAY_PUBSUB_SERVICE_ACCOUNT_EMAIL is required in production "
+                    "when RTDN is enabled."
+                )
 
         return self
 

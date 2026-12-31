@@ -8,6 +8,7 @@ import 'package:techhub_app/core/routing/app_routes.dart';
 import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
+import 'package:techhub_app/features/advertising/presentation/widgets/techhub_banner_ad.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_bootstrap.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_tool.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
@@ -335,6 +336,7 @@ class CategoryDetailsScreen extends ConsumerWidget {
                                 },
                               ),
                             ),
+                          const SliverToBoxAdapter(child: TechHubBannerAd()),
                         ],
                       );
                     },

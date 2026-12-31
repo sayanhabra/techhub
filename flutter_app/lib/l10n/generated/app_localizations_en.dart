@@ -4966,4 +4966,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolUnavailableMessage => 'This tool is no longer available.';
+
+  @override
+  String get monetizationTitle => 'Premium & AI Credits';
+
+  @override
+  String get monetizationFreePlan => 'Free Plan';
+
+  @override
+  String get monetizationPremiumPlan => 'TechHub+ Premium';
+
+  @override
+  String get monetizationInternalTester => 'Internal Tester';
+
+  @override
+  String get monetizationFreeSubtitle =>
+      'Upgrade for Premium tools or buy AI credits anytime.';
+
+  @override
+  String get monetizationPremiumSubtitle =>
+      'Premium tools and monthly AI credits active.';
+
+  @override
+  String get monetizationTesterSubtitle =>
+      'Server-verified tester access active.';
+
+  @override
+  String monetizationAvailableCreditsLabel(int count) {
+    return '$count AI credits available';
+  }
+
+  @override
+  String get monetizationPremiumPlansTitle => 'Premium Plans';
+
+  @override
+  String get monetizationPremiumPlansSubtitle =>
+      'Monthly & yearly Google Play subscriptions';
+
+  @override
+  String get monetizationBuyCreditsTitle => 'Buy AI Credits';
+
+  @override
+  String get monetizationBuyCreditsSubtitle =>
+      'One-time packs — no subscription required';
+
+  @override
+  String get monetizationCreditHistoryTitle => 'Credit Usage History';
+
+  @override
+  String get monetizationCreditHistorySubtitle =>
+      'View grants, AI usage, and refunds';
+
+  @override
+  String get monetizationPurchaseHistoryTitle => 'Purchase History';
+
+  @override
+  String get monetizationPurchaseHistorySubtitle =>
+      'View your AI credit recharge purchases';
+
+  @override
+  String get monetizationManageSubscriptionTitle => 'Manage Subscription';
+
+  @override
+  String get monetizationManageSubscriptionSubtitle =>
+      'Open Google Play subscription settings';
+
+  @override
+  String get monetizationNoCreditTransactions => 'No credit transactions yet.';
+
+  @override
+  String get monetizationNoPurchases => 'No AI credit purchases yet.';
+
+  @override
+  String get monetizationUnableToLoadHistory =>
+      'Unable to load history right now.';
+
+  @override
+  String get monetizationTxDailyReset => 'Daily Free Credits';
+
+  @override
+  String get monetizationTxGrant => 'Credit Grant';
+
+  @override
+  String get monetizationTxReserved => 'AI Credit Reserved';
+
+  @override
+  String get monetizationTxUsed => 'AI Credit Used';
+
+  @override
+  String get monetizationTxRefund => 'Credit Refund';
+
+  @override
+  String get monetizationTxExpired => 'Credits Expired';
+
+  @override
+  String get monetizationTxActivity => 'Credit Activity';
+
+  @override
+  String get monetizationStatusCompleted => 'Completed';
+
+  @override
+  String get monetizationStatusPending => 'Pending Verification';
+
+  @override
+  String get monetizationStatusProcessing => 'Processing (Pending Completion)';
+
+  @override
+  String get monetizationStatusCanceled => 'Canceled';
+
+  @override
+  String get monetizationStatusRevoked => 'Refunded / Revoked';
+
+  @override
+  String get adsWatchAd => 'Watch Ad';
+
+  @override
+  String get adsEarnBonusCredits => 'Earn Bonus AI Credits';
+
+  @override
+  String get adsRewardUnavailable =>
+      'Rewarded video ads are currently unavailable.';
+
+  @override
+  String get adsRewardOptionalHint =>
+      'Watch an optional video ad (verified server-side).';
+
+  @override
+  String get adsRewardVerificationPending =>
+      'Verifying your reward with the server…';
+
+  @override
+  String get adsRewardCredited => 'Bonus AI credits added.';
+
+  @override
+  String get adsRewardDailyLimit => 'Daily reward limit reached.';
+
+  @override
+  String get adsRewardExpired => 'Reward attempt expired.';
+
+  @override
+  String get adsPrivacyOptions => 'Privacy Options';
 }

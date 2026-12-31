@@ -8,9 +8,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
 from app.core.exceptions import BadRequestError, ConflictError, NotFoundError
-from app.modules.ai.models import AICreditBalance
-from app.modules.ai.service import get_or_refresh_credits
+from app.modules.ai.service import get_or_refresh_credits, grant_credits_to_source
 from app.modules.auth.models import User
+from app.modules.subscriptions.service import get_active_subscription
 
 from .models import InternalTester
 from .schemas import (
@@ -57,6 +57,22 @@ async def get_active_tester(
     return record if is_tester_record_active(record, settings) else None
 
 
+async def has_effective_premium(
+    db: AsyncSession,
+    user: User,
+    settings: Settings,
+) -> bool:
+    """Read-only central premium check safe inside active DB transactions.
+
+    Order: Active Internal Tester -> Active verified UserSubscription -> legacy User.is_premium.
+    """
+    if await get_active_tester(db, user, settings) is not None:
+        return True
+    if await get_active_subscription(db, user.id) is not None:
+        return True
+    return bool(user.is_premium)
+
+
 async def resolve_entitlements(
     db: AsyncSession,
     user: User,
@@ -67,7 +83,7 @@ async def resolve_entitlements(
     Order: Active Internal Tester -> Existing Subscription -> Free.
     """
     balance = await get_or_refresh_credits(db, user, settings=settings)
-    total_balance = max(0, balance.free_daily_remaining + balance.paid_credits)
+    total_balance = balance.total_available
 
     tester = await get_active_tester(db, user, settings)
     if tester is not None:
@@ -90,7 +106,8 @@ async def resolve_entitlements(
             tester_expires_at=_as_utc(tester.expires_at),
         )
 
-    if user.is_premium:
+    active_subscription = await get_active_subscription(db, user.id)
+    if active_subscription is not None or user.is_premium:
         return EntitlementResponse(
             access_level=AccessLevel.PREMIUM,
             is_internal_tester=False,
@@ -245,23 +262,28 @@ async def grant_monthly_tester_credits(
             grant_month=grant_month,
             credits_granted=0,
             already_granted=True,
-            ai_credit_balance=balance.free_daily_remaining + balance.paid_credits,
+            ai_credit_balance=balance.total_available,
         )
 
     grant_amount = max(0, int(claimed[0]))
     if grant_amount > 0:
-        await db.execute(
-            update(AICreditBalance)
-            .where(AICreditBalance.user_id == target_user.id)
-            .values(paid_credits=AICreditBalance.paid_credits + grant_amount)
+        balance = await grant_credits_to_source(
+            db,
+            target_user.id,
+            source="tester",
+            amount=grant_amount,
+            reason=f"tester_monthly_grant:{grant_month}",
+            idempotency_key=f"tester_grant:{tester.id}:{grant_month}",
+            settings=settings,
         )
-    await db.commit()
-    await db.refresh(balance)
+    else:
+        await db.commit()
+        await db.refresh(balance)
     return TesterCreditGrantResponse(
         tester_id=tester.id,
         user_id=tester.user_id,
         grant_month=grant_month,
         credits_granted=grant_amount,
         already_granted=False,
-        ai_credit_balance=balance.free_daily_remaining + balance.paid_credits,
+        ai_credit_balance=balance.total_available,
     )

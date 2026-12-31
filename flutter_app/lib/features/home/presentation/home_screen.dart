@@ -9,6 +9,7 @@ import 'package:techhub_app/core/theme/app_colors.dart';
 import 'package:techhub_app/core/theme/app_module_colors.dart';
 import 'package:techhub_app/core/theme/app_shadows.dart';
 import 'package:techhub_app/core/widgets/widgets.dart';
+import 'package:techhub_app/features/advertising/presentation/widgets/techhub_banner_ad.dart';
 import 'package:techhub_app/features/catalog/domain/catalog_category.dart';
 import 'package:techhub_app/features/catalog/presentation/controllers/catalog_bootstrap_controller.dart';
 import 'package:techhub_app/features/catalog/presentation/utils/catalog_visual_mapper.dart';
@@ -380,6 +381,9 @@ class HomeScreen extends ConsumerWidget {
                         ),
                         sliver: SliverToBoxAdapter(child: DailyVibePromoCard()),
                       ),
+
+                      // 5. Server-entitlement-gated banner ad (collapses when ineligible/disabled)
+                      const SliverToBoxAdapter(child: TechHubBannerAd()),
                     ],
                   );
                 },

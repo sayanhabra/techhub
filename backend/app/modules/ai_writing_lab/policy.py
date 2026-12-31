@@ -28,8 +28,15 @@ def price(feature: WritingFeature, body: WritingRequest) -> int:
     return feature.length_costs.get(body.length, feature.estimated_credits)
 
 
-def enforce_access(settings:Settings,user:User,body:WritingRequest)->None:
-    if user.is_premium:
+def enforce_access(
+    settings: Settings,
+    user: User,
+    body: WritingRequest,
+    *,
+    has_premium: bool | None = None,
+) -> None:
+    effective_premium = bool(user.is_premium) if has_premium is None else has_premium
+    if effective_premium:
         return
     selectors = {
         "length": body.length,
@@ -54,12 +61,20 @@ def fingerprint(settings:Settings,owner:UUID,body:WritingRequest)->str:
     ).hex()
 
 
-async def enforce_counts(db:AsyncSession,settings:Settings,user:User,audit:AIUsageLog)->None:
+async def enforce_counts(
+    db: AsyncSession,
+    settings: Settings,
+    user: User,
+    audit: AIUsageLog,
+    *,
+    has_premium: bool | None = None,
+) -> None:
     # Shared balance UPDATE holds the account lock. This statement sees prior
     # commits and our own pending usage row, which is excluded from both counts.
-    cap=settings.ai_writing_daily_generations
-    if user.is_premium and settings.ai_writing_premium_daily_generations is not None:
-        cap=settings.ai_writing_premium_daily_generations
+    effective_premium = bool(user.is_premium) if has_premium is None else has_premium
+    cap = settings.ai_writing_daily_generations
+    if effective_premium and settings.ai_writing_premium_daily_generations is not None:
+        cap = settings.ai_writing_premium_daily_generations
     repeats=settings.ai_writing_daily_regenerations
     if cap is None and repeats is None:
         return

@@ -36,6 +36,7 @@ def test_production_stub_guard_rejects_stub_in_production():
         jwt_secret_key="a" * 16 + "X9!zQ2#mL7@pR4&v",
         cors_origins=["https://app.techhub.example"],
         database_url="postgresql+asyncpg://realuser:s3cr3tPass!@db.example.com:5432/techhub",
+        migration_database_url=None,
         ai_provider="stub",
     )
     with pytest.raises(ExternalServiceError):

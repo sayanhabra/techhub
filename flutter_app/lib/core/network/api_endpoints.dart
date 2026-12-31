@@ -16,6 +16,25 @@ abstract final class ApiEndpoints {
   static const String userPreferences = '/users/me/preferences';
   static const String accountEntitlements = '/account/entitlements';
 
+  // Subscriptions (/api/v1/subscriptions)
+  static const String subscriptionPlans = '/subscriptions/plans';
+  static const String subscriptionCurrent = '/subscriptions/current';
+  static const String subscriptionGooglePlayVerify =
+      '/subscriptions/google-play/verify';
+  static const String subscriptionGooglePlayRestore =
+      '/subscriptions/google-play/restore';
+
+  // AI Credit Recharge (/api/v1/credits)
+  static const String creditPacks = '/credits/packs';
+  static const String creditGooglePlayVerify = '/credits/google-play/verify';
+  static const String creditPurchases = '/credits/purchases';
+  static const String creditHistory = '/credits/history';
+
+  // Rewarded Ads (/api/v1/ads)
+  static const String adsRewardPolicy = '/ads/reward-policy';
+  static const String adsRewardAttempts = '/ads/reward-attempts';
+  static const String adsRewardStatus = '/ads/reward-status/{attempt_id}';
+
   // Dynamic Catalog (/api/v1/catalog)
   static const String catalogBootstrap = '/catalog/bootstrap';
   static const String catalogCategories = '/catalog/categories';

@@ -13,6 +13,11 @@ class AICreditBalanceOut(APIModel):
     last_free_reset_date: date
     paid_credits: int
     total_available: int
+    subscription_credits: int = 0
+    tester_credits: int = 0
+    bonus_credits: int = 0
+    purchased_credits: int = 0
+    reserved_credits: int = 0
 
 
 class AISummarizeRequest(APIModel):

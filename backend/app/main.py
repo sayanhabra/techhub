@@ -16,6 +16,7 @@ from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
 from app.core.rate_limit import InMemorySlidingWindowLimiter
 from app.modules.admin.router import router as admin_router
+from app.modules.ads_rewards.router import router as ads_rewards_router
 from app.modules.ai.router import router as ai_router
 from app.modules.ai_document_lab.router import router as ai_document_lab_router
 from app.modules.ai_productivity_lab.router import router as ai_productivity_lab_router
@@ -23,6 +24,7 @@ from app.modules.ai_vision_studio.router import router as ai_vision_studio_route
 from app.modules.ai_writing_lab.router import router as ai_writing_lab_router
 from app.modules.auth.router import router as auth_router
 from app.modules.catalog.router import router as catalog_router
+from app.modules.credit_recharge.router import router as credit_recharge_router
 from app.modules.daily_vibe.router import router as daily_vibe_router
 from app.modules.entitlements.router import (
     account_router as entitlements_account_router,
@@ -35,6 +37,8 @@ from app.modules.health.router import router as health_router
 from app.modules.media.router import router as media_router
 from app.modules.notifications.router import router as notifications_router
 from app.modules.offers.router import router as offers_router
+from app.modules.rtdn.router import router as rtdn_router
+from app.modules.subscriptions.router import router as subscriptions_router
 from app.modules.sync.router import router as sync_router
 from app.modules.users.router import router as users_router
 
@@ -129,6 +133,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api_v1.include_router(ai_vision_studio_router)
     api_v1.include_router(ai_writing_lab_router)
     api_v1.include_router(admin_router)
+    api_v1.include_router(subscriptions_router)
+    api_v1.include_router(credit_recharge_router)
+    api_v1.include_router(rtdn_router)
+    api_v1.include_router(ads_rewards_router)
     api_v1.include_router(entitlements_account_router)
     api_v1.include_router(entitlements_admin_router)
     app.include_router(api_v1)

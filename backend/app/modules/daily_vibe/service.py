@@ -6,7 +6,7 @@ import secrets
 import uuid
 from datetime import UTC, datetime
 
-from sqlalchemy import case, func, select, update
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
@@ -16,9 +16,14 @@ from app.core.exceptions import (
     NotFoundError,
     QuotaExceededError,
 )
-from app.modules.ai.models import AICreditBalance, AIUsageLog
+from app.modules.ai.models import AIUsageLog
 from app.modules.ai.providers import get_ai_provider
-from app.modules.ai.service import get_or_refresh_credits
+from app.modules.ai.service import (
+    get_or_refresh_credits,
+    refund_ai_credits,
+    reserve_ai_credits_detailed,
+    settle_credit_reservation,
+)
 from app.modules.auth.models import User
 from app.modules.daily_vibe.cache import (
     DailyVibeCache,
@@ -315,17 +320,6 @@ def _build_quote_system_prompt(language: str, category_slug: str, tone: str, len
     )
 
 
-async def _refund_credits(db: AsyncSession, user_id: uuid.UUID, amount: int) -> None:
-    if amount <= 0:
-        return
-    await db.execute(
-        update(AICreditBalance)
-        .where(AICreditBalance.user_id == user_id)
-        .values(paid_credits=AICreditBalance.paid_credits + amount)
-    )
-    await db.commit()
-
-
 async def create_generation_job(
     db: AsyncSession,
     *,
@@ -378,7 +372,7 @@ async def create_generation_job(
                 job_id=existing_job.id,
                 status="completed",
                 credits_charged=0,
-                credits_remaining=balance.free_daily_remaining + balance.paid_credits,
+                credits_remaining=balance.total_available,
                 provider=existing_job.provider,
                 model_name=existing_job.model_name,
                 idempotent_replay=True,
@@ -400,32 +394,14 @@ async def create_generation_job(
     if daily_count >= GLOBAL_DAILY_GEN_CAP:
         raise QuotaExceededError("Daily AI quote generation budget reached. Try again later.")
 
-    await get_or_refresh_credits(db, user, settings=settings)
-    deduct_free = case(
-        (AICreditBalance.free_daily_remaining >= QUOTE_CREDIT_COST, QUOTE_CREDIT_COST),
-        else_=AICreditBalance.free_daily_remaining,
+    remaining_credits, reservation = await reserve_ai_credits_detailed(
+        db,
+        user,
+        credit_cost=QUOTE_CREDIT_COST,
+        request_id=f"daily_vibe:{user.id}:{payload.idempotency_key}",
+        reason="daily_vibe_quote",
+        settings=settings,
     )
-    deduct_paid = QUOTE_CREDIT_COST - deduct_free
-    reserved = (
-        await db.execute(
-            update(AICreditBalance)
-            .where(
-                AICreditBalance.user_id == user.id,
-                (AICreditBalance.free_daily_remaining + AICreditBalance.paid_credits)
-                >= QUOTE_CREDIT_COST,
-            )
-            .values(
-                free_daily_remaining=AICreditBalance.free_daily_remaining - deduct_free,
-                paid_credits=AICreditBalance.paid_credits - deduct_paid,
-            )
-            .returning(AICreditBalance.free_daily_remaining, AICreditBalance.paid_credits)
-        )
-    ).first()
-    await db.commit()
-    if reserved is None:
-        raise QuotaExceededError("Insufficient AI credits. Try again tomorrow or add credits.")
-
-    remaining_credits = int(reserved[0]) + int(reserved[1])
     user_prompt = (payload.topic_hint or f"A {payload.tone} thought on {cat_slug}").strip()
 
     job = QuoteGenerationJob(
@@ -454,14 +430,18 @@ async def create_generation_job(
             timeout=25.0,
         )
     except TimeoutError as exc:
-        await _refund_credits(db, user.id, QUOTE_CREDIT_COST)
+        await refund_ai_credits(
+            db, user, credit_cost=QUOTE_CREDIT_COST, reservation=reservation
+        )
         job.status = "failed"
         job.credits_charged = 0
         job.error_code = "PROVIDER_TIMEOUT"
         await db.commit()
         raise ExternalServiceError("AI quote generation timed out. Credit refunded.") from exc
     except Exception:
-        await _refund_credits(db, user.id, QUOTE_CREDIT_COST)
+        await refund_ai_credits(
+            db, user, credit_cost=QUOTE_CREDIT_COST, reservation=reservation
+        )
         job.status = "failed"
         job.credits_charged = 0
         job.error_code = "PROVIDER_ERROR"
@@ -480,7 +460,9 @@ async def create_generation_job(
     )
 
     if mod.status == "rejected":
-        await _refund_credits(db, user.id, QUOTE_CREDIT_COST)
+        await refund_ai_credits(
+            db, user, credit_cost=QUOTE_CREDIT_COST, reservation=reservation
+        )
         job.status = "failed"
         job.credits_charged = 0
         job.provider = ai_result.provider
@@ -529,6 +511,7 @@ async def create_generation_job(
             estimated_cost_usd=ai_result.estimated_cost_usd,
         )
     )
+    await settle_credit_reservation(db, reservation)
     await db.commit()
     await db.refresh(quote)
 
@@ -682,7 +665,9 @@ async def review_quote(
     return _serialize_quote(quote, category, quote.language)
 
 
-async def list_reports(db: AsyncSession, *, status_filter: str | None = None) -> list[AdminReportOut]:
+async def list_reports(
+    db: AsyncSession, *, status_filter: str | None = None
+) -> list[AdminReportOut]:
     stmt = select(QuoteReport).order_by(QuoteReport.created_at.desc()).limit(100)
     if status_filter:
         stmt = stmt.where(QuoteReport.status == status_filter)

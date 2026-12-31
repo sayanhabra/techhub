@@ -18,6 +18,7 @@ from app.modules.ai.schemas import (
 )
 from app.modules.ai.service import (
     get_or_refresh_credits,
+    get_reserved_credits,
     run_ai_task,
     to_credit_balance_out,
 )
@@ -34,8 +35,12 @@ async def get_credits(
     settings: Settings = Depends(get_request_settings),
 ) -> AICreditBalanceOut:
     """Inspect current free daily and paid AI credit balances."""
+    from app.modules.subscriptions.service import grant_due_monthly_subscription_credits
+
+    await grant_due_monthly_subscription_credits(db, current_user.id, settings)
     balance = await get_or_refresh_credits(db, current_user, settings=settings)
-    return to_credit_balance_out(balance)
+    reserved = await get_reserved_credits(db, current_user.id)
+    return to_credit_balance_out(balance, reserved_credits=reserved)
 
 
 @router.post("/summarize", response_model=AIUtilityResponse, dependencies=[Depends(ai_rate_limit)])

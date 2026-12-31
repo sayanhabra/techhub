@@ -182,6 +182,7 @@ async def test_production_settings_validation_and_error_masking() -> None:
             environment="production",
             jwt_secret_key="a" * 40,
             database_url="postgresql+asyncpg://produser:StrongProdPass99@db.internal:5432/techhub",
+            migration_database_url=None,
         )
 
     # Wildcard CORS rejected in production
@@ -192,6 +193,7 @@ async def test_production_settings_validation_and_error_masking() -> None:
             jwt_secret_key="X9!kL2#mP8$qR4&vW7*zB5^nC1@tY6+uJ",
             cors_origins=["*"],
             database_url="postgresql+asyncpg://produser:StrongProdPass99@db.internal:5432/techhub",
+            migration_database_url=None,
         )
 
     # Dev DB password rejected in production
@@ -201,6 +203,7 @@ async def test_production_settings_validation_and_error_masking() -> None:
             environment="production",
             jwt_secret_key="X9!kL2#mP8$qR4&vW7*zB5^nC1@tY6+uJ",
             database_url="postgresql+asyncpg://techhub:techhub_dev_password@db.internal:5432/techhub",
+            migration_database_url=None,
         )
 
     # Dev MinIO credentials rejected in production
@@ -212,6 +215,7 @@ async def test_production_settings_validation_and_error_masking() -> None:
             database_url="postgresql+asyncpg://produser:StrongProdPass99@db.internal:5432/techhub",
             s3_access_key_id="minioadmin",
             s3_secret_access_key="minioadmin",
+            migration_database_url=None,
         )
 
     # Docs & OpenAPI disabled in production and 500 error masks internal details
@@ -221,6 +225,7 @@ async def test_production_settings_validation_and_error_masking() -> None:
         jwt_secret_key="X9!kL2#mP8$qR4&vW7*zB5^nC1@tY6+uJ",
         cors_origins=["https://api.techhub.in"],
         database_url="postgresql+asyncpg://produser:StrongProdPass99@db.internal:5432/techhub",
+        migration_database_url=None,
     )
     prod_app = create_app(prod_settings)
 

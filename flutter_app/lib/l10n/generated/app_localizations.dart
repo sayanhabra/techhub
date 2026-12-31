@@ -9399,6 +9399,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This tool is no longer available.'**
   String get toolUnavailableMessage;
+
+  /// No description provided for @monetizationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium & AI Credits'**
+  String get monetizationTitle;
+
+  /// No description provided for @monetizationFreePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Plan'**
+  String get monetizationFreePlan;
+
+  /// No description provided for @monetizationPremiumPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'TechHub+ Premium'**
+  String get monetizationPremiumPlan;
+
+  /// No description provided for @monetizationInternalTester.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal Tester'**
+  String get monetizationInternalTester;
+
+  /// No description provided for @monetizationFreeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade for Premium tools or buy AI credits anytime.'**
+  String get monetizationFreeSubtitle;
+
+  /// No description provided for @monetizationPremiumSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium tools and monthly AI credits active.'**
+  String get monetizationPremiumSubtitle;
+
+  /// No description provided for @monetizationTesterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server-verified tester access active.'**
+  String get monetizationTesterSubtitle;
+
+  /// No description provided for @monetizationAvailableCreditsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} AI credits available'**
+  String monetizationAvailableCreditsLabel(int count);
+
+  /// No description provided for @monetizationPremiumPlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium Plans'**
+  String get monetizationPremiumPlansTitle;
+
+  /// No description provided for @monetizationPremiumPlansSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly & yearly Google Play subscriptions'**
+  String get monetizationPremiumPlansSubtitle;
+
+  /// No description provided for @monetizationBuyCreditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy AI Credits'**
+  String get monetizationBuyCreditsTitle;
+
+  /// No description provided for @monetizationBuyCreditsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time packs — no subscription required'**
+  String get monetizationBuyCreditsSubtitle;
+
+  /// No description provided for @monetizationCreditHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Usage History'**
+  String get monetizationCreditHistoryTitle;
+
+  /// No description provided for @monetizationCreditHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View grants, AI usage, and refunds'**
+  String get monetizationCreditHistorySubtitle;
+
+  /// No description provided for @monetizationPurchaseHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase History'**
+  String get monetizationPurchaseHistoryTitle;
+
+  /// No description provided for @monetizationPurchaseHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View your AI credit recharge purchases'**
+  String get monetizationPurchaseHistorySubtitle;
+
+  /// No description provided for @monetizationManageSubscriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Subscription'**
+  String get monetizationManageSubscriptionTitle;
+
+  /// No description provided for @monetizationManageSubscriptionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Google Play subscription settings'**
+  String get monetizationManageSubscriptionSubtitle;
+
+  /// No description provided for @monetizationNoCreditTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No credit transactions yet.'**
+  String get monetizationNoCreditTransactions;
+
+  /// No description provided for @monetizationNoPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'No AI credit purchases yet.'**
+  String get monetizationNoPurchases;
+
+  /// No description provided for @monetizationUnableToLoadHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load history right now.'**
+  String get monetizationUnableToLoadHistory;
+
+  /// No description provided for @monetizationTxDailyReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Free Credits'**
+  String get monetizationTxDailyReset;
+
+  /// No description provided for @monetizationTxGrant.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Grant'**
+  String get monetizationTxGrant;
+
+  /// No description provided for @monetizationTxReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Credit Reserved'**
+  String get monetizationTxReserved;
+
+  /// No description provided for @monetizationTxUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Credit Used'**
+  String get monetizationTxUsed;
+
+  /// No description provided for @monetizationTxRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Refund'**
+  String get monetizationTxRefund;
+
+  /// No description provided for @monetizationTxExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits Expired'**
+  String get monetizationTxExpired;
+
+  /// No description provided for @monetizationTxActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Activity'**
+  String get monetizationTxActivity;
+
+  /// No description provided for @monetizationStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get monetizationStatusCompleted;
+
+  /// No description provided for @monetizationStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Verification'**
+  String get monetizationStatusPending;
+
+  /// No description provided for @monetizationStatusProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing (Pending Completion)'**
+  String get monetizationStatusProcessing;
+
+  /// No description provided for @monetizationStatusCanceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Canceled'**
+  String get monetizationStatusCanceled;
+
+  /// No description provided for @monetizationStatusRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded / Revoked'**
+  String get monetizationStatusRevoked;
+
+  /// No description provided for @adsWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Ad'**
+  String get adsWatchAd;
+
+  /// No description provided for @adsEarnBonusCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn Bonus AI Credits'**
+  String get adsEarnBonusCredits;
+
+  /// No description provided for @adsRewardUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewarded video ads are currently unavailable.'**
+  String get adsRewardUnavailable;
+
+  /// No description provided for @adsRewardOptionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an optional video ad (verified server-side).'**
+  String get adsRewardOptionalHint;
+
+  /// No description provided for @adsRewardVerificationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying your reward with the server…'**
+  String get adsRewardVerificationPending;
+
+  /// No description provided for @adsRewardCredited.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus AI credits added.'**
+  String get adsRewardCredited;
+
+  /// No description provided for @adsRewardDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reward limit reached.'**
+  String get adsRewardDailyLimit;
+
+  /// No description provided for @adsRewardExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward attempt expired.'**
+  String get adsRewardExpired;
+
+  /// No description provided for @adsPrivacyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Options'**
+  String get adsPrivacyOptions;
 }
 
 class _AppLocalizationsDelegate

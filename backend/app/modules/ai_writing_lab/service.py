@@ -20,6 +20,7 @@ from app.modules.ai.models import AIUsageLog
 from app.modules.ai.providers import AIProvider
 from app.modules.ai.service import get_or_refresh_credits, reserve_ai_credits
 from app.modules.auth.models import User
+from app.modules.entitlements.service import has_effective_premium
 
 from .catalog import catalog_for
 from .communication import FORMATS, render_draft
@@ -68,7 +69,8 @@ async def generate(
     signature = fingerprint(settings, owner, body)
     if existing := await db.get(AIUsageLog, key):
         return replay(existing, owner, signature)
-    enforce_access(settings, user, body)
+    has_premium = await has_effective_premium(db, user, settings)
+    enforce_access(settings, user, body, has_premium=has_premium)
     max_input = min(spec.max_input_chars, settings.ai_writing_max_input_chars)
     if len(body.input_text) > max_input:
         raise BadRequestError("Writing input exceeds configured limit")
@@ -135,7 +137,8 @@ async def _execute_generation(
         remaining = await reserve_ai_credits(
             db, user, credit_cost=cost, settings=settings, in_transaction=True
         )
-        await enforce_counts(db,settings,user,audit)
+        has_premium = await has_effective_premium(db, user, settings)
+        await enforce_counts(db, settings, user, audit, has_premium=has_premium)
         max_output_tokens = effective_max_output_tokens(
             spec,
             settings.ai_writing_max_output_tokens,

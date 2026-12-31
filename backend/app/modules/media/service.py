@@ -11,6 +11,7 @@ from app.core.config import get_settings
 from app.core.exceptions import ConflictError, ForbiddenError, NotFoundError, UnauthorizedError
 from app.core.storage import get_storage_service
 from app.modules.auth.models import User
+from app.modules.entitlements.service import has_effective_premium
 from app.modules.media.models import MediaCategory, MediaItem
 from app.modules.media.schemas import (
     MediaCategoryCreate,
@@ -114,7 +115,7 @@ async def generate_media_download(
     if item.is_premium:
         if user is None:
             raise UnauthorizedError("Authentication required to download premium media")
-        if not user.is_premium and user.role != "admin":
+        if user.role != "admin" and not await has_effective_premium(db, user, get_settings()):
             raise ForbiddenError("Premium subscription required to download this media item")
 
     await db.execute(

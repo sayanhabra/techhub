@@ -64,6 +64,9 @@ dependencies:
   pdfrx: ^2.4.8
   ffi: ^2.2.0
   pdfium_dart: ^0.2.5
+  in_app_purchase: ^3.3.2
+  in_app_purchase_android: ^0.5.5
+  google_mobile_ads: ^9.3.0
 
 dev_dependencies:
   flutter_test:

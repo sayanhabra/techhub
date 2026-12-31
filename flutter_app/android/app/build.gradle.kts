@@ -65,11 +65,33 @@ android {
             dimension = "env"
             isDefault = true
             resValue("string", "app_name", "TechHub+")
+            val sampleAdmobId = "ca-app-pub-3940256099942544~3347511713"
+            val prodAdmobId = ((project.findProperty("ADMOB_APP_ID") as String?)
+                ?: System.getenv("ADMOB_APP_ID")
+                ?: "").trim()
+            val isProdReleaseTask = gradle.startParameter.taskNames.any {
+                it.contains("ProductionRelease", ignoreCase = true) ||
+                    it.equals("bundleRelease", ignoreCase = true) ||
+                    it.equals("assembleRelease", ignoreCase = true)
+            }
+            if (isProdReleaseTask &&
+                (prodAdmobId.isEmpty() ||
+                    prodAdmobId == sampleAdmobId ||
+                    !Regex("""^ca-app-pub-\d{16}~\d{10}$""").matches(prodAdmobId))
+            ) {
+                throw GradleException(
+                    "Invalid or missing ADMOB_APP_ID for production release build. " +
+                        "Provide a real ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY ID " +
+                        "via ADMOB_APP_ID env/property."
+                )
+            }
+            manifestPlaceholders["admobAppId"] = prodAdmobId.ifBlank { sampleAdmobId }
         }
         create("internal") {
             dimension = "env"
             applicationIdSuffix = ".internal"
             resValue("string", "app_name", "TechHub+ Beta")
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         }
     }
 

@@ -18,6 +18,7 @@ from app.modules.ai.providers import get_ai_provider
 from app.modules.ai.purchase_links import destination
 from app.modules.ai.service import get_or_refresh_credits, reserve_ai_credits
 from app.modules.auth.models import User
+from app.modules.entitlements.service import has_effective_premium
 
 from .decisions import DECISIONS, finish_decision
 from .execution import EXECUTION, finish_execution
@@ -84,7 +85,7 @@ async def _generate(
     cost = spec.credits
     if not spec.available(settings) or cost is None:
         raise AppError("Tool unavailable", status_code=501, code="TOOL_UNAVAILABLE")
-    if spec.premium_only and not user.is_premium:
+    if spec.premium_only and not await has_effective_premium(db, user, settings):
         raise ForbiddenError("Premium access required")
     if cost != body.expected_credits:
         raise AppError("Refresh the tool price", status_code=409, code="PRODUCTIVITY_PRICE_CHANGED")
