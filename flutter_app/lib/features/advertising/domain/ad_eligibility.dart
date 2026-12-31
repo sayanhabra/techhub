@@ -4,7 +4,7 @@ import 'package:techhub_app/features/advertising/data/ad_configuration.dart';
 import 'package:techhub_app/features/advertising/data/consent_service.dart';
 
 final adConfigurationProvider = Provider<AdConfiguration>((ref) {
-  return AdConfiguration.safeDefault;
+  return AdConfiguration.fromEnvironment();
 });
 
 /// Server-authoritative ad eligibility reusing existing [adsEnabledProvider].

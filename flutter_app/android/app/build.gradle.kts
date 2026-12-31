@@ -1,4 +1,5 @@
 import java.io.FileInputStream
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -66,26 +67,88 @@ android {
             isDefault = true
             resValue("string", "app_name", "TechHub+")
             val sampleAdmobId = "ca-app-pub-3940256099942544~3347511713"
+            val admobIdPattern = Regex("""^ca-app-pub-\d{16}~\d{10}$""")
             val prodAdmobId = ((project.findProperty("ADMOB_APP_ID") as String?)
                 ?: System.getenv("ADMOB_APP_ID")
                 ?: "").trim()
+            val allowTestAdmobAppId = ((project.findProperty("ALLOW_TEST_ADMOB_APP_ID") as String?)
+                ?: System.getenv("ALLOW_TEST_ADMOB_APP_ID")
+                ?: "false").trim().equals("true", ignoreCase = true)
+
+            // Decode Flutter's base64-encoded --dart-define values so Gradle validates
+            // the exact APP_ENV / ENABLE_TEST_ADS compiled into Dart.
+            val dartDefines = mutableMapOf<String, String>()
+            val rawDartDefines = (project.findProperty("dart-defines") as String?).orEmpty()
+            if (rawDartDefines.isNotBlank()) {
+                rawDartDefines.split(",").forEach { encoded ->
+                    val token = encoded.trim()
+                    if (token.isNotEmpty()) {
+                        try {
+                            val decoded = String(Base64.getDecoder().decode(token), Charsets.UTF_8)
+                            val sep = decoded.indexOf('=')
+                            if (sep > 0) {
+                                dartDefines[decoded.substring(0, sep)] = decoded.substring(sep + 1)
+                            }
+                        } catch (_: IllegalArgumentException) {
+                            throw GradleException("Malformed base64 entry in dart-defines.")
+                        }
+                    }
+                }
+            }
+            val dartAppEnv = (dartDefines["APP_ENV"] ?: "").trim().lowercase()
+            val propAppEnv = ((project.findProperty("APP_ENV") as String?) ?: "").trim().lowercase()
+            if (propAppEnv.isNotEmpty() && dartAppEnv.isNotEmpty() && propAppEnv != dartAppEnv) {
+                throw GradleException(
+                    "APP_ENV mismatch: Gradle property APP_ENV='$propAppEnv' does not match " +
+                        "Dart --dart-define APP_ENV='$dartAppEnv'."
+                )
+            }
+            val dartEnableTestAds = (dartDefines["ENABLE_TEST_ADS"] ?: "false")
+                .trim().equals("true", ignoreCase = true)
+
             val isProdReleaseTask = gradle.startParameter.taskNames.any {
                 it.contains("ProductionRelease", ignoreCase = true) ||
                     it.equals("bundleRelease", ignoreCase = true) ||
                     it.equals("assembleRelease", ignoreCase = true)
             }
-            if (isProdReleaseTask &&
-                (prodAdmobId.isEmpty() ||
-                    prodAdmobId == sampleAdmobId ||
-                    !Regex("""^ca-app-pub-\d{16}~\d{10}$""").matches(prodAdmobId))
-            ) {
-                throw GradleException(
-                    "Invalid or missing ADMOB_APP_ID for production release build. " +
-                        "Provide a real ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY ID " +
-                        "via ADMOB_APP_ID env/property."
-                )
+            if (isProdReleaseTask) {
+                if (allowTestAdmobAppId) {
+                    if (dartAppEnv != "staging") {
+                        throw GradleException(
+                            "ALLOW_TEST_ADMOB_APP_ID=true is allowed ONLY when " +
+                                "--dart-define=APP_ENV=staging is explicitly set " +
+                                "(got APP_ENV='${dartAppEnv.ifEmpty { "<missing>" }}')."
+                        )
+                    }
+                    if (prodAdmobId.isNotEmpty() && prodAdmobId != sampleAdmobId) {
+                        throw GradleException(
+                            "When ALLOW_TEST_ADMOB_APP_ID=true, ADMOB_APP_ID must be empty or " +
+                                "the official Google sample App ID ($sampleAdmobId)."
+                        )
+                    }
+                    manifestPlaceholders["admobAppId"] = sampleAdmobId
+                } else {
+                    if (dartEnableTestAds && dartAppEnv != "staging") {
+                        throw GradleException(
+                            "ENABLE_TEST_ADS=true is forbidden when APP_ENV='$dartAppEnv'. " +
+                                "Use --dart-define=APP_ENV=staging with -PALLOW_TEST_ADMOB_APP_ID=true."
+                        )
+                    }
+                    if (prodAdmobId.isEmpty() ||
+                        prodAdmobId == sampleAdmobId ||
+                        !admobIdPattern.matches(prodAdmobId)
+                    ) {
+                        throw GradleException(
+                            "Invalid or missing ADMOB_APP_ID for production release build. " +
+                                "Provide a real ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY ID " +
+                                "via ADMOB_APP_ID env/property."
+                        )
+                    }
+                    manifestPlaceholders["admobAppId"] = prodAdmobId
+                }
+            } else {
+                manifestPlaceholders["admobAppId"] = prodAdmobId.ifBlank { sampleAdmobId }
             }
-            manifestPlaceholders["admobAppId"] = prodAdmobId.ifBlank { sampleAdmobId }
         }
         create("internal") {
             dimension = "env"
